@@ -456,8 +456,8 @@
  #define RSIP_PRV_FUNC_NAME_OTF_CHANNEL_1_AES_256                             NULL
 #endif
 
-#define RSIP_PRV_FUNC_NAME_XDLMS_INITIATEREQUEST_AES_128                      NULL
-#define RSIP_PRV_FUNC_NAME_XDLMS_INITIATEREQUEST_AES_256                      NULL
+#define RSIP_PRV_FUNC_NAME_XDLMS_INITIATEREQUEST_AES_128                      r_rsip_wrapper_pda_aes128gcm
+#define RSIP_PRV_FUNC_NAME_XDLMS_INITIATEREQUEST_AES_256                      r_rsip_wrapper_pdb_aes256gcm
 
 /* Key update inst data word */
 #define RSIP_OEM_KEY_SIZE_DUMMY_INST_DATA_WORD                                (0U)
@@ -1112,5 +1112,31 @@ rsip_ret_t r_rsip_wrapper_p2e_ch0(const uint32_t InData_KeyIndex[], const uint32
 rsip_ret_t r_rsip_wrapper_p2c_ch1(const uint32_t InData_KeyIndex[], const uint32_t InData_DOTFSEED[]);
 rsip_ret_t r_rsip_wrapper_p2d_ch1(const uint32_t InData_KeyIndex[], const uint32_t InData_DOTFSEED[]);
 rsip_ret_t r_rsip_wrapper_p2e_ch1(const uint32_t InData_KeyIndex[], const uint32_t InData_DOTFSEED[]);
+
+/* DLMS/COSEM */
+rsip_ret_t r_rsip_wrapper_pda_aes128gcm(const uint32_t InData_KeyIndex[],
+                                        const uint32_t InData_IV[],
+                                        const uint32_t InData_DataA[],
+                                        const uint32_t InData_DataALen[],
+                                        const uint32_t InData_EncAPDU[],
+                                        const uint32_t InData_EncAPDULen[],
+                                        const uint32_t InData_DataT[],
+                                        const uint32_t InData_DataTLen[],
+                                        uint32_t       OutData_Data1[],
+                                        uint32_t       OutData_KeyIndex[],
+                                        uint32_t       OutData_Data2[],
+                                        uint32_t       MAX_CNT);
+rsip_ret_t r_rsip_wrapper_pdb_aes256gcm(const uint32_t InData_KeyIndex[],
+                                        const uint32_t InData_IV[],
+                                        const uint32_t InData_DataA[],
+                                        const uint32_t InData_DataALen[],
+                                        const uint32_t InData_EncAPDU[],
+                                        const uint32_t InData_EncAPDULen[],
+                                        const uint32_t InData_DataT[],
+                                        const uint32_t InData_DataTLen[],
+                                        uint32_t       OutData_Data1[],
+                                        uint32_t       OutData_KeyIndex[],
+                                        uint32_t       OutData_Data2[],
+                                        uint32_t       MAX_CNT);
 
 #endif                                 /* R_RSIP_WRAPPER_H */

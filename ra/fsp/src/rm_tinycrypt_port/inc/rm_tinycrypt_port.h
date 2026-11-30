@@ -22,8 +22,12 @@ extern "C"
 {
  #endif
 
-fsp_err_t RM_TINCYRYPT_PORT_TRNG_Read(uint8_t * const p_rngbuf, uint32_t num_req_bytes);
-fsp_err_t RM_TINCYRYPT_PORT_Init(void);
+fsp_err_t RM_TINYCRYPT_PORT_TRNG_Read(uint8_t * const p_rngbuf, uint32_t num_req_bytes);
+fsp_err_t RM_TINYCRYPT_PORT_Init(void);
+
+/* Deprecated names kept for backward compatibility. Use RM_TINYCRYPT_PORT_* instead. */
+fsp_err_t RM_TINCYRYPT_PORT_Init(void);                                                  // [DEPRECATED]
+fsp_err_t RM_TINCYRYPT_PORT_TRNG_Read(uint8_t * const p_rngbuf, uint32_t num_req_bytes); // [DEPRECATED]
 
  #ifdef __cplusplus
 }

@@ -23,9 +23,6 @@
  * Includes
  **********************************************************************************************************************/
 
-#ifndef CCAL_FLOAT
- #define CCAL_FLOAT
-#endif
 #include "rm_motor_shared_ccal_types.h"
 
 /* Register definitions, common services and error codes. */
@@ -53,6 +50,40 @@ typedef enum e_motor_hal_driver_shunt_type
     MOTOR_HAL_DRIVER_SHUNT_TYPE_2_SHUNT,     ///< Use U and W phase current
     MOTOR_HAL_DRIVER_SHUNT_TYPE_3_SHUNT      ///< Use all phase current
 } motor_hal_driver_shunt_type_t;
+
+/** Phase voltage pattern */
+typedef enum e_motor_hal_driver_phase_pattern
+{
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_ERROR = 0,    ///< Phase voltage pattern error
+
+    /* Non-complementary synchronous pattern */
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_UP_PWM_VN_ON, ///< Up(PWM) to Vn(on)
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_UP_PWM_WN_ON, ///< Up(PWM) to Wn(on)
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_VP_PWM_UN_ON, ///< Vp(PWM) to Un(on)
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_VP_PWM_WN_ON, ///< Vp(PWM) to Wn(on)
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_WP_PWM_UN_ON, ///< Wp(PWM) to Un(on)
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_WP_PWM_VN_ON, ///< Wp(PWM) to Vn(on)
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_UP_ON_VN_PWM, ///< Up(on) to Vn(PWM)
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_UP_ON_WN_PWM, ///< Up(on) to Wn(PWM)
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_VP_ON_UN_PWM, ///< Vp(on) to Un(PWM)
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_VP_ON_WN_PWM, ///< Vp(on) to Wn(PWM)
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_WP_ON_UN_PWM, ///< Wp(on) to Un(PWM)
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_WP_ON_VN_PWM, ///< Wp(on) to Vn(PWM)
+
+    /* Complementary synchronous pattern */
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_U_PWM_VN_ON,  ///< U(PWM) to Vn(on)
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_U_PWM_WN_ON,  ///< U(PWM) to Wn(on)
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_V_PWM_UN_ON,  ///< V(PWM) to Un(on)
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_V_PWM_WN_ON,  ///< V(PWM) to Wn(on)
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_W_PWM_UN_ON,  ///< W(PWM) to Un(on)
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_W_PWM_VN_ON,  ///< W(PWM) to Vn(on)
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_UP_ON_V_PWM,  ///< Up(on) to V(PWM)
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_UP_ON_W_PWM,  ///< Up(on) to W(PWM)
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_VP_ON_U_PWM,  ///< Vp(on) to U(PWM)
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_VP_ON_W_PWM,  ///< Vp(on) to W(PWM)
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_WP_ON_U_PWM,  ///< Wp(on) to U(PWM)
+    MOTOR_HAL_DRIVER_PHASE_PATTERN_WP_ON_V_PWM,  ///< Wp(on) to V(PWM)
+} motor_hal_driver_phase_pattern_t;
 
 /** Callback function parameter data */
 typedef struct st_motor_hal_driver_callback_args
@@ -129,6 +160,14 @@ typedef struct st_motor_hal_driver_api
     fsp_err_t (* phaseVoltageSet)(motor_hal_driver_ctrl_t * const p_ctrl, ccal_num_t const u_voltage,
                                   ccal_num_t const v_voltage, ccal_num_t const w_voltage);
 
+    /** Set Phase voltage pattern into the Motor Driver Module
+     *
+     * @param[in]  p_ctrl       Pointer to control structure.
+     * @param[in]  pattern      Voltage pattern
+     */
+    fsp_err_t (* phasePatternSet)(motor_hal_driver_ctrl_t * const        p_ctrl,
+                                  motor_hal_driver_phase_pattern_t const pattern);
+
     /** Set Active Flag into Motor Hal Driver Module
      *
      * @param[in]  p_ctrl       Pointer to control structure.
@@ -200,7 +239,7 @@ typedef struct st_motor_hal_driver_instance
 } motor_hal_driver_instance_t;
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup MOTOR_HAL_DRIVER_API)
+ * @} (end defgroup MOTOR_HAL_DRIVER_API)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

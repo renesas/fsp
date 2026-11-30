@@ -652,6 +652,7 @@ extern "C" {
  #define USB_DATA_READING                   (19U)
  #define USB_DATA_WRITING                   (20U)
  #define USB_DATA_FIFO_ERR                  (21U)
+ #define USB_ISO_OVRN_ERR                   (22U)
 
 /* Utr member (segment) */
  #define USB_TRAN_CONT                      (0x00U)

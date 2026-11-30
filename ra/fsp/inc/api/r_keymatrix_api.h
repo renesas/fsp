@@ -110,7 +110,7 @@ typedef struct st_keymatrix_instance
 } keymatrix_instance_t;
 
 /******************************************************************************************************************//**
- * @} (end addtogroup KEYMATRIX_API)
+ * @} (end defgroup KEYMATRIX_API)
  *********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

@@ -56,7 +56,7 @@ int mbedtls_internal_chachapoly_setkey(mbedtls_chachapoly_context *ctx,
     }
 
     /* Create storage to hold the generated OEM key index. Size = Largest key size possible. */
-    uint8_t encrypted_chachapoly_key[SIZE_CHACHA20_256BIT_KEYLEN_BITS_WRAPPED] = {0};
+    uint8_t encrypted_chachapoly_key[SIZE_CHACHA20_256BIT_KEYLEN_BITS_WRAPPED] BSP_ALIGN_VARIABLE(4) = {0};
 
     p_internal_key = encrypted_chachapoly_key;
     ret            = (int) HW_SCE_GenerateOemKeyIndexPrivate(SCE_OEM_KEY_TYPE_PLAIN,
@@ -90,8 +90,8 @@ int mbedtls_internal_chachapoly_update(mbedtls_chachapoly_context * ctx,
     uint32_t remaining_bytes = (uint32_t) size;
     uint32_t offset_bytes = 0U;
     uint32_t internal_state[HW_SCE_CHACHA20_BLOCK_WORD_SIZE];
-    unsigned char input_block[HW_SCE_CHACHA20_BLOCK_BYTE_SIZE] = {0};
-    unsigned char output_block[HW_SCE_CHACHA20_BLOCK_BYTE_SIZE] = {0};
+    unsigned char input_block[HW_SCE_CHACHA20_BLOCK_BYTE_SIZE] BSP_ALIGN_VARIABLE(4) = {0};
+    unsigned char output_block[HW_SCE_CHACHA20_BLOCK_BYTE_SIZE] BSP_ALIGN_VARIABLE(4) = {0};
 
 #ifdef MBEDTLS_CHACHA20_ALT
     uint32_t internal_nonce[3] = {0};

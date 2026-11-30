@@ -8,9 +8,9 @@
 
 fsp_err_t HW_SCE_GenerateEccEd25519RandomKeyIndexSub (const uint32_t InData_KeyMode[],
                                                       const uint32_t InData_DomainParam[],
-                                                      uint32_t OutData_PubKey[],
-                                                      uint32_t OutData_PrivKeyIndex[],
-                                                      uint32_t OutData_PrivKey[])
+                                                      uint32_t       OutData_PubKey[],
+                                                      uint32_t       OutData_PrivKeyIndex[],
+                                                      uint32_t       OutData_PrivKey[])
 {
     uint32_t iLoop = 0U;
 
@@ -224,16 +224,16 @@ fsp_err_t HW_SCE_GenerateEccEd25519RandomKeyIndexSub (const uint32_t InData_KeyM
     {
         HW_SCE_p_func405();
 
-        HW_SCE_p_func403();
+        HW_SCE_p_func403_r1();
 
-        HW_SCE_p_func101(0x05782a5fU, 0xe0f34b04U, 0xd6a33255U, 0x86890297U);
+        HW_SCE_p_func101(0x310c7884U, 0x1e37d352U, 0xa7a5ce1eU, 0x1f416fe5U);
         HW_SCE_p_func402_r1();
 
-        HW_SCE_p_func404();
+        HW_SCE_p_func404_r1();
 
         WR1_PROG(REG_1600H, 0x00002d00U);
 
-        HW_SCE_p_func101(0x095f2bd7U, 0x36368633U, 0xef5be27bU, 0xb11131eaU);
+        HW_SCE_p_func101(0xd28bbb2fU, 0xc67a22ffU, 0xf27195abU, 0xf73ba302U);
     }
 
     WR1_PROG(REG_1458H, 0x00000000U);

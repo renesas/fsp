@@ -74,4 +74,4 @@ void R_BSP_OspiBInit (bsp_ospi_b_startup_fn_t p_startup_fn, bool init_from_sip_m
 
 #endif
 
-/** @} (end addtogroup BSP_OSPI_B) */
+/** @} (end defgroup BSP_OSPI_B) */

@@ -191,7 +191,7 @@ fsp_err_t RM_MESH_GENERIC_PL_CLT_RangeSetUnacknowledged(rm_ble_mesh_model_client
                                                         void const * const                      p_parameter);
 
 /*******************************************************************************************************************//**
- * @} (end addgroup RM_MESH_GENERIC_PL_CLT)
+ * @} (end addtogroup RM_MESH_GENERIC_PL_CLT)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

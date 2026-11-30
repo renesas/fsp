@@ -51,11 +51,14 @@ typedef enum e_ether_switch_event
 } ether_switch_event_t;
 #endif
 
+#ifndef BSP_OVERRIDE_ETHER_SWITCH_LINK_STATUS_BITMAPS_T
+
 /** Link status bitmap */
 typedef struct st_ether_switch_link_status_bitmaps
 {
     uint32_t link_status[((BSP_FEATURE_ETHER_NUM_CHANNELS - 1) / 32) + 1]; ///< Link status of each port.
 } ether_switch_link_status_bitmaps_t;
+#endif
 
 #ifndef BSP_OVERRIDE_ETHER_SWITCH_CALLBACK_ARGS_T
 

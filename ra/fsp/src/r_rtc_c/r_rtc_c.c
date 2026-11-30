@@ -132,11 +132,10 @@ static fsp_err_t r_rtc_c_date_validate(rtc_time_t const * const p_time);
  * Example:
  * @snippet r_rtc_c_example.c R_RTC_C_Open
  *
- * @retval FSP_SUCCESS              Initialization was successful and RTC has started.
- * @retval FSP_ERR_UNSUPPORTED      Invalid clock source.
- * @retval FSP_ERR_ALREADY_OPEN     Module is already open.
- * @retval FSP_ERR_INVALID_MODE     Subsystem clock should use SOSC before setting realtime clock to SOSC/256.
- * @retval FSP_ERR_ASSERTION        Invalid time parameter field.
+ * @retval FSP_SUCCESS          Initialization was successful and RTC has started.
+ * @retval FSP_ERR_ALREADY_OPEN Module is already open.
+ * @retval FSP_ERR_INVALID_MODE Subsystem clock should use SOSC before setting realtime clock to SOSC/256.
+ * @retval FSP_ERR_ASSERTION    Invalid time parameter field.
  **********************************************************************************************************************/
 fsp_err_t R_RTC_C_Open (rtc_ctrl_t * const p_ctrl, rtc_cfg_t const * const p_cfg)
 {
@@ -239,6 +238,7 @@ fsp_err_t R_RTC_C_ClockSourceSet (rtc_ctrl_t * const p_ctrl)
  * @retval FSP_ERR_ASSERTION        Invalid input argument.
  * @retval FSP_ERR_NOT_OPEN         Driver not open already for operation.
  * @retval FSP_ERR_INVALID_ARGUMENT Invalid parameter field.
+ * @retval FSP_ERR_INVALID_MODE     Subsystem clock should use SOSC (OSMC.WUTMMCK0 must be 0).
  **********************************************************************************************************************/
 fsp_err_t R_RTC_C_CalendarTimeSet (rtc_ctrl_t * const p_ctrl, rtc_time_t * const p_time)
 {
@@ -294,6 +294,7 @@ fsp_err_t R_RTC_C_CalendarTimeSet (rtc_ctrl_t * const p_ctrl, rtc_time_t * const
  * @retval FSP_SUCCESS          Calendar time get operation was successful.
  * @retval FSP_ERR_ASSERTION    Invalid input argument.
  * @retval FSP_ERR_NOT_OPEN     Driver not open already for operation.
+ * @retval FSP_ERR_INVALID_MODE Subsystem clock should use SOSC (OSMC.WUTMMCK0 must be 0).
  **********************************************************************************************************************/
 fsp_err_t R_RTC_C_CalendarTimeGet (rtc_ctrl_t * const p_ctrl, rtc_time_t * const p_time)
 {
@@ -338,11 +339,12 @@ fsp_err_t R_RTC_C_CalendarTimeGet (rtc_ctrl_t * const p_ctrl, rtc_time_t * const
  *
  * @pre The calendar counter must be running before the alarm can be set.
  *
- * @retval FSP_SUCCESS                  Calendar alarm time set operation was successful.
- * @retval FSP_ERR_INVALID_ARGUMENT     Invalid time parameter field.
- * @retval FSP_ERR_ASSERTION            Invalid input argument.
- * @retval FSP_ERR_NOT_OPEN             Driver not open already for operation.
- * @retval FSP_ERR_IRQ_BSP_DISABLED     Interrupt must be enabled to use the alarm.
+ * @retval FSP_SUCCESS              Calendar alarm time set operation was successful.
+ * @retval FSP_ERR_INVALID_ARGUMENT Invalid time parameter field.
+ * @retval FSP_ERR_ASSERTION        Invalid input argument.
+ * @retval FSP_ERR_NOT_OPEN         Driver not open already for operation.
+ * @retval FSP_ERR_IRQ_BSP_DISABLED Interrupt must be enabled to use the alarm.
+ * @retval FSP_ERR_INVALID_MODE     Subsystem clock should use SOSC (OSMC.WUTMMCK0 must be 0).
  **********************************************************************************************************************/
 fsp_err_t R_RTC_C_CalendarAlarmSet (rtc_ctrl_t * const p_ctrl, rtc_alarm_time_t * const p_alarm)
 {
@@ -393,6 +395,7 @@ fsp_err_t R_RTC_C_CalendarAlarmSet (rtc_ctrl_t * const p_ctrl, rtc_alarm_time_t 
  * @retval FSP_SUCCESS          Calendar alarm time get operation was successful.
  * @retval FSP_ERR_ASSERTION    Invalid input argument.
  * @retval FSP_ERR_NOT_OPEN     Driver not open already for operation.
+ * @retval FSP_ERR_INVALID_MODE Subsystem clock should use SOSC (OSMC.WUTMMCK0 must be 0).
  **********************************************************************************************************************/
 fsp_err_t R_RTC_C_CalendarAlarmGet (rtc_ctrl_t * const p_ctrl, rtc_alarm_time_t * const p_alarm)
 {
@@ -484,10 +487,11 @@ fsp_err_t R_RTC_C_InfoGet (rtc_ctrl_t * const p_ctrl, rtc_info_t * const p_rtc_i
  *
  * Implements @ref rtc_api_t::errorAdjustmentSet
  *
- * @retval FSP_SUCCESS                 Time error adjustment successful.
- * @retval FSP_ERR_ASSERTION           Invalid input argument.
- * @retval FSP_ERR_NOT_OPEN            Driver not open for operation.
- * @retval FSP_ERR_INVALID_ARGUMENT    Not under sub-clock or invalid error adjustment value.
+ * @retval FSP_SUCCESS              Time error adjustment successful.
+ * @retval FSP_ERR_ASSERTION        Invalid input argument.
+ * @retval FSP_ERR_NOT_OPEN         Driver not open for operation.
+ * @retval FSP_ERR_INVALID_ARGUMENT Not under sub-clock or invalid error adjustment value.
+ * @retval FSP_ERR_INVALID_MODE     Subsystem clock should use SOSC (OSMC.WUTMMCK0 must be 0).
  **********************************************************************************************************************/
 fsp_err_t R_RTC_C_ErrorAdjustmentSet (rtc_ctrl_t * const p_ctrl, rtc_error_adjustment_cfg_t const * const err_adj_cfg)
 {

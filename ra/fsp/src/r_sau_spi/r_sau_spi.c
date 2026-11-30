@@ -216,7 +216,6 @@ void sau_spi_txrxi_isr(void);
  * @retval     FSP_SUCCESS                     Channel initialized successfully.
  * @retval     FSP_ERR_ASSERTION               An input parameter is invalid or NULL.
  * @retval     FSP_ERR_ALREADY_OPEN            The instance has already been opened.
- * @retval     FSP_ERR_IP_CHANNEL_NOT_PRESENT  The channel number is invalid.
  **********************************************************************************************************************/
 fsp_err_t R_SAU_SPI_Open (spi_ctrl_t * p_api_ctrl, spi_cfg_t const * const p_cfg)
 {
@@ -548,7 +547,8 @@ fsp_err_t R_SAU_SPI_Close (spi_ctrl_t * const p_api_ctrl)
  * @param      channel            SAU channel.
  *
  * @retval     FSP_SUCCESS        Bitrate is calculated successfully.
- * @retval     FSP_ERR_ASSERTION  Bitrate is not achievable or not valid for the selected unit/channel.
+ * @retval     FSP_ERR_ASSERTION  A pointer is NULL or the bitrate is not valid for the selected unit/channel.
+ * @retval     FSP_ERR_INVALID_ARGUMENT  Bitrate is not achievable.
  **********************************************************************************************************************/
 fsp_err_t R_SAU_SPI_CalculateBitrate (uint32_t                bitrate,
                                       sau_spi_div_setting_t * sclk_div,
@@ -682,19 +682,21 @@ static void r_sau_spi_hw_config (sau_spi_instance_ctrl_t * const p_ctrl)
         }
     }
 
-#if SAU_SPI_TRANSFER_OPERATION_MODE != SAU_SPI_TRANSFER_MODE_RECEPTION
-
-    /* Set initial serial output data to 0 if transmit is enabled. */
-    so &= (uint16_t) ~(1 << SAU_SPI_PRV_CHANNEL);
-
-    /* Only enable serial output if transmit is enabled. */
-    p_reg->SOE |= (uint16_t) (1 << (SAU_SPI_PRV_CHANNEL));
-#endif
-
     p_reg->SMR[SAU_SPI_PRV_CHANNEL] = smr;
     p_reg->SCR[SAU_SPI_PRV_CHANNEL] = scr;
     p_reg->SDR[SAU_SPI_PRV_CHANNEL] = sdr;
+
+#if SAU_SPI_TRANSFER_OPERATION_MODE != SAU_SPI_TRANSFER_MODE_RECEPTION
+
+    /* Set initial serial output data to 0 if transmit is enabled. */
+    so       &= (uint16_t) ~(1 << SAU_SPI_PRV_CHANNEL);
     p_reg->SO = so;
+
+    /* Only enable serial output if transmit is enabled. */
+    p_reg->SOE |= (uint16_t) (1 << (SAU_SPI_PRV_CHANNEL));
+#else
+    p_reg->SO = so;
+#endif
 
     SAU_REG->SS = (uint16_t) (1 << (SAU_SPI_PRV_CHANNEL));
 
@@ -860,6 +862,7 @@ static void r_sau_spi_reconfigure_for_transfer (sau_spi_instance_ctrl_t * const 
  *                                  - Pointer p_ctrl is NULL
  *                                  - length == 0
  * @retval     FSP_ERR_IN_USE       A transfer is already in progress.
+ * @retval     FSP_ERR_UNSUPPORTED  The given bit_width is not supported.
  *
  * @return     See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes. This
  *             function calls:

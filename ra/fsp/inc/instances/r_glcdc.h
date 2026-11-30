@@ -220,7 +220,7 @@ fsp_err_t R_GLCDC_ColorKeySet(display_ctrl_t const * const p_api_ctrl,
 fsp_err_t R_GLCDC_StatusGet(display_ctrl_t const * const p_api_ctrl, display_status_t * const status);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup GLCDC)
+ * @} (end addtogroup GLCDC)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

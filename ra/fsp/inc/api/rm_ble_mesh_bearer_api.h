@@ -499,7 +499,7 @@ typedef struct st_rm_ble_mesh_bearer_instance
 } rm_ble_mesh_bearer_instance_t;
 
 /*******************************************************************************************************************//**
- * @} (end defgroup RM_BLE_MESH_BEARER)
+ * @} (end defgroup RM_BLE_MESH_BEARER_API)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

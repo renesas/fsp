@@ -162,7 +162,7 @@ fsp_err_t RM_MESH_SCENE_CLT_DeleteUnacknowledged(rm_ble_mesh_model_client_ctrl_t
                                                  void const * const                      p_parameter);
 
 /*******************************************************************************************************************//**
- * @} (end addgroup RM_MESH_SCENE_CLT)
+ * @} (end addtogroup RM_MESH_SCENE_CLT)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

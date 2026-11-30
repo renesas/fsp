@@ -393,7 +393,7 @@ fsp_err_t R_SCI_B_LIN_Write (lin_ctrl_t * const p_api_ctrl, const lin_transfer_p
  * The checksum type specifies the checksum type used for validation. If a non-standard algorithm is used,
  * or the application prefers to validate the checksum outside the driver, or the application prefers
  * to skip checksum validation, specify @ref lin_checksum_type_t::LIN_CHECKSUM_TYPE_NONE. If checksum
- * validation is skipped, the @ref lin_checksum_type_t::LIN_EVENT_ERR_INVALID_CHECKSUM event is not possible.
+ * validation is skipped, the @ref lin_event_t::LIN_EVENT_ERR_INVALID_CHECKSUM event is not possible.
  * When  @ref lin_checksum_type_t::LIN_CHECKSUM_TYPE_NONE is used, the number of bytes specified in the receive
  * buffer length will be received (the driver will not expect to receive an additional 1 checksum byte), so
  * if a non-standard checksum is used, sufficient space must be allocated in the write buffer and accounted for

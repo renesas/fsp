@@ -955,8 +955,10 @@ fsp_err_t R_SCI_UART_Abort (uart_ctrl_t * const p_api_ctrl, uart_dir_t communica
  * @retval  FSP_ERR_UNSUPPORTED          The requested Abort direction is unsupported.
  *
  * @return                       See @ref RENESAS_ERROR_CODES or functions called by this function for other possible
- *                               return codes. This function calls:
+ *                               return codes.
+ *                               This function calls:
  *                                   * @ref transfer_api_t::disable
+ *                                   * @ref transfer_api_t::infoGet
  **********************************************************************************************************************/
 fsp_err_t R_SCI_UART_ReadStop (uart_ctrl_t * const p_api_ctrl, uint32_t * remaining_bytes)
 {

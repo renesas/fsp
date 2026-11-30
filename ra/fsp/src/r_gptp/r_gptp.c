@@ -368,7 +368,6 @@ fsp_err_t R_GPTP_TimerOffsetSet (gptp_ctrl_t * const p_ctrl, uint8_t timer, int6
  * @retval  FSP_SUCCESS                 Time rate set successfully.
  * @retval  FSP_ERR_ASSERTION           Pointer to control block is NULL.
  * @retval  FSP_ERR_NOT_OPEN            The control block has not been opened.
- * @retval  FSP_ERR_INVALID_POINTER     Pointer to arguments are NULL.
  * @retval  FSP_ERR_INVALID_ARGUMENT    Invalid input parameter.
  ***********************************************************************************************************************/
 fsp_err_t R_GPTP_TimerRateSet (gptp_ctrl_t * const p_ctrl, uint8_t timer, uint32_t rate)

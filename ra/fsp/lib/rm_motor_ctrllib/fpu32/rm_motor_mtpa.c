@@ -12,10 +12,6 @@
 #include "rm_motor_mtpa.h"
 #include "rm_motor_fundlib.h"
 
-/***********************************************************************************************************************
- * Prototype definitions
- ***********************************************************************************************************************/
-
 /*******************************************************************************************************************//**
  * @brief  Determines whether to use Maximum Torque Per Ampere (MTPA) or Flux-Weakening control based on motor speed and current references.
  *
@@ -29,14 +25,14 @@
  * @param[in]  f4_idref_weak   Reference d-axis current for Flux-weakening control.
  * @param[out] p_f4_id_ref     Pointer to the d-axis current reference output.
  *
- * @retval     0               Always returns 0.
+ * @return     None.
  ***********************************************************************************************************************/
-uint16_t rm_motor_mtpa_wekn_judge (const motor_parameter_ramp_t * p_mtr,
-                                   float                          f4_speed_rad,
-                                   float                          f4_va_max,
-                                   float                          f4_idref_mtpa,
-                                   float                          f4_idref_weak,
-                                   float                        * p_f4_id_ref)
+void rm_motor_mtpa_wekn_judge (const motor_parameter_ramp_t * p_mtr,
+                               float                          f4_speed_rad,
+                               float                          f4_va_max,
+                               float                          f4_idref_mtpa,
+                               float                          f4_idref_weak,
+                               float                        * p_f4_id_ref)
 {
     uint16_t u2_output_type = 0;
     float    f4_flux_pm     = p_mtr->f4_mtr_m;
@@ -80,9 +76,12 @@ uint16_t rm_motor_mtpa_wekn_judge (const motor_parameter_ramp_t * p_mtr,
             *p_f4_id_ref = f4_idref_mtpa;
             break;
         }
-    }
 
-    return 0;
+        default:
+        {
+            break;
+        }
+    }
 }                                      /* End of function rm_motor_mtpa_wekn_judge */
 
 /*******************************************************************************************************************//**
@@ -96,9 +95,9 @@ uint16_t rm_motor_mtpa_wekn_judge (const motor_parameter_ramp_t * p_mtr,
  * @param[in]  p_f4_id_ref     Pointer to the d-axis current reference variable (output).
  * @param[in]  p_f4_iq_ref     Pointer to the q-axis current reference variable (input).
  *
- * @retval     0               Always returns 0.
+ * @return     None.
  **********************************************************************************************************************/
-uint16_t rm_motor_mtpa_run (const motor_parameter_ramp_t * p_mtr, float * p_f4_id_ref, float * p_f4_iq_ref)
+void rm_motor_mtpa_run (const motor_parameter_ramp_t * p_mtr, float * p_f4_id_ref, float * p_f4_iq_ref)
 {
     float f4_idref;
     float f4_iqref;
@@ -125,6 +124,4 @@ uint16_t rm_motor_mtpa_run (const motor_parameter_ramp_t * p_mtr, float * p_f4_i
     }
 
     *p_f4_id_ref = f4_idref;
-
-    return 0;
 }                                      /* End of function rm_motor_mtpa_run */

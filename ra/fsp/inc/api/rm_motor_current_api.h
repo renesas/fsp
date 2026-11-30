@@ -240,7 +240,7 @@ typedef struct st_motor_current_instance
 } motor_current_instance_t;
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup MOTOR_CURRENT_API)
+ * @} (end defgroup MOTOR_CURRENT_API)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

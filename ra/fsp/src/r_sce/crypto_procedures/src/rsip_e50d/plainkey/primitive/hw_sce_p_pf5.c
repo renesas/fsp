@@ -7,7 +7,9 @@
 #include "hw_sce_ra_private.h"
 
 fsp_err_t HW_SCE_EcdsaP384SignatureGenerateSub (const uint32_t InData_CurveType[],
+                                                const uint32_t InData_KeyMode[],
                                                 const uint32_t InData_KeyIndex[],
+                                                const uint32_t InData_Key[],
                                                 const uint32_t InData_MsgDgst[],
                                                 const uint32_t InData_DomainParam[],
                                                 uint32_t       OutData_Signature[])
@@ -37,14 +39,14 @@ fsp_err_t HW_SCE_EcdsaP384SignatureGenerateSub (const uint32_t InData_CurveType[
 
     HW_SCE_p_func100(0x80e033b7U, 0x793cfe72U, 0xebd2c013U, 0xd4421f57U);
     HW_SCE_p_func027_r2(InData_DomainParam);
-    HW_SCE_p_func100(0x9178a997U, 0x25ff5f4dU, 0x1808ebbeU, 0x7f1cabfdU);
+    HW_SCE_p_func100(0x05dca902U, 0xf88ebce1U, 0x17e76688U, 0x1c514e5eU);
 
     WR1_PROG(REG_1404H, 0x11300000U);
     WR1_PROG(REG_1444H, 0x000000a2U);
     WR1_PROG(REG_1A24H, 0x08000104U);
     WAIT_STS(REG_1444H, 31, 1);
     WR1_PROG(REG_1420H, change_endian_long(0x00000002U));
-    WR1_PROG(REG_1400H, 0x00c0001dU);
+    WR1_PROG(REG_1400H, 0x00c0002dU);
     WAIT_STS(REG_1404H, 30, 0);
     WR1_PROG(REG_143CH, 0x00001800U);
     WR1_PROG(REG_1400H, 0x00c20005U);
@@ -78,7 +80,7 @@ fsp_err_t HW_SCE_EcdsaP384SignatureGenerateSub (const uint32_t InData_CurveType[
 
     WR1_PROG(REG_1404H, 0x10e00000U);
     HW_SCE_p_func103();
-    HW_SCE_p_func100(0x012d50c1U, 0x8fddb3a7U, 0x9f2b9009U, 0x0fe67eabU);
+    HW_SCE_p_func100(0xcbad4599U, 0x1bde7731U, 0xe3f823fdU, 0xf1ae3a22U);
     WR1_PROG(REG_1444H, 0x000000a2U);
     WR1_PROG(REG_1A24H, 0x0c200104U);
     WAIT_STS(REG_1444H, 31, 1);
@@ -88,7 +90,7 @@ fsp_err_t HW_SCE_EcdsaP384SignatureGenerateSub (const uint32_t InData_CurveType[
     WR1_PROG(REG_143CH, 0x00001800U);
 
     HW_SCE_p_func103();
-    HW_SCE_p_func100(0xda399909U, 0x37523453U, 0xf454d831U, 0x40df68fbU);
+    HW_SCE_p_func100(0x3492e50aU, 0xa7e2ccb8U, 0xf83c2789U, 0x1ddf6fe9U);
     WR1_PROG(REG_1444H, 0x000000a2U);
     WR1_PROG(REG_1A24H, 0x0c200104U);
     WAIT_STS(REG_1444H, 31, 1);
@@ -120,7 +122,7 @@ fsp_err_t HW_SCE_EcdsaP384SignatureGenerateSub (const uint32_t InData_CurveType[
     WR1_PROG(REG_1A24H, 0x08000104U);
     WAIT_STS(REG_1444H, 31, 1);
     WR1_PROG(REG_1420H, change_endian_long(0x00000001U));
-    WR1_PROG(REG_1400H, 0x00c0001dU);
+    WR1_PROG(REG_1400H, 0x00c0002dU);
     WAIT_STS(REG_1404H, 30, 0);
     WR1_PROG(REG_143CH, 0x00001800U);
     WR1_PROG(REG_1400H, 0x00c20005U);
@@ -145,7 +147,7 @@ fsp_err_t HW_SCE_EcdsaP384SignatureGenerateSub (const uint32_t InData_CurveType[
     WR1_PROG(REG_1000H, 0x00010001U);
     WAIT_STS(REG_1000H, 0, 0);
 
-    HW_SCE_p_func100(0x8fb5b2cbU, 0x2814f436U, 0xc2acd9e2U, 0xdd9be19aU);
+    HW_SCE_p_func100(0x880922e0U, 0xb51fac88U, 0x51f5f05dU, 0xc05ea579U);
     HW_SCE_p_func028_r2(InData_DomainParam);
 
     WR1_PROG(REG_1444H, 0x000000a7U);
@@ -154,7 +156,7 @@ fsp_err_t HW_SCE_EcdsaP384SignatureGenerateSub (const uint32_t InData_CurveType[
     WR1_PROG(REG_1420H, change_endian_long(0x000000f5U));
     WR1_PROG(REG_1458H, 0x00000000U);
 
-    HW_SCE_p_func101(0x30dab8e7U, 0xb6007781U, 0x8eb0d31aU, 0x8825661cU);
+    HW_SCE_p_func101(0x0de0f6d3U, 0x74c1e510U, 0x0b129652U, 0x82eb2c4eU);
     HW_SCE_p_func089_r1();
 
     HW_SCE_p_func100(0xed847215U, 0x78c03924U, 0x84b217f5U, 0x10f3f254U);
@@ -288,68 +290,108 @@ fsp_err_t HW_SCE_EcdsaP384SignatureGenerateSub (const uint32_t InData_CurveType[
             WR1_PROG(REG_1458H, 0x00000000U);
 
             WR1_PROG(REG_1444H, 0x000000c7U);
-            WR1_PROG(REG_1608H, 0x800100e0U);
+            WR1_PROG(REG_1608H, 0x80010000U);
             WAIT_STS(REG_1444H, 31, 1);
-            WR1_PROG(REG_1420H, InData_KeyIndex[0]);
+            WR1_PROG(REG_1420H, InData_KeyMode[0]);
             WR1_PROG(REG_1458H, 0x00000000U);
 
-            WR1_PROG(REG_1444H, 0x000000a7U);
-            WR1_PROG(REG_1608H, 0x800103a0U);
-            WAIT_STS(REG_1444H, 31, 1);
-            WR1_PROG(REG_1420H, change_endian_long(0x000000f5U));
-            WR1_PROG(REG_1458H, 0x00000000U);
+            WR1_PROG(REG_1600H, 0x38000c00U);
+            WR1_PROG(REG_1608H, 0x00000080U);
+            WR1_PROG(REG_143CH, 0x00260000U);
 
-            HW_SCE_p_func101(0xce0c9adfU, 0xfcb73bf3U, 0xc591083cU, 0x63fc4e99U);
-            HW_SCE_p_func043_r1();
-
-            HW_SCE_p_func076_r1();
-
-            WR1_PROG(REG_1600H, 0x000034feU);
-
-            WR1_PROG(REG_1444H, 0x000000a7U);
-            WR1_PROG(REG_1608H, 0x800103a0U);
-            WAIT_STS(REG_1444H, 31, 1);
-            WR1_PROG(REG_1420H, change_endian_long(0x000000f5U));
-            WR1_PROG(REG_1458H, 0x00000000U);
-
-            HW_SCE_p_func101(0xeec3cfd6U, 0xe546b535U, 0xce0efb77U, 0x33fc9b5dU);
-            HW_SCE_p_func044_r1();
-
-            WR1_PROG(REG_1444H, 0x00000bc2U);
-            WR1_PROG(REG_1A2CH, 0x40000200U);
-            WR1_PROG(REG_1A24H, 0xf7009d07U);
-
-            for (iLoop = 0U; iLoop < 12U; )
-            {
-                WAIT_STS(REG_1444H, 31, 1);
-                WR4_ADDR(REG_1420H, &InData_KeyIndex[iLoop + 1]);
-                iLoop = iLoop + 4U;
-            }
-
-            WR1_PROG(REG_1458H, 0x00000000U);
-
-            WR1_PROG(REG_1404H, 0x11d00000U);
-            WR1_PROG(REG_1400H, 0x00c20031U);
-            WAIT_STS(REG_1404H, 30, 0);
-            WR1_PROG(REG_143CH, 0x00001800U);
-
-            WR1_PROG(REG_1444H, 0x000003c2U);
-            WR1_PROG(REG_1A2CH, 0x40000000U);
-            WR1_PROG(REG_1A24H, 0x07008d05U);
-            WAIT_STS(REG_1444H, 31, 1);
-            WR4_ADDR(REG_1420H, &InData_KeyIndex[iLoop + 1]);
-
-            WR1_PROG(REG_1A24H, 0x9c100005U);
-            WR1_PROG(REG_1400H, 0x00820011U);
-            WAIT_STS(REG_1404H, 30, 0);
-            WR1_PROG(REG_143CH, 0x00001800U);
-
-            HW_SCE_p_func100(0x78ade5b0U, 0x6aaddd79U, 0xe0b0ad08U, 0x02628fb7U);
+            HW_SCE_p_func100(0x6a6eed79U, 0x9b2cbe6cU, 0xa776c5c0U, 0xba7de48aU);
             WR1_PROG(REG_143CH, 0x00400000U);
 
             if (CHCK_STS(REG_143CH, 22, 1))
             {
-                HW_SCE_p_func102(0xb0ebeb1cU, 0x3c218729U, 0x481a2fc4U, 0xa5779144U);
+                WR1_PROG(REG_1444H, 0x000000c7U);
+                WR1_PROG(REG_1608H, 0x800100e0U);
+                WAIT_STS(REG_1444H, 31, 1);
+                WR1_PROG(REG_1420H, InData_KeyIndex[0]);
+                WR1_PROG(REG_1458H, 0x00000000U);
+
+                WR1_PROG(REG_1444H, 0x000000a7U);
+                WR1_PROG(REG_1608H, 0x800103a0U);
+                WAIT_STS(REG_1444H, 31, 1);
+                WR1_PROG(REG_1420H, change_endian_long(0x000000f5U));
+                WR1_PROG(REG_1458H, 0x00000000U);
+
+                HW_SCE_p_func101(0x22b7f176U, 0xc1519730U, 0x1f4d7ca6U, 0x9490846aU);
+                HW_SCE_p_func043_r1();
+
+                HW_SCE_p_func076_r1();
+
+                WR1_PROG(REG_1600H, 0x000034feU);
+
+                WR1_PROG(REG_1444H, 0x000000a7U);
+                WR1_PROG(REG_1608H, 0x800103a0U);
+                WAIT_STS(REG_1444H, 31, 1);
+                WR1_PROG(REG_1420H, change_endian_long(0x000000f5U));
+                WR1_PROG(REG_1458H, 0x00000000U);
+
+                HW_SCE_p_func101(0xeec3cfd6U, 0xe546b535U, 0xce0efb77U, 0x33fc9b5dU);
+                HW_SCE_p_func044_r1();
+
+                WR1_PROG(REG_1444H, 0x00000bc2U);
+                WR1_PROG(REG_1A2CH, 0x40000200U);
+                WR1_PROG(REG_1A24H, 0xf7009d07U);
+
+                for (iLoop = 0U; iLoop < 12U; )
+                {
+                    WAIT_STS(REG_1444H, 31, 1);
+                    WR4_ADDR(REG_1420H, &InData_KeyIndex[iLoop + 1]);
+                    iLoop = iLoop + 4U;
+                }
+
+                WR1_PROG(REG_1458H, 0x00000000U);
+
+                WR1_PROG(REG_1404H, 0x11d00000U);
+                WR1_PROG(REG_1400H, 0x00c20031U);
+                WAIT_STS(REG_1404H, 30, 0);
+                WR1_PROG(REG_143CH, 0x00001800U);
+
+                WR1_PROG(REG_1444H, 0x000003c2U);
+                WR1_PROG(REG_1A2CH, 0x40000000U);
+                WR1_PROG(REG_1A24H, 0x07008d05U);
+                WAIT_STS(REG_1444H, 31, 1);
+                WR4_ADDR(REG_1420H, &InData_KeyIndex[iLoop + 1]);
+
+                WR1_PROG(REG_1A24H, 0x9c100005U);
+                WR1_PROG(REG_1400H, 0x00820011U);
+                WAIT_STS(REG_1404H, 30, 0);
+                WR1_PROG(REG_143CH, 0x00001800U);
+
+                HW_SCE_p_func101(0x8a07b867U, 0x73f95379U, 0x84fc568fU, 0xad2fa863U);
+            }
+            else
+            {
+                WR1_PROG(REG_1444H, 0x00000bc2U);
+                WR1_PROG(REG_1A2CH, 0x40000200U);
+                WR1_PROG(REG_1A24H, 0x08008107U);
+
+                for (iLoop = 0U; iLoop < 12U; )
+                {
+                    WAIT_STS(REG_1444H, 31, 1);
+                    WR4_ADDR(REG_1420H, &InData_Key[iLoop]);
+                    iLoop = iLoop + 4U;
+                }
+
+                WR1_PROG(REG_1458H, 0x00000000U);
+
+                WR1_PROG(REG_1404H, 0x11d00000U);
+                WR1_PROG(REG_1400H, 0x00c20031U);
+                WAIT_STS(REG_1404H, 30, 0);
+                WR1_PROG(REG_143CH, 0x00001800U);
+
+                HW_SCE_p_func101(0xe4ae4bbdU, 0x8bf28f8fU, 0xc223f7c5U, 0x2f197801U);
+            }
+
+            HW_SCE_p_func100(0xe148067aU, 0xc864ba2fU, 0x20b99114U, 0xfa587d60U);
+            WR1_PROG(REG_143CH, 0x00400000U);
+
+            if (CHCK_STS(REG_143CH, 22, 1))
+            {
+                HW_SCE_p_func102(0x7d177956U, 0xbd330278U, 0x97b15629U, 0x43128411U);
                 WR1_PROG(REG_14B8H, 0x00000040U);
                 WAIT_STS(REG_142CH, 12, 0);
 
@@ -418,12 +460,12 @@ fsp_err_t HW_SCE_EcdsaP384SignatureGenerateSub (const uint32_t InData_CurveType[
 
                 WR1_PROG(REG_143CH, 0x00210000U);
 
-                HW_SCE_p_func100(0x32de3b62U, 0x0ee47158U, 0x7e909364U, 0x2ad32a75U);
+                HW_SCE_p_func100(0x1b4d3145U, 0x98dad04cU, 0xe979c055U, 0xdf70dea6U);
                 WR1_PROG(REG_143CH, 0x00400000U);
 
                 if (CHCK_STS(REG_143CH, 22, 1))
                 {
-                    HW_SCE_p_func102(0x1a45842fU, 0x52fb9023U, 0x1df65d2eU, 0x50df86eaU);
+                    HW_SCE_p_func102(0xcf4ab979U, 0x8c7fb574U, 0xc6809ea6U, 0x54e18fe5U);
                     WR1_PROG(REG_14B8H, 0x00000040U);
                     WAIT_STS(REG_142CH, 12, 0);
 
@@ -431,7 +473,7 @@ fsp_err_t HW_SCE_EcdsaP384SignatureGenerateSub (const uint32_t InData_CurveType[
                 }
                 else
                 {
-                    HW_SCE_p_func100(0x9a6421dfU, 0xa1908901U, 0x67b12407U, 0x1a4ef6a1U);
+                    HW_SCE_p_func100(0x0924a381U, 0x382a12e7U, 0x1a7b040dU, 0x28898e9aU);
                     WR1_PROG(REG_1404H, 0x12700000U);
                     WR1_PROG(REG_1A2CH, 0x00000200U);
                     WR1_PROG(REG_1A24H, 0x08008107U);
@@ -447,7 +489,7 @@ fsp_err_t HW_SCE_EcdsaP384SignatureGenerateSub (const uint32_t InData_CurveType[
                     WAIT_STS(REG_1408H, 30, 1);
                     RD4_ADDR(REG_1420H, &OutData_Signature[8]);
 
-                    HW_SCE_p_func100(0x48401a71U, 0x4c75b4a3U, 0x0f4bab02U, 0x18707e95U);
+                    HW_SCE_p_func100(0x31c973efU, 0xc36c913aU, 0x49f1aa11U, 0x533aa324U);
                     WR1_PROG(REG_1404H, 0x11d00000U);
                     WR1_PROG(REG_1A2CH, 0x00000200U);
                     WR1_PROG(REG_1A24H, 0x08008107U);
@@ -463,7 +505,7 @@ fsp_err_t HW_SCE_EcdsaP384SignatureGenerateSub (const uint32_t InData_CurveType[
                     WAIT_STS(REG_1408H, 30, 1);
                     RD4_ADDR(REG_1420H, &OutData_Signature[20]);
 
-                    HW_SCE_p_func102(0xfff946f9U, 0xa22d874aU, 0xb47d130dU, 0xc47a3d53U);
+                    HW_SCE_p_func102(0xf85b5dc3U, 0x24ac040cU, 0x5585b0abU, 0x2b4fc663U);
                     WR1_PROG(REG_14B8H, 0x00000040U);
                     WAIT_STS(REG_142CH, 12, 0);
 

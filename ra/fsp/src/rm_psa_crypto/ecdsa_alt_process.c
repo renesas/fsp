@@ -218,7 +218,7 @@ fsp_err_t HW_SCE_ECC_521GenerateSign (const uint32_t * InData_CurveType,
                                       uint32_t       * OutData_S)
 {
     FSP_PARAMETER_NOT_USED(InData_G);
-    uint8_t          signature[HW_SCE_ECDSA_P521_DATA_BYTE_SIZE] = {0};
+    uint8_t          signature[HW_SCE_ECDSA_P521_DATA_BYTE_SIZE] BSP_ALIGN_VARIABLE(4) = {0};
     uint32_t         wrapped_private_key[25U];
     sce_oem_cmd_t    key_command;
     const uint32_t * p_domain_param;
@@ -285,7 +285,7 @@ fsp_err_t HW_SCE_ECC_521HrkGenerateSign (const uint32_t * InData_CurveType,
         return FSP_ERR_UNSUPPORTED;
     }
 
-    uint8_t   signature[HW_SCE_ECDSA_P521_DATA_BYTE_SIZE] = {0};
+    uint8_t   signature[HW_SCE_ECDSA_P521_DATA_BYTE_SIZE] BSP_ALIGN_VARIABLE(4) = {0};
     fsp_err_t err =
         HW_SCE_EcdsaP521SignatureGenerateSubAdaptor((uint32_t *) InData_CurveType,
                                                     InData_KeyIndex,
@@ -341,7 +341,7 @@ fsp_err_t HW_SCE_ECC_256VerifySign (const uint32_t * InData_CurveType,
     }
 
  #if (0U == (BSP_FEATURE_RSIP_RSIP_E11A_SUPPORTED || BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED || \
-             BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED)) /*ECC-256 public key wrap unsupported on RSIP-E51A, RSIP-E11A and RSIP-E31A*/
+             BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED || BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED)) /*ECC-256 public key wrap unsupported on RSIP-E51A, RSIP-E11A and RSIP-E31A, RSIP-E50D*/
 
     /* Install the plaintext public key to get the formatted public key */
     err = HW_SCE_GenerateOemKeyIndexPrivate(SCE_OEM_KEY_TYPE_PLAIN,
@@ -404,7 +404,8 @@ fsp_err_t HW_SCE_ECC_384VerifySign (const uint32_t * InData_CurveType,
         return FSP_ERR_UNSUPPORTED;
     }
 
- #if (0U == (BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED || BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED)) /*ECC-384 public key wrap unsupported on RSIP-E51A and RSIP-E31A*/
+ #if (0U == (BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED || BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED || \
+             BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED)) /*ECC-384 public key wrap unsupported on RSIP-E51A, RSIP-E50D and RSIP-E31A*/
     /* Install the plaintext public key to get the formatted public key */
     err = HW_SCE_GenerateOemKeyIndexPrivate(SCE_OEM_KEY_TYPE_PLAIN,
                                             key_command,
@@ -526,8 +527,8 @@ fsp_err_t HW_SCE_ECC_521VerifySign (const uint32_t * InData_CurveType,
                                     const uint32_t * InData_S)
 {
     FSP_PARAMETER_NOT_USED(InData_G);
-    uint8_t   signature[HW_SCE_ECDSA_P521_DATA_BYTE_SIZE] = {0};
-    uint32_t  formatted_public_key[ECC_521_FORMATTED_PUBLIC_KEY_LENGTH_WORDS] = {0};
+    uint8_t   signature[HW_SCE_ECDSA_P521_DATA_BYTE_SIZE] BSP_ALIGN_VARIABLE(4) = {0};
+    uint32_t  formatted_public_key[ECC_521_FORMATTED_PUBLIC_KEY_LENGTH_WORDS]   = {0};
     uint8_t   padding = 14U;
     fsp_err_t err     = FSP_SUCCESS;
 
@@ -535,7 +536,7 @@ fsp_err_t HW_SCE_ECC_521VerifySign (const uint32_t * InData_CurveType,
     memcpy(&signature[((HW_SCE_ECDSA_P521_DATA_BYTE_SIZE / 2U)) + padding], InData_S,
            ((HW_SCE_ECDSA_P521_DATA_BYTE_SIZE / 2U) - padding));
 
-    uint8_t   Pubkey[HW_SCE_ECDSA_P521_DATA_BYTE_SIZE + 16] = {0};                                  /* OEM key install expects 44words of Public key as input */
+    uint8_t   Pubkey[HW_SCE_ECDSA_P521_DATA_BYTE_SIZE + 16] BSP_ALIGN_VARIABLE(4) = {0};            /* OEM key install expects 44words of Public key as input */
     uint8_t * IndataPublickey = (uint8_t *) InData_PubKey;
     memcpy(&Pubkey[padding], IndataPublickey, ((HW_SCE_ECDSA_P521_DATA_BYTE_SIZE / 2U) - padding)); /* 119bit 0 padding + Px + 119bit 0 padding + Py */
     memcpy(&Pubkey[((HW_SCE_ECDSA_P521_DATA_BYTE_SIZE / 2U)) + padding],
@@ -557,7 +558,7 @@ fsp_err_t HW_SCE_ECC_521VerifySign (const uint32_t * InData_CurveType,
         return FSP_ERR_UNSUPPORTED;
     }
 
-  #if (0U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) /*ECC-521 public key wrap unsupported on RSIP-E51A*/
+  #if (0U == (BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED || BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED)) /*ECC-521 public key wrap unsupported on RSIP-E51A, RSIP-E50D*/
     /* Install the plaintext public key to get the formatted public key */
     err = HW_SCE_GenerateOemKeyIndexPrivate(SCE_OEM_KEY_TYPE_PLAIN,
                                             key_command,

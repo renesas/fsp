@@ -58,7 +58,7 @@ fsp_err_t R_CRC_SnoopEnable(crc_ctrl_t * const p_ctrl, uint32_t crc_seed);
 fsp_err_t R_CRC_SnoopDisable(crc_ctrl_t * const p_ctrl);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup CRC)
+ * @} (end addtogroup CRC)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

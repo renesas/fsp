@@ -185,6 +185,7 @@
 #if (TOUCH_CFG_UART_TUNING_SUPPORT == 1)
  #define TOUCH_TUNING_CH_REG_MAX_NUM                   (32)
  #define TOUCH_TUNING_KEY_MAX_NUM                      (CTSU_CFG_NUM_SELF_ELEMENTS + CTSU_CFG_NUM_MUTUAL_ELEMENTS * 2)
+ #define TOUCH_TUNING_AVERAGE_COUNT                    (128)
 
  #define TOUCH_UART_TSCHAC_MASK                        (0xFF)
  #define TOUCH_UART_TSCHTRC_MASK                       (0xFF)
@@ -251,6 +252,7 @@
    #define TOUCH_TUNING_VARIABLE_QE_MEC_SHIELD_TS      (0x1B)
   #endif
  #endif
+ #define TOUCH_TUNING_VARIABLE_AVERAGE_COUNT           (0x1C)
 #endif
 
 #if ((TOUCH_CFG_MONITOR_ENABLE && (TOUCH_CFG_UART_MONITOR_SUPPORT == 1)) || (TOUCH_CFG_UART_TUNING_SUPPORT == 1))
@@ -335,6 +337,11 @@ static void touch_pad_decode(touch_pad_info_t * p_pinfo, uint8_t num_x, uint8_t 
 
 #endif
 
+#if TOUCH_CFG_MONITOR_ENABLE
+void touch_monitor_qe_send_data(touch_instance_ctrl_t * const p_instance_ctrl);
+
+#endif
+
 #if ((TOUCH_CFG_MONITOR_ENABLE && (TOUCH_CFG_UART_MONITOR_SUPPORT == 1)) || (TOUCH_CFG_UART_TUNING_SUPPORT == 1))
 void touch_uart_callback(uart_callback_args_t * p_args);
 
@@ -342,9 +349,7 @@ void touch_uart_callback(uart_callback_args_t * p_args);
 
 #if (TOUCH_CFG_UART_TUNING_SUPPORT == 1)
 void touch_serial_tuning(touch_instance_ctrl_t * const p_instance_ctrl);
-
 void touch_tuning_uart_connect(void);
-
 void touch_tuning_initialize(touch_instance_ctrl_t * const p_instance_ctrl);
 void touch_tuning_scan_mode_select(touch_instance_ctrl_t * const p_instance_ctrl);
 void touch_tuning_scan_register_setting(touch_instance_ctrl_t * const p_instance_ctrl);
@@ -352,15 +357,12 @@ void touch_tuning_ts_setup(touch_instance_ctrl_t * const p_instance_ctrl);
 void touch_tuning_count_element(uint32_t element_mask, uint16_t * num_element);
 void touch_tuning_qe_get_cfg(touch_instance_ctrl_t * const p_instance_ctrl);
 void touch_tuning_qe_get_value(touch_instance_ctrl_t * const p_instance_ctrl);
-
-void touch_tuning_open(touch_instance_ctrl_t * const p_instance_ctrl);
+void touch_tuning_set_average_value(touch_instance_ctrl_t * const p_instance_ctrl);
 void touch_tuning_dataget(touch_instance_ctrl_t * const p_instance_ctrl);
 void touch_tuning_scanstart(touch_instance_ctrl_t * const p_instance_ctrl);
-
 void touch_tuning_get32(uint32_t * p_val, uint16_t index);
 void touch_tuning_get16(uint16_t * p_val, uint16_t index);
 void touch_tuning_get8(uint8_t * p_val, uint16_t index);
-
 void touch_tuning_send32(uint32_t value, uint16_t index);
 void touch_tuning_send16(uint16_t value, uint16_t index);
 void touch_tuning_send8(uint8_t value, uint16_t index);
@@ -410,7 +412,7 @@ static uint16_t g_touch_pad_drift_count;
 static int32_t  g_touch_pad_drift_buf[CTSU_CFG_NUM_CFC * CTSU_CFG_NUM_CFC_TX];
 static uint16_t g_touch_pad_base[CTSU_CFG_NUM_CFC * CTSU_CFG_NUM_CFC_TX];
 static int16_t  g_touch_pad_buf[CTSU_CFG_NUM_CFC * CTSU_CFG_NUM_CFC_TX * 2];
-static uint8_t  g_touch_base_set_falg = 0;
+static uint8_t  g_touch_pad_base_set_flag;
 #endif
 #if TOUCH_CFG_MONITOR_ENABLE
  #if ((TOUCH_CFG_UART_MONITOR_SUPPORT == 1) || (TOUCH_CFG_UART_TUNING_SUPPORT == 1))
@@ -442,6 +444,10 @@ static volatile touch_tuning_scan_t  g_touch_tuning_scan_mode;
 static touch_tuning_ts_msk_t         g_touch_tuning_ts_chac_mask;
 static touch_tuning_ts_msk_t         g_touch_tuning_ts_chtrc_mask;
 static volatile ctsu_event_t         g_touch_tuning_err_event;
+static volatile uint16_t             g_touch_tuning_average_count = TOUCH_TUNING_AVERAGE_COUNT; // Changed by QE
+static uint16_t g_touch_tuning_average_loop_count;
+static uint32_t g_touch_tuning_measurement_sum[TOUCH_TUNING_KEY_MAX_NUM];
+
  #if (BSP_FEATURE_CTSU_VERSION == 2)
 static volatile ctsu_atune12_t g_touch_tuning_qe_atune;
  #endif
@@ -462,6 +468,7 @@ static volatile uint8_t g_touch_tuning_qe_mec_shield_ts;
  #endif
 
 static volatile touch_tuning_mode_t g_touch_tuning_mode_save;
+static volatile uint8_t             g_touch_tuning_start_notified;
 
 /* interrupt datas (QE get this data) */
 static uint16_t g_touch_tuning_ico_data[TOUCH_TUNING_KEY_MAX_NUM];
@@ -494,16 +501,18 @@ static uart_instance_t * gp_touch_uart_instance;
  **********************************************************************************************************************/
 const touch_api_t g_touch_on_ctsu =
 {
-    .open                = RM_TOUCH_Open,
-    .scanStart           = RM_TOUCH_ScanStart,
-    .dataGet             = RM_TOUCH_DataGet,
-    .padDataGet          = RM_TOUCH_PadDataGet,
-    .callbackSet         = RM_TOUCH_CallbackSet,
-    .scanStop            = RM_TOUCH_ScanStop,
-    .close               = RM_TOUCH_Close,
-    .sensitivityRatioGet = RM_TOUCH_SensitivityRatioGet,
-    .thresholdAdjust     = RM_TOUCH_ThresholdAdjust,
-    .driftControl        = RM_TOUCH_DriftControl,
+    .open                 = RM_TOUCH_Open,
+    .scanStart            = RM_TOUCH_ScanStart,
+    .dataGet              = RM_TOUCH_DataGet,
+    .padDataGet           = RM_TOUCH_PadDataGet,
+    .callbackSet          = RM_TOUCH_CallbackSet,
+    .scanStop             = RM_TOUCH_ScanStop,
+    .close                = RM_TOUCH_Close,
+    .sensitivityRatioGet  = RM_TOUCH_SensitivityRatioGet,
+    .thresholdAdjust      = RM_TOUCH_ThresholdAdjust,
+    .driftControl         = RM_TOUCH_DriftControl,
+    .autoJudgementDataGet = RM_TOUCH_AutoJudgementDataGet,
+    .offsetTuning         = RM_TOUCH_OffsetTuning,
 };
 
 touch_instance_ctrl_t * gp_touch_isr_context;
@@ -527,15 +536,20 @@ touch_instance_ctrl_t * gp_touch_isr_context;
  * @retval FSP_ERR_ASSERTION               Null pointer, or one or more configuration options is invalid.
  * @retval FSP_ERR_ALREADY_OPEN            Module is already open.  This module can only be opened once.
  * @retval FSP_ERR_INVALID_ARGUMENT        Configuration parameter error.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref ctsu_api_t::open
+ *         * @ref uart_api_t::open
  **********************************************************************************************************************/
 fsp_err_t RM_TOUCH_Open (touch_ctrl_t * const p_ctrl, touch_cfg_t const * const p_cfg)
 {
     touch_instance_ctrl_t * p_instance_ctrl = (touch_instance_ctrl_t *) p_ctrl;
-#if ((TOUCH_CFG_NUM_BUTTONS != 0) || (TOUCH_CFG_NUM_SLIDERS != 0) || (TOUCH_CFG_NUM_WHEELS != 0) || \
-    (TOUCH_CFG_PAD_ENABLE))
+#if ((TOUCH_CFG_NUM_BUTTONS != 0) || (TOUCH_CFG_NUM_SLIDERS != 0) || (TOUCH_CFG_NUM_WHEELS != 0))
     uint8_t id;
     uint8_t majority_mode_id;
     uint8_t freq_num;
+#elif (TOUCH_CFG_PAD_ENABLE)
+    uint8_t id;
 #endif
     fsp_err_t err = FSP_SUCCESS;
 #if TOUCH_CFG_MONITOR_ENABLE
@@ -589,7 +603,7 @@ fsp_err_t RM_TOUCH_Open (touch_ctrl_t * const p_ctrl, touch_cfg_t const * const 
         p_instance_ctrl->binfo.cancel_freq = p_cfg->cancel_freq;
 
  #if (CTSU_CFG_MAJORITY_MODE & CTSU_JUDGEMENT_MAJORITY_MODE)
-        if (p_instance_ctrl->p_touch_cfg->p_ctsu_instance->p_cfg->majority_mode == 1)
+        if (1 == p_instance_ctrl->p_touch_cfg->p_ctsu_instance->p_cfg->majority_mode)
         {
             freq_num = CTSU_MAJORITY_MODE_ELEMENTS;
         }
@@ -622,6 +636,20 @@ fsp_err_t RM_TOUCH_Open (touch_ctrl_t * const p_ctrl, touch_cfg_t const * const 
             }
         }
     }
+
+ #if (CTSU_CFG_AUTO_JUDGE_ENABLE == 1)
+    else
+    {
+        if (NULL != p_cfg->p_ctsu_instance->p_cfg->p_ctsu_auto_buttons)
+        {
+            if (TOUCH_CFG_NUM_BUTTONS >= g_touch_button_index)
+            {
+                g_touch_button_index =
+                    (uint8_t) (g_touch_button_index + p_cfg->num_buttons);
+            }
+        }
+    }
+ #endif
 #endif
 #if (TOUCH_CFG_NUM_SLIDERS != 0)
     if (NULL != p_cfg->p_sliders)
@@ -680,12 +708,14 @@ fsp_err_t RM_TOUCH_Open (touch_ctrl_t * const p_ctrl, touch_cfg_t const * const 
         p_instance_ctrl->pinfo.p_drift_buf     = &g_touch_pad_drift_buf[0];
         p_instance_ctrl->pinfo.p_drift_count   = &g_touch_pad_drift_count;
         p_instance_ctrl->pinfo.p_base_buf      = &g_touch_pad_base[0];
+        p_instance_ctrl->pinfo.p_base_set_flag = &g_touch_pad_base_set_flag;
 
-        *(p_instance_ctrl->pinfo.p_threshold) = p_cfg->p_pad->threshold;
-        *(p_instance_ctrl->pinfo.p_rx_pixel)  = p_cfg->p_pad->rx_pixel;
-        *(p_instance_ctrl->pinfo.p_tx_pixel)  = p_cfg->p_pad->tx_pixel;
-        *(p_instance_ctrl->pinfo.p_max_touch) = p_cfg->p_pad->max_touch;
-        p_instance_ctrl->pinfo.num_drift      = p_cfg->p_pad->num_drift;
+        *(p_instance_ctrl->pinfo.p_threshold)     = p_cfg->p_pad->threshold;
+        *(p_instance_ctrl->pinfo.p_rx_pixel)      = p_cfg->p_pad->rx_pixel;
+        *(p_instance_ctrl->pinfo.p_tx_pixel)      = p_cfg->p_pad->tx_pixel;
+        *(p_instance_ctrl->pinfo.p_max_touch)     = p_cfg->p_pad->max_touch;
+        p_instance_ctrl->pinfo.num_drift          = p_cfg->p_pad->num_drift;
+        *(p_instance_ctrl->pinfo.p_base_set_flag) = 0;
 
         for (id = 0; id < (CTSU_CFG_NUM_CFC * CTSU_CFG_NUM_CFC_TX); id++)
         {
@@ -706,7 +736,7 @@ fsp_err_t RM_TOUCH_Open (touch_ctrl_t * const p_ctrl, touch_cfg_t const * const 
 #if TOUCH_CFG_MONITOR_ENABLE
     num = p_cfg->number;
  #if (CTSU_CFG_MAJORITY_MODE & CTSU_JUDGEMENT_MAJORITY_MODE)
-    if (p_instance_ctrl->p_touch_cfg->p_ctsu_instance->p_cfg->majority_mode == 1)
+    if (1 == p_instance_ctrl->p_touch_cfg->p_ctsu_instance->p_cfg->majority_mode)
     {
         g_touch_monitor_size[num] =
             (uint16_t) (TOUCH_MONITOR_SELF_ELEMENT_SIZE * p_cfg->p_ctsu_instance->p_cfg->num_rx *
@@ -721,7 +751,7 @@ fsp_err_t RM_TOUCH_Open (touch_ctrl_t * const p_ctrl, touch_cfg_t const * const 
         }
   #endif
   #if (TOUCH_CFG_NUM_BUTTONS != 0)
-        if (NULL != p_cfg->p_buttons)
+        if ((NULL != p_cfg->p_buttons) || (NULL != p_cfg->p_ctsu_instance->p_cfg->p_ctsu_auto_buttons))
         {
             g_touch_monitor_size[num] =
                 (uint16_t) (g_touch_monitor_size[num] + TOUCH_MONITOR_BHEAD_SIZE +
@@ -745,7 +775,7 @@ fsp_err_t RM_TOUCH_Open (touch_ctrl_t * const p_ctrl, touch_cfg_t const * const 
         }
  #endif
  #if (TOUCH_CFG_NUM_BUTTONS != 0)
-        if (NULL != p_cfg->p_buttons)
+        if ((NULL != p_cfg->p_buttons) || (NULL != p_cfg->p_ctsu_instance->p_cfg->p_ctsu_auto_buttons))
         {
             g_touch_monitor_size[num] =
                 (uint16_t) (g_touch_monitor_size[num] + TOUCH_MONITOR_BHEAD_SIZE +
@@ -832,6 +862,9 @@ fsp_err_t RM_TOUCH_Open (touch_ctrl_t * const p_ctrl, touch_cfg_t const * const 
  * @retval FSP_ERR_NOT_OPEN                 Module is not open.
  * @retval FSP_ERR_CTSU_SCANNING            Scanning this instance or other.
  * @retval FSP_ERR_CTSU_NOT_GET_DATA        The previous data has not been retrieved by DataGet.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref ctsu_api_t::scanStart
  **********************************************************************************************************************/
 fsp_err_t RM_TOUCH_ScanStart (touch_ctrl_t * const p_ctrl)
 {
@@ -842,6 +875,23 @@ fsp_err_t RM_TOUCH_ScanStart (touch_ctrl_t * const p_ctrl)
 #if (TOUCH_CFG_PARAM_CHECKING_ENABLE == 1)
     FSP_ASSERT(p_instance_ctrl);
     TOUCH_ERROR_RETURN(TOUCH_OPEN == p_instance_ctrl->open, FSP_ERR_NOT_OPEN);
+#endif
+
+#if (TOUCH_CFG_UART_TUNING_SUPPORT == 1)
+    ctsu_instance_ctrl_t * p_ctsu_instance_ctrl =
+        (ctsu_instance_ctrl_t *) p_instance_ctrl->p_ctsu_instance->p_ctrl;
+    if (true == g_touch_tuning_start_notified)
+    {
+        /* Since the buffer head needs to be used, start serial tuning if this is the first instance. */
+        if (0 != p_ctsu_instance_ctrl->num_elements)
+        {
+            if (p_ctsu_instance_ctrl->ctsu_elem_index == p_ctsu_instance_ctrl->num_elements)
+            {
+                p_ctsu_instance_ctrl->serial_tuning_enable = true;
+                touch_serial_tuning(p_instance_ctrl);
+            }
+        }
+    }
 #endif
 
     err = p_instance_ctrl->p_ctsu_instance->p_api->scanStart(p_instance_ctrl->p_ctsu_instance->p_ctrl);
@@ -894,15 +944,6 @@ fsp_err_t RM_TOUCH_DataGet (touch_ctrl_t * const p_ctrl,
 #if ((TOUCH_CFG_NUM_SLIDERS != 0) || (TOUCH_CFG_NUM_WHEELS != 0))
     uint8_t element_id;
 #endif
-#if TOUCH_CFG_MONITOR_ENABLE
-    uint16_t i;
-    uint16_t index       = 0;
-    uint8_t  element_num = 0;
- #if (CTSU_CFG_MAJORITY_MODE & CTSU_JUDGEMENT_MAJORITY_MODE)
-    uint8_t j;
-    uint8_t button_all_status = 0;
- #endif
-#endif
 
 #if (TOUCH_CFG_PARAM_CHECKING_ENABLE == 1)
     FSP_ASSERT(p_instance_ctrl);
@@ -927,14 +968,7 @@ fsp_err_t RM_TOUCH_DataGet (touch_ctrl_t * const p_ctrl,
     TOUCH_ERROR_RETURN(TOUCH_OPEN == p_instance_ctrl->open, FSP_ERR_NOT_OPEN);
 #endif
 
-#if (TOUCH_CFG_UART_TUNING_SUPPORT == 1)
-    if (true == p_instance_ctrl->serial_tuning_enable)
-    {
-        touch_serial_tuning(p_instance_ctrl);
-    }
-#endif
-
-    /* get results from previous scan */
+    /* Get results from previous scan */
     err = p_instance_ctrl->p_ctsu_instance->p_api->dataGet(p_instance_ctrl->p_ctsu_instance->p_ctrl, g_data);
     FSP_ERROR_RETURN(FSP_ERR_CTSU_SCANNING != err, FSP_ERR_CTSU_SCANNING);
     FSP_ERROR_RETURN(FSP_ERR_CTSU_INCOMPLETE_TUNING != err, FSP_ERR_CTSU_INCOMPLETE_TUNING);
@@ -995,220 +1029,70 @@ fsp_err_t RM_TOUCH_DataGet (touch_ctrl_t * const p_ctrl,
 #endif
 
 #if TOUCH_CFG_MONITOR_ENABLE
- #if (TOUCH_CFG_UART_MONITOR_SUPPORT == 1)
-    if (!g_touch_uart_transmit_flag && (p_instance_ctrl->p_touch_cfg->number == g_touch_uart_monitor_num))
-    {
-        /* Monitor Data Notification */
-        g_touch_monitor_buf[index++] = TOUCH_UART_HEADER;
-        g_touch_monitor_buf[index++] = TOUCH_UART_RESPONSE_MONITOR;
-        g_touch_monitor_buf[index++] = 0; // Temporarily input the size
-        g_touch_monitor_buf[index++] = 0; // Temporarily input the size
-    }
-
-    if (!g_touch_uart_transmit_flag &&
-        ((p_instance_ctrl->p_touch_cfg->number == g_touch_uart_monitor_num) ||
-         (TOUCH_UART_MONITOR_NONE == g_touch_uart_monitor_num)))
-    {
-        if (TOUCH_UART_MONITOR_NONE == g_touch_uart_monitor_num)
-        {
-            for (i = 0; i < p_instance_ctrl->p_touch_cfg->number; i++)
-            {
-                index = (uint16_t) (index + g_touch_monitor_size[i]);
-            }
-        }
-
- #else
-    for (i = 0; i < p_instance_ctrl->p_touch_cfg->number; i++)
-    {
-        index = (uint16_t) (index + g_touch_monitor_size[i]);
-    }
- #endif
-
-        g_touch_monitor_buf[index++] = g_touch_monitor_id;
-        g_touch_monitor_buf[index++] = p_instance_ctrl->p_touch_cfg->number;
- #if (CTSU_CFG_MAJORITY_MODE & CTSU_JUDGEMENT_MAJORITY_MODE)
-        if (p_instance_ctrl->p_touch_cfg->p_ctsu_instance->p_cfg->majority_mode == 1)
-        {
-            if ((CTSU_MODE_SELF_MULTI_SCAN == p_instance_ctrl->p_ctsu_instance->p_cfg->md) ||
-                (CTSU_MODE_CURRENT_SCAN == p_instance_ctrl->p_ctsu_instance->p_cfg->md))
-            {
-                g_touch_monitor_buf[index++] = 0x03;
-                element_num = p_instance_ctrl->p_touch_cfg->p_ctsu_instance->p_cfg->num_rx;
-                g_touch_monitor_buf[index++] = element_num;
-                for (i = 0; i < element_num; i++)
-                {
-                    for (j = 0; j < CTSU_MAJORITY_MODE_ELEMENTS; j++)
-                    {
-                        g_touch_monitor_buf[index++] = (uint8_t) (g_data[(i * CTSU_MAJORITY_MODE_ELEMENTS) + j]);
-                        g_touch_monitor_buf[index++] = (uint8_t) (g_data[(i * CTSU_MAJORITY_MODE_ELEMENTS) + j] >> 8);
-                    }
-                }
-            }
-            else
-            {
-                g_touch_monitor_buf[index++] = 0x04;
-                element_num = (uint8_t) (p_instance_ctrl->p_touch_cfg->p_ctsu_instance->p_cfg->num_rx *
-                                         p_instance_ctrl->p_touch_cfg->p_ctsu_instance->p_cfg->num_tx);
-                g_touch_monitor_buf[index++] = element_num;
-                for (i = 0; i < (element_num * 2); i++)
-                {
-                    for (j = 0; j < CTSU_MAJORITY_MODE_ELEMENTS; j++)
-                    {
-                        g_touch_monitor_buf[index++] = (uint8_t) (g_data[(i * CTSU_MAJORITY_MODE_ELEMENTS) + j]);
-                        g_touch_monitor_buf[index++] = (uint8_t) (g_data[(i * CTSU_MAJORITY_MODE_ELEMENTS) + j] >> 8);
-                    }
-                }
-            }
-
-  #if (TOUCH_CFG_NUM_BUTTONS != 0)
-            if (0 < p_instance_ctrl->p_touch_cfg->num_buttons)
-            {
-                g_touch_monitor_buf[index++] = 0x00;
-                g_touch_monitor_buf[index++] = p_instance_ctrl->p_touch_cfg->num_buttons;
-                for (i = 0; i < p_instance_ctrl->p_touch_cfg->num_buttons; i++)
-                {
-                    for (j = 0; j < CTSU_MAJORITY_MODE_ELEMENTS; j++)
-                    {
-                        if (1 == p_instance_ctrl->p_touch_mm_info[i].mm_result[j])
-                        {
-                            button_all_status |= (uint8_t) (1 << j);
-                        }
-                        else
-                        {
-                            button_all_status &= (uint8_t) ~(1 << j);
-                        }
-                    }
-
-                    if (1 == ((p_instance_ctrl->binfo.status >> i) & 0x01))
-                    {
-                        button_all_status |= ((uint8_t) 1 << CTSU_MAJORITY_MODE_ELEMENTS);
-                    }
-                    else
-                    {
-                        button_all_status &= (uint8_t) ~(1 << CTSU_MAJORITY_MODE_ELEMENTS);
-                    }
-
-                    g_touch_monitor_buf[index++] = button_all_status;
-                    for (j = 0; j < CTSU_MAJORITY_MODE_ELEMENTS; j++)
-                    {
-                        g_touch_monitor_buf[index++] =
-                            (uint8_t) (p_instance_ctrl->binfo.p_reference[(i * CTSU_MAJORITY_MODE_ELEMENTS) + j]);
-                        g_touch_monitor_buf[index++] =
-                            (uint8_t) (p_instance_ctrl->binfo.p_reference[(i * CTSU_MAJORITY_MODE_ELEMENTS) + j] >> 8);
-                    }
-
-                    for (j = 0; j < CTSU_MAJORITY_MODE_ELEMENTS; j++)
-                    {
-                        g_touch_monitor_buf[index++] =
-                            (uint8_t) (p_instance_ctrl->binfo.p_threshold[(i * CTSU_MAJORITY_MODE_ELEMENTS) + j]);
-                        g_touch_monitor_buf[index++] =
-                            (uint8_t) (p_instance_ctrl->binfo.p_threshold[(i * CTSU_MAJORITY_MODE_ELEMENTS) + j] >> 8);
-                    }
-
-                    for (j = 0; j < CTSU_MAJORITY_MODE_ELEMENTS; j++)
-                    {
-                        g_touch_monitor_buf[index++] =
-                            (uint8_t) (p_instance_ctrl->binfo.p_hysteresis[(i * CTSU_MAJORITY_MODE_ELEMENTS) + j]);
-                        g_touch_monitor_buf[index++] =
-                            (uint8_t) (p_instance_ctrl->binfo.p_hysteresis[(i * CTSU_MAJORITY_MODE_ELEMENTS) + j] >> 8);
-                    }
-                }
-            }
-  #endif
-        }
-        else
- #endif
-        {
-            if ((CTSU_MODE_SELF_MULTI_SCAN == p_instance_ctrl->p_ctsu_instance->p_cfg->md) ||
-                (CTSU_MODE_CURRENT_SCAN == p_instance_ctrl->p_ctsu_instance->p_cfg->md))
-            {
-                g_touch_monitor_buf[index++] = 0x00;
-                element_num = p_instance_ctrl->p_touch_cfg->p_ctsu_instance->p_cfg->num_rx;
-                g_touch_monitor_buf[index++] = element_num;
-                for (i = 0; i < element_num; i++)
-                {
-                    g_touch_monitor_buf[index++] = (uint8_t) (g_data[i]);
-                    g_touch_monitor_buf[index++] = (uint8_t) (g_data[i] >> 8);
-                }
-            }
-            else
-            {
-                g_touch_monitor_buf[index++] = 0x01;
-                element_num = (uint8_t) (p_instance_ctrl->p_touch_cfg->p_ctsu_instance->p_cfg->num_rx *
-                                         p_instance_ctrl->p_touch_cfg->p_ctsu_instance->p_cfg->num_tx);
-                g_touch_monitor_buf[index++] = element_num;
-                for (i = 0; i < (element_num * 2); i++)
-                {
-                    g_touch_monitor_buf[index++] = (uint8_t) (g_data[i]);
-                    g_touch_monitor_buf[index++] = (uint8_t) (g_data[i] >> 8);
-                }
-            }
-
- #if (TOUCH_CFG_NUM_BUTTONS != 0)
-            if (0 < p_instance_ctrl->p_touch_cfg->num_buttons)
-            {
-                g_touch_monitor_buf[index++] = 0x00;
-                g_touch_monitor_buf[index++] = p_instance_ctrl->p_touch_cfg->num_buttons;
-                for (i = 0; i < p_instance_ctrl->p_touch_cfg->num_buttons; i++)
-                {
-                    g_touch_monitor_buf[index++] = (uint8_t) ((p_instance_ctrl->binfo.status >> i) & 0x01);
-                    g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->binfo.p_reference[i]);
-                    g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->binfo.p_reference[i] >> 8);
-                    g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->binfo.p_threshold[i]);
-                    g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->binfo.p_threshold[i] >> 8);
-                    g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->binfo.p_hysteresis[i]);
-                    g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->binfo.p_hysteresis[i] >> 8);
-                }
-            }
- #endif
-        }
-
- #if (TOUCH_CFG_NUM_SLIDERS != 0)
-        if (0 < p_instance_ctrl->p_touch_cfg->num_sliders)
-        {
-            g_touch_monitor_buf[index++] = 0x01;
-            g_touch_monitor_buf[index++] = p_instance_ctrl->p_touch_cfg->num_sliders;
-            for (i = 0; i < p_instance_ctrl->p_touch_cfg->num_sliders; i++)
-            {
-                g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->sinfo.p_position[i]);
-                g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->sinfo.p_position[i] >> 8);
-                g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->sinfo.p_threshold[i]);
-                g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->sinfo.p_threshold[i] >> 8);
-            }
-        }
- #endif
- #if (TOUCH_CFG_NUM_WHEELS != 0)
-        if (0 < p_instance_ctrl->p_touch_cfg->num_wheels)
-        {
-            g_touch_monitor_buf[index++] = 0x02;
-            g_touch_monitor_buf[index++] = p_instance_ctrl->p_touch_cfg->num_wheels;
-            for (i = 0; i < p_instance_ctrl->p_touch_cfg->num_wheels; i++)
-            {
-                g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->winfo.p_position[i]);
-                g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->winfo.p_position[i] >> 8);
-                g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->winfo.p_threshold[i]);
-                g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->winfo.p_threshold[i] >> 8);
-            }
-        }
- #endif
-        g_touch_monitor_buf[index++] = g_touch_monitor_id++;
-
- #if (TOUCH_CFG_UART_MONITOR_SUPPORT == 1)
-    }
-
-    if (!g_touch_uart_transmit_flag && (p_instance_ctrl->p_touch_cfg->number == g_touch_uart_monitor_num))
-    {
-        g_touch_monitor_buf[index++] = TOUCH_UART_FOOTER;
-        g_touch_monitor_buf[2]       = (uint8_t) (index);
-        g_touch_monitor_buf[3]       = (uint8_t) (index >> 8);
-        g_touch_uart_transmit_flag   = 1;
-        gp_touch_uart_instance->p_api->write(gp_touch_uart_instance->p_ctrl, (uint8_t *) g_touch_monitor_buf, index);
-    }
- #endif
-
-        /* avoid warning */
-        (void) g_touch_monitor_buf[index];
+    touch_monitor_qe_send_data(p_instance_ctrl);
 #endif
+
+    return FSP_SUCCESS;
+}
+
+/*******************************************************************************************************************//**
+ * @brief Gets the 64-bit mask indicating which automatic judgement buttons are pressed from the CTSU driver.
+ * If monitoring is enabled, monitoring is performed.
+ * Implements @ref touch_api_t::autoJudgementDataGet.
+ *
+ * @retval FSP_SUCCESS                  Successfully data decoded.
+ * @retval FSP_ERR_ASSERTION            Null pointer passed as a parameter.
+ * @retval FSP_ERR_NOT_OPEN             Module is not open.
+ * @retval FSP_ERR_CTSU_SCANNING        Scanning this instance.
+ * @retval FSP_ERR_INVALID_MODE         The mode excepts automatic judgement is invalid.
+ **********************************************************************************************************************/
+fsp_err_t RM_TOUCH_AutoJudgementDataGet (touch_ctrl_t * const p_ctrl, uint64_t * p_button_status)
+{
+    fsp_err_t               err             = FSP_SUCCESS;
+    touch_instance_ctrl_t * p_instance_ctrl = (touch_instance_ctrl_t *) p_ctrl;
+
+#if (TOUCH_CFG_PARAM_CHECKING_ENABLE == 1)
+    FSP_ASSERT(p_instance_ctrl);
+    FSP_ASSERT(p_button_status);
+    TOUCH_ERROR_RETURN(TOUCH_OPEN == p_instance_ctrl->open, FSP_ERR_NOT_OPEN);
+#endif
+
+    /* Get results from previous scan */
+    err = p_instance_ctrl->p_ctsu_instance->p_api->autoJudgementDataGet(p_instance_ctrl->p_ctsu_instance->p_ctrl,
+                                                                        p_button_status);
+    FSP_ERROR_RETURN(FSP_ERR_CTSU_SCANNING != err, FSP_ERR_CTSU_SCANNING);
+    FSP_ERROR_RETURN(FSP_ERR_INVALID_MODE != err, FSP_ERR_INVALID_MODE);
+
+#if TOUCH_CFG_MONITOR_ENABLE
+    touch_monitor_qe_send_data(p_instance_ctrl);
+#endif
+
+    return FSP_SUCCESS;
+}
+
+/*******************************************************************************************************************//**
+ * @brief Call the CTSU driver API to perform offset tuning.
+ * Implements @ref touch_api_t::offsetTuning.
+ *
+ * @retval FSP_SUCCESS                           Complete offset tuning.
+ * @retval FSP_ERR_ASSERTION                     Null pointer passed as a parameter.
+ * @retval FSP_ERR_NOT_OPEN                      Module is not open.
+ * @retval FSP_ERR_CTSU_SCANNING                 Scanning this instance.
+ * @retval FSP_ERR_CTSU_INCOMPLETE_TUNING        Incomplete offset tuning.
+ **********************************************************************************************************************/
+fsp_err_t RM_TOUCH_OffsetTuning (touch_ctrl_t * const p_ctrl)
+{
+    fsp_err_t               err             = FSP_SUCCESS;
+    touch_instance_ctrl_t * p_instance_ctrl = (touch_instance_ctrl_t *) p_ctrl;
+
+#if (TOUCH_CFG_PARAM_CHECKING_ENABLE == 1)
+    FSP_ASSERT(p_instance_ctrl);
+    TOUCH_ERROR_RETURN(TOUCH_OPEN == p_instance_ctrl->open, FSP_ERR_NOT_OPEN);
+#endif
+
+    err = p_instance_ctrl->p_ctsu_instance->p_api->offsetTuning(p_instance_ctrl->p_ctsu_instance->p_ctrl);
+    FSP_ERROR_RETURN(FSP_ERR_CTSU_SCANNING != err, FSP_ERR_CTSU_SCANNING);
+    FSP_ERROR_RETURN(FSP_ERR_CTSU_INCOMPLETE_TUNING != err, FSP_ERR_CTSU_INCOMPLETE_TUNING);
 
     return FSP_SUCCESS;
 }
@@ -1222,11 +1106,14 @@ fsp_err_t RM_TOUCH_DataGet (touch_ctrl_t * const p_ctrl,
  * - An upper limit is set for the value of Secondary.
  * When the value of Secondary is larger than 45000, this API return FSP_ERR_INVALID_DATA.
  *
- * @retval FSP_SUCCESS                  Successfully data decoded.
- * @retval FSP_ERR_ASSERTION            Null pointer.
- * @retval FSP_ERR_NOT_OPEN             Module is not open.
- * @retval FSP_ERR_INVALID_DATA         Accuracy of data is not guaranteed.
- * @retval FSP_ERR_CTSU_SCANNING        Scanning this instance.
+ * @retval FSP_SUCCESS                         Successfully data decoded.
+ * @retval FSP_ERR_ASSERTION                   Null pointer.
+ * @retval FSP_ERR_NOT_OPEN                    Module is not open.
+ * @retval FSP_ERR_INVALID_DATA                Accuracy of data is not guaranteed.
+ * @retval FSP_ERR_CTSU_SCANNING               Scanning this instance.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref ctsu_api_t::dataGet
  **********************************************************************************************************************/
 fsp_err_t RM_TOUCH_PadDataGet (touch_ctrl_t * const p_ctrl,
                                uint16_t           * p_pad_rx_coordinate,
@@ -1246,13 +1133,10 @@ fsp_err_t RM_TOUCH_PadDataGet (touch_ctrl_t * const p_ctrl,
     int32_t  tmp_diff;
     uint16_t element_num;
     int32_t  drift_diff;
-    uint8_t  max_touch;                // number of max touch
- #if (TOUCH_CFG_MONITOR_ENABLE)
-    uint16_t index = 0;
- #endif
-    int32_t primary;
-    int32_t secondary;
-    int32_t mutual_diff;
+    uint8_t  max_touch;                // Number of max touch
+    uint16_t primary;
+    uint16_t secondary;
+    int32_t  mutual_diff;
 
  #if (TOUCH_CFG_PARAM_CHECKING_ENABLE == 1)
     FSP_ASSERT(p_instance_ctrl);
@@ -1262,7 +1146,7 @@ fsp_err_t RM_TOUCH_PadDataGet (touch_ctrl_t * const p_ctrl,
     TOUCH_ERROR_RETURN(TOUCH_OPEN == p_instance_ctrl->open, FSP_ERR_NOT_OPEN);
  #endif
 
-    /* initialize touch number and corrdinate */
+    /* Initialize touch number and corrdinate */
     *(p_instance_ctrl->pinfo.p_num_touch)     = 0;
     *(p_instance_ctrl->pinfo.p_rx_coordinate) = TOUCH_OFF_VALUE;
     *(p_instance_ctrl->pinfo.p_tx_coordinate) = TOUCH_OFF_VALUE;
@@ -1279,7 +1163,7 @@ fsp_err_t RM_TOUCH_PadDataGet (touch_ctrl_t * const p_ctrl,
                                                            (uint16_t *) g_touch_pad_buf);
     FSP_ERROR_RETURN(FSP_ERR_CTSU_SCANNING != err, FSP_ERR_CTSU_SCANNING);
 
-    /* check for max touch */
+    /* Check for max touch */
     if (*(p_instance_ctrl->pinfo.p_max_touch) > TOUCH_PAD_MONITOR_TOUCH_NUM_MAX)
     {
         max_touch = TOUCH_PAD_MONITOR_TOUCH_NUM_MAX;
@@ -1289,23 +1173,23 @@ fsp_err_t RM_TOUCH_PadDataGet (touch_ctrl_t * const p_ctrl,
         max_touch = *(p_instance_ctrl->pinfo.p_max_touch);
     }
 
-    /* make difference value = secondary - primary */
+    /* Make difference value = secondary - primary */
     for (i = 0; i < element_num; i++)
     {
-        primary     = g_touch_pad_buf[i * 2];
-        secondary   = g_touch_pad_buf[(i * 2) + 1];
-        mutual_diff = secondary - primary;
-        FSP_ERROR_RETURN(secondary - primary < TOUCH_MUTUAL_INT16_MAX, FSP_ERR_INVALID_DATA);
-        FSP_ERROR_RETURN(secondary - primary > -TOUCH_MUTUAL_INT16_MAX, FSP_ERR_INVALID_DATA);
+        primary     = (uint16_t) g_touch_pad_buf[i * 2];
+        secondary   = (uint16_t) g_touch_pad_buf[(i * 2) + 1];
+        mutual_diff = (int32_t) secondary - (int32_t) primary;
+        FSP_ERROR_RETURN(mutual_diff < TOUCH_MUTUAL_INT16_MAX, FSP_ERR_INVALID_DATA);
+        FSP_ERROR_RETURN(mutual_diff > -TOUCH_MUTUAL_INT16_MAX, FSP_ERR_INVALID_DATA);
 
-        /* save to buffer in the first half */
+        /* Save to buffer in the first half */
         g_touch_pad_buf[i] = (int16_t) mutual_diff;
     }
 
     /* Data get section */
-    if (!g_touch_base_set_falg)
+    if (0 == *(p_instance_ctrl->pinfo.p_base_set_flag))
     {
-        /* format base value , changing the order */
+        /* Format base value , changing the order */
         for (j = 0; j < num_x; j++)
         {
             for (i = 0; i < num_y; i++)
@@ -1321,81 +1205,76 @@ fsp_err_t RM_TOUCH_PadDataGet (touch_ctrl_t * const p_ctrl,
             }
         }
 
-        g_touch_base_set_falg = 1;
+        *(p_instance_ctrl->pinfo.p_base_set_flag) = 1;
     }
-    else
+
+    /* Format difference value  */
+    for (j = 0; j < num_x; j++)
     {
-        /* format difference value  */
-        for (j = 0; j < num_x; j++)
+        for (i = 0; i < num_y; i++)
         {
-            for (i = 0; i < num_y; i++)
-            {
-                /* get count data ,and changing the order */
-                tmp_value = g_touch_pad_buf[*(p_instance_ctrl->p_touch_cfg->p_pad->p_elem_index_rx + j) +
-                                            (*(p_instance_ctrl->p_touch_cfg->p_pad->p_elem_index_tx + i) * num_x)];
+            /* Get count data ,and changing the order */
+            tmp_value = g_touch_pad_buf[*(p_instance_ctrl->p_touch_cfg->p_pad->p_elem_index_rx + j) +
+                                        (*(p_instance_ctrl->p_touch_cfg->p_pad->p_elem_index_tx + i) * num_x)];
 
-                /* make difference from base value */
-                tmp_diff = (int32_t) (*(p_instance_ctrl->pinfo.p_base_buf + j + (i * num_x)));
-                tmp_diff = tmp_diff - tmp_value;
+            /* Make difference from base value */
+            tmp_diff = (int32_t) (*(p_instance_ctrl->pinfo.p_base_buf + j + (i * num_x)));
+            tmp_diff = tmp_diff - tmp_value;
 
-                /* save difference value to buffer in the second half */
-                g_touch_pad_buf[element_num + j + (i * num_x)] = (int16_t) tmp_diff;
-            }
+            /* Save difference value to buffer in the second half */
+            g_touch_pad_buf[element_num + j + (i * num_x)] = (int16_t) tmp_diff;
         }
     }
 
  #if (TOUCH_CFG_MONITOR_ENABLE)
 
-    /* copy from second half to first half for monitor */
+    /* Copy from second half to first half for monitor */
     for (i = 0; i < element_num; i++)
     {
         g_touch_pad_buf[i] = g_touch_pad_buf[element_num + i];
     }
  #endif
 
-    if (g_touch_base_set_falg)
+    touch_pad_decode(&p_instance_ctrl->pinfo, num_x, num_y, max_touch);
+
+    /* The drift correction process. */
+    if (0 < p_instance_ctrl->pinfo.num_drift)
     {
-        touch_pad_decode(&p_instance_ctrl->pinfo, num_x, num_y, max_touch);
-
-        /* the drift correction process. */
-        if (0 < p_instance_ctrl->pinfo.num_drift)
+        if (0 == *(p_instance_ctrl->pinfo.p_num_touch))
         {
-            if (0 == *(p_instance_ctrl->pinfo.p_num_touch))
+            /* If not touching, drift correction counter's being incremented */
+            (*(p_instance_ctrl->pinfo.p_drift_count))++;
+
+            for (i = 0; i < num_y; i++)
             {
-                /* If not touching, drift correction counter's being incremented */
-                (*(p_instance_ctrl->pinfo.p_drift_count))++;
-
-                for (i = 0; i < num_y; i++)
+                for (j = 0; j < num_x; j++)
                 {
-                    for (j = 0; j < num_x; j++)
+                    /* It is an addition for the drift correction average calculation */
+                    tmp_count = g_touch_pad_buf[element_num + j + (i * num_x)];
+
+                    drift_diff  = *(p_instance_ctrl->pinfo.p_drift_buf + (j + (i * num_x)));
+                    drift_diff += (int32_t) tmp_count;
+                    *(p_instance_ctrl->pinfo.p_drift_buf + (j + (i * num_x))) = drift_diff;
+
+                    if (*(p_instance_ctrl->pinfo.p_drift_count) >= p_instance_ctrl->pinfo.num_drift)
                     {
-                        /* It is an addition for the drift correction average calculation */
-                        tmp_count = g_touch_pad_buf[element_num + j + (i * num_x)];
+                        drift_diff = (int32_t) (*(p_instance_ctrl->pinfo.p_drift_buf + j + (i * num_x)) /
+                                                *(p_instance_ctrl->pinfo.p_drift_count));
 
-                        drift_diff  = *(p_instance_ctrl->pinfo.p_drift_buf + (j + (i * num_x)));
-                        drift_diff += (int32_t) tmp_count;
-                        *(p_instance_ctrl->pinfo.p_drift_buf + (j + (i * num_x))) = drift_diff;
+                        *(p_instance_ctrl->pinfo.p_base_buf + j + (i * num_x)) =
+                            (uint16_t) ((int32_t) (*(p_instance_ctrl->pinfo.p_base_buf + j + (i * num_x))) -
+                                        drift_diff);
 
-                        if (*(p_instance_ctrl->pinfo.p_drift_count) >= p_instance_ctrl->pinfo.num_drift)
-                        {
-                            drift_diff = (int32_t) (*(p_instance_ctrl->pinfo.p_drift_buf + j + (i * num_x)) /
-                                                    *(p_instance_ctrl->pinfo.p_drift_count));
-
-                            *(p_instance_ctrl->pinfo.p_base_buf + j + (i * num_x)) =
-                                (uint16_t) ((int32_t) (*(p_instance_ctrl->pinfo.p_base_buf + j + (i * num_x))) -
-                                            drift_diff);
-
-                            /* Clear total value for the average */
-                            *(p_instance_ctrl->pinfo.p_drift_buf + (j + (i * num_x))) = 0;
-                        }
+                        /* Clear total value for the average */
+                        *(p_instance_ctrl->pinfo.p_drift_buf + (j + (i * num_x))) = 0;
                     }
                 }
+            }
 
-                if (*(p_instance_ctrl->pinfo.p_drift_count) >= p_instance_ctrl->pinfo.num_drift)
-                {
-                    /* Count clear */
-                    *(p_instance_ctrl->pinfo.p_drift_count) = 0;
-                }
+            if (*(p_instance_ctrl->pinfo.p_drift_count) >= p_instance_ctrl->pinfo.num_drift)
+            {
+                /* Count clear */
+                *(p_instance_ctrl->pinfo.p_drift_count) = 0;
             }
         }
     }
@@ -1413,100 +1292,9 @@ fsp_err_t RM_TOUCH_PadDataGet (touch_ctrl_t * const p_ctrl,
 
     /* Monitor part of ready */
  #if (TOUCH_CFG_MONITOR_ENABLE)
-  #if (TOUCH_CFG_UART_MONITOR_SUPPORT == 1)
-    if (!g_touch_uart_transmit_flag && (p_instance_ctrl->p_touch_cfg->number == g_touch_uart_monitor_num))
-    {
-        /* Monitor Data Notification */
-        g_touch_monitor_buf[index++] = TOUCH_UART_HEADER;
-        g_touch_monitor_buf[index++] = TOUCH_UART_RESPONSE_MONITOR2;
-        g_touch_monitor_buf[index++] = 0; // Temporarily input the size
-        g_touch_monitor_buf[index++] = 0; // Temporarily input the size
-    }
-
-    if (!g_touch_uart_transmit_flag &&
-        ((p_instance_ctrl->p_touch_cfg->number == g_touch_uart_monitor_num) ||
-         (TOUCH_UART_MONITOR_NONE == g_touch_uart_monitor_num)))
-    {
-        if (TOUCH_UART_MONITOR_NONE == g_touch_uart_monitor_num)
-        {
-            for (i = 0; i < p_instance_ctrl->p_touch_cfg->number; i++)
-            {
-                index = (uint16_t) (index + g_touch_monitor_size[i]);
-            }
-        }
-
-  #else                                /* TOUCH_CFG_UART_MONITOR_SUPPORT */
-    for (i = 0; i < p_instance_ctrl->p_touch_cfg->number; i++)
-    {
-        index = (uint16_t) (index + g_touch_monitor_size[i]);
-    }
-  #endif
-
-        g_touch_monitor_buf[index++] = g_touch_monitor_id;
-        g_touch_monitor_buf[index++] = p_instance_ctrl->p_touch_cfg->number;
-
-        /* Pad data */
-        g_touch_monitor_buf[index++] = 0x02;
-        g_touch_monitor_buf[index++] = (uint8_t) element_num;
-
-        for (i = 0; i < element_num; i++)
-        {
-            tmp_value = g_touch_pad_buf[i];
-            if (tmp_value < 0)
-            {
-                tmp_value = 0;
-            }
-
-            g_touch_monitor_buf[index++] = (uint8_t) (tmp_value);
-            g_touch_monitor_buf[index++] = (uint8_t) (tmp_value >> 8);
-        }
-
-        g_touch_monitor_buf[index++] = 0x03;                                              // id of Pad
-        g_touch_monitor_buf[index++] = 0x01;                                              // number of Pad
-
-        g_touch_monitor_buf[index++] = (uint8_t) (*(p_instance_ctrl->pinfo.p_num_touch)); // number of touch
-        for (i = 0; i < TOUCH_PAD_MONITOR_TOUCH_NUM_MAX; i++)
-        {
-            if (i <= max_touch)
-            {
-                g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->pinfo.p_rx_coordinate[i]);
-                g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->pinfo.p_rx_coordinate[i] >> 8);
-                g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->pinfo.p_tx_coordinate[i]);
-                g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->pinfo.p_tx_coordinate[i] >> 8);
-            }
-            else
-            {
-                g_touch_monitor_buf[index++] = (uint8_t) (TOUCH_OFF_VALUE);
-                g_touch_monitor_buf[index++] = (uint8_t) (TOUCH_OFF_VALUE >> 8);
-                g_touch_monitor_buf[index++] = (uint8_t) (TOUCH_OFF_VALUE);
-                g_touch_monitor_buf[index++] = (uint8_t) (TOUCH_OFF_VALUE >> 8);
-            }
-        }
-
-        g_touch_monitor_buf[index++] = (uint8_t) (*(p_instance_ctrl->pinfo.p_threshold));
-        g_touch_monitor_buf[index++] = (uint8_t) ((*(p_instance_ctrl->pinfo.p_threshold)) >> 8);
-        g_touch_monitor_buf[index++] = (uint8_t) (*(p_instance_ctrl->pinfo.p_rx_pixel));
-        g_touch_monitor_buf[index++] = (uint8_t) ((*(p_instance_ctrl->pinfo.p_rx_pixel)) >> 8);
-        g_touch_monitor_buf[index++] = (uint8_t) (*(p_instance_ctrl->pinfo.p_tx_pixel));
-        g_touch_monitor_buf[index++] = (uint8_t) ((*(p_instance_ctrl->pinfo.p_tx_pixel)) >> 8);
-        g_touch_monitor_buf[index++] = (*(p_instance_ctrl->pinfo.p_max_touch));
-        g_touch_monitor_buf[index++] = (p_instance_ctrl->pinfo.num_drift);
-        g_touch_monitor_buf[index++] = g_touch_monitor_id++;
-
-  #if (TOUCH_CFG_UART_MONITOR_SUPPORT == 1)
-    }
-
-    if (p_instance_ctrl->p_touch_cfg->number == g_touch_uart_monitor_num)
-    {
-        g_touch_monitor_buf[index++] = TOUCH_UART_FOOTER;
-        g_touch_monitor_buf[2]       = (uint8_t) (index);
-        g_touch_monitor_buf[3]       = (uint8_t) (index >> 8);
-        g_touch_uart_transmit_flag   = 1;
-        gp_touch_uart_instance->p_api->write(gp_touch_uart_instance->p_ctrl, (uint8_t *) g_touch_monitor_buf, index);
-    }
-  #endif
- #endif                                /* TOUCH_CFG_MONITOR_ENABLE */
-#else  /* TOUCH_CFG_PAD_ENABLE */
+    touch_monitor_qe_send_data(p_instance_ctrl);
+ #endif                                // TOUCH_CFG_MONITOR_ENABLE
+#else  // TOUCH_CFG_PAD_ENABLE
  #if (TOUCH_CFG_PARAM_CHECKING_ENABLE == 1)
     FSP_ASSERT(p_instance_ctrl);
     FSP_ASSERT(p_pad_rx_coordinate);
@@ -1519,7 +1307,7 @@ fsp_err_t RM_TOUCH_PadDataGet (touch_ctrl_t * const p_ctrl,
     FSP_PARAMETER_NOT_USED(p_pad_num_touch);
     FSP_PARAMETER_NOT_USED(p_instance_ctrl);
     FSP_PARAMETER_NOT_USED(FSP_ERR_CTSU_SCANNING);
-#endif                                 /* TOUCH_CFG_PAD_ENABLE */
+#endif                                 // TOUCH_CFG_PAD_ENABLE
     return err;
 }
 
@@ -1529,6 +1317,9 @@ fsp_err_t RM_TOUCH_PadDataGet (touch_ctrl_t * const p_ctrl,
  * @retval FSP_SUCCESS              Successfully closed.
  * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref ctsu_api_t::scanStop
  **********************************************************************************************************************/
 fsp_err_t RM_TOUCH_ScanStop (touch_ctrl_t * const p_ctrl)
 {
@@ -1550,6 +1341,9 @@ fsp_err_t RM_TOUCH_ScanStop (touch_ctrl_t * const p_ctrl)
  * @retval FSP_SUCCESS              Callback updated successfully.
  * @retval FSP_ERR_ASSERTION        A required pointer is NULL.
  * @retval FSP_ERR_NOT_OPEN         The control block has not been opened.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref ctsu_api_t::callbackSet
  **********************************************************************************************************************/
 fsp_err_t RM_TOUCH_CallbackSet (touch_ctrl_t * const          p_api_ctrl,
                                 void (                      * p_callback)(touch_callback_args_t *),
@@ -1579,6 +1373,10 @@ fsp_err_t RM_TOUCH_CallbackSet (touch_ctrl_t * const          p_api_ctrl,
  * @retval FSP_SUCCESS              Successfully closed.
  * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref ctsu_api_t::close
+ *         * @ref uart_api_t::close
  **********************************************************************************************************************/
 fsp_err_t RM_TOUCH_Close (touch_ctrl_t * const p_ctrl)
 {
@@ -1761,7 +1559,7 @@ fsp_err_t RM_TOUCH_ThresholdAdjust (touch_ctrl_t * const p_ctrl, touch_sensitivi
     TOUCH_ERROR_RETURN(TOUCH_OPEN == p_instance_ctrl->open, FSP_ERR_NOT_OPEN);
 #endif
 #if (CTSU_CFG_MAJORITY_MODE & CTSU_JUDGEMENT_MAJORITY_MODE)
-    if (p_instance_ctrl->p_touch_cfg->p_ctsu_instance->p_cfg->majority_mode == 1)
+    if (1 == p_instance_ctrl->p_touch_cfg->p_ctsu_instance->p_cfg->majority_mode)
     {
         elem_num = CTSU_MAJORITY_MODE_ELEMENTS;
     }
@@ -1826,53 +1624,6 @@ fsp_err_t RM_TOUCH_DriftControl (touch_ctrl_t * const p_ctrl, uint16_t input_dri
     p_instance_ctrl->binfo.drift_freq = input_drift_freq;
 
     return FSP_SUCCESS;
-}
-
-/*******************************************************************************************************************//**
- * @brief This function get the variable address of QE Monitor.
- * This function is used for QE Monitor when both automatic judgement and software judgement are operated.
- *
- * @retval FSP_SUCCESS              Successfully QE monitor variable address was got.
- * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
- * @retval FSP_ERR_NOT_OPEN         Module is not opened.
- * @retval FSP_ERR_NOT_ENABLED      Requested operation is not enabled.
- **********************************************************************************************************************/
-fsp_err_t RM_TOUCH_MonitorAddressGet (touch_ctrl_t * const p_ctrl,
-                                      uint8_t           ** pp_monitor_buf,
-                                      uint8_t           ** pp_monitor_id,
-                                      uint16_t          ** pp_monitor_size)
-{
-#if (CTSU_CFG_AUTO_JUDGE_ENABLE == 1)
- #if TOUCH_CFG_MONITOR_ENABLE
-  #if (TOUCH_CFG_PARAM_CHECKING_ENABLE == 1)
-    touch_instance_ctrl_t * p_instance_ctrl = (touch_instance_ctrl_t *) p_ctrl;
-    FSP_ASSERT(p_instance_ctrl);
-    TOUCH_ERROR_RETURN(TOUCH_OPEN == p_instance_ctrl->open, FSP_ERR_NOT_OPEN);
-  #else
-    FSP_PARAMETER_NOT_USED(p_ctrl);
-  #endif
-
-    *pp_monitor_buf  = (uint8_t *) g_touch_monitor_buf;
-    *pp_monitor_id   = &g_touch_monitor_id;
-    *pp_monitor_size = g_touch_monitor_size;
-
-    return FSP_SUCCESS;
- #else
-    FSP_PARAMETER_NOT_USED(pp_monitor_buf);
-    FSP_PARAMETER_NOT_USED(pp_monitor_id);
-    FSP_PARAMETER_NOT_USED(pp_monitor_size);
-    FSP_PARAMETER_NOT_USED(p_ctrl);
-
-    return FSP_ERR_NOT_ENABLED;
- #endif
-#else
-    FSP_PARAMETER_NOT_USED(pp_monitor_buf);
-    FSP_PARAMETER_NOT_USED(pp_monitor_id);
-    FSP_PARAMETER_NOT_USED(pp_monitor_size);
-    FSP_PARAMETER_NOT_USED(p_ctrl);
-
-    return FSP_ERR_NOT_ENABLED;
-#endif
 }
 
 /*******************************************************************************************************************//**
@@ -2927,14 +2678,540 @@ void touch_pad_decode (touch_pad_info_t * p_pinfo, uint8_t num_x, uint8_t num_y,
 
 #endif
 
+#if TOUCH_CFG_MONITOR_ENABLE
+
+/*******************************************************************************************************************//**
+ * Formats touch data for the QE tool monitor and updates the monitor buffer.
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the touch control structure.
+ *
+ * @note This function updates the touch data used by the QE monitor.
+ *       The data is used for monitoring via debugger or serial communications,
+ *       depending on the QE monitor configuration.
+ **********************************************************************************************************************/
+void touch_monitor_qe_send_data (touch_instance_ctrl_t * const p_instance_ctrl)
+{
+    uint16_t i;
+    uint16_t index       = 0;
+    uint8_t  element_num = 0;
+ #if (CTSU_CFG_MAJORITY_MODE & CTSU_JUDGEMENT_MAJORITY_MODE)
+    uint8_t j;
+    uint8_t button_all_status = 0;
+ #endif
+ #if (CTSU_CFG_AUTO_JUDGE_ENABLE == 1)
+    ctsu_instance_ctrl_t * p_ctsu_ctrl = (ctsu_instance_ctrl_t *) p_instance_ctrl->p_ctsu_instance->p_ctrl;
+    uint16_t               data;
+    uint16_t               reference_value;
+    uint16_t               multi_threshold;
+    uint16_t               multi_hysteresis;
+ #endif
+ #if (TOUCH_CFG_PAD_ENABLE)
+    int16_t tmp_value;
+    uint8_t max_touch;                 // Number of max touch
+ #endif
+
+ #if (TOUCH_CFG_UART_MONITOR_SUPPORT == 1)
+    if (!g_touch_uart_transmit_flag && (p_instance_ctrl->p_touch_cfg->number == g_touch_uart_monitor_num))
+    {
+        /* Monitor Data Notification */
+        g_touch_monitor_buf[index++] = TOUCH_UART_HEADER;
+  #if (TOUCH_CFG_PAD_ENABLE)
+        if (NULL != p_instance_ctrl->p_touch_cfg->p_pad)
+        {
+            g_touch_monitor_buf[index++] = TOUCH_UART_RESPONSE_MONITOR2;
+        }
+        else
+  #endif
+        {
+            g_touch_monitor_buf[index++] = TOUCH_UART_RESPONSE_MONITOR;
+        }
+
+        /* Since the data byte count is to be entered at the end, temporarily insert 0 and increment the index. */
+        g_touch_monitor_buf[index++] = 0;
+        g_touch_monitor_buf[index++] = 0;
+    }
+
+    if (!g_touch_uart_transmit_flag &&
+        ((p_instance_ctrl->p_touch_cfg->number == g_touch_uart_monitor_num) ||
+         (TOUCH_UART_MONITOR_NONE == g_touch_uart_monitor_num)))
+    {
+        if (TOUCH_UART_MONITOR_NONE == g_touch_uart_monitor_num)
+        {
+            for (i = 0; i < p_instance_ctrl->p_touch_cfg->number; i++)
+            {
+                index = (uint16_t) (index + g_touch_monitor_size[i]);
+            }
+        }
+
+ #else
+    for (i = 0; i < p_instance_ctrl->p_touch_cfg->number; i++)
+    {
+        index = (uint16_t) (index + g_touch_monitor_size[i]);
+    }
+ #endif
+
+        g_touch_monitor_buf[index++] = g_touch_monitor_id;
+        g_touch_monitor_buf[index++] = p_instance_ctrl->p_touch_cfg->number;
+ #if (TOUCH_CFG_PAD_ENABLE)
+        if (NULL != p_instance_ctrl->p_touch_cfg->p_pad)
+        {
+            /* Check for max touch */
+            if (*(p_instance_ctrl->pinfo.p_max_touch) > TOUCH_PAD_MONITOR_TOUCH_NUM_MAX)
+            {
+                max_touch = TOUCH_PAD_MONITOR_TOUCH_NUM_MAX;
+            }
+            else
+            {
+                max_touch = *(p_instance_ctrl->pinfo.p_max_touch);
+            }
+
+            g_touch_monitor_buf[index++] = 0x02;
+            element_num = (uint8_t) (p_instance_ctrl->p_touch_cfg->p_ctsu_instance->p_cfg->num_rx *
+                                     p_instance_ctrl->p_touch_cfg->p_ctsu_instance->p_cfg->num_tx);
+            g_touch_monitor_buf[index++] = element_num;
+
+            for (i = 0; i < element_num; i++)
+            {
+                tmp_value = g_touch_pad_buf[i];
+                if (tmp_value < 0)
+                {
+                    tmp_value = 0;
+                }
+
+                g_touch_monitor_buf[index++] = (uint8_t) (tmp_value);
+                g_touch_monitor_buf[index++] = (uint8_t) (tmp_value >> 8);
+            }
+
+            g_touch_monitor_buf[index++] = 0x03;
+            g_touch_monitor_buf[index++] = 0x01;
+
+            g_touch_monitor_buf[index++] = (uint8_t) (*(p_instance_ctrl->pinfo.p_num_touch)); // Number of touch
+            for (i = 0; i < TOUCH_PAD_MONITOR_TOUCH_NUM_MAX; i++)
+            {
+                if (i <= max_touch)
+                {
+                    g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->pinfo.p_rx_coordinate[i]);
+                    g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->pinfo.p_rx_coordinate[i] >> 8);
+                    g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->pinfo.p_tx_coordinate[i]);
+                    g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->pinfo.p_tx_coordinate[i] >> 8);
+                }
+                else
+                {
+                    g_touch_monitor_buf[index++] = (uint8_t) (TOUCH_OFF_VALUE);
+                    g_touch_monitor_buf[index++] = (uint8_t) (TOUCH_OFF_VALUE >> 8);
+                    g_touch_monitor_buf[index++] = (uint8_t) (TOUCH_OFF_VALUE);
+                    g_touch_monitor_buf[index++] = (uint8_t) (TOUCH_OFF_VALUE >> 8);
+                }
+            }
+
+            g_touch_monitor_buf[index++] = (uint8_t) (*(p_instance_ctrl->pinfo.p_threshold));
+            g_touch_monitor_buf[index++] = (uint8_t) ((*(p_instance_ctrl->pinfo.p_threshold)) >> 8);
+            g_touch_monitor_buf[index++] = (uint8_t) (*(p_instance_ctrl->pinfo.p_rx_pixel));
+            g_touch_monitor_buf[index++] = (uint8_t) ((*(p_instance_ctrl->pinfo.p_rx_pixel)) >> 8);
+            g_touch_monitor_buf[index++] = (uint8_t) (*(p_instance_ctrl->pinfo.p_tx_pixel));
+            g_touch_monitor_buf[index++] = (uint8_t) ((*(p_instance_ctrl->pinfo.p_tx_pixel)) >> 8);
+            g_touch_monitor_buf[index++] = (*(p_instance_ctrl->pinfo.p_max_touch));
+            g_touch_monitor_buf[index++] = (p_instance_ctrl->pinfo.num_drift);
+            g_touch_monitor_buf[index++] = g_touch_monitor_id++;
+        }
+        else
+ #endif
+        {
+ #if (CTSU_CFG_MAJORITY_MODE & CTSU_JUDGEMENT_MAJORITY_MODE)
+            if (1 == p_instance_ctrl->p_touch_cfg->p_ctsu_instance->p_cfg->majority_mode)
+            {
+                if ((CTSU_MODE_SELF_MULTI_SCAN == p_instance_ctrl->p_ctsu_instance->p_cfg->md) ||
+                    (CTSU_MODE_CURRENT_SCAN == p_instance_ctrl->p_ctsu_instance->p_cfg->md))
+                {
+                    g_touch_monitor_buf[index++] = 0x03;
+                    element_num = p_instance_ctrl->p_touch_cfg->p_ctsu_instance->p_cfg->num_rx;
+                    g_touch_monitor_buf[index++] = element_num;
+                    for (i = 0; i < element_num; i++)
+                    {
+                        for (j = 0; j < CTSU_MAJORITY_MODE_ELEMENTS; j++)
+                        {
+  #if (CTSU_CFG_AUTO_JUDGE_ENABLE == 1)
+                            if (1 == p_instance_ctrl->p_ctsu_instance->p_cfg->ajfen)
+                            {
+                                data = (uint16_t) (p_ctsu_ctrl->p_ajmmar[(i * CTSU_MAJORITY_MODE_ELEMENTS) + j] >> 16);
+                                g_touch_monitor_buf[index++] = (uint8_t) (data);
+                                g_touch_monitor_buf[index++] = (uint8_t) (data >> 8);
+                            }
+                            else
+  #endif
+                            {
+                                g_touch_monitor_buf[index++] =
+                                    (uint8_t) (g_data[(i * CTSU_MAJORITY_MODE_ELEMENTS) + j]);
+                                g_touch_monitor_buf[index++] =
+                                    (uint8_t) (g_data[(i * CTSU_MAJORITY_MODE_ELEMENTS) + j] >> 8);
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    g_touch_monitor_buf[index++] = 0x04;
+                    element_num = (uint8_t) (p_instance_ctrl->p_touch_cfg->p_ctsu_instance->p_cfg->num_rx *
+                                             p_instance_ctrl->p_touch_cfg->p_ctsu_instance->p_cfg->num_tx);
+                    g_touch_monitor_buf[index++] = element_num;
+  #if (CTSU_CFG_AUTO_JUDGE_ENABLE == 1)
+                    if (1 == p_instance_ctrl->p_ctsu_instance->p_cfg->ajfen)
+                    {
+                        for (i = 0; i < element_num; i++)
+                        {
+                            for (j = 0; j < CTSU_MAJORITY_MODE_ELEMENTS; j++)
+                            {
+                                g_touch_monitor_buf[index++] = 0;
+                                g_touch_monitor_buf[index++] = 0;
+                                data = (uint16_t) (p_ctsu_ctrl->p_ajmmar[(i * CTSU_MAJORITY_MODE_ELEMENTS) + j] >> 16);
+                                g_touch_monitor_buf[index++] = (uint8_t) (data);
+                                g_touch_monitor_buf[index++] = (uint8_t) (data >> 8);
+                            }
+                        }
+                    }
+                    else
+  #endif
+                    {
+                        for (i = 0; i < (element_num * 2); i++)
+                        {
+                            for (j = 0; j < CTSU_MAJORITY_MODE_ELEMENTS; j++)
+                            {
+                                g_touch_monitor_buf[index++] =
+                                    (uint8_t) (g_data[(i * CTSU_MAJORITY_MODE_ELEMENTS) + j]);
+                                g_touch_monitor_buf[index++] =
+                                    (uint8_t) (g_data[(i * CTSU_MAJORITY_MODE_ELEMENTS) + j] >> 8);
+                            }
+                        }
+                    }
+                }
+
+  #if (TOUCH_CFG_NUM_BUTTONS != 0)
+                if (0 < p_instance_ctrl->p_touch_cfg->num_buttons)
+                {
+                    g_touch_monitor_buf[index++] = 0x00;
+                    g_touch_monitor_buf[index++] = p_instance_ctrl->p_touch_cfg->num_buttons;
+                    for (i = 0; i < p_instance_ctrl->p_touch_cfg->num_buttons; i++)
+                    {
+                        for (j = 0; j < CTSU_MAJORITY_MODE_ELEMENTS; j++)
+                        {
+   #if (CTSU_CFG_AUTO_JUDGE_ENABLE == 1)
+                            if (1 == p_instance_ctrl->p_ctsu_instance->p_cfg->ajfen)
+                            {
+                                if (1 == (((p_ctsu_ctrl->p_ajrr[(i * CTSU_MAJORITY_MODE_ELEMENTS) + j]) >> j) & 0x1))
+                                {
+                                    button_all_status |= (uint8_t) (1 << j);
+                                }
+                                else
+                                {
+                                    button_all_status &= (uint8_t) ~(1 << j);
+                                }
+                            }
+                            else
+   #endif
+                            {
+                                if (1 == p_instance_ctrl->p_touch_mm_info[i].mm_result[j])
+                                {
+                                    button_all_status |= (uint8_t) (1 << j);
+                                }
+                                else
+                                {
+                                    button_all_status &= (uint8_t) ~(1 << j);
+                                }
+                            }
+                        }
+
+   #if (CTSU_CFG_AUTO_JUDGE_ENABLE == 1)
+                        if (1 == p_instance_ctrl->p_ctsu_instance->p_cfg->ajfen)
+                        {
+                            if (1 ==
+                                (((p_ctsu_ctrl->p_ajrr[(i * CTSU_MAJORITY_MODE_ELEMENTS) +
+                                                       (CTSU_MAJORITY_MODE_ELEMENTS - 1)]) >> 4) & 0x1))
+                            {
+                                button_all_status |= ((uint8_t) 1 << CTSU_MAJORITY_MODE_ELEMENTS);
+                            }
+                            else
+                            {
+                                button_all_status &= (uint8_t) ~(1 << CTSU_MAJORITY_MODE_ELEMENTS);
+                            }
+                        }
+                        else
+   #endif
+                        {
+                            if (1 == ((p_instance_ctrl->binfo.status >> i) & 0x01))
+                            {
+                                button_all_status |= ((uint8_t) 1 << CTSU_MAJORITY_MODE_ELEMENTS);
+                            }
+                            else
+                            {
+                                button_all_status &= (uint8_t) ~(1 << CTSU_MAJORITY_MODE_ELEMENTS);
+                            }
+                        }
+
+                        g_touch_monitor_buf[index++] = button_all_status;
+                        for (j = 0; j < CTSU_MAJORITY_MODE_ELEMENTS; j++)
+                        {
+   #if (CTSU_CFG_AUTO_JUDGE_ENABLE == 1)
+                            if (1 == p_instance_ctrl->p_ctsu_instance->p_cfg->ajfen)
+                            {
+                                reference_value =
+                                    (uint16_t) (p_ctsu_ctrl->p_ajblar[(i * CTSU_MAJORITY_MODE_ELEMENTS) + j] >> 16);
+                                g_touch_monitor_buf[index++] = (uint8_t) (reference_value);
+                                g_touch_monitor_buf[index++] = (uint8_t) (reference_value >> 8);
+                            }
+                            else
+   #endif
+                            {
+                                g_touch_monitor_buf[index++] =
+                                    (uint8_t) (p_instance_ctrl->binfo.p_reference[(i * CTSU_MAJORITY_MODE_ELEMENTS) +
+                                                                                  j]);
+                                g_touch_monitor_buf[index++] =
+                                    (uint8_t) (p_instance_ctrl->binfo.p_reference[(i * CTSU_MAJORITY_MODE_ELEMENTS) +
+                                                                                  j] >> 8);
+                            }
+                        }
+
+                        for (j = 0; j < CTSU_MAJORITY_MODE_ELEMENTS; j++)
+                        {
+   #if (CTSU_CFG_AUTO_JUDGE_ENABLE == 1)
+                            if (1 == p_instance_ctrl->p_ctsu_instance->p_cfg->ajfen)
+                            {
+                                if (CTSU_MODE_SELF_MULTI_SCAN == p_instance_ctrl->p_ctsu_instance->p_cfg->md)
+                                {
+                                    multi_threshold =
+                                        (uint16_t) (p_ctsu_ctrl->p_ajthr[(i * CTSU_MAJORITY_MODE_ELEMENTS) + j] >> 16);
+                                }
+                                else
+                                {
+                                    multi_threshold =
+                                        (uint16_t) (-(int16_t) (p_ctsu_ctrl->p_ajthr[(i * CTSU_MAJORITY_MODE_ELEMENTS) +
+                                                                                     j]));
+                                }
+
+                                g_touch_monitor_buf[index++] = (uint8_t) (multi_threshold);
+                                g_touch_monitor_buf[index++] = (uint8_t) (multi_threshold >> 8);
+                            }
+                            else
+   #endif
+                            {
+                                g_touch_monitor_buf[index++] =
+                                    (uint8_t) (p_instance_ctrl->binfo.p_threshold[(i * CTSU_MAJORITY_MODE_ELEMENTS) +
+                                                                                  j]);
+                                g_touch_monitor_buf[index++] =
+                                    (uint8_t) (p_instance_ctrl->binfo.p_threshold[(i * CTSU_MAJORITY_MODE_ELEMENTS) +
+                                                                                  j] >> 8);
+                            }
+                        }
+
+                        for (j = 0; j < CTSU_MAJORITY_MODE_ELEMENTS; j++)
+                        {
+   #if (CTSU_CFG_AUTO_JUDGE_ENABLE == 1)
+                            if (1 == p_instance_ctrl->p_ctsu_instance->p_cfg->ajfen)
+                            {
+                                if (CTSU_MODE_SELF_MULTI_SCAN == p_instance_ctrl->p_ctsu_instance->p_cfg->md)
+                                {
+                                    multi_hysteresis =
+                                        (uint16_t) ((uint16_t) (p_ctsu_ctrl->p_ajthr[(i * CTSU_MAJORITY_MODE_ELEMENTS) +
+                                                                                     j] >> 16) -
+                                                    ((uint16_t) p_ctsu_ctrl->p_ajthr[(i * CTSU_MAJORITY_MODE_ELEMENTS) +
+                                                                                     j]));
+                                }
+                                else
+                                {
+                                    multi_hysteresis =
+                                        (uint16_t) ((-(int16_t) (p_ctsu_ctrl->p_ajthr[(i *
+                                                                                       CTSU_MAJORITY_MODE_ELEMENTS) +
+                                                                                      j])) -
+                                                    (-(int16_t) (p_ctsu_ctrl->p_ajthr[(i *
+                                                                                       CTSU_MAJORITY_MODE_ELEMENTS) +
+                                                                                      j] >> 16)));
+                                }
+
+                                g_touch_monitor_buf[index++] = (uint8_t) (multi_hysteresis);
+                                g_touch_monitor_buf[index++] = (uint8_t) (multi_hysteresis >> 8);
+                            }
+                            else
+   #endif
+                            {
+                                g_touch_monitor_buf[index++] =
+                                    (uint8_t) (p_instance_ctrl->binfo.p_hysteresis[(i * CTSU_MAJORITY_MODE_ELEMENTS) +
+                                                                                   j]);
+                                g_touch_monitor_buf[index++] =
+                                    (uint8_t) (p_instance_ctrl->binfo.p_hysteresis[(i * CTSU_MAJORITY_MODE_ELEMENTS) +
+                                                                                   j] >> 8);
+                            }
+                        }
+                    }
+                }
+  #endif
+            }
+            else
+ #endif
+            {
+                if ((CTSU_MODE_SELF_MULTI_SCAN == p_instance_ctrl->p_ctsu_instance->p_cfg->md) ||
+                    (CTSU_MODE_CURRENT_SCAN == p_instance_ctrl->p_ctsu_instance->p_cfg->md))
+                {
+                    g_touch_monitor_buf[index++] = 0x00;
+                    element_num = p_instance_ctrl->p_touch_cfg->p_ctsu_instance->p_cfg->num_rx;
+                    g_touch_monitor_buf[index++] = element_num;
+                    for (i = 0; i < element_num; i++)
+                    {
+ #if (CTSU_CFG_AUTO_JUDGE_ENABLE == 1)
+                        if (1 == p_instance_ctrl->p_ctsu_instance->p_cfg->ajfen)
+                        {
+                            data = (uint16_t) (p_ctsu_ctrl->p_ajmmar[i] >> 16);
+                            g_touch_monitor_buf[index++] = (uint8_t) (data);
+                            g_touch_monitor_buf[index++] = (uint8_t) (data >> 8);
+                        }
+                        else
+ #endif
+                        {
+                            g_touch_monitor_buf[index++] = (uint8_t) (g_data[i]);
+                            g_touch_monitor_buf[index++] = (uint8_t) (g_data[i] >> 8);
+                        }
+                    }
+                }
+                else
+                {
+                    g_touch_monitor_buf[index++] = 0x01;
+                    element_num = (uint8_t) (p_instance_ctrl->p_touch_cfg->p_ctsu_instance->p_cfg->num_rx *
+                                             p_instance_ctrl->p_touch_cfg->p_ctsu_instance->p_cfg->num_tx);
+                    g_touch_monitor_buf[index++] = element_num;
+ #if (CTSU_CFG_AUTO_JUDGE_ENABLE == 1)
+                    if (1 == p_instance_ctrl->p_ctsu_instance->p_cfg->ajfen)
+                    {
+                        for (i = 0; i < element_num; i++)
+                        {
+                            g_touch_monitor_buf[index++] = 0;
+                            g_touch_monitor_buf[index++] = 0;
+                            data = (uint16_t) (p_ctsu_ctrl->p_ajmmar[i] >> 16);
+                            g_touch_monitor_buf[index++] = (uint8_t) (data);
+                            g_touch_monitor_buf[index++] = (uint8_t) (data >> 8);
+                        }
+                    }
+                    else
+ #endif
+                    {
+                        for (i = 0; i < (element_num * 2); i++)
+                        {
+                            g_touch_monitor_buf[index++] = (uint8_t) (g_data[i]);
+                            g_touch_monitor_buf[index++] = (uint8_t) (g_data[i] >> 8);
+                        }
+                    }
+                }
+
+ #if (TOUCH_CFG_NUM_BUTTONS != 0)
+                if (0 < p_instance_ctrl->p_touch_cfg->num_buttons)
+                {
+                    g_touch_monitor_buf[index++] = 0x00;
+                    g_touch_monitor_buf[index++] = p_instance_ctrl->p_touch_cfg->num_buttons;
+                    for (i = 0; i < p_instance_ctrl->p_touch_cfg->num_buttons; i++)
+                    {
+  #if (CTSU_CFG_AUTO_JUDGE_ENABLE == 1)
+                        if (1 == p_instance_ctrl->p_ctsu_instance->p_cfg->ajfen)
+                        {
+                            g_touch_monitor_buf[index++] = (uint8_t) (((p_ctsu_ctrl->p_ajrr[i]) >> 4) & 0x1);
+                            reference_value              = (uint16_t) (p_ctsu_ctrl->p_ajblar[i] >> 16);
+                            g_touch_monitor_buf[index++] = (uint8_t) (reference_value);
+                            g_touch_monitor_buf[index++] = (uint8_t) (reference_value >> 8);
+                            if (CTSU_MODE_SELF_MULTI_SCAN == p_instance_ctrl->p_ctsu_instance->p_cfg->md)
+                            {
+                                multi_threshold = (uint16_t) (p_ctsu_ctrl->p_ajthr[i] >> 16);
+                            }
+                            else
+                            {
+                                multi_threshold = (uint16_t) (-(int16_t) (p_ctsu_ctrl->p_ajthr[i]));
+                            }
+
+                            g_touch_monitor_buf[index++] = (uint8_t) (multi_threshold);
+                            g_touch_monitor_buf[index++] = (uint8_t) (multi_threshold >> 8);
+                            if (CTSU_MODE_SELF_MULTI_SCAN == p_instance_ctrl->p_ctsu_instance->p_cfg->md)
+                            {
+                                multi_hysteresis =
+                                    (uint16_t) ((uint16_t) (p_ctsu_ctrl->p_ajthr[i] >> 16) -
+                                                ((uint16_t) p_ctsu_ctrl->p_ajthr[i]));
+                            }
+                            else
+                            {
+                                multi_hysteresis =
+                                    (uint16_t) ((-(int16_t) (p_ctsu_ctrl->p_ajthr[i])) -
+                                                (-(int16_t) (p_ctsu_ctrl->p_ajthr[i] >> 16)));
+                            }
+
+                            g_touch_monitor_buf[index++] = (uint8_t) (multi_hysteresis);
+                            g_touch_monitor_buf[index++] = (uint8_t) (multi_hysteresis >> 8);
+                        }
+                        else
+  #endif
+                        {
+                            g_touch_monitor_buf[index++] = (uint8_t) ((p_instance_ctrl->binfo.status >> i) & 0x01);
+                            g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->binfo.p_reference[i]);
+                            g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->binfo.p_reference[i] >> 8);
+                            g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->binfo.p_threshold[i]);
+                            g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->binfo.p_threshold[i] >> 8);
+                            g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->binfo.p_hysteresis[i]);
+                            g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->binfo.p_hysteresis[i] >> 8);
+                        }
+                    }
+                }
+ #endif
+            }
+
+ #if (TOUCH_CFG_NUM_SLIDERS != 0)
+            if (0 < p_instance_ctrl->p_touch_cfg->num_sliders)
+            {
+                g_touch_monitor_buf[index++] = 0x01;
+                g_touch_monitor_buf[index++] = p_instance_ctrl->p_touch_cfg->num_sliders;
+                for (i = 0; i < p_instance_ctrl->p_touch_cfg->num_sliders; i++)
+                {
+                    g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->sinfo.p_position[i]);
+                    g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->sinfo.p_position[i] >> 8);
+                    g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->sinfo.p_threshold[i]);
+                    g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->sinfo.p_threshold[i] >> 8);
+                }
+            }
+ #endif
+ #if (TOUCH_CFG_NUM_WHEELS != 0)
+            if (0 < p_instance_ctrl->p_touch_cfg->num_wheels)
+            {
+                g_touch_monitor_buf[index++] = 0x02;
+                g_touch_monitor_buf[index++] = p_instance_ctrl->p_touch_cfg->num_wheels;
+                for (i = 0; i < p_instance_ctrl->p_touch_cfg->num_wheels; i++)
+                {
+                    g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->winfo.p_position[i]);
+                    g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->winfo.p_position[i] >> 8);
+                    g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->winfo.p_threshold[i]);
+                    g_touch_monitor_buf[index++] = (uint8_t) (p_instance_ctrl->winfo.p_threshold[i] >> 8);
+                }
+            }
+ #endif
+            g_touch_monitor_buf[index++] = g_touch_monitor_id++;
+        }
+
+ #if (TOUCH_CFG_UART_MONITOR_SUPPORT == 1)
+    }
+
+    if (!g_touch_uart_transmit_flag && (p_instance_ctrl->p_touch_cfg->number == g_touch_uart_monitor_num))
+    {
+        g_touch_monitor_buf[index++] = TOUCH_UART_FOOTER;
+        g_touch_monitor_buf[2]       = (uint8_t) (index);
+        g_touch_monitor_buf[3]       = (uint8_t) (index >> 8);
+        g_touch_uart_transmit_flag   = 1;
+        gp_touch_uart_instance->p_api->write(gp_touch_uart_instance->p_ctrl, (uint8_t *) g_touch_monitor_buf, index);
+    }
+ #endif
+
+        /* avoid warning */
+        (void) g_touch_monitor_buf[index];
+    }
+#endif
+
 #if ((TOUCH_CFG_MONITOR_ENABLE && (TOUCH_CFG_UART_MONITOR_SUPPORT == 1)) || TOUCH_CFG_UART_TUNING_SUPPORT == 1)
 
-/***********************************************************************************************************************
- * Function Name: user_uart_qe_callback
- * Description  : QE UART callback function
- * Arguments    : uart_callback_args_t * p_args : callback parameters
- * Return Value : None
- ***********************************************************************************************************************/
+/*******************************************************************************************************************//**
+ * Processes UART communication events for touch monitoring and tuning.
+ *
+ * @param[in]  p_args             Pointer to the UART callback arguments.
+ **********************************************************************************************************************/
 void touch_uart_callback (uart_callback_args_t * p_args)
 {
     uint16_t index;
@@ -2972,12 +3249,11 @@ void touch_uart_callback (uart_callback_args_t * p_args)
  #endif
 
  #if (TOUCH_CFG_UART_TUNING_SUPPORT == 1)
-    touch_instance_ctrl_t * p_instance_ctrl = gp_touch_isr_context;
-    uint16_t                element_id;
-    uint8_t               * port_address_8;
-    uint16_t              * port_address_16;
-    uint32_t              * port_address_32;
-    uint8_t                 write_byte;
+    uint16_t   element_id;
+    uint8_t  * port_address_8;
+    uint16_t * port_address_16;
+    uint32_t * port_address_32;
+    uint8_t    write_byte;
  #endif
 
     if (NULL == gp_touch_uart_instance)
@@ -3423,25 +3699,20 @@ void touch_uart_callback (uart_callback_args_t * p_args)
         if (g_touch_uart_rx_buf[1] == TOUCH_TUNING_COMMAND_START)
         {
             /* Data length */
-            g_touch_tuning_tx_buf[2]              = 0x6;
-            g_touch_tuning_tx_buf[3]              = 0x0;
-            p_instance_ctrl->serial_tuning_enable = true;
-            ctsu_instance_ctrl_t * p_ctsu_instance_ctrl =
-                (ctsu_instance_ctrl_t *) p_instance_ctrl->p_ctsu_instance->p_ctrl;
-            p_ctsu_instance_ctrl->serial_tuning_enable = true;
-            g_touch_tuning_mode = TOUCH_TUNING_MODE_START;
+            g_touch_tuning_tx_buf[2]      = 0x6;
+            g_touch_tuning_tx_buf[3]      = 0x0;
+            g_touch_tuning_start_notified = true;
+            g_touch_tuning_mode           = TOUCH_TUNING_MODE_START;
+            g_touch_tuning_state          = TOUCH_TUNING_STATE_RESET;
         }
         else if (g_touch_uart_rx_buf[1] == TOUCH_TUNING_COMMAND_STOP)
         {
             /* Data length */
-            g_touch_tuning_tx_buf[2] = 0x6;
-            g_touch_tuning_tx_buf[3] = 0x0;
-
-            p_instance_ctrl->serial_tuning_enable = false;
-            ctsu_instance_ctrl_t * p_ctsu_instance_ctrl =
-                (ctsu_instance_ctrl_t *) p_instance_ctrl->p_ctsu_instance->p_ctrl;
-            p_ctsu_instance_ctrl->serial_tuning_enable = false;
-            g_touch_tuning_mode = TOUCH_TUNING_MODE_FINISH;
+            g_touch_tuning_tx_buf[2]      = 0x6;
+            g_touch_tuning_tx_buf[3]      = 0x0;
+            g_touch_tuning_start_notified = false;
+            g_touch_tuning_mode           = TOUCH_TUNING_MODE_FINISH;
+            g_touch_tuning_state          = TOUCH_TUNING_STATE_RESET;
         }
         else if (g_touch_uart_rx_buf[1] == TOUCH_TUNING_COMMAND_VARIABLE_WRITE)
         {
@@ -3659,6 +3930,12 @@ void touch_uart_callback (uart_callback_args_t * p_args)
                 }
    #endif
   #endif
+
+                case TOUCH_TUNING_VARIABLE_AVERAGE_COUNT:
+                {
+                    touch_tuning_get16((uint16_t *) &g_touch_tuning_average_count, 7);
+                    break;
+                }
 
                 default:
                 {
@@ -3923,6 +4200,15 @@ void touch_uart_callback (uart_callback_args_t * p_args)
                 }
    #endif
   #endif
+
+                case TOUCH_TUNING_VARIABLE_AVERAGE_COUNT:
+                {
+                    element_id               = g_touch_uart_rx_buf[6];
+                    g_touch_tuning_tx_buf[6] = (uint8_t) element_id;
+                    touch_tuning_send16(g_touch_tuning_average_count, 7);
+                    break;
+                }
+
                 default:
                 {
                     break;
@@ -4035,15 +4321,16 @@ void touch_uart_callback (uart_callback_args_t * p_args)
 #endif
 
 #if (TOUCH_CFG_UART_TUNING_SUPPORT == 1)
+
+/*******************************************************************************************************************//**
+ * Controls the touch tuning process via serial communication.
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the touch control structure.
+ **********************************************************************************************************************/
 void touch_serial_tuning (touch_instance_ctrl_t * const p_instance_ctrl)
 {
-    /* init tuning state */
-    g_touch_tuning_state = TOUCH_TUNING_STATE_RESET;
-
     /* connect QE with UART */
     touch_tuning_uart_connect();
-
-    touch_tuning_open(p_instance_ctrl);
 
     while (1U)
     {
@@ -4132,8 +4419,21 @@ void touch_serial_tuning (touch_instance_ctrl_t * const p_instance_ctrl)
                     case TOUCH_TUNING_STATE_COMPLETE:
                     {
                         touch_tuning_qe_get_value(p_instance_ctrl);
-                        g_touch_tuning_mode  = TOUCH_TUNING_MODE_QE_WATTING;
-                        g_touch_tuning_state = TOUCH_TUNING_STATE_STOP;
+                        g_touch_tuning_average_loop_count++;
+
+                        if (g_touch_tuning_average_loop_count >= g_touch_tuning_average_count)
+                        {
+                            g_touch_tuning_average_loop_count = 0;
+                            touch_tuning_set_average_value(p_instance_ctrl);
+                            g_touch_tuning_mode  = TOUCH_TUNING_MODE_QE_WATTING;
+                            g_touch_tuning_state = TOUCH_TUNING_STATE_STOP;
+                        }
+                        else
+                        {
+                            g_touch_tuning_mode  = TOUCH_TUNING_MODE_MEASURE_PHASE1;
+                            g_touch_tuning_state = TOUCH_TUNING_STATE_SCAN;
+                        }
+
                         break;
                     }
 
@@ -4242,8 +4542,6 @@ void touch_serial_tuning (touch_instance_ctrl_t * const p_instance_ctrl)
 
             case TOUCH_TUNING_MODE_START:
             {
-                p_instance_ctrl->p_ctsu_instance->p_api->scanStop(p_instance_ctrl->p_ctsu_instance->p_ctrl);
-
                 g_touch_tuning_phase_run = 0;
                 g_touch_tuning_mode      = TOUCH_TUNING_MODE_QE_WATTING;
                 break;
@@ -4298,20 +4596,25 @@ void touch_tuning_qe_get_value (touch_instance_ctrl_t * const p_instance_ctrl)
     }
 }
 
-/***********************************************************************************************************************
- * touch_tuning_initialize
- ***********************************************************************************************************************/
+/*******************************************************************************************************************//**
+ * Initializes touch tuning parameters and configurations.
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the touch control structure.
+ **********************************************************************************************************************/
 void touch_tuning_initialize (touch_instance_ctrl_t * const p_instance_ctrl)
 {
     uint16_t               i;
     ctsu_instance_ctrl_t * p_ctsu_instance_ctrl = (ctsu_instance_ctrl_t *) p_instance_ctrl->p_ctsu_instance->p_ctrl;
 
     /* Variable initialization processing */
-    p_ctsu_instance_ctrl->wr_index = 0;
-    p_ctsu_instance_ctrl->rd_index = 0;
+    p_ctsu_instance_ctrl->wr_index    = 0;
+    p_ctsu_instance_ctrl->rd_index    = 0;
+    g_touch_tuning_average_loop_count = 0;
+
     for (i = 0; i < TOUCH_TUNING_KEY_MAX_NUM; i++)
     {
-        g_touch_tuning_ico_data[i] = 0;
+        g_touch_tuning_ico_data[i]        = 0;
+        g_touch_tuning_measurement_sum[i] = 0;
     }
 
     p_ctsu_instance_ctrl->state = CTSU_STATE_IDLE;
@@ -4590,19 +4893,6 @@ void touch_tuning_ts_setup (touch_instance_ctrl_t * const p_instance_ctrl)
     /* Count number of element */
     if (TOUCH_TUNING_SCAN_SELF == g_touch_tuning_scan_mode)
     {
-        if (TOUCH_TUNING_MODE_MEASURE_PHASE1 == g_touch_tuning_mode)
-        {
-            g_touch_tuning_ts_chtrc_mask.mska = 0;
-            g_touch_tuning_ts_chtrc_mask.mskb = 0;
-        }
-        else
-        {
- #if (BSP_FEATURE_CTSU_VERSION == 1)
-            g_touch_tuning_ts_chtrc_mask.mska = 0;
-            g_touch_tuning_ts_chtrc_mask.mskb = 0;
- #endif
-        }
-
         /* Excludes active shield from CHAC & CHACB */
         element_maska = g_touch_tuning_ts_chac_mask.mska - g_touch_tuning_ts_chtrc_mask.mska;
         element_maskb = g_touch_tuning_ts_chac_mask.mskb - g_touch_tuning_ts_chtrc_mask.mskb;
@@ -4740,80 +5030,11 @@ void touch_tuning_uart_connect (void)
     }
 }
 
-void touch_tuning_open (touch_instance_ctrl_t * const p_instance_ctrl)
-{
-    ctsu_instance_ctrl_t * p_ctsu_instance_ctrl = (ctsu_instance_ctrl_t *) p_instance_ctrl->p_ctsu_instance->p_ctrl;
- #if (CTSU_CFG_NUM_SELF_ELEMENTS != 0)
-    if (p_ctsu_instance_ctrl->md == CTSU_MODE_SELF_MULTI_SCAN)
-    {
-        p_ctsu_instance_ctrl->p_self_raw =
-            (p_ctsu_instance_ctrl->p_self_raw -
-             ((p_ctsu_instance_ctrl->self_elem_index - p_ctsu_instance_ctrl->num_elements) * CTSU_CFG_NUM_SUMULTI));
-        p_ctsu_instance_ctrl->p_self_data =
-            (p_ctsu_instance_ctrl->p_self_data -
-             ((p_ctsu_instance_ctrl->self_elem_index - p_ctsu_instance_ctrl->num_elements)));
-        p_ctsu_instance_ctrl->p_self_corr =
-            (p_ctsu_instance_ctrl->p_self_corr -
-             ((p_ctsu_instance_ctrl->self_elem_index - p_ctsu_instance_ctrl->num_elements) * CTSU_CFG_NUM_SUMULTI));
-  #if (BSP_FEATURE_CTSU_VERSION == 2)
-        p_ctsu_instance_ctrl->p_self_mfc =
-            (p_ctsu_instance_ctrl->p_self_mfc -
-             ((p_ctsu_instance_ctrl->self_elem_index - p_ctsu_instance_ctrl->num_elements) * CTSU_CFG_NUM_SUMULTI));
-        p_ctsu_instance_ctrl->p_selected_freq_self =
-            (p_ctsu_instance_ctrl->p_selected_freq_self -
-             ((p_ctsu_instance_ctrl->ctsu_elem_index - p_ctsu_instance_ctrl->num_elements)));
-  #endif
-    }
- #endif
-
- #if (CTSU_CFG_NUM_MUTUAL_ELEMENTS != 0)
-    if (p_ctsu_instance_ctrl->md == CTSU_MODE_MUTUAL_FULL_SCAN)
-    {
-        p_ctsu_instance_ctrl->p_mutual_raw =
-            (p_ctsu_instance_ctrl->p_mutual_raw -
-             ((p_ctsu_instance_ctrl->mutual_elem_index - p_ctsu_instance_ctrl->num_elements) * CTSU_CFG_NUM_SUMULTI *
-              2));
-        p_ctsu_instance_ctrl->p_mutual_pri_corr =
-            (p_ctsu_instance_ctrl->p_mutual_pri_corr -
-             ((p_ctsu_instance_ctrl->mutual_elem_index - p_ctsu_instance_ctrl->num_elements) * CTSU_CFG_NUM_SUMULTI));
-        p_ctsu_instance_ctrl->p_mutual_snd_corr =
-            (p_ctsu_instance_ctrl->p_mutual_snd_corr -
-             ((p_ctsu_instance_ctrl->mutual_elem_index - p_ctsu_instance_ctrl->num_elements) * CTSU_CFG_NUM_SUMULTI));
-        p_ctsu_instance_ctrl->p_mutual_pri_data =
-            (p_ctsu_instance_ctrl->p_mutual_pri_data -
-             ((p_ctsu_instance_ctrl->mutual_elem_index - p_ctsu_instance_ctrl->num_elements)));
-        p_ctsu_instance_ctrl->p_mutual_snd_data =
-            (p_ctsu_instance_ctrl->p_mutual_snd_data -
-             ((p_ctsu_instance_ctrl->mutual_elem_index - p_ctsu_instance_ctrl->num_elements)));
-  #if (BSP_FEATURE_CTSU_VERSION == 2)
-        p_ctsu_instance_ctrl->p_mutual_pri_mfc =
-            (p_ctsu_instance_ctrl->p_mutual_pri_mfc -
-             ((p_ctsu_instance_ctrl->mutual_elem_index - p_ctsu_instance_ctrl->num_elements) * CTSU_CFG_NUM_SUMULTI));
-        p_ctsu_instance_ctrl->p_mutual_snd_mfc =
-            (p_ctsu_instance_ctrl->p_mutual_snd_mfc -
-             ((p_ctsu_instance_ctrl->mutual_elem_index - p_ctsu_instance_ctrl->num_elements) * CTSU_CFG_NUM_SUMULTI));
-        p_ctsu_instance_ctrl->p_selected_freq_mutual =
-            (p_ctsu_instance_ctrl->p_selected_freq_mutual -
-             ((p_ctsu_instance_ctrl->ctsu_elem_index - p_ctsu_instance_ctrl->num_elements)));
-  #endif
-    }
- #endif
-    p_ctsu_instance_ctrl->p_element_complete_flag =
-        (p_ctsu_instance_ctrl->p_element_complete_flag -
-         (p_ctsu_instance_ctrl->ctsu_elem_index - p_ctsu_instance_ctrl->num_elements));
- #if (BSP_FEATURE_CTSU_VERSION == 2)
-    p_ctsu_instance_ctrl->p_frequency_complete_flag =
-        (p_ctsu_instance_ctrl->p_frequency_complete_flag -
-         (p_ctsu_instance_ctrl->ctsu_elem_index - p_ctsu_instance_ctrl->num_elements));
- #endif
-    p_ctsu_instance_ctrl->p_tuning_diff =
-        (p_ctsu_instance_ctrl->p_tuning_diff -
-         (p_ctsu_instance_ctrl->ctsu_elem_index - p_ctsu_instance_ctrl->num_elements));
-    p_ctsu_instance_ctrl->p_ctsuwr =
-        (p_ctsu_instance_ctrl->p_ctsuwr -
-         ((p_ctsu_instance_ctrl->ctsu_elem_index - p_ctsu_instance_ctrl->num_elements) * CTSU_CFG_NUM_SUMULTI));
-}
-
+/*******************************************************************************************************************//**
+ * Retrieves and updates touch tuning data based on the scan results.
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the touch control structure.
+ **********************************************************************************************************************/
 void touch_tuning_dataget (touch_instance_ctrl_t * const p_instance_ctrl)
 {
     uint16_t               i;
@@ -4837,7 +5058,8 @@ void touch_tuning_dataget (touch_instance_ctrl_t * const p_instance_ctrl)
  #if (CTSU_CFG_NUM_SELF_ELEMENTS != 0)
                 if (TOUCH_TUNING_SCAN_SELF == g_touch_tuning_scan_mode)
                 {
-                    g_touch_tuning_ico_data[i] = p_ctsu_instance_ctrl->p_self_corr[i * CTSU_CFG_NUM_SUMULTI];
+                    g_touch_tuning_measurement_sum[i] = g_touch_tuning_measurement_sum[i] +
+                                                        p_ctsu_instance_ctrl->p_self_corr[i * CTSU_CFG_NUM_SUMULTI];
                 }
  #endif
  #if (CTSU_CFG_NUM_MUTUAL_ELEMENTS != 0)
@@ -4845,11 +5067,15 @@ void touch_tuning_dataget (touch_instance_ctrl_t * const p_instance_ctrl)
                 {
                     /* Due to different buffer compositions for CTSU1 and CTSU2 */
   #if (BSP_FEATURE_CTSU_VERSION == 1)
-                    g_touch_tuning_ico_data[i * 2]     = p_ctsu_instance_ctrl->p_mutual_pri_corr[i];
-                    g_touch_tuning_ico_data[i * 2 + 1] = p_ctsu_instance_ctrl->p_mutual_snd_corr[i];
+                    g_touch_tuning_measurement_sum[i * 2] =
+                        g_touch_tuning_measurement_sum[i * 2] + p_ctsu_instance_ctrl->p_mutual_pri_corr[i];
+
+                    g_touch_tuning_measurement_sum[i * 2 + 1] =
+                        g_touch_tuning_measurement_sum[i * 2 + 1] + p_ctsu_instance_ctrl->p_mutual_snd_corr[i];
   #endif
   #if (BSP_FEATURE_CTSU_VERSION == 2)
-                    g_touch_tuning_ico_data[i] = p_ctsu_instance_ctrl->p_mutual_pri_corr[i];
+                    g_touch_tuning_measurement_sum[i] = g_touch_tuning_measurement_sum[i] +
+                                                        p_ctsu_instance_ctrl->p_mutual_pri_corr[i];
   #endif
                 }
  #endif
@@ -4858,7 +5084,8 @@ void touch_tuning_dataget (touch_instance_ctrl_t * const p_instance_ctrl)
   #if (CTSU_CFG_NUM_CFC != 0)
                 else if (TOUCH_TUNING_SCAN_MUTUAL_CFC == g_touch_tuning_scan_mode)
                 {
-                    g_touch_tuning_ico_data[i] = p_ctsu_instance_ctrl->p_mutual_raw[i];
+                    g_touch_tuning_measurement_sum[i] = g_touch_tuning_measurement_sum[i] +
+                                                        p_ctsu_instance_ctrl->p_mutual_raw[i];
                 }
   #endif
  #endif
@@ -4980,5 +5207,41 @@ void touch_tuning_pclkb_get (volatile uint32_t * pclkb_frequency)
 }
 
  #endif
+
+/*******************************************************************************************************************//**
+ * Calculates and updates touch tuning data based on the accumulated measurement results.
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the touch control structure.
+ **********************************************************************************************************************/
+void touch_tuning_set_average_value (touch_instance_ctrl_t * const p_instance_ctrl)
+{
+    uint16_t               i;
+    uint16_t               num_elements;
+    ctsu_instance_ctrl_t * p_ctsu_instance_ctrl = (ctsu_instance_ctrl_t *) p_instance_ctrl->p_ctsu_instance->p_ctrl;
+
+    num_elements = p_ctsu_instance_ctrl->num_elements;
+
+ #if (BSP_FEATURE_CTSU_VERSION == 1)
+  #if (CTSU_CFG_NUM_MUTUAL_ELEMENTS != 0)
+    if (TOUCH_TUNING_SCAN_MUTUAL == g_touch_tuning_scan_mode)
+    {
+        for (i = 0; i < num_elements; i++)
+        {
+            g_touch_tuning_ico_data[i * 2] =
+                (uint16_t) (g_touch_tuning_measurement_sum[i * 2] / g_touch_tuning_average_count);
+            g_touch_tuning_ico_data[i * 2 + 1] =
+                (uint16_t) (g_touch_tuning_measurement_sum[i * 2 + 1] / g_touch_tuning_average_count);
+        }
+    }
+    else
+  #endif
+ #endif
+    {
+        for (i = 0; i < num_elements; i++)
+        {
+            g_touch_tuning_ico_data[i] = (uint16_t) (g_touch_tuning_measurement_sum[i] / g_touch_tuning_average_count);
+        }
+    }
+}
 
 #endif

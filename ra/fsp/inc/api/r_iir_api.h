@@ -131,7 +131,7 @@ typedef struct st_iirfa_instance
 } iirfa_instance_t;
 
 /*******************************************************************************************************************//**
- * @} (end defgroup DAC_API)
+ * @} (end defgroup IIR_API)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

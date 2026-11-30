@@ -145,7 +145,7 @@ fsp_err_t RM_MESH_GENERIC_PL_SRV_SetupServerStateUpdate(rm_ble_mesh_model_server
                                                         rm_ble_mesh_access_server_state_t const * const p_state);
 
 /*******************************************************************************************************************//**
- * @} (end addgroup RM_MESH_GENERIC_PL_SRV)
+ * @} (end addtogroup RM_MESH_GENERIC_PL_SRV)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

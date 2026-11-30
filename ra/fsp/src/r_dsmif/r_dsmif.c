@@ -104,7 +104,6 @@ const adc_api_t g_adc_on_dsmif =
  * @retval  FSP_SUCCESS                 Configuration successful.
  * @retval  FSP_ERR_ASSERTION           An input pointer is NULL or an input parameter is invalid.
  * @retval  FSP_ERR_ALREADY_OPEN        Control block is already open.
- * @retval  FSP_ERR_IRQ_BSP_DISABLED    A required interrupt is disabled
  * @retval  FSP_ERR_IP_UNIT_NOT_PRESENT The Unit requested in the p_cfg parameter is not available on this device.
  **********************************************************************************************************************/
 fsp_err_t R_DSMIF_Open (adc_ctrl_t * p_ctrl, adc_cfg_t const * const p_cfg)
@@ -338,7 +337,6 @@ fsp_err_t R_DSMIF_ScanGroupStart (adc_ctrl_t * p_ctrl, adc_group_mask_t group_ma
  * @retval  FSP_SUCCESS                Scan stopped or hardware triggers disabled successfully.
  * @retval  FSP_ERR_ASSERTION          An input pointer was NULL.
  * @retval  FSP_ERR_NOT_OPEN           Instance control block is not open.
- * @retval  FSP_ERR_TIMEOUT            Timeout error.
  **********************************************************************************************************************/
 fsp_err_t R_DSMIF_ScanStop (adc_ctrl_t * p_ctrl)
 {
@@ -397,6 +395,7 @@ fsp_err_t R_DSMIF_ScanStatusGet (adc_ctrl_t * p_ctrl, adc_status_t * p_status)
  * @retval  FSP_SUCCESS                Result in p_data.
  * @retval  FSP_ERR_ASSERTION          An input pointer was NULL or an input parameter was invalid.
  * @retval  FSP_ERR_NOT_OPEN           Instance control block is not open.
+ * @retval  FSP_ERR_UNSUPPORTED        The data type is not supported.
  **********************************************************************************************************************/
 fsp_err_t R_DSMIF_Read (adc_ctrl_t * p_ctrl, adc_channel_t const reg_id, uint16_t * const p_data)
 {
@@ -413,6 +412,7 @@ fsp_err_t R_DSMIF_Read (adc_ctrl_t * p_ctrl, adc_channel_t const reg_id, uint16_
  * @retval  FSP_SUCCESS                Result in p_data.
  * @retval  FSP_ERR_ASSERTION          An input pointer was NULL or an input parameter was invalid.
  * @retval  FSP_ERR_NOT_OPEN           Instance control block is not open.
+ * @retval  FSP_ERR_UNSUPPORTED        The data type is not supported.
  **********************************************************************************************************************/
 fsp_err_t R_DSMIF_Read32 (adc_ctrl_t * p_ctrl, adc_channel_t const reg_id, uint32_t * const p_data)
 {
@@ -579,6 +579,7 @@ fsp_err_t R_DSMIF_InfoGet (adc_ctrl_t * const p_ctrl, adc_info_t * const p_adc_i
  * @retval  FSP_SUCCESS                Configuration setting successfully.
  * @retval  FSP_ERR_ASSERTION          An input pointer was NULL.
  * @retval  FSP_ERR_NOT_OPEN           Instance control block is not open.
+ * @retval  FSP_ERR_UNSUPPORTED        Error detection is not enabled in the configuration.
  **********************************************************************************************************************/
 fsp_err_t R_DSMIF_ErrorDetectionEnable (adc_ctrl_t * p_ctrl)
 {
@@ -635,6 +636,7 @@ fsp_err_t R_DSMIF_ErrorDetectionEnable (adc_ctrl_t * p_ctrl)
  * @retval  FSP_SUCCESS                No software scan is in progress.
  * @retval  FSP_ERR_ASSERTION          An input pointer was NULL.
  * @retval  FSP_ERR_NOT_OPEN           Instance control block is not open.
+ * @retval  FSP_ERR_UNSUPPORTED        Error detection is not enabled in the configuration.
  **********************************************************************************************************************/
 fsp_err_t R_DSMIF_ErrorStatusGet (adc_ctrl_t * p_ctrl, dsmif_error_status_t * p_error_status)
 {
@@ -690,7 +692,6 @@ fsp_err_t R_DSMIF_ErrorStatusGet (adc_ctrl_t * p_ctrl, dsmif_error_status_t * p_
  * @retval  FSP_SUCCESS                 No invalid configurations identified.
  * @retval  FSP_ERR_ALREADY_OPEN        Control block is already open.
  * @retval  FSP_ERR_ASSERTION           An input pointer is NULL or an input parameter is invalid.
- * @retval  FSP_ERR_IRQ_BSP_DISABLED    A callback is provided, but the interrupt is not enabled.
  * @retval  FSP_ERR_IP_UNIT_NOT_PRESENT The Unit requested in the p_cfg parameter is not available on this device.
  **********************************************************************************************************************/
 static fsp_err_t r_dsmif_open_param_check (dsmif_instance_ctrl_t * const p_instance_ctrl, adc_cfg_t const * const p_cfg)
@@ -757,7 +758,6 @@ static void r_dsmif_start (dsmif_instance_ctrl_t * const p_instance_ctrl)
  * @param[in]  p_instance_ctrl     Pointer to instance control block
  *
  * @retval  FSP_SUCCESS            Stop processing succeeded.
- * @retval  FSP_ERR_TIMEOUT        Timeout error.
  **********************************************************************************************************************/
 static fsp_err_t r_dsmif_stop (dsmif_instance_ctrl_t * const p_instance_ctrl)
 {
@@ -790,6 +790,11 @@ static fsp_err_t r_dsmif_stop (dsmif_instance_ctrl_t * const p_instance_ctrl)
  * @param[in]  p_instance_ctrl     Pointer to instance control block
  * @param[in]  reg_id              Channel to read data from
  * @param[out] p_data              Pointer to store the conversion result
+ *
+ * @retval  FSP_SUCCESS            Read completed successfully
+ * @retval  FSP_ERR_ASSERTION      An input pointer was NULL or an input parameter was invalid.
+ * @retval  FSP_ERR_NOT_OPEN       Instance control block is not open.
+ * @retval  FSP_ERR_UNSUPPORTED    The data type is not supported.
  **********************************************************************************************************************/
 static fsp_err_t r_dsmif_read (dsmif_instance_ctrl_t * const p_instance_ctrl,
                                adc_channel_t const           reg_id,

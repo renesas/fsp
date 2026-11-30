@@ -221,7 +221,7 @@ fsp_err_t R_SDADC_B_Calibrate(adc_ctrl_t * const p_ctrl, void const * p_extend);
 fsp_err_t R_SDADC_B_Close(adc_ctrl_t * p_ctrl);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup ADC)
+ * @} (end addtogroup SDADC_B)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

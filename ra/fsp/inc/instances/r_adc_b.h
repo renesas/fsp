@@ -648,7 +648,7 @@ fsp_err_t R_ADC_B_CallbackSet(adc_ctrl_t * const          p_api_ctrl,
                               adc_callback_args_t * const p_callback_memory);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup ADC)
+ * @} (end addtogroup ADC_B)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

@@ -339,7 +339,7 @@ fsp_err_t RM_FREERTOS_PLUS_FAT_Close (rm_freertos_plus_fat_ctrl_t * const p_ctrl
 }
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup FREERTOS_PLUS_FAT)
+ * @} (end addtogroup RM_FREERTOS_PLUS_FAT)
  **********************************************************************************************************************/
 
 /*******************************************************************************************************************//**
@@ -495,6 +495,10 @@ void rm_freertos_plus_fat_memory_callback (rm_block_media_callback_args_t * p_ar
  * @retval     FSP_SUCCESS             Media device no longer busy.
  * @retval     FSP_ERR_TIMEOUT         Timeout occurred waiting for device.
  * @retval     FSP_ERR_INTERNAL        Error reported by lower layer driver callback.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_freertos_plus_fat_cfg_t::p_busy_callback
+ *             * @ref rm_block_media_api_t::statusGet
  **********************************************************************************************************************/
 static fsp_err_t rm_freertos_plus_fat_wait_event (rm_freertos_plus_fat_instance_ctrl_t * p_instance_ctrl,
                                                   uint32_t                               timeout)
@@ -532,6 +536,10 @@ static fsp_err_t rm_freertos_plus_fat_wait_event (rm_freertos_plus_fat_instance_
  * @param[in] p_instance_ctrl          Pointer to instance control structure.
  *
  * @retval     FSP_SUCCESS             SD/MMC device no longer BUSY.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_freertos_plus_fat_cfg_t::p_busy_callback
+ *             * @ref rm_block_media_api_t::statusGet
  **********************************************************************************************************************/
 static fsp_err_t rm_freertos_plus_fat_wait_for_device (rm_freertos_plus_fat_instance_ctrl_t * p_instance_ctrl)
 {

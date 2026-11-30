@@ -74,7 +74,7 @@ fsp_err_t R_PTP_BestMasterClock(ptp_message_t const * const p_announce1,
                                 int8_t * const              p_comparison);
 
 /*******************************************************************************************************************//**
- * @} (end ingroup PTP)
+ * @} (end addtogroup PTP)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

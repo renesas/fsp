@@ -190,13 +190,14 @@ typedef enum e_fsp_err
     FSP_ERR_IP_CHANNEL_NOT_PRESENT  = 1402,                 ///< Requested channel does not exist on this device
 
     /* Start of USB specific */
-    FSP_ERR_USB_FAILED      = 1500,
-    FSP_ERR_USB_BUSY        = 1501,
-    FSP_ERR_USB_SIZE_SHORT  = 1502,
-    FSP_ERR_USB_SIZE_OVER   = 1503,
-    FSP_ERR_USB_NOT_OPEN    = 1504,
-    FSP_ERR_USB_NOT_SUSPEND = 1505,
-    FSP_ERR_USB_PARAMETER   = 1506,
+    FSP_ERR_USB_FAILED      = 1500,                         ///< Operation could not be completed successfully or wrong RTOS usage
+    FSP_ERR_USB_BUSY        = 1501,                         ///< Requested operation is already in progress
+    FSP_ERR_USB_SIZE_SHORT  = 1502,                         ///< Received packet is shorter than expected
+    FSP_ERR_USB_SIZE_OVER   = 1503,                         ///< Received packet is larger than expected
+    FSP_ERR_USB_NOT_OPEN    = 1504,                         ///< USB module is not open
+    FSP_ERR_USB_NOT_SUSPEND = 1505,                         ///< USB device is not in the SUSPEND state
+    FSP_ERR_USB_PARAMETER   = 1506,                         ///< Invalid parameter
+    FSP_ERR_USB_ISO_OVRN    = 1507,                         ///< An OVRN error occurred on an isochronous endpoint
 
     /* Start of Message framework specific */
     FSP_ERR_NO_MORE_BUFFER           = 2000,         ///< No more buffer found in the memory block pool
@@ -353,6 +354,12 @@ typedef enum e_fsp_err
     FSP_ERR_CRYPTO_RSIP_DLMS_ERROR        = 0x10105, ///< An error occurred during DLMS processing
 
     FSP_ERR_CRYPTO_RSIP_LBIST_CHECK_BUSY  = 0x101ff, ///< LBIST Check BUSY
+
+    /* Start of Crypto TSIP specific (0x10200) */
+    FSP_ERR_CRYPTO_TSIP_FATAL             = 0x10200, ///< Hardware fatal error or unexpected return
+    FSP_ERR_CRYPTO_TSIP_FAIL              = 0x10201, ///< Cryptographic operation is failed
+    FSP_ERR_CRYPTO_TSIP_KEY_SET_FAIL      = 0x10202, ///< Input key type or data is illegal
+    FSP_ERR_CRYPTO_TSIP_AUTHENTICATION    = 0x10203, ///< Authentication failed
 
     /* Start of SF_CRYPTO specific */
     FSP_ERR_CRYPTO_COMMON_NOT_OPENED      = 0x20000, ///< Crypto Framework Common is not opened

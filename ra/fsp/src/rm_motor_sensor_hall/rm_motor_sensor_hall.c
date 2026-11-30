@@ -90,7 +90,6 @@ const motor_sensor_api_t g_motor_sensor_on_motor_sensor_hall =
  * @retval FSP_SUCCESS              MTR_ANGL_EST successfully configured.
  * @retval FSP_ERR_ASSERTION        Null pointer, or one or more configuration options is invalid.
  * @retval FSP_ERR_ALREADY_OPEN     Module is already open.  This module can only be opened once.
- * @retval FSP_ERR_INVALID_ARGUMENT Configuration parameter error.
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_SENSOR_HALL_Open (motor_sensor_ctrl_t * const p_ctrl, motor_sensor_cfg_t const * const p_cfg)
 {
@@ -100,9 +99,11 @@ fsp_err_t RM_MOTOR_SENSOR_HALL_Open (motor_sensor_ctrl_t * const p_ctrl, motor_s
 #if (RM_MOTOR_SENSOR_HALL_CFG_PARAM_CHECKING_ENABLE)
     FSP_ASSERT(p_ctrl != NULL);
     FSP_ASSERT(p_cfg != NULL);
-#endif
-
     FSP_ERROR_RETURN(MOTOR_SENSOR_HALL_OPEN != p_instance_ctrl->open, FSP_ERR_ALREADY_OPEN);
+    FSP_ERROR_RETURN(NULL != p_cfg->p_extend, FSP_ERR_INVALID_ARGUMENT);
+    FSP_ERROR_RETURN(0U < ((motor_sensor_hall_extended_cfg_t *) p_cfg->p_extend)->default_counts,
+                     FSP_ERR_INVALID_ARGUMENT);
+#endif
 
     p_instance_ctrl->p_cfg = p_cfg;
 
@@ -110,9 +111,10 @@ fsp_err_t RM_MOTOR_SENSOR_HALL_Open (motor_sensor_ctrl_t * const p_ctrl, motor_s
     p_instance_ctrl->signals.angle_el = 0.0F;
     p_instance_ctrl->open             = MOTOR_SENSOR_HALL_OPEN;
 
-    p_instance_ctrl->to_inner.mode_sensor = MOTOR_CTRLMODE_DEFAULT;
-    p_instance_ctrl->signals.state_id_ref = MOTOR_SENSOR_HALL_ID_STATE_DEFAULT;
-    p_instance_ctrl->signals.state_iq_ref = MOTOR_SENSOR_HALL_IQ_STATE_DEFAULT;
+    p_instance_ctrl->to_inner.mode_sensor       = MOTOR_CTRLMODE_DEFAULT;
+    p_instance_ctrl->signals.state_id_ref       = MOTOR_SENSOR_HALL_ID_STATE_DEFAULT;
+    p_instance_ctrl->signals.state_iq_ref       = MOTOR_SENSOR_HALL_IQ_STATE_DEFAULT;
+    p_instance_ctrl->signals.hall_signal_status = MOTOR_SENSOR_HALL_SIGNAL_STATUS_INITIAL;
 
     return err;
 }
@@ -125,7 +127,6 @@ fsp_err_t RM_MOTOR_SENSOR_HALL_Open (motor_sensor_ctrl_t * const p_ctrl, motor_s
  *
  * @retval FSP_SUCCESS              Successfully closed.
  * @retval FSP_ERR_ASSERTION        Null pointer.
- * @retval FSP_ERR_NOT_OPEN         Module is not open.
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_SENSOR_HALL_Close (motor_sensor_ctrl_t * const p_ctrl)
 {
@@ -134,6 +135,7 @@ fsp_err_t RM_MOTOR_SENSOR_HALL_Close (motor_sensor_ctrl_t * const p_ctrl)
 
 #if (RM_MOTOR_SENSOR_HALL_CFG_PARAM_CHECKING_ENABLE)
     FSP_ASSERT(p_instance_ctrl != NULL);
+    FSP_ERROR_RETURN(MOTOR_SENSOR_HALL_OPEN == p_instance_ctrl->open, FSP_ERR_NOT_OPEN);
 #endif
 
     p_instance_ctrl->open = 0U;
@@ -149,7 +151,6 @@ fsp_err_t RM_MOTOR_SENSOR_HALL_Close (motor_sensor_ctrl_t * const p_ctrl)
  *
  * @retval FSP_SUCCESS              Successfully reset.
  * @retval FSP_ERR_ASSERTION        Null pointer.
- * @retval FSP_ERR_NOT_OPEN         Module is not open.
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_SENSOR_HALL_Reset (motor_sensor_ctrl_t * const p_ctrl)
 {
@@ -159,6 +160,7 @@ fsp_err_t RM_MOTOR_SENSOR_HALL_Reset (motor_sensor_ctrl_t * const p_ctrl)
 
 #if (RM_MOTOR_SENSOR_HALL_CFG_PARAM_CHECKING_ENABLE)
     FSP_ASSERT(p_instance_ctrl != NULL);
+    FSP_ERROR_RETURN(MOTOR_SENSOR_HALL_OPEN == p_instance_ctrl->open, FSP_ERR_NOT_OPEN);
 #endif
 
     p_instance_ctrl->signals.speed_el = 0.0F;
@@ -185,7 +187,7 @@ fsp_err_t RM_MOTOR_SENSOR_HALL_Reset (motor_sensor_ctrl_t * const p_ctrl)
     return err;
 }
 
-/********************************************************************************************************************
+/*******************************************************************************************************************//**
  * @brief Update the parameters of Angle&Speed Estimation. Implements @ref motor_sensor_api_t::parameterUpdate
  *
  * Example:
@@ -193,7 +195,6 @@ fsp_err_t RM_MOTOR_SENSOR_HALL_Reset (motor_sensor_ctrl_t * const p_ctrl)
  *
  * @retval FSP_SUCCESS              Successfully data is update.
  * @retval FSP_ERR_ASSERTION        Null pointer.
- * @retval FSP_ERR_NOT_OPEN         Module is not open.
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_SENSOR_HALL_ParameterUpdate (motor_sensor_ctrl_t * const      p_ctrl,
                                                 motor_sensor_cfg_t const * const p_cfg)
@@ -204,6 +205,7 @@ fsp_err_t RM_MOTOR_SENSOR_HALL_ParameterUpdate (motor_sensor_ctrl_t * const     
 #if (RM_MOTOR_SENSOR_HALL_CFG_PARAM_CHECKING_ENABLE)
     FSP_ASSERT(p_instance_ctrl != NULL);
     FSP_ASSERT(p_cfg != NULL);
+    FSP_ERROR_RETURN(MOTOR_SENSOR_HALL_OPEN == p_instance_ctrl->open, FSP_ERR_NOT_OPEN);
 #endif
 
     if (FSP_SUCCESS == err)
@@ -227,9 +229,11 @@ fsp_err_t RM_MOTOR_SENSOR_HALL_ParameterUpdate (motor_sensor_ctrl_t * const     
  * @param[in]   p_ctrl             Pointer to the motor sensor control structure.
  * @param[out]  pp_speed           Address of pointer to store the speed variable address.
  * @param[out]  pp_angle           Address of pointer to store the angle variable address.
- * @param[out]  p_out_extra_data  Address of pointer to store extra output data address.
+ * @param[out]  p_out_extra_data   Address of pointer to store extra output data address.
  *
  * @retval FSP_SUCCESS             Pointers set successfully.
+ * @retval FSP_ERR_ASSERTION       Null pointer.
+ * @retval FSP_ERR_NOT_OPEN        Module is not open.
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_SENSOR_HALL_AngleSpeedInit (motor_sensor_ctrl_t * const          p_ctrl,
                                                float                             ** pp_speed,
@@ -243,6 +247,7 @@ fsp_err_t RM_MOTOR_SENSOR_HALL_AngleSpeedInit (motor_sensor_ctrl_t * const      
     FSP_ASSERT(pp_speed != NULL);
     FSP_ASSERT(pp_angle != NULL);
     FSP_ASSERT(p_out_extra_data != NULL);
+    FSP_ERROR_RETURN(MOTOR_SENSOR_HALL_OPEN == p_instance_ctrl->open, FSP_ERR_NOT_OPEN);
 #endif
     const motor_shared_sensor_data_exchange_t * p_extra_data =
         (motor_shared_sensor_data_exchange_t *) p_out_extra_data;
@@ -595,7 +600,9 @@ fsp_err_t RM_MOTOR_SENSOR_HALL_AngleSpeedCalc (motor_sensor_ctrl_t * const      
  * @param[out] p_pos    Pointer to store the resulting mechanical position [rad mech].
  * @param[out] p_speed  Pointer to store the resulting mechanical speed [rad/s mech].
  *
- * @retval  FSP_SUCCESS Always returns success.
+ * @retval  FSP_SUCCESS         Speed and position calculated successfully.
+ * @retval  FSP_ERR_ASSERTION   Null pointer.
+ * @retval  FSP_ERR_NOT_OPEN    Module is not open.
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_SENSOR_HALL_PositionSpeedGet (motor_sensor_ctrl_t * const p_ctrl,
                                                  float * const               p_pos,
@@ -609,6 +616,7 @@ fsp_err_t RM_MOTOR_SENSOR_HALL_PositionSpeedGet (motor_sensor_ctrl_t * const p_c
     FSP_ASSERT(p_instance_ctrl != NULL);
     FSP_ASSERT(p_pos != NULL);
     FSP_ASSERT(p_speed != NULL);
+    FSP_ERROR_RETURN(MOTOR_SENSOR_HALL_OPEN == p_instance_ctrl->open, FSP_ERR_NOT_OPEN);
 #endif
 
     motor_parameter_ramp_t * p_motor_params = p_instance_ctrl->p_from_inner->p_motor_params;

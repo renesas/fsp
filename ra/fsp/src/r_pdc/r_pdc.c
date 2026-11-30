@@ -119,6 +119,9 @@ const capture_api_t g_pdc_on_capture =
  *                                  4. x_capture_start_pixel + x_capture_pixels is greater than 4095, OR
  *                                  5. y_capture_start_pixel + y_capture_pixels is greater than 4095
  * @retval  FSP_ERR_ALREADY_OPEN     Module is already open.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref transfer_api_t::open
  **********************************************************************************************************************/
 fsp_err_t R_PDC_Open (capture_ctrl_t * const p_ctrl, capture_cfg_t const * const p_cfg)
 {
@@ -279,6 +282,9 @@ fsp_err_t R_PDC_Close (capture_ctrl_t * const p_ctrl)
  * @retval FSP_ERR_IN_USE           PDC transfer is already in progress.
  * @retval FSP_ERR_TIMEOUT          Reset operation timed out.
  * @retval FSP_ERR_NOT_INITIALIZED  Callback function has not been set
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref transfer_api_t::reset
  **********************************************************************************************************************/
 fsp_err_t R_PDC_CaptureStart (capture_ctrl_t * const p_ctrl, uint8_t * const p_buffer)
 {

@@ -93,7 +93,7 @@ fsp_err_t R_IIRFA_StatusGet(iir_ctrl_t * const p_api_ctrl, iir_status_t * const 
 fsp_err_t R_IIRFA_Close(iir_ctrl_t * const p_api_ctrl);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup IIRFA)
+ * @} (end addtogroup IIRFA)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

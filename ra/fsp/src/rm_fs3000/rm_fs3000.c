@@ -100,6 +100,9 @@ rm_fsxxxx_api_t const g_fsxxxx_on_fs3000 =
  * @retval FSP_SUCCESS              FS3000 successfully configured.
  * @retval FSP_ERR_ASSERTION        Null pointer, or one or more configuration options is invalid.
  * @retval FSP_ERR_ALREADY_OPEN     Module is already open.  This module can only be opened once.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::open
  **********************************************************************************************************************/
 fsp_err_t RM_FS3000_Open (rm_fsxxxx_ctrl_t * const p_api_ctrl, rm_fsxxxx_cfg_t const * const p_cfg)
 {
@@ -159,6 +162,9 @@ fsp_err_t RM_FS3000_Close (rm_fsxxxx_ctrl_t * const p_api_ctrl)
  * @retval FSP_SUCCESS              Successfully data decoded.
  * @retval FSP_ERR_ASSERTION        Null pointer, or one or more configuration options is invalid.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::read
  **********************************************************************************************************************/
 fsp_err_t RM_FS3000_Read (rm_fsxxxx_ctrl_t * const p_api_ctrl, rm_fsxxxx_raw_data_t * const p_raw_data)
 {
@@ -230,7 +236,7 @@ fsp_err_t RM_FS3000_DataCalculate (rm_fsxxxx_ctrl_t * const     p_api_ctrl,
 }
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup FS3000)
+ * @} (end addtogroup RM_FS3000)
  **********************************************************************************************************************/
 
 /*******************************************************************************************************************//**

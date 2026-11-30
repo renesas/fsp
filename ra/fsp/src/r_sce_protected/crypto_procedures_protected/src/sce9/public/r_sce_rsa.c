@@ -1228,6 +1228,7 @@ fsp_err_t R_SCE_RSAES_PKCS4096_Encrypt (sce_rsa_byte_data_t              * plain
  * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT resource conflict
  * @retval FSP_ERR_CRYPTO_SCE_PARAMETER         Input parameter illegal
  * @retval FSP_ERR_CRYPTO_SCE_PROHIBIT_FUNCTION An invalid function was called.
+ * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
  **********************************************************************************************************************/
 static fsp_err_t calc_hash_data (uint8_t * p_mes, uint8_t * p_hash, uint32_t mes_len, uint8_t hash_type)
 {
@@ -1265,6 +1266,7 @@ static fsp_err_t calc_hash_data (uint8_t * p_mes, uint8_t * p_hash, uint32_t mes
  * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT resource conflict
  * @retval FSP_ERR_CRYPTO_SCE_PARAMETER         Input parameter illegal
  * @retval FSP_ERR_CRYPTO_SCE_PROHIBIT_FUNCTION An invalid function was called.
+ * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
  **********************************************************************************************************************/
 static fsp_err_t set_rsassapkcs_hash_data (sce_rsa_byte_data_t * p_message_hash,
                                            uint8_t               hash_type,
@@ -1371,6 +1373,7 @@ static uint32_t get_keyn_size (uint32_t * prsa_key_index, uint32_t key_max_size)
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT resource conflict
+ * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
  **********************************************************************************************************************/
 static fsp_err_t get_rand_rsaes_pkcs (uint32_t rand_size, uint8_t * prand_data)
 {

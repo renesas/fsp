@@ -61,6 +61,12 @@ rm_block_media_instance_t * gp_block_media_instance;
  * Arguments    : void * p_context
  * @retval FSP_SUCCESS        Success
  * @retval FSP_ERR_USB_FAILED The function could not be completed successfully.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_block_media_api_t::infoGet
+ *             * @ref rm_block_media_api_t::mediaInit
+ *             * @ref rm_block_media_api_t::open
+ *             * @ref rm_block_media_api_t::statusGet
  ***********************************************************************************************************************/
 fsp_err_t r_usb_pmsc_media_initialize (void * p_context)
 {
@@ -116,13 +122,16 @@ fsp_err_t r_usb_pmsc_media_initialize (void * p_context)
     return err_code;
 }                                      /* End of function R_USB_media_initialize() */
 
-/***********************************************************************************************************************
+/***********************************************************************************************************************//**
  * Function Name: r_usb_pmsc_media_close
  * Description  : Close the media.
  * Arguments    : none
  * Return value : result -
  *                    FSP_SUCCESS:         Success
  *                    FSP_ERR_USB_FAILED:  The function could not be completed successfully.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_block_media_api_t::close
  ***********************************************************************************************************************/
 fsp_err_t r_usb_pmsc_media_close (void)
 {
@@ -146,6 +155,10 @@ fsp_err_t r_usb_pmsc_media_close (void)
  *              : block_count -
  *                    Number of blocks to read.
  * @retval FSP_SUCCESS Success
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_block_media_api_t::read
+ *             * @ref rm_block_media_api_t::statusGet
  ***********************************************************************************************************************/
 fsp_err_t r_usb_pmsc_media_read (uint8_t * const p_rbuffer, uint32_t const start_block, uint8_t const block_count)
 {
@@ -183,6 +196,10 @@ fsp_err_t r_usb_pmsc_media_read (uint8_t * const p_rbuffer, uint32_t const start
  *              : block_count -
  *                    Number of blocks to write.
  * @retval FSP_SUCCESS Success
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_block_media_api_t::statusGet
+ *             * @ref rm_block_media_api_t::write
  ***********************************************************************************************************************/
 fsp_err_t r_usb_pmsc_media_write (uint8_t const * const p_wbuffer, uint32_t const start_block,
                                   uint8_t const block_count)

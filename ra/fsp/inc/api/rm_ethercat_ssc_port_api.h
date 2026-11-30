@@ -108,7 +108,7 @@ typedef struct st_ethercat_ssc_port_instance
 } ethercat_ssc_port_instance_t;
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup ETHERCAT_SSC_PORT_API)
+ * @} (end defgroup ETHERCAT_SSC_PORT_API)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

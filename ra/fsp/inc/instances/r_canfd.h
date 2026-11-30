@@ -389,7 +389,7 @@ fsp_err_t R_CANFD_CallbackSet(can_ctrl_t * const          p_api_ctrl,
                               can_callback_args_t * const p_callback_memory);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup CAN)
+ * @} (end addtogroup CANFD)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

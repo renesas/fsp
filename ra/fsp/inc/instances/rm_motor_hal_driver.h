@@ -16,9 +16,6 @@
  * Includes
  **********************************************************************************************************************/
 
-#ifndef CCAL_FLOAT
- #define CCAL_FLOAT
-#endif
 #include "rm_motor_shared_ccal_types.h"
 #include "rm_motor_shared_ccal_macros.h"
 
@@ -72,6 +69,14 @@ typedef enum  e_motor_hal_driver_phase
     MOTOR_HAL_DRIVER_PHASE_W_PHASE,     ///< Use W-phase for 1shunt detection
 } motor_hal_driver_phase_t;
 
+/** 120 degree control type */
+typedef enum  e_motor_hal_driver_control_type
+{
+    MOTOR_HAL_DRIVER_180_SINE       = 0, ///< 180 degree control (Sine wave control, FOC)
+    MOTOR_HAL_DRIVER_120_SENSORLESS = 1, ///< 120 degree sensorless control
+    MOTOR_HAL_DRIVER_120_HALL       = 2, ///< 120 degree hall control
+} motor_hal_driver_control_type_t;
+
 /** For multiple motor */
 typedef struct st_motor_hal_driver_shared_instance_ctrl
 {
@@ -115,6 +120,8 @@ typedef struct st_motor_hal_driver_extended_cfg
     uint16_t charge_bootstrap_time;                               ///< Charge time for bootstrap circuit (counts)
 
     motor_hal_driver_modulation_method_t modulation_method;       ///< Modulation method
+
+    motor_hal_driver_control_type_t control_type;                 ///< Motor driver control type
 
     /* PWM output port */
     bsp_io_port_pin_t port_up;                                    ///< PWM output port UP
@@ -188,6 +195,15 @@ typedef struct st_motor_hal_driver_instance_ctrl
     int32_t  sum_i_u_ad;                                              ///< U phase current summation value to calculate offset [LSB]
     int32_t  sum_i_v_ad;                                              ///< V phase current summation value to calculate offset [LSB]
     int32_t  sum_i_w_ad;                                              ///< W phase current summation value to calculate offset [LSB]
+    int32_t  offset_v_u;                                              ///< U phase voltage offset correction value [LSB]
+    int32_t  offset_v_v;                                              ///< V phase voltage offset correction value [LSB]
+    int32_t  offset_v_w;                                              ///< W phase voltage offset correction value [LSB]
+    int32_t  offset_off_v_u;                                          ///< U phase off voltage offset correction value [LSB]
+    int32_t  offset_off_v_v;                                          ///< V phase off voltage offset correction value [LSB]
+    int32_t  offset_off_v_w;                                          ///< W phase off voltage offset correction value [LSB]
+    int32_t  sum_v_u_ad;                                              ///< U phase voltage summation value to calculate offset [LSB]
+    int32_t  sum_v_v_ad;                                              ///< V phase voltage summation value to calculate offset [LSB]
+    int32_t  sum_v_w_ad;                                              ///< W phase voltage summation value to calculate offset [LSB]
     uint8_t  active;                                                  ///< Active/inactive flags for hal_driver
 
     /* for 1shunt current calculation */
@@ -203,8 +219,10 @@ typedef struct st_motor_hal_driver_instance_ctrl
     uint8_t maxvoltage_flag;                                          ///< Phase of maximum voltage in DPWM method
 
     /* Port configuration */
-    uint32_t gtioca_low_cfg;                                          ///< I/O port "Low" config for gtioca
-    uint32_t gtiocb_low_cfg;                                          ///< I/O port "Low" config for gtioca
+    uint32_t gtioca_low_cfg;                                          ///< I/O port inactive drive config for gtioca
+    uint32_t gtioca_high_cfg;                                         ///< I/O port active drive config for gtioca
+    uint32_t gtiocb_low_cfg;                                          ///< I/O port inactive drive config for gtiocb
+    uint32_t gtiocb_high_cfg;                                         ///< I/O port active drive config for gtiocb
     uint8_t  port_enable_flag;                                        ///< The flag represents that PWM port should be enabled.
 
     motor_hal_driver_modulation_t  st_modulation;                     ///< Modulation structure
@@ -247,6 +265,9 @@ fsp_err_t RM_MOTOR_HAL_DRIVER_PhaseVoltageSet(motor_hal_driver_ctrl_t * const p_
                                               ccal_num_t const                u_voltage,
                                               ccal_num_t const                v_voltage,
                                               ccal_num_t const                w_voltage);
+
+fsp_err_t RM_MOTOR_HAL_DRIVER_PhasePatternSet(motor_hal_driver_ctrl_t * const        p_ctrl,
+                                              motor_hal_driver_phase_pattern_t const pattern);
 
 fsp_err_t RM_MOTOR_HAL_DRIVER_Activate(motor_hal_driver_ctrl_t * const p_ctrl);
 

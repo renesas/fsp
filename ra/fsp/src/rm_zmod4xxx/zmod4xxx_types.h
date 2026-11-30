@@ -59,7 +59,7 @@ typedef enum
  * @brief   function pointer type for i2c access
  * @param   [in] addr 7-bit I2C slave address of the ZMOD4xxx
  * @param   [in] reg_addr address of internal register to read/write
- * @param   [in,out] data pointer to the read/write data value
+ * @param   [in,out] data_buf pointer to the read/write data value
  * @param   [in] len number of bytes to read/write
  * @return  error code
  * @retval  0 success
@@ -69,7 +69,7 @@ typedef int8_t (* zmod4xxx_i2c_ptr_t)(uint8_t addr, uint8_t reg_addr, uint8_t * 
 
 /**
  * @brief function pointer to hardware dependent delay function
- * @param [in] delay in milliseconds
+ * @param [in] ms delay in milliseconds
  * @return none
  */
 typedef void (* zmod4xxx_delay_ptr_p)(uint32_t ms);

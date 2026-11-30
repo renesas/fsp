@@ -911,8 +911,10 @@ static fsp_err_t r_sau_uart_transfer_disable (transfer_instance_t const * const 
  * @retval  FSP_ERR_UNSUPPORTED          The requested Abort direction is unsupported.
  *
  * @return                       See @ref RENESAS_ERROR_CODES or functions called by this function for other possible
- *                               return codes. This function calls:
+ *                               return codes.
+ *                               This function calls:
  *                                   * @ref transfer_api_t::disable
+ *                                   * @ref transfer_api_t::infoGet
  **********************************************************************************************************************/
 fsp_err_t R_SAU_UART_ReadStop (uart_ctrl_t * const p_api_ctrl, uint32_t * remaining_bytes)
 {
@@ -962,6 +964,7 @@ fsp_err_t R_SAU_UART_ReadStop (uart_ctrl_t * const p_api_ctrl, uint32_t * remain
  * @retval     FSP_ERR_UNSUPPORTED       Fixed baudrate is being used
  * @retval     FSP_ERR_ASSERTION         Null pointer
  * @retval     FSP_ERR_INVALID_ARGUMENT  Baud rate is not achievable with selected operation clock frequency
+ * @retval     FSP_ERR_NOT_OPEN          The control block has not been opened
  **********************************************************************************************************************/
 fsp_err_t R_SAU_UART_BaudCalculate (sau_uart_instance_ctrl_t * const    p_ctrl,
                                     uint32_t                            baudrate,

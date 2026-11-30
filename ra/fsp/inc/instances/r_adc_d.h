@@ -191,7 +191,7 @@ fsp_err_t R_ADC_D_SnoozeModePrepare(adc_ctrl_t * const p_ctrl);
 fsp_err_t R_ADC_D_SnoozeModeExit(adc_ctrl_t * const p_ctrl);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup ADC_D)
+ * @} (end addtogroup ADC_D)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

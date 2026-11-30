@@ -132,7 +132,6 @@ const motor_api_t g_motor_on_motor_control =
  * @retval FSP_SUCCESS              MOTOR successfully configured.
  * @retval FSP_ERR_ASSERTION        Null pointer, or one or more configuration options is invalid.
  * @retval FSP_ERR_ALREADY_OPEN     Module is already open.  This module can only be opened once.
- * @retval FSP_ERR_INVALID_ARGUMENT Configuration parameter error.
  *
  * @note
  *
@@ -437,6 +436,9 @@ fsp_err_t RM_MOTOR_CONTROL_SpeedGet (motor_ctrl_t * const p_ctrl, float * const 
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_INVALID_ARGUMENT Data received pointer is invalid..
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref motor_algorithm_api_t::errorGet
  * @note
  *
  **********************************************************************************************************************/

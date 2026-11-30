@@ -84,7 +84,7 @@ fsp_err_t R_ACMPHS_B_StatusGet(comparator_ctrl_t * const p_ctrl, comparator_stat
 fsp_err_t R_ACMPHS_B_Close(comparator_ctrl_t * const p_ctrl);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup ACMPHS_B)
+ * @} (end addtogroup ACMPHS_B)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

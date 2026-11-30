@@ -7,7 +7,7 @@
 #ifndef BSP_GROUP_IRQ_H
 #define BSP_GROUP_IRQ_H
 
-/** Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
+/* Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
 FSP_HEADER
 
 /*******************************************************************************************************************//**
@@ -63,7 +63,7 @@ typedef void (* bsp_grp_irq_cb_t)(bsp_grp_irq_t irq);
 /* Public functions defined in bsp.h */
 void bsp_group_interrupt_open(void);   // Used internally by BSP
 
-/** Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
+/* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
 FSP_FOOTER
 
 #endif

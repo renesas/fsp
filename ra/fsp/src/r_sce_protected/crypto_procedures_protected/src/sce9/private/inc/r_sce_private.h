@@ -26,6 +26,9 @@
  * Private function prototypes
  **********************************************************************************************************************/
 
+/* Clears any active ML-DSA verification operation. */
+void r_sce_pqc_reset(void);
+
 /***********************************************************************************************************************
  * Private global variables
  **********************************************************************************************************************/
@@ -276,69 +279,114 @@ fsp_err_t R_SCE_Aes256KeyUnWrapPrivate(sce_aes_wrapped_key_t  * InData_MasterKey
 
 void R_SCE_SoftwareResetSub(void);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_SelfCheck1Sub(void);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_RETRY **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_RETRY **/
 fsp_err_t R_SCE_SelfCheck2Sub(void);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_RETRY **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_RETRY **/
 fsp_err_t R_SCE_SelfCheck3Sub(void);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_LoadHukSub(uint32_t * InData_LC);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT **/
 fsp_err_t R_SCE_FwIntegrityCheckSub(void);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_UpdateOemKeyIndexSub(uint32_t * InData_LC,
                                      uint32_t * InData_Cmd,
                                      uint32_t * InData_IV,
                                      uint32_t * InData_InstData,
                                      uint32_t * OutData_KeyIndex);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT **/
 fsp_err_t R_SCE_GenerateAes128RandomKeyIndexSub(uint32_t * OutData_KeyIndex);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT **/
 fsp_err_t R_SCE_GenerateAes256RandomKeyIndexSub(uint32_t * OutData_KeyIndex);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_GenerateRsa1024RandomKeyIndexSub(uint32_t   MAX_CNT,
                                                  uint32_t * OutData_PubKeyIndex,
                                                  uint32_t * OutData_PrivKeyIndex);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_GenerateRsa2048RandomKeyIndexSub(uint32_t   MAX_CNT,
                                                  uint32_t * OutData_PubKeyIndex,
                                                  uint32_t * OutData_PrivKeyIndex);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_GenerateTlsRsaInstallDataSub(uint32_t *InData_SharedKeyIndex,
                                              uint32_t *InData_SessionKey,
                                              uint32_t *InData_IV,
                                              uint32_t *InData_InstData,
                                              uint32_t *OutData_InstData);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_GenerateTlsP256EccKeyIndexSub(uint32_t *OutData_KeyIndex, uint32_t *OutData_PubKey);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_GenerateEccRandomKeyIndexSub(uint32_t * InData_CurveType,
                                              uint32_t * InData_Cmd,
                                              uint32_t * OutData_PubKeyIndex,
                                              uint32_t * OutData_PrivKeyIndex);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_GenerateEccP384RandomKeyIndexSub(uint32_t * InData_CurveType,
                                                  uint32_t * OutData_PubKeyIndex,
                                                  uint32_t * OutData_PrivKeyIndex);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT **/
 fsp_err_t R_SCE_GenerateRandomNumberSub(uint32_t * OutData_Text);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_Aes128EncryptDecryptInitSub(const uint32_t * InData_KeyType,
                                             const uint32_t * InData_Cmd,
                                             const uint32_t * InData_KeyIndex,
@@ -347,11 +395,17 @@ void R_SCE_Aes128EncryptDecryptUpdateSub(const uint32_t * InData_Text,
                                          uint32_t       * OutData_Text,
                                          const uint32_t   MAX_CNT);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_Aes128EncryptDecryptFinalSub(void);
 
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_Aes256EncryptDecryptInitSub(const uint32_t * InData_KeyType,
                                             const uint32_t * InData_Cmd,
                                             const uint32_t * InData_KeyIndex,
@@ -360,32 +414,47 @@ void R_SCE_Aes256EncryptDecryptUpdateSub(const uint32_t * InData_Text,
                                          uint32_t       * OutData_Text,
                                          const uint32_t   MAX_CNT);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_Aes256EncryptDecryptFinalSub(void);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT **/
 fsp_err_t R_SCE_Ghash(uint32_t * InData_HV,
                       uint32_t * InData_IV,
                       uint32_t * InData_Text,
                       uint32_t * OutData_DataT,
                       uint32_t   MAX_CNT);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
 fsp_err_t R_SCE_Aes128GcmEncryptInitSub(uint32_t * InData_KeyType, uint32_t * InData_KeyIndex, uint32_t * InData_IV);
 void      R_SCE_Aes128GcmEncryptUpdateSub(uint32_t * InData_Text, uint32_t * OutData_Text, uint32_t MAX_CNT);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_Aes128GcmEncryptFinalSub(uint32_t * InData_Text,
                                          uint32_t * InData_DataALen,
                                          uint32_t * InData_TextLen,
                                          uint32_t * OutData_Text,
                                          uint32_t * OutData_DataT);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
 fsp_err_t R_SCE_Aes128GcmDecryptInitSub(uint32_t * InData_KeyType, uint32_t * InData_KeyIndex, uint32_t * InData_IV);
 void      R_SCE_Aes128GcmDecryptUpdateSub(uint32_t * InData_Text, uint32_t * OutData_Text, uint32_t MAX_CNT);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL @retval FSP_ERR_CRYPTO_SCE_AUTHENTICATION **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_AUTHENTICATION **/
 fsp_err_t R_SCE_Aes128GcmDecryptFinalSub(uint32_t * InData_Text,
                                          uint32_t * InData_DataT,
                                          uint32_t * InData_DataALen,
@@ -393,22 +462,35 @@ fsp_err_t R_SCE_Aes128GcmDecryptFinalSub(uint32_t * InData_Text,
                                          uint32_t * InData_DataTLen,
                                          uint32_t * OutData_Text);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_Aes256GcmEncryptInitSub(uint32_t * InData_KeyType, uint32_t * InData_KeyIndex, uint32_t * InData_IV);
 void      R_SCE_Aes256GcmEncryptUpdateSub(uint32_t * InData_Text, uint32_t * OutData_Text, uint32_t MAX_CNT);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_Aes256GcmEncryptFinalSub(uint32_t * InData_Text,
                                          uint32_t * InData_DataALen,
                                          uint32_t * InData_TextLen,
                                          uint32_t * OutData_Text,
                                          uint32_t * OutData_DataT);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_Aes256GcmDecryptInitSub(uint32_t * InData_KeyType, uint32_t * InData_KeyIndex, uint32_t * InData_IV);
 void      R_SCE_Aes256GcmDecryptUpdateSub(uint32_t * InData_Text, uint32_t * OutData_Text, uint32_t MAX_CNT);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL @retval FSP_ERR_CRYPTO_SCE_AUTHENTICATION **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_AUTHENTICATION **/
 fsp_err_t R_SCE_Aes256GcmDecryptFinalSub(uint32_t * InData_Text,
                                          uint32_t * InData_DataT,
                                          uint32_t * InData_DataALen,
@@ -425,7 +507,11 @@ void R_SCE_Aes128GcmDecryptUpdateAADSub(uint32_t * InData_DataA, uint32_t MAX_CN
 void R_SCE_Aes256GcmEncryptUpdateAADSub(uint32_t * InData_DataA, uint32_t MAX_CNT);
 void R_SCE_Aes256GcmDecryptUpdateAADSub(uint32_t * InData_DataA, uint32_t MAX_CNT);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
 fsp_err_t R_SCE_Aes128CcmEncryptInitSub(uint32_t * InData_KeyType,
                                         uint32_t * InData_KeyIndex,
                                         uint32_t * InData_IV,
@@ -433,13 +519,19 @@ fsp_err_t R_SCE_Aes128CcmEncryptInitSub(uint32_t * InData_KeyType,
                                         uint32_t   Header_Len);
 void R_SCE_Aes128CcmEncryptUpdateSub(uint32_t * InData_Text, uint32_t * OutData_Text, uint32_t MAX_CNT);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_Aes128CcmEncryptFinalSub(uint32_t * InData_TextLen,
                                          uint32_t * InData_Text,
                                          uint32_t * OutData_Text,
                                          uint32_t * OutData_MAC);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
 fsp_err_t R_SCE_Aes128CcmDecryptInitSub(uint32_t * InData_KeyType,
                                         uint32_t * InData_KeyIndex,
                                         uint32_t * InData_IV,
@@ -447,14 +539,20 @@ fsp_err_t R_SCE_Aes128CcmDecryptInitSub(uint32_t * InData_KeyType,
                                         uint32_t   Header_Len);
 void R_SCE_Aes128CcmDecryptUpdateSub(uint32_t * InData_Text, uint32_t * OutData_Text, uint32_t MAX_CNT);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_Aes128CcmDecryptFinalSub(uint32_t * InData_Text,
                                          uint32_t * InData_TextLen,
                                          uint32_t * InData_MAC,
                                          uint32_t * InData_MACLength,
                                          uint32_t * OutData_Text);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
 fsp_err_t R_SCE_Aes256CcmEncryptInitSub(uint32_t * InData_KeyType,
                                         uint32_t * InData_KeyIndex,
                                         uint32_t * InData_IV,
@@ -462,13 +560,19 @@ fsp_err_t R_SCE_Aes256CcmEncryptInitSub(uint32_t * InData_KeyType,
                                         uint32_t   Header_Len);
 void R_SCE_Aes256CcmEncryptUpdateSub(uint32_t * InData_Text, uint32_t * OutData_Text, uint32_t MAX_CNT);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_Aes256CcmEncryptFinalSub(uint32_t * InData_TextLen,
                                          uint32_t * InData_Text,
                                          uint32_t * OutData_Text,
                                          uint32_t * OutData_MAC);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
 fsp_err_t R_SCE_Aes256CcmDecryptInitSub(uint32_t * InData_KeyType,
                                         uint32_t * InData_KeyIndex,
                                         uint32_t * InData_IV,
@@ -476,52 +580,78 @@ fsp_err_t R_SCE_Aes256CcmDecryptInitSub(uint32_t * InData_KeyType,
                                         uint32_t   Header_Len);
 void R_SCE_Aes256CcmDecryptUpdateSub(uint32_t * InData_Text, uint32_t * OutData_Text, uint32_t MAX_CNT);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_Aes256CcmDecryptFinalSub(uint32_t * InData_Text,
                                          uint32_t * InData_TextLen,
                                          uint32_t * InData_MAC,
                                          uint32_t * InData_MACLength,
                                          uint32_t * OutData_Text);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_Aes128CmacInitSub(uint32_t * InData_KeyType, uint32_t * InData_KeyIndex);
 void      R_SCE_Aes128CmacUpdateSub(uint32_t * InData_Text, uint32_t MAX_CNT);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL @retval FSP_ERR_CRYPTO_SCE_AUTHENTICATION **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_AUTHENTICATION **/
 fsp_err_t R_SCE_Aes128CmacFinalSub(uint32_t * InData_Cmd,
                                    uint32_t * InData_Text,
                                    uint32_t * InData_DataT,
                                    uint32_t * InData_DataTLen,
                                    uint32_t * OutData_DataT);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_Aes256CmacInitSub(uint32_t * InData_KeyType, uint32_t * InData_KeyIndex);
 void      R_SCE_Aes256CmacUpdateSub(uint32_t * InData_Text, uint32_t MAX_CNT);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL @retval FSP_ERR_CRYPTO_SCE_AUTHENTICATION **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_AUTHENTICATION **/
 fsp_err_t R_SCE_Aes256CmacFinalSub(uint32_t * InData_Cmd,
                                    uint32_t * InData_Text,
                                    uint32_t * InData_DataT,
                                    uint32_t * InData_DataTLen,
                                    uint32_t * OutData_DataT);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT **/
 fsp_err_t R_SCE_Sha224256GenerateMessageDigestSub(const uint32_t * InData_InitVal,
                                                   const uint32_t * InData_PaddedMsg,
                                                   const uint32_t   MAX_CNT,
                                                   uint32_t       * OutData_MsgDigest);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT **/
 fsp_err_t R_SCE_Sha256HmacInitSub(uint32_t * InData_KeyType, uint32_t * InData_KeyIndex, uint32_t LEN);
 void      R_SCE_Sha256HmacUpdateSub(uint32_t * InData_PaddedMsg, uint32_t MAX_CNT);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_Sha256HmacFinalSub(uint32_t * InData_Cmd,
                                    uint32_t * InData_MAC,
                                    uint32_t * InData_length,
                                    uint32_t * OutData_MAC);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_TlsRootCertificateVerificationSub(uint32_t *InData_Sel_PubKeyType,
                                                   uint32_t *InData_Certificates,
                                                   uint32_t *InData_CertificatesLength,
@@ -530,7 +660,10 @@ fsp_err_t R_SCE_TlsRootCertificateVerificationSub(uint32_t *InData_Sel_PubKeyTyp
                                                   uint32_t length,
                                                   uint32_t *OutData_PubKey);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_TlsCertificateVerificationSub(uint32_t *InData_Sel_PubKeyType,
                                               uint32_t *InData_PubKey,
                                               uint32_t *InData_TBSCertificate,
@@ -540,22 +673,33 @@ fsp_err_t R_SCE_TlsCertificateVerificationSub(uint32_t *InData_Sel_PubKeyType,
                                               uint32_t length,
                                               uint32_t *OutData_PubKey);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_TlsEncryptPreMasterSecretSub(uint32_t *InData_PubKey,
                                              uint32_t *InData_PreMasterSecret,
                                              uint32_t *OutData_PreMasterSecret);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT **/
 fsp_err_t R_SCE_TlsGeneratePreMasterSecretSub(uint32_t *OutData_PreMasterSecret);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_TlsGenerateMasterSecretSub(uint32_t *InData_Sel_CipherSuite,
                                            uint32_t *InData_PreMasterSecret,
                                            uint32_t *InData_ClientRandom,
                                            uint32_t *InData_ServerRandom,
                                            uint32_t *OutData_MasterSecret);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_TlsGenerateSessionKeySub(uint32_t *InData_Sel_CipherSuite,
                                          uint32_t *InData_MasterSecret,
                                          uint32_t *InData_ClientRandom,
@@ -567,13 +711,19 @@ fsp_err_t R_SCE_TlsGenerateSessionKeySub(uint32_t *InData_Sel_CipherSuite,
                                          uint32_t *OutData_ServerEncKeyOperationCode,
                                          uint32_t OutLen);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_TlsGenerateVerifyDataSub(uint32_t *InData_Sel_VerifyData,
                                          uint32_t *InData_MasterSecret,
                                          uint32_t *InData_HandShakeHash,
                                          uint32_t *OutData_VerifyData);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_TlsServersEphemeralEcdhPublicKeyRetrievesSub(uint32_t *InData_Sel_PubKeyType,
                                                              uint32_t *InData_ClientRandom,
                                                              uint32_t *InData_ServerRandom,
@@ -583,84 +733,137 @@ fsp_err_t R_SCE_TlsServersEphemeralEcdhPublicKeyRetrievesSub(uint32_t *InData_Se
                                                              uint32_t *InData_PubKey,
                                                              uint32_t *OutData_EphemeralPubKey);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_TlsGeneratePreMasterSecretWithEccP256KeySub(uint32_t *InData_PubKey,
                                                             uint32_t *InData_KeyIndex,
                                                             uint32_t *OutData_PreMasterSecretIndex);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
 fsp_err_t R_SCE_Rsa1024ModularExponentEncryptSub(const uint32_t * InData_KeyIndex,
                                                  const uint32_t * InData_Text,
                                                  uint32_t       * OutData_Text);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
 fsp_err_t R_SCE_Rsa1024ModularExponentDecryptSub(uint32_t       * InData_KeyIndex,
                                                  const uint32_t * InData_Text,
                                                  uint32_t       * OutData_Text);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
 fsp_err_t R_SCE_Rsa2048ModularExponentEncryptSub(const uint32_t * InData_KeyIndex,
                                                  const uint32_t * InData_Text,
                                                  uint32_t       * OutData_Text);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
 fsp_err_t R_SCE_Rsa2048ModularExponentDecryptSub(uint32_t       * InData_KeyIndex,
                                                  const uint32_t * InData_Text,
                                                  uint32_t       * OutData_Text);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
 fsp_err_t R_SCE_Rsa3072ModularExponentEncryptSub(uint32_t * InData_KeyIndex,
                                                  uint32_t * InData_Text,
                                                  uint32_t * OutData_Text);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
 fsp_err_t R_SCE_Rsa4096ModularExponentEncryptSub(const uint32_t * InData_KeyIndex,
                                                  uint32_t       * InData_Text,
                                                  uint32_t       * OutData_Text);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
 fsp_err_t R_SCE_EcdsaSignatureGenerateSub(uint32_t * InData_CurveType,
                                           uint32_t * InData_Cmd,
                                           uint32_t * InData_KeyIndex,
                                           uint32_t * InData_MsgDgst,
                                           uint32_t * OutData_Signature);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
 fsp_err_t R_SCE_EcdsaP384SignatureGenerateSub(uint32_t * InData_CurveType,
                                               uint32_t * InData_KeyIndex,
                                               uint32_t * InData_MsgDgst,
                                               uint32_t * OutData_Signature);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
 fsp_err_t R_SCE_EcdsaSignatureVerificationSub(uint32_t * InData_CurveType,
                                               uint32_t * InData_Cmd,
                                               uint32_t * InData_KeyIndex,
                                               uint32_t * InData_MsgDgst,
                                               uint32_t * InData_Signature);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
 fsp_err_t R_SCE_EcdsaNistP256SignatureVerificationSub(uint32_t *InData_KeyIndex,
                                                       uint32_t *InData_MsgDgst,
                                                       uint32_t *InData_Signature);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
 fsp_err_t R_SCE_EcdsaP384SignatureVerificationSub(uint32_t * InData_CurveType,
                                                   uint32_t * InData_KeyIndex,
                                                   uint32_t * InData_MsgDgst,
                                                   uint32_t * InData_Signature);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
 fsp_err_t R_SCE_DlmsCosemQeuSignatureVerificationSub(uint32_t * InData_Cmd,
                                                      uint32_t * InData_KeyIndex,
                                                      uint32_t * InData_data,
                                                      uint32_t * InData_Signature,
                                                      uint32_t * OutData_KeyIndex);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT **/
 fsp_err_t R_SCE_EcdhP256QeuOutputSub(uint32_t *InData_Cmd,
                                      uint32_t *InData_data,
                                      uint32_t *OutData_KeyIndex);
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
 fsp_err_t R_SCE_DlmsCosemQevSignatureGenerationSub(uint32_t * InData_Cmd,
                                                    uint32_t * InData_KeyType,
                                                    uint32_t * InData_PubKeyIndex,
@@ -670,13 +873,20 @@ fsp_err_t R_SCE_DlmsCosemQevSignatureGenerationSub(uint32_t * InData_Cmd,
                                                    uint32_t * OutData_Signature,
                                                    uint32_t * OutData_KeyIndex);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_FAIL @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
 fsp_err_t R_SCE_DlmsCosemCalculateZSub(uint32_t * InData_KeyType,
                                        uint32_t * InData_PubKeyIndex,
                                        uint32_t * InData_PrivKeyIndex,
                                        uint32_t * OutData_KeyIndex);
 
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL **/
 fsp_err_t R_SCE_DlmsCosemCalculateKekSub(uint32_t *InData_KeyIndexType,
                                          uint32_t * InData_KeyIndex,
                                          uint32_t * InData_KDFType,
@@ -684,7 +894,11 @@ fsp_err_t R_SCE_DlmsCosemCalculateKekSub(uint32_t *InData_KeyIndexType,
                                          uint32_t   MAX_CNT,
                                          uint32_t * InData_SaltKeyIndex,
                                          uint32_t * OutData_KeyIndex);
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_AesKeyWrapSub(uint32_t * InData_Cmd,
                               uint32_t * InData_KeyIndex,
                               int32_t    KEY_INDEX_SIZE,
@@ -692,7 +906,11 @@ fsp_err_t R_SCE_AesKeyWrapSub(uint32_t * InData_Cmd,
                               uint32_t * InData_WrappedKeyIndex,
                               uint32_t   WRAPPED_KEY_SIZE,
                               uint32_t * OutData_Text);
-/** @retval FSP_SUCCESS @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL @retval FSP_ERR_CRYPTO_SCE_FAIL **/
+/**
+ * @retval FSP_SUCCESS
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
+ * @retval FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL **/
 fsp_err_t R_SCE_AesKeyUnwrapSub(uint32_t * InData_KeyType,
                                 uint32_t * InData_Cmd,
                                 uint32_t * InData_KeyIndex,

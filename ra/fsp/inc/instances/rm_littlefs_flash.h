@@ -24,6 +24,7 @@ FSP_HEADER
 
 /*******************************************************************************************************************//**
  * @addtogroup RM_LITTLEFS_FLASH
+ * @{
  **********************************************************************************************************************/
 
 /***********************************************************************************************************************
@@ -69,6 +70,8 @@ fsp_err_t RM_LITTLEFS_FLASH_Open(rm_littlefs_ctrl_t * const p_ctrl, rm_littlefs_
 
 fsp_err_t RM_LITTLEFS_FLASH_Close(rm_littlefs_ctrl_t * const p_ctrl);
 
+/** @} */ /* End addtogroup RM_LITTLEFS_FLASH */
+
 int rm_littlefs_flash_read(const struct lfs_config * c, lfs_block_t block, lfs_off_t off, void * buffer,
                            lfs_size_t size);
 
@@ -90,7 +93,3 @@ int rm_littlefs_flash_sync(const struct lfs_config * c);
 FSP_FOOTER
 
 #endif                                 // RM_LITTLEFS_FLASH_H
-
-/*******************************************************************************************************************//**
- * @} (end addtogroup RM_LITTLEFS)
- **********************************************************************************************************************/

@@ -33,7 +33,7 @@
 
 #include "bsp_cfg.h"
 
-/** Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
+/* Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
 FSP_HEADER
 
 /*******************************************************************************************************************//**
@@ -733,12 +733,29 @@ __STATIC_INLINE void R_BSP_FlashCacheEnable (void)
 #endif
 }
 
-#if BSP_FEATURE_CGC_SCKDIVCR2_HAS_EXTRA_CLOCKS && !BSP_SECONDARY_CORE_BUILD && defined(BSP_PARTITION_FLASH_CPU1_S_START)
- #define BSP_CPU1ACTCSR_KEY_CODE    0xA5
+#if BSP_FEATURE_CGC_SCKDIVCR2_HAS_EXTRA_CLOCKS && defined(BSP_PARTITION_FLASH_CPU1_S_START)
+ #if (0 == BSP_SECONDARY_CORE_BUILD) && (_RA_CORE != CPU1)
+  #define BSP_CPU1ACTCSR_KEY_CODE    0xA5
 
 /*******************************************************************************************************************//**
- * Sets the secondary core VTOR and activates the secondary core.
+ * Sets the CPU1 VTOR and activates CPU1.
  **********************************************************************************************************************/
+__STATIC_INLINE void R_BSP_CPU1_Start (void)
+{
+    /* Setup secondary CPU vector table */
+    R_CPU_CTRL->CPU1INITVTOR = (uint32_t) BSP_PARTITION_FLASH_CPU1_S_START;
+
+    /* When debugging multicore projects, CPU1 may already be activated by the debugger with CPU1WAITCR set to 1.
+     * This allows the debugger to connect to CPU1 prior to it being started by CPU0.
+     * If this is the case, then the secondary core must be started by clearing CPU1WAITCR. */
+    R_CPU_CTRL->CPU1WAITCR = 0;
+
+    /* Activate secondary CPU by setting key code and activation request in CPU1ACTCSR */
+    R_CPU_CTRL->CPU1ACTCSR = (BSP_CPU1ACTCSR_KEY_CODE << R_CPU_CTRL_CPU1ACTCSR_KEY_Pos) |
+                             R_CPU_CTRL_CPU1ACTCSR_ACTREQ_Msk;
+}
+
+/* Deprecated names kept for backward compatibility. Use R_BSP_CPU1_Start() instead. */
 __STATIC_INLINE void R_BSP_SecondaryCoreStart (void)
 {
     /* Setup secondary CPU vector table */
@@ -754,6 +771,32 @@ __STATIC_INLINE void R_BSP_SecondaryCoreStart (void)
                              R_CPU_CTRL_CPU1ACTCSR_ACTREQ_Msk;
 }
 
+ #endif
+#endif
+
+#if BSP_FEATURE_CGC_SCKDIVCR2_HAS_EXTRA_CLOCKS && defined(BSP_PARTITION_FLASH_CPU0_S_START)
+ #if (0 == BSP_SECONDARY_CORE_BUILD) && (_RA_CORE != CPU0)
+  #define BSP_CPU0ACTCSR_KEY_CODE    0xA5
+
+/*******************************************************************************************************************//**
+ * Sets the CPU0 VTOR and activates CPU0.
+ **********************************************************************************************************************/
+__STATIC_INLINE void R_BSP_CPU0_Start (void)
+{
+    /* Setup secondary CPU vector table */
+    R_CPU_CTRL->CPU0INITVTOR = (uint32_t) BSP_PARTITION_FLASH_CPU0_S_START;
+
+    /* When debugging multicore projects, CPU0 may already be activated by the debugger with CPU0WAITCR set to 1.
+     * This allows the debugger to connect to CPU0 prior to it being started by CPU1.
+     * If this is the case, then the secondary core must be started by clearing CPU0WAITCR. */
+    R_CPU_CTRL->CPU0WAITCR = 0;
+
+    /* Activate secondary CPU by setting key code and activation request in CPU0ACTCSR */
+    R_CPU_CTRL->CPU0ACTCSR = (BSP_CPU0ACTCSR_KEY_CODE << R_CPU_CTRL_CPU0ACTCSR_KEY_Pos) |
+                             R_CPU_CTRL_CPU0ACTCSR_ACTREQ_Msk;
+}
+
+ #endif
 #endif
 
 /***********************************************************************************************************************
@@ -777,7 +820,7 @@ void fsp_error_log(fsp_err_t err, const char * file, int32_t line);
 
 /** @} (end addtogroup BSP_MCU) */
 
-/** Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
+/* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
 FSP_FOOTER
 
 #endif

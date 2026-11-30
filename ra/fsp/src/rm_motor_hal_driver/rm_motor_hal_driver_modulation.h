@@ -17,9 +17,6 @@
  **********************************************************************************************************************/
 #include <stdint.h>
 
-#ifndef CCAL_FLOAT
- #define CCAL_FLOAT
-#endif
 #include "rm_motor_shared_ccal_types.h"
 #include "rm_motor_shared_ccal_macros.h"
 #include "rm_motor_hal_driver.h"
@@ -57,6 +54,11 @@ void rm_motor_hal_driver_modulation_run(motor_hal_driver_modulation_t * p_mod,
 /***********************************************************************************************************************
  * Function Name: rm_motor_hal_driver_modulation_set_max_duty
  * Description  : Sets the maximum duty cycle
+ * Precondition : The caller must provide a consistent modulation configuration:
+ *                0 <= min_duty <= max_duty <= 1, with voltage_error_ratio >= 0.
+ *                The duty span must be at least twice voltage_error_ratio
+ *                to keep the usable duty span non-negative.
+ *                This setter does not validate these cross-field constraints.
  * Arguments    : p_mod -
  *                    Pointer to the modulation data structure
  *                max_duty -
@@ -90,5 +92,5 @@ ccal_num_t rm_motor_hal_driver_modulation_get_vamax(motor_hal_driver_modulation_
 #endif                                 // RM_MOTOR_HAL_DRIVER_MODULATION_H
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup RM_MOTOR_HAL_DRIVER_MODULATION)
+ * @} (end addtogroup MOTOR_HAL_DRIVER)
  **********************************************************************************************************************/

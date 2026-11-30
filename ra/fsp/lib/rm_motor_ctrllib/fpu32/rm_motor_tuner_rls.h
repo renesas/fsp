@@ -4,8 +4,8 @@
 * SPDX-License-Identifier: BSD-3-Clause
 */
 
-#ifndef R_MOTOR_TUNER_PM_RLS_H
-#define R_MOTOR_TUNER_PM_RLS_H
+#ifndef RM_MOTOR_TUNER_RLS_H
+#define RM_MOTOR_TUNER_RLS_H
 
 /***********************************************************************************************************************
  * Includes
@@ -23,46 +23,46 @@
 /* 3rd order Recursive Least Squares(RLS) filter */
 typedef struct st_motor_tuner_rls3
 {
-    float p[3][3];
-    float y_est;
-    float err;
-    float k[3];
-    float w[3];
-    float k_forget;
+    float p[3][3];                     /* RLS adaptation matrix P */
+    float y_est;                       /* Output estimated from the input vector and weights */
+    float err;                         /* Measured output minus estimated output */
+    float k[3];                        /* RLS gain vector */
+    float w[3];                        /* Estimated weight coefficients */
+    float k_forget;                    /* RLS forgetting factor */
 } motor_tuner_rls3_t;
 
 /* 2nd order RLS */
 typedef struct st_motor_tuner_rls
 {
-    float y;
-    float u;
-    float a;
-    float b11;
-    float b12;
-    float b21;
-    float b22;
-    float p11;
-    float p12;
-    float p21;
-    float p22;
-    float y_pre;
-    float u_pre;
-    float p11_pre;
-    float p12_pre;
-    float p21_pre;
-    float p22_pre;
-    float k_forget;
-    float k1;
-    float k2;
-    float pu_1;
-    float pu_2;
-    float a_est;
-    float b_est;
-    float a_est_pre;
-    float b_est_pre;
-    float v;
-    float y_est;
-    float err_est;
+    float y;                           /* Measured output */
+    float u;                           /* Input sample; b_in in dual-input RLS */
+    float a;                           /* Regressor quadratic form used with the forgetting factor */
+    float b11;                         /* Correction numerator for matrix element P11 */
+    float b12;                         /* Correction numerator for matrix element P12 */
+    float b21;                         /* Correction numerator for matrix element P21 */
+    float b22;                         /* Correction numerator for matrix element P22 */
+    float p11;                         /* RLS matrix P, row 1 column 1 */
+    float p12;                         /* RLS matrix P, row 1 column 2 */
+    float p21;                         /* RLS matrix P, row 2 column 1 */
+    float p22;                         /* RLS matrix P, row 2 column 2 */
+    float y_pre;                       /* Previous measured output */
+    float u_pre;                       /* Previous input sample */
+    float p11_pre;                     /* Previous matrix element P11 */
+    float p12_pre;                     /* Previous matrix element P12 */
+    float p21_pre;                     /* Previous matrix element P21 */
+    float p22_pre;                     /* Previous matrix element P22 */
+    float k_forget;                    /* RLS forgetting factor */
+    float k1;                          /* First component of the RLS gain vector */
+    float k2;                          /* Second component of the RLS gain vector */
+    float pu_1;                        /* First component of P multiplied by the regressor vector */
+    float pu_2;                        /* Second component of P multiplied by the regressor vector */
+    float a_est;                       /* Updated estimate of coefficient a */
+    float b_est;                       /* Updated estimate of coefficient b */
+    float a_est_pre;                   /* Previous estimate of coefficient a */
+    float b_est_pre;                   /* Previous estimate of coefficient b */
+    float v;                           /* First input a_in in dual-input RLS */
+    float y_est;                       /* Estimated output */
+    float err_est;                     /* Measured output minus estimated output in dual-input RLS */
 } motor_tuner_rls_t;
 
 /***********************************************************************************************************************
@@ -93,4 +93,4 @@ void rm_motor_tuner_rls3_init(motor_tuner_rls3_t * rls3,
 
 void rm_motor_tuner_rls3_exec(motor_tuner_rls3_t * rls3, float * in, float y, float * weight);
 
-#endif                                 /* R_MOTOR_TUNER_PM_RLS_H */
+#endif                                 /* RM_MOTOR_TUNER_RLS_H */

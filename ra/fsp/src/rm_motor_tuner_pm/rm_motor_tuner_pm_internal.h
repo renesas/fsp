@@ -39,7 +39,7 @@
 /**
  * @defgroup FaultRet Fault return code
  * @brief Fault codes that returned by some API functions, integer
- */
+ * @{*/
 #define TUNER_PM_FAULT_PARAM_R     (-1) ///< Defines fault code that parameter R is invalid */
 #define TUNER_PM_FAULT_PARAM_LD    (-2) ///< Defines fault code that parameter Ld is invalid  */
 #define TUNER_PM_FAULT_PARAM_LQ    (-3) ///< Defines fault code that parameter Lq is invalid  */
@@ -65,5 +65,5 @@
  ***********************************************************************************************************************/
 void tuner_pm_state_machine_event(motor_tuner_pm_instance_ctrl_t * p_instance_ctrl, uint16_t event);
 
-/** @} */
+/** @} end addtogroup RM_MOTOR_TUNER_PM */
 #endif                                 /* RM_MOTOR_TUNER_PM_INTERNAL_H */

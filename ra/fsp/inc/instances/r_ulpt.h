@@ -171,7 +171,7 @@ fsp_err_t R_ULPT_CompareMatchSet(timer_ctrl_t * const        p_ctrl,
                                  timer_compare_match_t const match_channel);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup ULPT)
+ * @} (end addtogroup ULPT)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

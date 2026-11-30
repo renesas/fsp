@@ -246,6 +246,7 @@ fsp_err_t R_IICA_MASTER_Abort (i2c_master_ctrl_t * const p_api_ctrl)
  * @retval  FSP_ERR_ASSERTION       Pointer to control structure is NULL.
  * @retval  FSP_ERR_IN_USE          Another transfer was in-progress.
  * @retval  FSP_ERR_NOT_OPEN        Handle is not initialized.  Call R_IICA_MASTER_Open to initialize the control block.
+ * @retval  FSP_ERR_INVALID_MODE    10-bit addressing mode is not enabled in the configuration.
  **********************************************************************************************************************/
 fsp_err_t R_IICA_MASTER_SlaveAddressSet (i2c_master_ctrl_t * const    p_api_ctrl,
                                          uint32_t const               slave,
@@ -371,7 +372,6 @@ fsp_err_t R_IICA_MASTER_Close (i2c_master_ctrl_t * const p_api_ctrl)
  *
  * @retval  FSP_SUCCESS           Function executed successfully.
  * @retval  FSP_ERR_ASSERTION     p_api_ctrl or p_buffer is NULL.
- * @retval  FSP_ERR_IN_USE        Another transfer was in progress.
  * @retval  FSP_ERR_NOT_OPEN      Handle is not initialized. Call R_IICA_MASTER_Open to initialize the control block.
  **********************************************************************************************************************/
 static fsp_err_t r_iica_master_read_write (i2c_master_ctrl_t * const  p_api_ctrl,
@@ -555,7 +555,6 @@ static void r_iica_master_open_hw_master (iica_master_instance_ctrl_t * const p_
  * @param[in]       p_ctrl  Pointer to control structure of specific device.
  *
  * @retval  FSP_SUCCESS       Data transfer success.
- * @retval  FSP_ERR_IN_USE    If data transfer is in progress.
  **********************************************************************************************************************/
 static fsp_err_t r_iica_master_run_hw_master (iica_master_instance_ctrl_t * const p_ctrl)
 {

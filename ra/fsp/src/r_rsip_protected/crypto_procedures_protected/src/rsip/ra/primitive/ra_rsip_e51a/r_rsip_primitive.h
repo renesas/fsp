@@ -98,6 +98,7 @@ void r_rsip_func214(void);
 void r_rsip_func215(void);
 void r_rsip_func216(void);
 void r_rsip_func220(const uint32_t ARG1[], uint32_t ARG2, uint32_t ARG3[]);
+void r_rsip_func221(const uint32_t ARG1[], uint32_t ARG2);
 void r_rsip_func302(void);
 void r_rsip_func303(void);
 void r_rsip_func304(void);
@@ -136,6 +137,14 @@ void r_rsip_func421(void);
 void r_rsip_func422(const uint32_t ARG1[], uint32_t ARG2);
 void r_rsip_func423(uint32_t ARG1[], uint32_t ARG2);
 void r_rsip_func424(void);
+void r_rsip_func429(uint32_t ARG1[], uint32_t ARG2[], uint32_t ARG3[]);
+void r_rsip_func431(void);
+void r_rsip_func432(void);
+void r_rsip_func436(const uint32_t ARG1[]);
+void r_rsip_func437(void);
+void r_rsip_func440(const uint32_t ARG1[]);
+void r_rsip_func441(const uint32_t ARG1[]);
+void r_rsip_func450(const uint32_t ARG1[]);
 void r_rsip_func501(uint32_t ARG1[], uint32_t ARG2);
 
 rsip_ret_t r_rsip_p47i(const uint32_t InData_Cmd[],
@@ -610,5 +619,32 @@ rsip_ret_t r_rsip_p0d(const uint32_t InData_KeyCertificate[],
                       uint32_t       MAX_CNT,
                       uint32_t       OutData_MAC[]);
 rsip_ret_t r_rsip_p0e(void);
+
+rsip_ret_t r_rsip_pda(const uint32_t InData_KeyIndex[],
+                      const uint32_t InData_IVType[],
+                      const uint32_t InData_IV[],
+                      const uint32_t InData_DataA[],
+                      const uint32_t InData_DataALen[],
+                      const uint32_t InData_EncAPDU[],
+                      const uint32_t InData_EncAPDULen[],
+                      const uint32_t InData_DataT[],
+                      const uint32_t InData_DataTLen[],
+                      uint32_t       OutData_Data1[],
+                      uint32_t       OutData_KeyIndex[],
+                      uint32_t       OutData_Data2[],
+                      uint32_t       MAX_CNT);
+rsip_ret_t r_rsip_pdb(const uint32_t InData_KeyIndex[],
+                      const uint32_t InData_IVType[],
+                      const uint32_t InData_IV[],
+                      const uint32_t InData_DataA[],
+                      const uint32_t InData_DataALen[],
+                      const uint32_t InData_EncAPDU[],
+                      const uint32_t InData_EncAPDULen[],
+                      const uint32_t InData_DataT[],
+                      const uint32_t InData_DataTLen[],
+                      uint32_t       OutData_Data1[],
+                      uint32_t       OutData_KeyIndex[],
+                      uint32_t       OutData_Data2[],
+                      uint32_t       MAX_CNT);
 
 #endif                                 /* R_RSIP_PRIMITIVE_H */

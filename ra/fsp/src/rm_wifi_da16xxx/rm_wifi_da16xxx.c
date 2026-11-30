@@ -1745,6 +1745,9 @@ static fsp_err_t rm_wifi_da16xxx_sntp_service_init (wifi_da16xxx_instance_ctrl_t
  *  @retval FSP_ERR_WIFI_FAILED      Error occurred with command to Wifi module.
  *  @retval FSP_ERR_NOT_OPEN         Module is not open.
  *  @retval FSP_ERR_ASSERTION        The parameter p_server_ip_addr is NULL.
+ *  @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *          This function calls:
+ *          * @ref at_transport_da16xxx_api_t::atCommandSend
  **********************************************************************************************************************/
 fsp_err_t RM_WIFI_DA16XXX_SntpServerIpAddressSet (uint8_t * p_server_ip_addr)
 {
@@ -1795,6 +1798,9 @@ fsp_err_t RM_WIFI_DA16XXX_SntpServerIpAddressSet (uint8_t * p_server_ip_addr)
  *  @retval FSP_SUCCESS              Successfully set the value.
  *  @retval FSP_ERR_WIFI_FAILED      Error occurred with command to Wifi module.
  *  @retval FSP_ERR_NOT_OPEN         Module is not open.
+ *  @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *          This function calls:
+ *          * @ref at_transport_da16xxx_api_t::atCommandSend
  **********************************************************************************************************************/
 fsp_err_t RM_WIFI_DA16XXX_SntpEnableSet (wifi_da16xxx_sntp_enable_t enable)
 {
@@ -1862,6 +1868,9 @@ fsp_err_t RM_WIFI_DA16XXX_SntpEnableSet (wifi_da16xxx_sntp_enable_t enable)
  *  @retval FSP_ERR_WIFI_FAILED      Error occurred with command to Wifi module.
  *  @retval FSP_ERR_NOT_OPEN         Module is not open.
  *  @retval FSP_ERR_INVALID_ARGUMENT Parameter passed into function was invalid.
+ *  @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *          This function calls:
+ *          * @ref at_transport_da16xxx_api_t::atCommandSend
  **********************************************************************************************************************/
 fsp_err_t RM_WIFI_DA16XXX_SntpTimeZoneSet (int                                         utc_offset_in_hours,
                                            uint32_t                                    minutes,
@@ -1921,6 +1930,9 @@ fsp_err_t RM_WIFI_DA16XXX_SntpTimeZoneSet (int                                  
  *  @retval FSP_ERR_WIFI_FAILED      Error occurred with command to Wifi module.
  *  @retval FSP_ERR_NOT_OPEN         Module is not open.
  *  @retval FSP_ERR_INVALID_SIZE     String size value passed in exceeds maximum.
+ *  @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *          This function calls:
+ *          * @ref at_transport_da16xxx_api_t::atCommandSend
  **********************************************************************************************************************/
 fsp_err_t RM_WIFI_DA16XXX_LocalTimeGet (uint8_t * p_local_time, uint32_t size_string)
 {
@@ -1993,6 +2005,10 @@ fsp_err_t RM_WIFI_DA16XXX_LocalTimeGet (uint8_t * p_local_time, uint32_t size_st
  * @retval FSP_ERR_WIFI_FAILED      Error occurred with command to Wifi module.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_INVALID_ARGUMENT Input was not a valid AT command.
+ * @retval FSP_ERR_WIFI_INIT_FAILED Sending the AT command to the Wifi module failed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref at_transport_da16xxx_api_t::atCommandSend
  **********************************************************************************************************************/
 fsp_err_t RM_WIFI_DA16XXX_GenericAtSendRcv (char const * const at_string, char * const response_buffer, uint32_t length)
 {

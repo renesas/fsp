@@ -106,6 +106,9 @@ static uint32_t  dsi_cmd_sequence_register_d(mipi_dsi_cmd_t * p_cmd);
  * @retval FSP_ERR_ASSERTION               One or both of the parameters was NULL.
  * @retval FSP_ERR_ALREADY_OPEN            The instance is already opened.
  * @retval FSP_ERR_INVALID_STATE           Display module must be opened before DSI.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * r_mipi_phy_open
  **********************************************************************************************************************/
 fsp_err_t R_MIPI_DSI_Open (mipi_dsi_ctrl_t * const p_api_ctrl, mipi_dsi_cfg_t const * const p_cfg)
 {

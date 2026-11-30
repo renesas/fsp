@@ -212,6 +212,9 @@ fsp_err_t R_SCI_B_SPI_Open (spi_ctrl_t * p_api_ctrl, spi_cfg_t const * const p_c
  * @return     See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes. This
  *             function calls:
  *               - @ref transfer_api_t::reconfigure
+ *             This function calls:
+ *                 * @ref transfer_api_t::infoGet
+ *                 * @ref transfer_api_t::reset
  **********************************************************************************************************************/
 fsp_err_t R_SCI_B_SPI_Read (spi_ctrl_t * const    p_api_ctrl,
                             void                * p_dest,
@@ -267,6 +270,9 @@ fsp_err_t R_SCI_B_SPI_Read (spi_ctrl_t * const    p_api_ctrl,
  * @return     See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes. This
  *             function calls:
  *               - @ref transfer_api_t::reconfigure
+ *             This function calls:
+ *                 * @ref transfer_api_t::infoGet
+ *                 * @ref transfer_api_t::reset
  **********************************************************************************************************************/
 fsp_err_t R_SCI_B_SPI_Write (spi_ctrl_t * const    p_api_ctrl,
                              void const          * p_src,
@@ -323,6 +329,9 @@ fsp_err_t R_SCI_B_SPI_Write (spi_ctrl_t * const    p_api_ctrl,
  * @return     See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes. This
  *             function calls:
  *               - @ref transfer_api_t::reconfigure
+ *             This function calls:
+ *                 * @ref transfer_api_t::infoGet
+ *                 * @ref transfer_api_t::reset
  **********************************************************************************************************************/
 fsp_err_t R_SCI_B_SPI_WriteRead (spi_ctrl_t * const    p_api_ctrl,
                                  void const          * p_src,
@@ -464,8 +473,10 @@ fsp_err_t R_SCI_B_SPI_Close (spi_ctrl_t * const p_api_ctrl)
  * @param[in]  bitrate            bitrate [bps]. For example, 250,000; 500,00; 2,500,000 (max), etc.
  * @param      clock_source       clock source (PCLKA or SCISPICLK) used for bit rate calculation.
  * @param      sclk_div           Pointer to sci_b_spi_div_setting_t used to configure baudrate settings.
- * @retval     FSP_SUCCESS        Baud rate is set successfully.
- * @retval     FSP_ERR_ASSERTION  Baud rate is not achievable.
+ *
+ * @retval     FSP_SUCCESS               Baud rate is set successfully.
+ * @retval     FSP_ERR_ASSERTION         Null pointer or invalid bitrate.
+ * @retval     FSP_ERR_INVALID_ARGUMENT  Baud rate is not achievable.
  * @note       The application must pause for 1 bit time after the BRR register is loaded before transmitting/receiving
  *             to allow time for the clock to settle.
  **********************************************************************************************************************/
@@ -752,6 +763,8 @@ static fsp_err_t r_sci_b_spi_transfer_config (sci_b_spi_instance_ctrl_t * const 
  *             function calls:
  *               - @ref transfer_api_t::reconfigure
  *               - @ref transfer_api_t::infoGet
+ *             This function calls:
+ *                 * @ref transfer_api_t::reset
  **********************************************************************************************************************/
 static fsp_err_t r_sci_b_spi_write_read_common (sci_b_spi_instance_ctrl_t * const p_ctrl,
                                                 void const                      * p_src,

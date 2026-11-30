@@ -218,9 +218,6 @@ fsp_err_t R_ETHERCAT_PHY_Close (ether_phy_ctrl_t * const p_ctrl)
  * @retval  FSP_SUCCESS                                 ETHERCAT_PHY successfully starts auto-negotiate.
  * @retval  FSP_ERR_ASSERTION                           Pointer to ETHERCAT_PHY control block is NULL.
  * @retval  FSP_ERR_NOT_OPEN                            The control block has not been opened
- * @retval  FSP_ERR_INVALID_ARGUMENT                    Register address is incorrect
- * @retval  FSP_ERR_INVALID_MODE                        Command is invalid.
- * @retval  FSP_ERR_INVALID_POINTER                     Pointer to read buffer is NULL.
  * @retval  FSP_ERR_NOT_INITIALIZED                     The control block has not been initialized
  ***********************************************************************************************************************/
 fsp_err_t R_ETHERCAT_PHY_StartAutoNegotiate (ether_phy_ctrl_t * const p_ctrl)
@@ -288,8 +285,6 @@ fsp_err_t R_ETHERCAT_PHY_StartAutoNegotiate (ether_phy_ctrl_t * const p_ctrl)
  * @retval  FSP_ERR_NOT_OPEN                            The control block has not been opened
  * @retval  FSP_ERR_ETHER_PHY_ERROR_LINK                PHY-LSI is not link up.
  * @retval  FSP_ERR_ETHER_PHY_NOT_READY                 The auto-negotiation isn't completed
- * @retval  FSP_ERR_INVALID_ARGUMENT                    Status register address is incorrect
- * @retval  FSP_ERR_INVALID_MODE                        Command is invalid.
  * @retval  FSP_ERR_NOT_INITIALIZED                     The control block has not been initialized
  ***********************************************************************************************************************/
 fsp_err_t R_ETHERCAT_PHY_LinkPartnerAbilityGet (ether_phy_ctrl_t * const p_ctrl,
@@ -413,9 +408,6 @@ fsp_err_t R_ETHERCAT_PHY_LinkPartnerAbilityGet (ether_phy_ctrl_t * const p_ctrl,
  * @retval  FSP_ERR_ASSERTION                           Pointer to ETHERCAT_PHY control block is NULL.
  * @retval  FSP_ERR_NOT_OPEN                            The control block has not been opened
  * @retval  FSP_ERR_ETHER_PHY_ERROR_LINK                PHY-LSI is not link up.
- * @retval  FSP_ERR_INVALID_ARGUMENT                    Status register address is incorrect
- * @retval  FSP_ERR_INVALID_MODE                        Command is invalid.
- * @retval  FSP_ERR_INVALID_POINTER                     Pointer to read buffer is NULL.
  * @retval  FSP_ERR_NOT_INITIALIZED                     The control block has not been initialized
  ***********************************************************************************************************************/
 fsp_err_t R_ETHERCAT_PHY_LinkStatusGet (ether_phy_ctrl_t * const p_ctrl)

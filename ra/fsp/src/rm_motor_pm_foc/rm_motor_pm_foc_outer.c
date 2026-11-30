@@ -65,7 +65,6 @@ static void motor_outer_trajectory_call(motor_pm_foc_outer_instance_ctrl_t * p_c
  *
  * @param[in,out] p_ctrl  Pointer to motor PM FOC instance control structure
  *
- * @retval None
  **********************************************************************************************************************/
 void rm_motor_outer_init (motor_pm_foc_instance_ctrl_t * const p_ctrl)
 {
@@ -173,7 +172,6 @@ void rm_motor_outer_init (motor_pm_foc_instance_ctrl_t * const p_ctrl)
  *
  * @param[in,out] p_ctrl  Pointer to motor PM FOC instance control structure
  *
- * @retval None
  **********************************************************************************************************************/
 void rm_motor_outer_close (motor_pm_foc_instance_ctrl_t * const p_ctrl)
 {
@@ -219,7 +217,6 @@ void rm_motor_outer_close (motor_pm_foc_instance_ctrl_t * const p_ctrl)
  *
  * @param[in,out] p_ctrl  Pointer to motor PM FOC instance control structure
  *
- * @retval None
  **********************************************************************************************************************/
 void rm_motor_outer_reset (motor_pm_foc_instance_ctrl_t * const p_ctrl)
 {
@@ -273,7 +270,6 @@ void rm_motor_outer_reset (motor_pm_foc_instance_ctrl_t * const p_ctrl)
  * @param[in,out] p_ctrl  Pointer to control structure
  * @param[in]     p_cfg   Pointer to configuration structure
  *
- * @retval None
  **********************************************************************************************************************/
 void motor_outer_position_control (void * p_ctrl, void * p_cfg)
 {
@@ -292,7 +288,6 @@ void motor_outer_position_control (void * p_ctrl, void * p_cfg)
  * @param[in,out] p_ctrl  Pointer to control structure
  * @param[in]     p_cfg   Pointer to configuration structure
  *
- * @retval None
  **********************************************************************************************************************/
 void motor_outer_speed_control (void * p_ctrl, void * p_cfg)
 {
@@ -353,7 +348,6 @@ void motor_outer_speed_control (void * p_ctrl, void * p_cfg)
  *
  * @param[in,out] p_ctrl  Pointer to motor PM FOC instance control structure
  *
- * @retval None
  **********************************************************************************************************************/
 void rm_motor_outer_parameter_update (motor_pm_foc_instance_ctrl_t * const p_ctrl)
 {

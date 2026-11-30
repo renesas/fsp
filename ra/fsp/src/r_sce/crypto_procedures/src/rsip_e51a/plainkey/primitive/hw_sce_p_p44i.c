@@ -14,10 +14,6 @@ fsp_err_t HW_SCE_Aes256CmacInitSub (const uint32_t InData_KeyMode[],
     {
         return FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT;
     }
-    else
-    {
-        ;
-    }
 
     WR1_PROG(REG_1B00H, 0x00440001U);
     WR1_PROG(REG_144CH, 0x00000000U);
@@ -99,19 +95,19 @@ fsp_err_t HW_SCE_Aes256CmacInitSub (const uint32_t InData_KeyMode[],
     }
     else
     {
-        HW_SCE_p_func100(0x7eb85c69U, 0x960c6bf7U, 0x2341827dU, 0xf8039c72U);
+        HW_SCE_p_func100(0xef80bd7bU, 0x1ff03c04U, 0x7c5b76e5U, 0xb5b24043U);
         WR1_PROG(REG_1444H, 0x000003c1U);
-        WR1_PROG(REG_1824H, 0x08000095U);
+        WR1_PROG(REG_1824H, 0x08000085U);
         WAIT_STS(REG_1444H, 31, 1);
         WR4_ADDR(REG_1420H, &InData_Key[0]);
 
-        HW_SCE_p_func100(0xc8ec46adU, 0x4ca49caeU, 0xc3dc01c6U, 0xc63238e4U);
+        HW_SCE_p_func100(0x09fed87eU, 0x0f993380U, 0xf4bfabc8U, 0x5e20d56eU);
         WR1_PROG(REG_1444H, 0x000003c1U);
         WR1_PROG(REG_1824H, 0x08000095U);
         WAIT_STS(REG_1444H, 31, 1);
         WR4_ADDR(REG_1420H, &InData_Key[4]);
 
-        HW_SCE_p_func101(0x27b57534U, 0x2465180cU, 0x2f94c3b5U, 0xb6f69adeU);
+        HW_SCE_p_func101(0xc472e4acU, 0x5351cdc3U, 0x4388445fU, 0x95b96307U);
     }
 
     HW_SCE_p_func100(0x63e7bac6U, 0x476a6e41U, 0x898e21f0U, 0x21d660daU);

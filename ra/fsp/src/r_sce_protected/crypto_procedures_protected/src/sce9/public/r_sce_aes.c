@@ -1223,7 +1223,7 @@ fsp_err_t R_SCE_AES256CBC_DecryptFinal (sce_aes_handle_t * handle, uint8_t * pla
  * @param[in,out] handle                AES-GCM handler (work area)
  * @param[in]     wrapped_key           128-bit AES wrapped key
  * @param[in]     initial_vector        initialization vector area (initial_vector_length byte)
- * @param[in]     initial_vector_length initialization vector length (1 ore more bytes)
+ * @param[in]     initial_vector_length initialization vector length (1 or more bytes, but 12 bytes is generally recommended)
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
@@ -1558,7 +1558,7 @@ fsp_err_t R_SCE_AES128GCM_EncryptFinal (sce_gcm_handle_t * handle,
  * @param[in,out] handle                AES-GCM handler (work area)
  * @param[in]     wrapped_key           128-bit AES wrapped key
  * @param[in]     initial_vector        initialization vector area (initial_vector_length byte)
- * @param[in]     initial_vector_length initialization vector length
+ * @param[in]     initial_vector_length initialization vector length (1 or more bytes, but 12 bytes is generally recommended)
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
@@ -1794,7 +1794,7 @@ fsp_err_t R_SCE_AES128GCM_DecryptUpdate (sce_gcm_handle_t * handle,
  * The encryption data and authentication tag are respectively output to the plaintext data area specified
  * in the second argument, plain, and the authentication tag area specified in the fourth argument, atag.
  * The decoded data length is output to the third argument, plain_data_length. If authentication fails,
- * the return value will be TSIP_ERR_AUTHENTICATION. For the fourth argument, atag, input 16 bytes or less.
+ * the return value will be FSP_ERR_CRYPTO_SCE_AUTHENTICATION. For the fourth argument, atag, input 16 bytes or less.
  * If it is less than 16 bytes, it will be padded with zeros inside the function. For plain and atag,
  * specify RAM addresses that are multiples of 4.
  *
@@ -1915,7 +1915,7 @@ fsp_err_t R_SCE_AES128GCM_DecryptFinal (sce_gcm_handle_t * handle,
  * @param[in,out] handle                AES-GCM handler (work area)
  * @param[in]     wrapped_key           256-bit AES wrapped key
  * @param[in]     initial_vector        initialization vector area (initial_vector_length byte)
- * @param[in]     initial_vector_length initialization vector length (1 ore more bytes)
+ * @param[in]     initial_vector_length initialization vector length (1 or more bytes, but 12 bytes is generally recommended)
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
@@ -2242,7 +2242,7 @@ fsp_err_t R_SCE_AES256GCM_EncryptFinal (sce_gcm_handle_t * handle,
  * @param[in,out] handle                AES-GCM handler (work area)
  * @param[in]     wrapped_key           256-bit AES wrapped key
  * @param[in]     initial_vector        initialization vector area (initial_vector_length byte)
- * @param[in]     initial_vector_length initialization vector length (1 ore more bytes)
+ * @param[in]     initial_vector_length initialization vector length (1 or more bytes, but 12 bytes is generally recommended)
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
@@ -2465,7 +2465,7 @@ fsp_err_t R_SCE_AES256GCM_DecryptUpdate (sce_gcm_handle_t * handle,
  * The encryption data and authentication tag are respectively output to the plaintext data area specified
  * in the second argument, plain, and the authentication tag area specified in the fourth argument, atag.
  * The decoded data length is output to the third argument, plain_data_length. If authentication fails,
- * the return value will be TSIP_ERR_AUTHENTICATION. For the fourth argument, atag, input 16 bytes or less.
+ * the return value will be FSP_ERR_CRYPTO_SCE_AUTHENTICATION. For the fourth argument, atag, input 16 bytes or less.
  * If it is less than 16 bytes, it will be padded with zeros inside the function. For plain and atag,
  * specify RAM addresses that are multiples of 4.
  *
@@ -3796,7 +3796,7 @@ fsp_err_t R_SCE_AES128CMAC_VerifyUpdate (sce_cmac_handle_t * handle, uint8_t * m
 /*******************************************************************************************************************//**
  * The R_SCE_AES128CMAC_VerifyFinal() function inputs the MAC value in the MAC data area specified
  * in the second argument, mac, and verifies the MAC value. If authentication fails, the return value will be
- * TSIP_ERR_AUTHENTICATION. If the MAC value is less than 16 bytes, it will be padded with zeros inside the function.
+ * FSP_ERR_CRYPTO_SCE_AUTHENTICATION. If the MAC value is less than 16 bytes, it will be padded with zeros inside the function.
  *
  * @param[in,out] handle     AES-CMAC handler (work area)
  * @param[in,out] mac        MAC data area (mac_length byte)
@@ -4136,7 +4136,7 @@ fsp_err_t R_SCE_AES256CMAC_VerifyUpdate (sce_cmac_handle_t * handle, uint8_t * m
 /*******************************************************************************************************************//**
  * The R_SCE_AES256CMAC_VerifyFinal() function inputs the MAC value in the MAC data area specified
  * in the second argument, mac, and verifies the MAC value. If authentication fails, the return value will be
- * TSIP_ERR_AUTHENTICATION. If the MAC value is less than 16 bytes, it will be padded with zeros inside the function.
+ * FSP_ERR_CRYPTO_SCE_AUTHENTICATION. If the MAC value is less than 16 bytes, it will be padded with zeros inside the function.
  *
  * @param[in,out] handle     AES-CMAC handler (work area)
  * @param[in,out] mac        MAC data area (mac_length byte)

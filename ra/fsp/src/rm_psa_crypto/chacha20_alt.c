@@ -103,8 +103,8 @@ int mbedtls_chacha20_update(mbedtls_chacha20_context *ctx,
     if (ctx->keystream_bytes_used < HW_SCE_CHACHA20_BLOCK_BYTE_SIZE && size > 0) {
         size_t copy_size = (size < offset) ? size : offset;
         
-        unsigned char input_tmp[HW_SCE_CHACHA20_BLOCK_BYTE_SIZE] = {0};
-        unsigned char output_tmp[HW_SCE_CHACHA20_BLOCK_BYTE_SIZE] = {0};
+        unsigned char input_tmp[HW_SCE_CHACHA20_BLOCK_BYTE_SIZE] BSP_ALIGN_VARIABLE(4) = {0};
+        unsigned char output_tmp[HW_SCE_CHACHA20_BLOCK_BYTE_SIZE] BSP_ALIGN_VARIABLE(4) = {0};
         
         memcpy(input_tmp, ctx->keystream8, ctx->keystream_bytes_used);
         memcpy(input_tmp + ctx->keystream_bytes_used, input, copy_size);
@@ -148,7 +148,7 @@ int mbedtls_chacha20_update(mbedtls_chacha20_context *ctx,
     
     /* Last (partial) block */
     if (remaining_size > 0) {
-        unsigned char output_tmp[HW_SCE_CHACHA20_BLOCK_BYTE_SIZE] = {0};
+        unsigned char output_tmp[HW_SCE_CHACHA20_BLOCK_BYTE_SIZE] BSP_ALIGN_VARIABLE(4) = {0};
         
         ret = mbedtls_internal_chacha20_update(ctx, 
                                                input + processed, 

@@ -287,7 +287,6 @@ fsp_err_t HW_SCE_Aes192GcmEncryptInitSubGeneral (uint32_t * InData_KeyType,
                                                  uint32_t * InData_IV,
                                                  uint32_t * InData_SeqNum)
 {
-    FSP_PARAMETER_NOT_USED(InData_KeyType);
     FSP_PARAMETER_NOT_USED(InData_DataType);
     FSP_PARAMETER_NOT_USED(InData_Cmd);
     FSP_PARAMETER_NOT_USED(InData_SeqNum);
@@ -346,7 +345,7 @@ fsp_err_t HW_SCE_Aes128CcmEncryptInitSubGeneral (uint32_t InData_KeyType[],
     FSP_PARAMETER_NOT_USED(InData_DataType);
     FSP_PARAMETER_NOT_USED(InData_Cmd);
     FSP_PARAMETER_NOT_USED(InData_SeqNum);
-    return (HW_SCE_Aes128CcmEncryptInitSub(InData_KeyType, InData_TextLen, InData_KeyIndex, NULL, InData_IV, InData_Header, Header_Len));
+    return HW_SCE_Aes128CcmEncryptInitSub(InData_KeyType, InData_TextLen, InData_KeyIndex, NULL, InData_IV, InData_Header, Header_Len);
 }
 
 fsp_err_t HW_SCE_Aes192CcmEncryptInitSubGeneral (uint32_t InData_KeyType[],
@@ -397,7 +396,7 @@ fsp_err_t HW_SCE_Aes128CcmDecryptInitSubGeneral (uint32_t InData_KeyType[],
     FSP_PARAMETER_NOT_USED(InData_DataType);
     FSP_PARAMETER_NOT_USED(InData_Cmd);
     FSP_PARAMETER_NOT_USED(InData_SeqNum);
-    return (HW_SCE_Aes128CcmDecryptInitSub(InData_KeyType, InData_TextLen, InData_MACLength, InData_KeyIndex, NULL, InData_IV, InData_Header, Header_Len));
+    return HW_SCE_Aes128CcmDecryptInitSub(InData_KeyType, InData_TextLen, InData_MACLength, InData_KeyIndex, NULL, InData_IV, InData_Header, Header_Len);
 }
 
 fsp_err_t HW_SCE_Aes192CcmDecryptInitSubGeneral (uint32_t InData_KeyType[],
@@ -814,7 +813,7 @@ fsp_err_t HW_SCE_ShaGenerateMessageDigestSubGeneral(const uint32_t InData_HashTy
         {
             return FSP_ERR_CRYPTO_RSIP_FAIL;
         }
-        return (HW_SCE_ShaGenerateMessageDigestFinalSub(InData_Msg, OutData_MsgDigest, MAX_CNT));
+        return HW_SCE_ShaGenerateMessageDigestFinalSub(InData_Msg, OutData_MsgDigest, MAX_CNT);
         break;
     case SCE_OEM_CMD_HASH_INIT_TO_SUSPEND:
         if (FSP_SUCCESS != HW_SCE_ShaGenerateMessageDigestInitSub(InData_HashType, InData_MsgLen))
@@ -825,7 +824,7 @@ fsp_err_t HW_SCE_ShaGenerateMessageDigestSubGeneral(const uint32_t InData_HashTy
         {
             return FSP_ERR_CRYPTO_RSIP_FAIL;
         }
-        return (HW_SCE_ShaGenerateMessageDigestSuspendSub(OutData_State));
+        return HW_SCE_ShaGenerateMessageDigestSuspendSub(OutData_State);
         break;
     case SCE_OEM_CMD_HASH_RESUME_TO_SUSPEND:
         if (FSP_SUCCESS != HW_SCE_ShaGenerateMessageDigestResumeSub(InData_HashType, InData_State))
@@ -836,14 +835,14 @@ fsp_err_t HW_SCE_ShaGenerateMessageDigestSubGeneral(const uint32_t InData_HashTy
         {
             return FSP_ERR_CRYPTO_RSIP_FAIL;
         }
-        return (HW_SCE_ShaGenerateMessageDigestSuspendSub(OutData_State));
+        return HW_SCE_ShaGenerateMessageDigestSuspendSub(OutData_State);
         break;
     case SCE_OEM_CMD_HASH_RESUME_TO_FINAL:
         if (FSP_SUCCESS != HW_SCE_ShaGenerateMessageDigestResumeSub(InData_HashType, InData_State))
         {
             return FSP_ERR_CRYPTO_RSIP_FAIL;
         }
-        return (HW_SCE_ShaGenerateMessageDigestFinalSub(InData_Msg, OutData_MsgDigest, MAX_CNT));
+        return HW_SCE_ShaGenerateMessageDigestFinalSub(InData_Msg, OutData_MsgDigest, MAX_CNT);
         break;
     default:
         return FSP_ERR_CRYPTO_RSIP_FAIL;

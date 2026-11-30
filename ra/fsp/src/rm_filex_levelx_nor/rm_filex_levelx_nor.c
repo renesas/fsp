@@ -57,10 +57,7 @@ extern UINT _fx_partition_offset_calculate(void  * partition_sector,
  *                                  through the fx_media_driver_status member of FX_MEDIA
  *                                  (p_fx_media->fx_media_driver_status).
  *                                  Possible values are documented in the FileX User Guide.
- *
- * @retval None
- *
- * @return Nothing, but updates FileX media control block.
+ * @note This function updates FileX media control block.
  **********************************************************************************************************************/
 void RM_FILEX_LEVELX_NOR_DeviceDriver (FX_MEDIA * p_fx_media)
 {

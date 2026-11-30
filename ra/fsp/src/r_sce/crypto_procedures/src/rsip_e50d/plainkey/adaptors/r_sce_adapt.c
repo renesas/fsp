@@ -187,8 +187,7 @@ fsp_err_t HW_SCE_Aes128EncryptDecryptInitSubAdaptor (const uint32_t InData_KeyMo
                                               const uint32_t InData_Key[],
                                               const uint32_t InData_IV[])
 {
-    FSP_PARAMETER_NOT_USED(InData_Key);
-    return HW_SCE_Aes128EncryptDecryptInitSub(InData_KeyMode, InData_Cmd, InData_KeyIndex, InData_IV);
+    return HW_SCE_Aes128EncryptDecryptInitSub(InData_KeyMode, InData_Cmd, InData_KeyIndex, InData_Key, InData_IV);
 }
 
 fsp_err_t HW_SCE_Aes192EncryptDecryptInitSubAdaptor (const uint32_t InData_KeyMode[],
@@ -197,9 +196,7 @@ fsp_err_t HW_SCE_Aes192EncryptDecryptInitSubAdaptor (const uint32_t InData_KeyMo
                                                      const uint32_t InData_Key[],
                                                      const uint32_t InData_IV[])
 {
-    FSP_PARAMETER_NOT_USED(InData_KeyMode);
-    FSP_PARAMETER_NOT_USED(InData_Key);
-    return HW_SCE_Aes192EncryptDecryptInitSub(InData_Cmd, InData_KeyIndex, InData_IV);
+    return HW_SCE_Aes192EncryptDecryptInitSub(InData_KeyMode, InData_Cmd, InData_KeyIndex, InData_Key, InData_IV);
 }
 
 fsp_err_t HW_SCE_Aes256EncryptDecryptInitSubAdaptor (const uint32_t InData_KeyMode[],
@@ -208,24 +205,22 @@ fsp_err_t HW_SCE_Aes256EncryptDecryptInitSubAdaptor (const uint32_t InData_KeyMo
                                               const uint32_t InData_Key[],
                                               const uint32_t InData_IV[])
 {
-    FSP_PARAMETER_NOT_USED(InData_Key);
-    return HW_SCE_Aes256EncryptDecryptInitSub(InData_KeyMode, InData_Cmd, InData_KeyIndex, InData_IV);
+    return HW_SCE_Aes256EncryptDecryptInitSub(InData_KeyMode, InData_Cmd, InData_KeyIndex, InData_Key, InData_IV);
 }
 
 fsp_err_t HW_SCE_Aes128CmacInit(const uint32_t InData_KeyType[], const uint32_t InData_KeyIndex[])
 {
-    return HW_SCE_Aes128CmacInitSub(InData_KeyType, InData_KeyIndex);
+    return HW_SCE_Aes128CmacInitSub(InData_KeyType, InData_KeyIndex, NULL);
 }
 
 fsp_err_t HW_SCE_Aes192CmacInit(const uint32_t InData_KeyType[], const uint32_t InData_KeyIndex[])
 {
-    FSP_PARAMETER_NOT_USED(InData_KeyType);
-    return HW_SCE_Aes192CmacInitSub(InData_KeyIndex);
+    return HW_SCE_Aes192CmacInitSub(InData_KeyType, InData_KeyIndex, NULL);
 }
 
 fsp_err_t HW_SCE_Aes256CmacInit(const uint32_t InData_KeyType[], const uint32_t InData_KeyIndex[])
 {
-    return HW_SCE_Aes256CmacInitSub(InData_KeyType, InData_KeyIndex);
+    return HW_SCE_Aes256CmacInitSub(InData_KeyType, InData_KeyIndex, NULL);
 }
 
 void HW_SCE_Aes128CmacUpdate(const uint32_t InData_Text[], const uint32_t MAX_CNT)
@@ -277,7 +272,10 @@ fsp_err_t HW_SCE_Aes128GcmEncryptInitSubGeneral (uint32_t * InData_KeyType,
                                                  uint32_t * InData_IV, 
                                                  uint32_t * InData_SeqNum)
 {
-    return (HW_SCE_Aes128GcmEncryptInitSub (InData_KeyType, InData_DataType, InData_Cmd, InData_KeyIndex, InData_IV, InData_SeqNum));
+    FSP_PARAMETER_NOT_USED(InData_DataType);
+    FSP_PARAMETER_NOT_USED(InData_Cmd);
+    FSP_PARAMETER_NOT_USED(InData_SeqNum);
+    return HW_SCE_Aes128GcmEncryptInitSub(InData_KeyType, InData_KeyIndex, NULL, InData_IV);
 }
 
 fsp_err_t HW_SCE_Aes128GcmDecryptInitSubGeneral (uint32_t * InData_KeyType, 
@@ -287,7 +285,10 @@ fsp_err_t HW_SCE_Aes128GcmDecryptInitSubGeneral (uint32_t * InData_KeyType,
                                                  uint32_t * InData_IV, 
                                                  uint32_t * InData_SeqNum)
 {
-    return (HW_SCE_Aes128GcmDecryptInitSub (InData_KeyType, InData_DataType, InData_Cmd, InData_KeyIndex, InData_IV, InData_SeqNum));
+    FSP_PARAMETER_NOT_USED(InData_DataType);
+    FSP_PARAMETER_NOT_USED(InData_Cmd);
+    FSP_PARAMETER_NOT_USED(InData_SeqNum);
+    return HW_SCE_Aes128GcmDecryptInitSub(InData_KeyType, InData_KeyIndex, NULL, InData_IV);
 }
 
 fsp_err_t HW_SCE_Aes192GcmEncryptInitSubGeneral (uint32_t * InData_KeyType,
@@ -297,12 +298,11 @@ fsp_err_t HW_SCE_Aes192GcmEncryptInitSubGeneral (uint32_t * InData_KeyType,
                                                  uint32_t * InData_IV,
                                                  uint32_t * InData_SeqNum)
 {
-    FSP_PARAMETER_NOT_USED(InData_KeyType);
     FSP_PARAMETER_NOT_USED(InData_DataType);
     FSP_PARAMETER_NOT_USED(InData_Cmd);
     FSP_PARAMETER_NOT_USED(InData_SeqNum);
+    return HW_SCE_Aes192GcmEncryptInitSub(InData_KeyType, InData_KeyIndex, NULL, InData_IV);
 
-    return HW_SCE_Aes192GcmEncryptInitSub(InData_KeyIndex, InData_IV);
 }
 
 fsp_err_t HW_SCE_Aes192GcmDecryptInitSubGeneral (uint32_t * InData_KeyType,
@@ -312,12 +312,11 @@ fsp_err_t HW_SCE_Aes192GcmDecryptInitSubGeneral (uint32_t * InData_KeyType,
                                                  uint32_t * InData_IV,
                                                  uint32_t * InData_SeqNum)
 {
-    FSP_PARAMETER_NOT_USED(InData_KeyType);
     FSP_PARAMETER_NOT_USED(InData_DataType);
     FSP_PARAMETER_NOT_USED(InData_Cmd);
     FSP_PARAMETER_NOT_USED(InData_SeqNum);
 
-    return HW_SCE_Aes192GcmDecryptInitSub(InData_KeyIndex, InData_IV);
+    return HW_SCE_Aes192GcmDecryptInitSub(InData_KeyType, InData_KeyIndex, NULL, InData_IV);
 }
 
 fsp_err_t HW_SCE_Aes256GcmEncryptInitSubGeneral (uint32_t * InData_KeyType,
@@ -331,7 +330,8 @@ fsp_err_t HW_SCE_Aes256GcmEncryptInitSubGeneral (uint32_t * InData_KeyType,
     FSP_PARAMETER_NOT_USED(InData_Cmd);
     FSP_PARAMETER_NOT_USED(InData_SeqNum);
 
-    return HW_SCE_Aes256GcmEncryptInitSub(InData_KeyType, InData_KeyIndex, InData_IV);
+    return HW_SCE_Aes256GcmEncryptInitSub(InData_KeyType, InData_KeyIndex, NULL, InData_IV);
+
 }
 
 fsp_err_t HW_SCE_Aes256GcmDecryptInitSubGeneral (uint32_t * InData_KeyType,
@@ -345,7 +345,8 @@ fsp_err_t HW_SCE_Aes256GcmDecryptInitSubGeneral (uint32_t * InData_KeyType,
     FSP_PARAMETER_NOT_USED(InData_Cmd);
     FSP_PARAMETER_NOT_USED(InData_SeqNum);
 
-    return HW_SCE_Aes256GcmDecryptInitSub(InData_KeyType, InData_KeyIndex, InData_IV);
+    return HW_SCE_Aes256GcmDecryptInitSub(InData_KeyType, InData_KeyIndex, NULL, InData_IV);
+
 }
 
 fsp_err_t HW_SCE_Aes128CcmEncryptInitSubGeneral (uint32_t InData_KeyType[],
@@ -358,7 +359,10 @@ fsp_err_t HW_SCE_Aes128CcmEncryptInitSubGeneral (uint32_t InData_KeyType[],
                                                  uint32_t InData_SeqNum[],
                                                  uint32_t Header_Len)
 {
-    return (HW_SCE_Aes128CcmEncryptInitSub(InData_KeyType, InData_DataType, InData_Cmd, InData_TextLen, InData_KeyIndex, InData_IV, InData_Header, InData_SeqNum, Header_Len));
+    FSP_PARAMETER_NOT_USED(InData_DataType);
+    FSP_PARAMETER_NOT_USED(InData_Cmd);
+    FSP_PARAMETER_NOT_USED(InData_SeqNum);
+    return (HW_SCE_Aes128CcmEncryptInitSub(InData_KeyType, InData_TextLen, InData_KeyIndex, NULL, InData_IV, InData_Header, Header_Len));
 }
 
  fsp_err_t HW_SCE_Aes192CcmEncryptInitSubGeneral (uint32_t InData_KeyType[],
@@ -371,13 +375,12 @@ fsp_err_t HW_SCE_Aes128CcmEncryptInitSubGeneral (uint32_t InData_KeyType[],
                                                   uint32_t InData_SeqNum[],
                                                   uint32_t Header_Len)
  {
-     FSP_PARAMETER_NOT_USED(InData_KeyType);
-     FSP_PARAMETER_NOT_USED(InData_DataType);
-     FSP_PARAMETER_NOT_USED(InData_Cmd);
-     FSP_PARAMETER_NOT_USED(InData_TextLen);
-     FSP_PARAMETER_NOT_USED(InData_SeqNum);
+    FSP_PARAMETER_NOT_USED(InData_DataType);
+    FSP_PARAMETER_NOT_USED(InData_Cmd);
+    FSP_PARAMETER_NOT_USED(InData_TextLen);
+    FSP_PARAMETER_NOT_USED(InData_SeqNum);
 
-     return (HW_SCE_Aes192CcmEncryptInitSub(InData_KeyIndex, InData_IV, InData_Header, Header_Len));
+    return HW_SCE_Aes192CcmEncryptInitSub(InData_KeyType, InData_KeyIndex, NULL, InData_IV, InData_Header, Header_Len);
  }
 
 fsp_err_t HW_SCE_Aes256CcmEncryptInitSubGeneral (uint32_t InData_KeyType[],
@@ -390,13 +393,11 @@ fsp_err_t HW_SCE_Aes256CcmEncryptInitSubGeneral (uint32_t InData_KeyType[],
                                                  uint32_t InData_SeqNum[],
                                                  uint32_t Header_Len)
 {
-    FSP_PARAMETER_NOT_USED(InData_KeyType);
     FSP_PARAMETER_NOT_USED(InData_DataType);
     FSP_PARAMETER_NOT_USED(InData_Cmd);
     FSP_PARAMETER_NOT_USED(InData_TextLen);
     FSP_PARAMETER_NOT_USED(InData_SeqNum);
-
-    return (HW_SCE_Aes256CcmEncryptInitSub(InData_KeyType, InData_KeyIndex, InData_IV, InData_Header, Header_Len));
+    return HW_SCE_Aes256CcmEncryptInitSub(InData_KeyType, InData_KeyIndex, NULL, InData_IV, InData_Header, Header_Len);
 }
 
 fsp_err_t HW_SCE_Aes128CcmDecryptInitSubGeneral (uint32_t InData_KeyType[],
@@ -410,8 +411,11 @@ fsp_err_t HW_SCE_Aes128CcmDecryptInitSubGeneral (uint32_t InData_KeyType[],
                                                  uint32_t InData_SeqNum[],
                                                  uint32_t Header_Len)
 {
+    FSP_PARAMETER_NOT_USED(InData_DataType);
+    FSP_PARAMETER_NOT_USED(InData_Cmd);
+    FSP_PARAMETER_NOT_USED(InData_SeqNum);
 
-    return (HW_SCE_Aes128CcmDecryptInitSub(InData_KeyType, InData_DataType, InData_Cmd, InData_TextLen, InData_MACLength, InData_KeyIndex, InData_IV, InData_Header, InData_SeqNum, Header_Len));
+    return (HW_SCE_Aes128CcmDecryptInitSub(InData_KeyType, InData_TextLen, InData_MACLength, InData_KeyIndex, NULL, InData_IV, InData_Header, Header_Len));
 }
 
  fsp_err_t HW_SCE_Aes192CcmDecryptInitSubGeneral (uint32_t InData_KeyType[],
@@ -425,14 +429,13 @@ fsp_err_t HW_SCE_Aes128CcmDecryptInitSubGeneral (uint32_t InData_KeyType[],
                                                   uint32_t InData_SeqNum[],
                                                   uint32_t Header_Len)
  {
-     FSP_PARAMETER_NOT_USED(InData_KeyType);
-     FSP_PARAMETER_NOT_USED(InData_DataType);
-     FSP_PARAMETER_NOT_USED(InData_Cmd);
-     FSP_PARAMETER_NOT_USED(InData_TextLen);
-     FSP_PARAMETER_NOT_USED(InData_MACLength);
-     FSP_PARAMETER_NOT_USED(InData_SeqNum);
+    FSP_PARAMETER_NOT_USED(InData_DataType);
+    FSP_PARAMETER_NOT_USED(InData_Cmd);
+    FSP_PARAMETER_NOT_USED(InData_TextLen);
+    FSP_PARAMETER_NOT_USED(InData_MACLength);
+    FSP_PARAMETER_NOT_USED(InData_SeqNum);
 
-     return (HW_SCE_Aes192CcmDecryptInitSub(InData_KeyIndex, InData_IV, InData_Header, Header_Len));
+    return HW_SCE_Aes192CcmDecryptInitSub(InData_KeyType, InData_KeyIndex, NULL, InData_IV, InData_Header, Header_Len);
  }
 
 fsp_err_t HW_SCE_Aes256CcmDecryptInitSubGeneral (uint32_t InData_KeyType[],
@@ -446,13 +449,13 @@ fsp_err_t HW_SCE_Aes256CcmDecryptInitSubGeneral (uint32_t InData_KeyType[],
                                                  uint32_t InData_SeqNum[],
                                                  uint32_t Header_Len)
 {
-    FSP_PARAMETER_NOT_USED(InData_KeyType);
     FSP_PARAMETER_NOT_USED(InData_DataType);
     FSP_PARAMETER_NOT_USED(InData_Cmd);
     FSP_PARAMETER_NOT_USED(InData_TextLen);
     FSP_PARAMETER_NOT_USED(InData_MACLength);
     FSP_PARAMETER_NOT_USED(InData_SeqNum);
-    return (HW_SCE_Aes256CcmDecryptInitSub(InData_KeyType, InData_KeyIndex, InData_IV, InData_Header, Header_Len));
+
+    return HW_SCE_Aes256CcmDecryptInitSub(InData_KeyType, InData_KeyIndex, NULL, InData_IV, InData_Header, Header_Len);
 }
 
 fsp_err_t HW_SCE_Aes128CcmEncryptFinalSubGeneral (const uint32_t *InData_Text, const uint32_t *InData_TextLen, uint32_t *OutData_Text, uint32_t *OutData_MAC)
@@ -477,9 +480,7 @@ fsp_err_t HW_SCE_Aes128XtsEncryptInitSubGeneral (const uint32_t InData_KeyMode[]
                                                  const uint32_t InData_Key[],
                                                  const uint32_t InData_IV[])
 {
-    FSP_PARAMETER_NOT_USED(InData_KeyMode);
-    FSP_PARAMETER_NOT_USED(InData_Key);
-    return HW_SCE_Aes128XtsEncryptInitSub(InData_KeyIndex, InData_IV);
+    return HW_SCE_Aes128XtsEncryptInitSub(InData_KeyMode, InData_KeyIndex, InData_Key, InData_IV);
 }
 
 fsp_err_t HW_SCE_Aes128XtsDecryptInitSubGeneral (const uint32_t InData_KeyMode[],
@@ -487,9 +488,7 @@ fsp_err_t HW_SCE_Aes128XtsDecryptInitSubGeneral (const uint32_t InData_KeyMode[]
                                                  const uint32_t InData_Key[],
                                                  const uint32_t InData_IV[])
 {
-    FSP_PARAMETER_NOT_USED(InData_KeyMode);
-    FSP_PARAMETER_NOT_USED(InData_Key);
-    return HW_SCE_Aes128XtsDecryptInitSub(InData_KeyIndex, InData_IV);
+    return HW_SCE_Aes128XtsDecryptInitSub(InData_KeyMode, InData_KeyIndex, InData_Key, InData_IV);
 }
 
 fsp_err_t HW_SCE_Ecc256ScalarMultiplicationSubAdaptor(const uint32_t InData_CurveType[],
@@ -499,7 +498,15 @@ fsp_err_t HW_SCE_Ecc256ScalarMultiplicationSubAdaptor(const uint32_t InData_Curv
                                                       const uint32_t InData_DomainParam[],
                                                       uint32_t OutData_R[])
 {
-    return (HW_SCE_Ecc256ScalarMultiplicationSub(InData_CurveType, InData_Cmd, InData_KeyIndex, InData_PubKey, InData_DomainParam, OutData_R));
+    uint32_t indata_key_type = 0;
+    return HW_SCE_Ecc256ScalarMultiplicationSub(InData_CurveType,
+                                                InData_Cmd,
+                                                &indata_key_type,
+                                                InData_KeyIndex,
+                                                NULL,
+                                                InData_PubKey,
+                                                InData_DomainParam,
+                                                OutData_R);
 }
 
 fsp_err_t HW_SCE_Ecc384ScalarMultiplicationSubAdaptor(const uint32_t InData_CurveType[],
@@ -510,7 +517,14 @@ fsp_err_t HW_SCE_Ecc384ScalarMultiplicationSubAdaptor(const uint32_t InData_Curv
                                                       uint32_t OutData_R[])
 {
     FSP_PARAMETER_NOT_USED(InData_Cmd);
-    return (HW_SCE_Ecc384ScalarMultiplicationSub(InData_CurveType, InData_KeyIndex, InData_PubKey, InData_DomainParam, OutData_R));
+    uint32_t indata_key_type = 0;
+    return HW_SCE_Ecc384ScalarMultiplicationSub(InData_CurveType,
+                                                &indata_key_type,
+                                                InData_KeyIndex,
+                                                NULL,
+                                                InData_PubKey,
+                                                InData_DomainParam,
+                                                OutData_R);
 }
 
 fsp_err_t HW_SCE_Ecc521ScalarMultiplicationSubAdaptor(const uint32_t InData_CurveType[],
@@ -522,7 +536,8 @@ fsp_err_t HW_SCE_Ecc521ScalarMultiplicationSubAdaptor(const uint32_t InData_Curv
 {
     FSP_PARAMETER_NOT_USED(InData_CurveType);
     FSP_PARAMETER_NOT_USED(InData_Cmd);
-    return (HW_SCE_Ecc521ScalarMultiplicationSub(InData_KeyIndex, InData_PubKey, InData_DomainParam, OutData_R));
+    uint32_t indata_key_type = 0;
+    return HW_SCE_Ecc521ScalarMultiplicationSub(&indata_key_type, InData_KeyIndex, NULL, InData_PubKey, InData_DomainParam, OutData_R);
 }
 
 fsp_err_t HW_SCE_EccEd25519ScalarMultiplicationSubAdaptor(const uint32_t InData_CurveType[],
@@ -534,7 +549,8 @@ fsp_err_t HW_SCE_EccEd25519ScalarMultiplicationSubAdaptor(const uint32_t InData_
 {
     FSP_PARAMETER_NOT_USED(InData_CurveType);
     FSP_PARAMETER_NOT_USED(InData_Cmd);
-    return (HW_SCE_Ed25519ScalarMultiplicationSub(InData_KeyIndex, InData_PubKey, InData_DomainParam, OutData_R));
+    uint32_t indata_key_type = 0;
+    return HW_SCE_Ed25519ScalarMultiplicationSub(&indata_key_type, InData_KeyIndex, NULL, InData_PubKey, InData_DomainParam, OutData_R);
 }
 
 fsp_err_t HW_SCE_EcdsaSignatureGenerateSubAdaptor(const uint32_t InData_CurveType[],
@@ -544,7 +560,15 @@ fsp_err_t HW_SCE_EcdsaSignatureGenerateSubAdaptor(const uint32_t InData_CurveTyp
                                                   const uint32_t InData_DomainParam[],
                                                   uint32_t OutData_Signature[])
 {
-    return (HW_SCE_EcdsaSignatureGenerateSub(InData_CurveType, InData_Cmd, InData_KeyIndex, InData_MsgDgst, InData_DomainParam, OutData_Signature));
+    uint32_t indata_key_type = 0;
+    return HW_SCE_EcdsaSignatureGenerateSub(InData_CurveType,
+                                            InData_Cmd,
+                                            &indata_key_type,
+                                            InData_KeyIndex,
+                                            NULL,
+                                            InData_MsgDgst,
+                                            InData_DomainParam,
+                                            OutData_Signature);
 }
 
 fsp_err_t HW_SCE_EcdsaP384SignatureGenerateSubAdaptor(const uint32_t InData_CurveType[],
@@ -553,7 +577,14 @@ fsp_err_t HW_SCE_EcdsaP384SignatureGenerateSubAdaptor(const uint32_t InData_Curv
                                                       const uint32_t InData_DomainParam[],
                                                       uint32_t OutData_Signature[])
 {
-    return (HW_SCE_EcdsaP384SignatureGenerateSub(InData_CurveType, InData_KeyIndex, InData_MsgDgst, InData_DomainParam, OutData_Signature));
+    uint32_t indata_key_type = 0;
+    return HW_SCE_EcdsaP384SignatureGenerateSub(InData_CurveType,
+                                                &indata_key_type,
+                                                InData_KeyIndex,
+                                                NULL,
+                                                InData_MsgDgst,
+                                                InData_DomainParam,
+                                                OutData_Signature);
 }
 
 fsp_err_t HW_SCE_EcdsaP521SignatureGenerateSubAdaptor(const uint32_t InData_CurveType[],
@@ -563,7 +594,8 @@ fsp_err_t HW_SCE_EcdsaP521SignatureGenerateSubAdaptor(const uint32_t InData_Curv
                                                       uint32_t OutData_Signature[])
 {
     FSP_PARAMETER_NOT_USED(InData_CurveType);
-    return (HW_SCE_EcdsaP521SignatureGenerateSub(InData_KeyIndex, InData_MsgDgst, InData_DomainParam, OutData_Signature));
+    uint32_t indata_key_type = 0;
+    return HW_SCE_EcdsaP521SignatureGenerateSub(&indata_key_type, InData_KeyIndex, NULL, InData_MsgDgst, InData_DomainParam, OutData_Signature);
 }
 
 fsp_err_t HW_SCE_EcdsaSignatureVerificationSubAdaptor (const uint32_t InData_CurveType[],
@@ -574,10 +606,10 @@ fsp_err_t HW_SCE_EcdsaSignatureVerificationSubAdaptor (const uint32_t InData_Cur
                                                        const uint32_t InData_Signature[],
                                                        const uint32_t InData_DomainParam[])
 {
-    FSP_PARAMETER_NOT_USED(InData_Key);
+    FSP_PARAMETER_NOT_USED(InData_KeyIndex);
     return HW_SCE_EcdsaSignatureVerificationSub(InData_CurveType,
                                                 InData_Cmd,
-                                                InData_KeyIndex,
+                                                InData_Key,
                                                 InData_MsgDgst,
                                                 InData_Signature,
                                                 InData_DomainParam);
@@ -589,9 +621,9 @@ fsp_err_t HW_SCE_EcdsaP384SignatureVerificationSubAdaptor (const uint32_t InData
                                                            const uint32_t InData_Signature[],
                                                            const uint32_t InData_DomainParam[])
 {
-    FSP_PARAMETER_NOT_USED(InData_Key);
+    FSP_PARAMETER_NOT_USED(InData_KeyIndex);
     return HW_SCE_EcdsaP384SignatureVerificationSub(InData_CurveType,
-                                                    InData_KeyIndex,
+                                                    InData_Key,
                                                     InData_MsgDgst,
                                                     InData_Signature,
                                                     InData_DomainParam);
@@ -605,8 +637,8 @@ fsp_err_t HW_SCE_EcdsaP521SignatureVerificationSubAdaptor (const uint32_t InData
                                                            const uint32_t InData_DomainParam[])
 {
     FSP_PARAMETER_NOT_USED(InData_CurveType);
-    FSP_PARAMETER_NOT_USED(InData_Key);
-    return HW_SCE_EcdsaP521SignatureVerificationSub(InData_KeyIndex,
+    FSP_PARAMETER_NOT_USED(InData_KeyIndex);
+    return HW_SCE_EcdsaP521SignatureVerificationSub(InData_Key,
                                                     InData_MsgDgst,
                                                     InData_Signature,
                                                     InData_DomainParam);
@@ -621,11 +653,14 @@ fsp_err_t HW_SCE_GenerateEccRandomKeyIndexSubAdaptor(const uint32_t *InData_Curv
                                                      uint32_t *OutData_PrivKeyIndex,
                                                      uint32_t *OutData_PrivKey)
 {
-    FSP_PARAMETER_NOT_USED (InData_KeyType);
-    FSP_PARAMETER_NOT_USED (OutData_PubKey);
-    FSP_PARAMETER_NOT_USED (OutData_PrivKey);
-
-    return (HW_SCE_GenerateEccRandomKeyIndexSub(InData_CurveType, InData_Cmd, InData_DomainParam, OutData_PubKeyIndex, OutData_PrivKeyIndex));
+    FSP_PARAMETER_NOT_USED(OutData_PubKeyIndex);
+    return HW_SCE_GenerateEccRandomKeyIndexSub(InData_KeyType,
+                                               InData_CurveType,
+                                               InData_Cmd,
+                                               InData_DomainParam,
+                                               OutData_PubKey,
+                                               OutData_PrivKeyIndex,
+                                               OutData_PrivKey);
 }
 
 fsp_err_t HW_SCE_GenerateEccP384RandomKeyIndexSubAdaptor(const uint32_t *InData_CurveType,
@@ -636,11 +671,13 @@ fsp_err_t HW_SCE_GenerateEccP384RandomKeyIndexSubAdaptor(const uint32_t *InData_
                                                          uint32_t *OutData_PrivKeyIndex,
                                                          uint32_t *OutData_PrivKey)
 {
-    FSP_PARAMETER_NOT_USED (InData_KeyType);
-    FSP_PARAMETER_NOT_USED (OutData_PubKey);
-    FSP_PARAMETER_NOT_USED (OutData_PrivKey);
-    
-    return (HW_SCE_GenerateEccP384RandomKeyIndexSub(InData_CurveType, InData_DomainParam, OutData_PubKeyIndex, OutData_PrivKeyIndex));
+    FSP_PARAMETER_NOT_USED(OutData_PubKeyIndex);
+    return HW_SCE_GenerateEccP384RandomKeyIndexSub(InData_KeyType,
+                                                   InData_CurveType,
+                                                   InData_DomainParam,
+                                                   OutData_PubKey,
+                                                   OutData_PrivKeyIndex,
+                                                   OutData_PrivKey);
 }
 
 fsp_err_t HW_SCE_GenerateRsa2048RandomKeyIndexSub(uint32_t MAX_CNT, 
@@ -650,18 +687,14 @@ fsp_err_t HW_SCE_GenerateRsa2048RandomKeyIndexSub(uint32_t MAX_CNT,
                                                   uint32_t *OutData_PrivKeyIndex,
                                                   uint32_t *OutData_PrivKey)
 {
-    FSP_PARAMETER_NOT_USED (InData_KeyType);
-    FSP_PARAMETER_NOT_USED (OutData_PubKey);
-    FSP_PARAMETER_NOT_USED (OutData_PrivKey);
-
-    return (HW_SCE_RSA2048_KeyPairGenerateSub(MAX_CNT, OutData_PubKeyIndex, OutData_PrivKeyIndex));
+    FSP_PARAMETER_NOT_USED(OutData_PubKeyIndex);
+    return HW_SCE_RSA2048_KeyPairGenerateSub(InData_KeyType, MAX_CNT, OutData_PubKey, OutData_PrivKeyIndex, OutData_PrivKey);
 }
 
 fsp_err_t HW_SCE_Aes128OutputKeyForDotfSubAdaptor (const uint32_t InData_Cmd[], uint32_t InData_KeyIndex[], uint32_t InData_DOTFSEED[])
 {
     uint32_t indata_key_mode[1] = {0};
     uint32_t indata_key[4]      = {0};
-
     return HW_SCE_Aes128OutputKeyForDotfSub(indata_key_mode, InData_Cmd, InData_KeyIndex, indata_key, InData_DOTFSEED);
 }
 
@@ -796,10 +829,8 @@ fsp_err_t HW_SCE_GenerateRsa3072RandomKeyIndexSub(const uint32_t InData_KeyMode[
                                                   uint32_t OutData_PrivKeyIndex[],
                                                   uint32_t OutData_PrivKey[])
 {
-    FSP_PARAMETER_NOT_USED(InData_KeyMode);
-    FSP_PARAMETER_NOT_USED(OutData_PubKey);
-    FSP_PARAMETER_NOT_USED(OutData_PrivKey);
-    return HW_SCE_RSA3072_KeyPairGenerateSub(MAX_CNT, OutData_PubKeyIndex, OutData_PrivKeyIndex);
+    FSP_PARAMETER_NOT_USED(OutData_PubKeyIndex);
+    return HW_SCE_RSA3072_KeyPairGenerateSub(InData_KeyMode, MAX_CNT, OutData_PubKey, OutData_PrivKeyIndex, OutData_PrivKey);
 }
 
 fsp_err_t HW_SCE_GenerateEccP521RandomKeyIndexSubAdaptor (const uint32_t InData_KeyMode[],
@@ -808,11 +839,12 @@ fsp_err_t HW_SCE_GenerateEccP521RandomKeyIndexSubAdaptor (const uint32_t InData_
                                                           uint32_t       OutData_PrivKeyIndex[],
                                                           uint32_t       OutData_PrivKey[])
 {
-    FSP_PARAMETER_NOT_USED(InData_KeyMode);
-    FSP_PARAMETER_NOT_USED(OutData_PrivKey);
-    return HW_SCE_GenerateEccP521RandomKeyIndexSub(InData_DomainParam,
+    return HW_SCE_GenerateEccP521RandomKeyIndexSub(InData_KeyMode,
+                                                   InData_DomainParam,
                                                    OutData_PubKey,
-                                                   OutData_PrivKeyIndex);
+                                                   OutData_PrivKeyIndex,
+                                                   OutData_PrivKey);
+
 }
 
 fsp_err_t HW_SCE_Rsa1024ModularExponentDecryptSubAdaptor(const uint32_t InData_KeyMode[],
@@ -821,9 +853,7 @@ fsp_err_t HW_SCE_Rsa1024ModularExponentDecryptSubAdaptor(const uint32_t InData_K
                                                          const uint32_t InData_Text[],
                                                          uint32_t OutData_Text[])
 {
-    FSP_PARAMETER_NOT_USED(InData_KeyMode);
-    FSP_PARAMETER_NOT_USED(InData_Key);
-    return HW_SCE_Rsa1024ModularExponentDecryptSub(InData_KeyIndex, InData_Text, OutData_Text);
+    return HW_SCE_Rsa1024ModularExponentDecryptSub(InData_KeyMode, InData_KeyIndex, InData_Key, InData_Text, OutData_Text);
 }
 
 fsp_err_t HW_SCE_Rsa2048ModularExponentDecryptSubAdaptor(const uint32_t InData_KeyMode[],
@@ -832,9 +862,7 @@ fsp_err_t HW_SCE_Rsa2048ModularExponentDecryptSubAdaptor(const uint32_t InData_K
                                                          const uint32_t InData_Text[],
                                                          uint32_t OutData_Text[])
 {
-    FSP_PARAMETER_NOT_USED(InData_KeyMode);
-    FSP_PARAMETER_NOT_USED(InData_Key);
-    return HW_SCE_Rsa2048ModularExponentDecryptSub(InData_KeyIndex, InData_Text, OutData_Text);
+    return HW_SCE_Rsa2048ModularExponentDecryptSub(InData_KeyMode, InData_KeyIndex, InData_Key, InData_Text, OutData_Text);
 }
 
 fsp_err_t HW_SCE_Rsa3072ModularExponentDecryptSubAdaptor (const uint32_t InData_KeyMode[],
@@ -843,9 +871,7 @@ fsp_err_t HW_SCE_Rsa3072ModularExponentDecryptSubAdaptor (const uint32_t InData_
                                                           const uint32_t InData_Text[],
                                                           uint32_t       OutData_Text[])
 {
-    FSP_PARAMETER_NOT_USED(InData_KeyMode);
-    FSP_PARAMETER_NOT_USED(InData_Key);
-    return HW_SCE_Rsa3072ModularExponentDecryptSub(InData_KeyIndex, InData_Text, OutData_Text);
+    return HW_SCE_Rsa3072ModularExponentDecryptSub(InData_KeyMode, InData_KeyIndex, InData_Key, InData_Text, OutData_Text);
 }
 
 fsp_err_t HW_SCE_Rsa4096ModularExponentDecryptSubAdaptor (const uint32_t InData_KeyMode[],
@@ -854,9 +880,7 @@ fsp_err_t HW_SCE_Rsa4096ModularExponentDecryptSubAdaptor (const uint32_t InData_
                                                           const uint32_t InData_Text[],
                                                           uint32_t       OutData_Text[])
 {
-    FSP_PARAMETER_NOT_USED(InData_KeyMode);
-    FSP_PARAMETER_NOT_USED(InData_Key);
-    return HW_SCE_Rsa4096ModularExponentDecryptSub(InData_KeyIndex, InData_Text, OutData_Text);
+    return HW_SCE_Rsa4096ModularExponentDecryptSub(InData_KeyMode, InData_KeyIndex, InData_Key, InData_Text, OutData_Text);
 }
 
 fsp_err_t HW_SCE_Rsa1024ModularExponentEncryptSubAdaptor(const uint32_t InData_KeyIndex[],
@@ -864,8 +888,8 @@ fsp_err_t HW_SCE_Rsa1024ModularExponentEncryptSubAdaptor(const uint32_t InData_K
                                                          const uint32_t InData_Text[],
                                                          uint32_t OutData_Text[])
 {
-    FSP_PARAMETER_NOT_USED(InData_Key);
-    return HW_SCE_Rsa1024ModularExponentEncryptSub(InData_KeyIndex, InData_Text, OutData_Text);
+    FSP_PARAMETER_NOT_USED(InData_KeyIndex);
+    return HW_SCE_Rsa1024ModularExponentEncryptSub(InData_Key, InData_Text, OutData_Text);
 }
 
 fsp_err_t HW_SCE_Rsa2048ModularExponentEncryptSubAdaptor(const uint32_t InData_KeyIndex[],
@@ -873,8 +897,8 @@ fsp_err_t HW_SCE_Rsa2048ModularExponentEncryptSubAdaptor(const uint32_t InData_K
                                                          const uint32_t InData_Text[],
                                                          uint32_t OutData_Text[])
 {
-    FSP_PARAMETER_NOT_USED(InData_Key);
-    return HW_SCE_Rsa2048ModularExponentEncryptSub(InData_KeyIndex, InData_Text, OutData_Text);
+    FSP_PARAMETER_NOT_USED(InData_KeyIndex);
+    return HW_SCE_Rsa2048ModularExponentEncryptSub(InData_Key, InData_Text, OutData_Text);
 }
 
 fsp_err_t HW_SCE_Rsa3072ModularExponentEncryptSubAdaptor(const uint32_t InData_KeyIndex[],
@@ -882,8 +906,8 @@ fsp_err_t HW_SCE_Rsa3072ModularExponentEncryptSubAdaptor(const uint32_t InData_K
                                                          const uint32_t InData_Text[],
                                                          uint32_t OutData_Text[])
 {
-    FSP_PARAMETER_NOT_USED(InData_Key);
-    return HW_SCE_Rsa3072ModularExponentEncryptSub(InData_KeyIndex, InData_Text, OutData_Text);
+    FSP_PARAMETER_NOT_USED(InData_KeyIndex);
+    return HW_SCE_Rsa3072ModularExponentEncryptSub(InData_Key, InData_Text, OutData_Text);
 }
 
 fsp_err_t HW_SCE_Rsa4096ModularExponentEncryptSubAdaptor(const uint32_t InData_KeyIndex[],
@@ -891,8 +915,8 @@ fsp_err_t HW_SCE_Rsa4096ModularExponentEncryptSubAdaptor(const uint32_t InData_K
                                                          const uint32_t InData_Text[],
                                                          uint32_t OutData_Text[])
 {
-    FSP_PARAMETER_NOT_USED(InData_Key);
-    return HW_SCE_Rsa4096ModularExponentEncryptSub(InData_KeyIndex, InData_Text, OutData_Text);
+    FSP_PARAMETER_NOT_USED(InData_KeyIndex);
+    return HW_SCE_Rsa4096ModularExponentEncryptSub(InData_Key, InData_Text, OutData_Text);
 }
 
 fsp_err_t HW_SCE_GenerateRsa4096RandomKeyIndexSub(const uint32_t InData_KeyMode[],

@@ -268,8 +268,10 @@ fsp_err_t RM_BLOCK_MEDIA_SPI_StatusGet (rm_block_media_ctrl_t * const p_ctrl, rm
  * @retval  FSP_ERR_NOT_INITIALIZED  Block Media SPI  module is not yet initialized
  *
  * @return  See @ref RENESAS_ERROR_CODES or HAL driver for other possible return codes or causes.
- *          This function calls
+ *          This function calls:
  *              * @ref spi_flash_api_t::write
+ *              * @ref spi_flash_api_t::erase
+ *              * @ref spi_flash_api_t::statusGet
  **********************************************************************************************************************/
 fsp_err_t RM_BLOCK_MEDIA_SPI_Write (rm_block_media_ctrl_t * const p_ctrl,
                                     uint8_t const * const         p_src,

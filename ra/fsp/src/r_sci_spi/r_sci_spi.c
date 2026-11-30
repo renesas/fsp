@@ -180,9 +180,10 @@ fsp_err_t R_SCI_SPI_Open (spi_ctrl_t * p_api_ctrl, spi_cfg_t const * const p_cfg
  * @retval     FSP_ERR_UNSUPPORTED  The given bit_width is not supported.
  * @retval     FSP_ERR_IN_USE       A transfer is already in progress.
  *
- * @return     See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes. This
- *             function calls:
+ * @return     See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *             This function calls:
  *               - @ref transfer_api_t::reconfigure
+ *               - @ref transfer_api_t::reset
  **********************************************************************************************************************/
 fsp_err_t R_SCI_SPI_Read (spi_ctrl_t * const    p_api_ctrl,
                           void                * p_dest,
@@ -234,9 +235,10 @@ fsp_err_t R_SCI_SPI_Read (spi_ctrl_t * const    p_api_ctrl,
  * @retval     FSP_ERR_UNSUPPORTED  The given bit_width is not supported.
  * @retval     FSP_ERR_IN_USE       A transfer is already in progress.
  *
- * @return     See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes. This
- *             function calls:
+ * @return     See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *             This function calls:
  *               - @ref transfer_api_t::reconfigure
+ *               - @ref transfer_api_t::reset
  **********************************************************************************************************************/
 fsp_err_t R_SCI_SPI_Write (spi_ctrl_t * const    p_api_ctrl,
                            void const          * p_src,
@@ -289,9 +291,10 @@ fsp_err_t R_SCI_SPI_Write (spi_ctrl_t * const    p_api_ctrl,
  * @retval     FSP_ERR_UNSUPPORTED  The given bit_width is not supported.
  * @retval     FSP_ERR_IN_USE       A transfer is already in progress.
  *
- * @return     See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes. This
- *             function calls:
+ * @return     See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *             This function calls:
  *               - @ref transfer_api_t::reconfigure
+ *               - @ref transfer_api_t::reset
  **********************************************************************************************************************/
 fsp_err_t R_SCI_SPI_WriteRead (spi_ctrl_t * const    p_api_ctrl,
                                void const          * p_src,
@@ -676,9 +679,10 @@ static fsp_err_t r_sci_spi_transfer_config (sci_spi_instance_ctrl_t * const p_ct
  *                                  - if DTC is used and length > UINT16_MAX
  * @retval     FSP_ERR_IN_USE     A transfer is already in progress.
  *
- * @return     See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes. This
- *             function calls:
+ * @return     See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *             This function calls:
  *               - @ref transfer_api_t::reconfigure
+ *               - @ref transfer_api_t::reset
  **********************************************************************************************************************/
 static fsp_err_t r_sci_spi_write_read_common (sci_spi_instance_ctrl_t * const p_ctrl,
                                               void const                    * p_src,

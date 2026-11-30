@@ -290,15 +290,40 @@ usb_rtos_err_t usb_rtos_configuration (usb_cfg_t const * const p_cfg)
             }
 
    #if defined(USB_CFG_HMSC_USE)
-            vSemaphoreCreateBinary(SemaphoreHandleRead);
+
+            /** Create the Read Semaphore if not already created. */
+            if (NULL == SemaphoreHandleRead)
+            {
+                vSemaphoreCreateBinary(SemaphoreHandleRead);
+
+                if (NULL == SemaphoreHandleRead)
+                {
+                    err = UsbRtos_Err_Init_Sem;
+
+                    return err;
+                }
+            }
 
             /** USB Host MSC **/
-            g_hmsc_mbx_hdl = xQueueCreate(QUEUE_SIZE, sizeof(void *));
             if (NULL == g_hmsc_mbx_hdl)
             {
-                err = UsbRtos_Err_Init_Mbx;
+                g_hmsc_mbx_hdl = xQueueCreate(QUEUE_SIZE, sizeof(void *));
+                if (NULL == g_hmsc_mbx_hdl)
+                {
+                    err = UsbRtos_Err_Init_Mbx;
 
-                return err;
+                    return err;
+                }
+            }
+            else
+            {
+                /* Reset existing Queue */
+                if (pdPASS != xQueueReset(g_hmsc_mbx_hdl))
+                {
+                    err = UsbRtos_Err_Init_Mbx;
+
+                    return err;
+                }
             }
 
             /** USB Host MSC (for class request) **/
@@ -1120,6 +1145,14 @@ usb_rtos_err_t usb_rtos_delete (uint8_t module_number)
         {
   #if ((USB_CFG_MODE & USB_CFG_HOST) == USB_CFG_HOST)
 
+            /** USB Task Deletion **/
+            vTaskDelete(g_hcd_tsk_hdl);
+
+   #if USB_CFG_HUB == USB_CFG_ENABLE
+            vTaskDelete(g_hub_tsk_hdl);
+   #endif                              /* USB_CFG_HUB == USB_CFG_ENABLE */
+            vTaskDelete(g_mgr_tsk_hdl);
+
             /** Delete mailbox for each task. **/
             /** USB HCD task **/
             vQueueDelete(g_hcd_mbx_hdl);
@@ -1134,10 +1167,6 @@ usb_rtos_err_t usb_rtos_delete (uint8_t module_number)
             vQueueDelete(g_cls_mbx_hdl);
 
    #if defined(USB_CFG_HMSC_USE)
-            vSemaphoreDelete(SemaphoreHandleRead);
-
-            /** USB Host MSC **/
-            vQueueDelete(g_hmsc_mbx_hdl);
 
             /** USB Host MSC (for class request) **/
             vQueueDelete(g_hmsc_req_mbx_hdl);
@@ -1226,14 +1255,6 @@ usb_rtos_err_t usb_rtos_delete (uint8_t module_number)
                 vPortFree(g_p_hhid_mpl[i]);
             }
    #endif                              /* defined(USB_CFG_HHID_USE) */
-
-            /** USB Tasks Creation **/
-            vTaskDelete(g_hcd_tsk_hdl);
-
-   #if USB_CFG_HUB == USB_CFG_ENABLE
-            vTaskDelete(g_hub_tsk_hdl);
-   #endif                              /* USB_CFG_HUB == USB_CFG_ENABLE */
-            vTaskDelete(g_mgr_tsk_hdl);
   #endif                               /* ( (USB_CFG_MODE & USB_CFG_HOST) == USB_CFG_HOST ) */
         }
     }
@@ -1241,7 +1262,7 @@ usb_rtos_err_t usb_rtos_delete (uint8_t module_number)
     {
   #if ((USB_CFG_MODE & USB_CFG_PERI) == USB_CFG_PERI)
 
-        /** USB Tasks Creation **/
+        /** USB Task Deletion **/
         vTaskDelete(g_pcd_tsk_hdl);
 
         /** Delete mailbox **/
@@ -1250,7 +1271,7 @@ usb_rtos_err_t usb_rtos_delete (uint8_t module_number)
 
    #if defined(USB_CFG_PMSC_USE)
 
-        /** USB Tasks Creation **/
+        /** USB Task Deletion **/
         vTaskDelete(g_pmsc_tsk_hdl);
 
         /** Delete mailbox **/
@@ -1491,7 +1512,7 @@ usb_rtos_err_t usb_rtos_delete (uint8_t module_number)
             return err;
         }
 
-        /** USB Tasks Creation **/
+        /** USB Task Deletion **/
         ret = tx_thread_delete(&g_pcd_tsk_hdl); /** Task handler for use later      **/
         if (TX_SUCCESS != ret)
         {

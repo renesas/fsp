@@ -12,9 +12,7 @@
  **********************************************************************************************************************/
 
 #include "rm_gptp_sys_port_internal.h"
-#if (2 != BSP_CFG_RTOS)
- #include "rm_gptp_sys_baremetal.h"
-#else
+#if (2 == BSP_CFG_RTOS)
  #include "rm_gptp_sys_freertos.h"
 #endif
 

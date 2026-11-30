@@ -41,7 +41,7 @@ float rm_motor_pi_ctrl (pi_ctrl_t * p_st_pi_ctrl)
     f4_refp  = f4_err * f4_kp;         /* Proportional part */
     f4_refi += (f4_err * f4_ki);       /* Integral part */
 
-    /*** Integral part limit ***/
+    /* Integral part limit */
     f4_refi               = rm_motor_filter_limitf_abs(f4_refi, f4_ilimit);
     p_st_pi_ctrl->f4_refi = f4_refi;
 
@@ -143,13 +143,13 @@ float rm_motor_pi_ctrl_asymmetriclim (pi_ctrl_t * p_st_pi_ctrl, float f4_upperli
     f4_refp  = f4_err * f4_kp;         /* Proportional part */
     f4_refi += (f4_err * f4_ki);       /* Integral part */
 
-    /*** Integral part ***/
+    /* Integral part */
     f4_refi               = rm_motor_filter_limitf_abs(f4_refi, f4_ilimit);
     p_st_pi_ctrl->f4_refi = f4_refi;
 
     f4_ref = f4_refp + f4_refi;        /* PI output */
 
-    /** assymmetric limit */
+    /* assymmetric limit */
     f4_ref = rm_motor_filter_upper_limitf(f4_ref, f4_upperlim);
     f4_ref = rm_motor_filter_lower_limitf(f4_ref, f4_lowerlim);
 

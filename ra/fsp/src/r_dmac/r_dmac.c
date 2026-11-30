@@ -35,11 +35,19 @@
 #define DMAC_PRV_DMCRA_HIGH_OFFSET       (16U)
 #define DMAC_PRV_DMCRA_HIGH_MASK         (0x3FFU << DMAC_PRV_DMCRA_HIGH_OFFSET)
 
+/* Transfer Count Register B Bit Field Definitions */
+#define DMAC_PRV_DMCRB_LOW_OFFSET        (0U)
+#define DMAC_PRV_DMCRB_LOW_MASK          (0xFFFFU << DMAC_PRV_DMCRB_LOW_OFFSET)
+#define DMAC_PRV_DMCRB_HIGH_OFFSET       (16U)
+#define DMAC_PRV_DMCRB_HIGH_MASK         (0xFFFFU << DMAC_PRV_DMCRB_HIGH_OFFSET)
+
 /* Transfer Mode Register Bit Field Definitions */
 #define DMAC_PRV_DMTMD_DCTG_OFFSET       (0U)
 #define DMAC_PRV_DMTMD_DCTG_MASK         (3U << DMAC_PRV_DMTMD_DCTG_OFFSET)
 #define DMAC_PRV_DMTMD_SZ_OFFSET         (8U)
 #define DMAC_PRV_DMTMD_SZ_MASK           (3U << DMAC_PRV_DMTMD_SZ_OFFSET)
+#define DMAC_PRV_DMTMD_TKP_OFFSET        (10U)
+#define DMAC_PRV_DMTMD_TKP_MASK          (1U << DMAC_PRV_DMTMD_TKP_OFFSET)
 #define DMAC_PRV_DMTMD_DTS_OFFSET        (12U)
 #define DMAC_PRV_DMTMD_DTS_MASK          (3U << DMAC_PRV_DMTMD_DTS_OFFSET)
 #define DMAC_PRV_DMTMD_MD_OFFSET         (14U)
@@ -264,10 +272,13 @@ fsp_err_t R_DMAC_Reset (transfer_ctrl_t * const p_api_ctrl,
         p_ctrl->p_reg->DMDAR = (uint32_t) p_dest;
     }
 
-    if ((TRANSFER_MODE_NORMAL != (transfer_mode_t) p_ctrl->p_reg->DMTMD_b.MD))
+    if (TRANSFER_MODE_NORMAL != (transfer_mode_t) p_ctrl->p_reg->DMTMD_b.MD)
     {
         /* Reset the block/repeat count if it is not normal mode. */
-        p_ctrl->p_reg->DMCRB = num_transfers;
+        p_ctrl->p_reg->DMCRB = ((uint32_t) num_transfers << DMAC_PRV_DMCRB_HIGH_OFFSET) | (uint32_t) num_transfers;
+
+        /* Reset the repeat area count */
+        p_ctrl->p_reg->DMCRA_b.DMCRAL = p_ctrl->p_reg->DMCRA_b.DMCRAH;
     }
     else
     {
@@ -392,7 +403,7 @@ fsp_err_t R_DMAC_InfoGet (transfer_ctrl_t * const p_api_ctrl, transfer_propertie
 
     transfer_mode_t mode = (transfer_mode_t) p_ctrl->p_reg->DMTMD_b.MD;
 
-    p_info->block_count_remaining     = p_ctrl->p_reg->DMCRB;
+    p_info->block_count_remaining     = p_ctrl->p_reg->DMCRB_b.DMCRBL;
     p_info->transfer_length_remaining = p_ctrl->p_reg->DMCRA_b.DMCRAL;
 
     if (TRANSFER_MODE_NORMAL == mode)
@@ -590,7 +601,9 @@ static void r_dmac_config_transfer_info (dmac_instance_ctrl_t * p_ctrl, transfer
         dmcra &= (DMAC_PRV_DMCRA_HIGH_MASK | DMAC_PRV_DMCRA_LOW_MASK);
 
         /* Configure the block count. */
-        dmcrb = p_info->num_blocks;
+        dmcrb  = (uint32_t) (p_info->num_blocks);
+        dmcrb |= dmcrb << DMAC_PRV_DMCRB_HIGH_OFFSET;
+        dmcrb &= (DMAC_PRV_DMCRB_HIGH_MASK | DMAC_PRV_DMCRB_LOW_MASK);
 
         if ((TRANSFER_MODE_BLOCK == p_info->transfer_settings_word_b.mode) ||
             (TRANSFER_MODE_REPEAT == p_info->transfer_settings_word_b.mode))
@@ -598,6 +611,13 @@ static void r_dmac_config_transfer_info (dmac_instance_ctrl_t * p_ctrl, transfer
             /* Configure the repeat area */
             dmtmd |= (uint32_t) (p_info->transfer_settings_word_b.repeat_area << DMAC_PRV_DMTMD_DTS_OFFSET);
         }
+
+#if BSP_FEATURE_DMAC_HAS_TRANSFER_KEEP
+        if (DMAC_TRANSFER_KEEP_ENABLED == p_extend->transfer_keep)
+        {
+            dmtmd |= 1U << DMAC_PRV_DMTMD_TKP_OFFSET;
+        }
+#endif
     }
     else                               /* TRANSFER_MODE_NORMAL */
     {
@@ -683,7 +703,7 @@ static void r_dmac_config_transfer_info (dmac_instance_ctrl_t * p_ctrl, transfer
     p_ctrl->p_reg->DMSAR = (uint32_t) p_info->p_src;
     p_ctrl->p_reg->DMDAR = (uint32_t) p_info->p_dest;
     p_ctrl->p_reg->DMCRA = dmcra;
-    p_ctrl->p_reg->DMCRB = (uint16_t) dmcrb;
+    p_ctrl->p_reg->DMCRB = dmcrb;
     p_ctrl->p_reg->DMOFR = (uint32_t) p_extend->offset;
     p_ctrl->p_reg->DMINT = (uint8_t) dmint;
 }
@@ -759,7 +779,6 @@ static fsp_err_t r_dmac_enable_parameter_checking (dmac_instance_ctrl_t * const 
     void const    * p_src  = (void const *) p_ctrl->p_reg->DMSAR;
     void const    * p_dest = (void const *) p_ctrl->p_reg->DMDAR;
     transfer_size_t size   = (transfer_size_t) p_ctrl->p_reg->DMTMD_b.SZ;
-    transfer_mode_t mode   = (transfer_mode_t) p_ctrl->p_reg->DMTMD_b.MD;
 
     /* The source and destination pointers cannot be NULL. */
     FSP_ASSERT(NULL != p_src);
@@ -768,12 +787,6 @@ static fsp_err_t r_dmac_enable_parameter_checking (dmac_instance_ctrl_t * const 
     /* The source and destination pointers must be aligned to the transfer size. */
     FSP_ASSERT(0U == ((uint32_t) p_dest & DMAC_PRV_MASK_ALIGN_N_BYTES(size)));
     FSP_ASSERT(0U == ((uint32_t) p_src & DMAC_PRV_MASK_ALIGN_N_BYTES(size)));
-
-    if (TRANSFER_MODE_NORMAL == mode)
-    {
-        /* Setting transfer count to 0 in normal mode means transfer forever. This feature is not supported. */
-        FSP_ASSERT(0 != p_ctrl->p_reg->DMCRA);
-    }
 
     return FSP_SUCCESS;
 }
@@ -799,18 +812,24 @@ void dmac_int_isr (void)
     dmac_callback_args_t args;
     args.p_context = p_ctrl->p_context;
 
+    /* Clear the transfer end interrupt flag before calling the callback. */
+    p_ctrl->p_reg->DMSTS_b.DTIF = 0;
+
     /* Call user callback */
     p_ctrl->p_callback(&args);
 
-    /* Transfers are disabled during the interrupt if an interrupt is requested after each block or after each repeat
-     * length. If not all transfers are complete, reenable transfer here. See "Transfer End by Repeat
-     * Size End Interrupt" in the DMAC section of the relevant hardware manual. */
-    if (p_ctrl->p_reg->DMCRB > 0U)
-    {
-        /* All previous loads and stores must be ordered and complete before DMAC channel enable. */
-        FSP_DSB();
+#if BSP_FEATURE_DMAC_HAS_TRANSFER_KEEP
 
-        p_ctrl->p_reg->DMCNT = 1;
+    /* DMCNT remains set in free-running mode. */
+    if (1U != p_ctrl->p_reg->DMTMD_b.TKP)
+#endif
+    {
+        if (p_ctrl->p_reg->DMCRB_b.DMCRBL > 0U)
+        {
+            /* All previous loads and stores must be ordered and complete before DMAC channel enable. */
+            FSP_DSB();
+            p_ctrl->p_reg->DMCNT = 1;
+        }
     }
 
     /* Restore context if RTOS is used */

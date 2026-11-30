@@ -196,6 +196,10 @@ fsp_err_t R_SPI_B_Open (spi_ctrl_t * p_api_ctrl, spi_cfg_t const * const p_cfg)
  * @retval  FSP_ERR_ASSERTION             NULL pointer to control or destination parameters or transfer length is zero.
  * @retval  FSP_ERR_NOT_OPEN              The channel has not been opened. Open channel first.
  * @retval  FSP_ERR_IN_USE                A transfer is already in progress.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref transfer_api_t::infoGet
+ *             * @ref transfer_api_t::reconfigure
  **********************************************************************************************************************/
 fsp_err_t R_SPI_B_Read (spi_ctrl_t * const    p_api_ctrl,
                         void                * p_dest,
@@ -217,6 +221,10 @@ fsp_err_t R_SPI_B_Read (spi_ctrl_t * const    p_api_ctrl,
  * @retval  FSP_ERR_ASSERTION               NULL pointer to control or source parameters or transfer length is zero.
  * @retval  FSP_ERR_NOT_OPEN                The channel has not been opened. Open the channel first.
  * @retval  FSP_ERR_IN_USE                  A transfer is already in progress.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref transfer_api_t::infoGet
+ *             * @ref transfer_api_t::reconfigure
  **********************************************************************************************************************/
 fsp_err_t R_SPI_B_Write (spi_ctrl_t * const    p_api_ctrl,
                          void const          * p_src,
@@ -238,6 +246,10 @@ fsp_err_t R_SPI_B_Write (spi_ctrl_t * const    p_api_ctrl,
  *                                        transfer length is zero.
  * @retval  FSP_ERR_NOT_OPEN              The channel has not been opened. Open the channel first.
  * @retval  FSP_ERR_IN_USE                A transfer is already in progress.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref transfer_api_t::infoGet
+ *             * @ref transfer_api_t::reconfigure
  *********************************************************************************************************************/
 fsp_err_t R_SPI_B_WriteRead (spi_ctrl_t * const    p_api_ctrl,
                              void const          * p_src,
@@ -531,14 +543,6 @@ static void r_spi_b_hw_config (spi_b_instance_ctrl_t * p_ctrl)
     uint32_t spcmd0 = 0;
     uint32_t spdcr  = 0;
 
-#if SPI_B_TRANSMIT_FROM_RXI_ISR
-    if (p_ctrl->p_cfg->p_transfer_tx)
-#endif
-    {
-        /* Transmit Buffer Empty IRQ must be enabled for DTC even if TRANSMIT_FROM_RXI is enabled. */
-        spcr |= R_SPI_B0_SPCR_SPTIE_Msk;
-    }
-
     /* Enable Error interrupt. */
     spcr |= R_SPI_B0_SPCR_SPEIE_Msk;
 
@@ -795,8 +799,10 @@ static void r_spi_b_start_transfer (spi_b_instance_ctrl_t * p_ctrl)
  * @retval     FSP_ERR_ASSERTION An argument is invalid.
  * @retval     FSP_ERR_NOT_OPEN  The instance has not been initialized.
  * @retval     FSP_ERR_IN_USE    A transfer is already in progress.
- * @return                       See @ref RENESAS_ERROR_CODES for other possible return codes. This function internally
- *                               calls @ref transfer_api_t::reconfigure.
+ * @return                       See @ref RENESAS_ERROR_CODES for other possible return codes.
+ *                               This function calls:
+ *                                   * @ref transfer_api_t::infoGet
+ *                                   * @ref transfer_api_t::reconfigure
  **********************************************************************************************************************/
 static fsp_err_t r_spi_b_write_read_common (spi_ctrl_t * const    p_api_ctrl,
                                             void const          * p_src,

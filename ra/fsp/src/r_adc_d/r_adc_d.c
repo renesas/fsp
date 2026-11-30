@@ -277,8 +277,8 @@ fsp_err_t R_ADC_D_CallbackSet (adc_ctrl_t * const          p_api_ctrl,
  *
  * @retval FSP_SUCCESS                 Scan started (software trigger) or hardware trigger mode enabled.
  * @retval FSP_ERR_ASSERTION           An input argument is invalid.
- * @retval FSP_ERR_NOT_OPEN            ADC_D is not open.
- * @retval FSP_ERR_NOT_INITIALIZED     ADC_D is not initialized.
+ * @retval FSP_ERR_NOT_OPEN            Unit is not open.
+ * @retval FSP_ERR_NOT_INITIALIZED     Unit is not initialized.
  **********************************************************************************************************************/
 fsp_err_t R_ADC_D_ScanStart (adc_ctrl_t * p_ctrl)
 {
@@ -678,6 +678,7 @@ fsp_err_t R_ADC_D_OffsetSet (adc_ctrl_t * const p_ctrl, adc_channel_t const reg_
  * @retval FSP_ERR_ASSERTION      An input argument is invalid.
  * @retval FSP_ERR_NOT_OPEN       ADC_D is not open.
  * @retval FSP_ERR_INVALID_MODE   ADC is in an invalid mode for requesting Snooze mode.
+ * @retval FSP_ERR_UNSUPPORTED    The build-time option for Snooze Mode Support is not enabled in the configuration..
  **********************************************************************************************************************/
 fsp_err_t R_ADC_D_SnoozeModePrepare (adc_ctrl_t * const p_ctrl)
 {
@@ -725,7 +726,10 @@ fsp_err_t R_ADC_D_SnoozeModePrepare (adc_ctrl_t * const p_ctrl)
  * @param[in] p_ctrl              Pointer to the ADC control block
  *
  * @retval FSP_SUCCESS            ADC is configured to request Snooze mode.
+ * @retval FSP_ERR_ASSERTION      p_ctrl was NULL.
+ * @retval FSP_ERR_NOT_OPEN       Unit is not open.
  * @retval FSP_ERR_INVALID_MODE   ADC is in an invalid mode for requesting Snooze mode.
+ * @retval FSP_ERR_UNSUPPORTED    The build-time option for Snooze Mode Support is not enabled in the configuration.
  **********************************************************************************************************************/
 fsp_err_t R_ADC_D_SnoozeModeExit (adc_ctrl_t * const p_ctrl)
 {

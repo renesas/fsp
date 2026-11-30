@@ -132,6 +132,8 @@ fsp_err_t RM_COMMS_SPI_Open (rm_comms_ctrl_t * const p_api_ctrl, rm_comms_cfg_t 
  * @retval FSP_SUCCESS              Successfully closed.
  * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @retval FSP_ERR_INTERNAL         RTOS mutex/semaphore failure error.
+ * @retval FSP_ERR_UNSUPPORTED      Not supported by selected RTOS.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
  **********************************************************************************************************************/
@@ -217,8 +219,15 @@ fsp_err_t RM_COMMS_SPI_CallbackSet (rm_comms_ctrl_t * const p_api_ctrl,
  * @retval FSP_SUCCESS              Successfully data decoded.
  * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @retval FSP_ERR_INTERNAL         RTOS mutex/semaphore failure error.
+ * @retval FSP_ERR_UNSUPPORTED      Not supported by selected RTOS.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref spi_api_t::open
+ *         * @ref spi_api_t::read
+ *         * @ref spi_api_t::write
+ *         * @ref spi_api_t::writeRead
  **********************************************************************************************************************/
 fsp_err_t RM_COMMS_SPI_Read (rm_comms_ctrl_t * const p_api_ctrl, uint8_t * const p_dest, uint32_t const bytes)
 {
@@ -235,8 +244,15 @@ fsp_err_t RM_COMMS_SPI_Read (rm_comms_ctrl_t * const p_api_ctrl, uint8_t * const
  * @retval FSP_SUCCESS              Successfully writing data .
  * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @retval FSP_ERR_INTERNAL         RTOS mutex/semaphore failure error.
+ * @retval FSP_ERR_UNSUPPORTED      Not supported by selected RTOS.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref spi_api_t::open
+ *         * @ref spi_api_t::read
+ *         * @ref spi_api_t::write
+ *         * @ref spi_api_t::writeRead
  **********************************************************************************************************************/
 fsp_err_t RM_COMMS_SPI_Write (rm_comms_ctrl_t * const p_api_ctrl, uint8_t * const p_src, uint32_t const bytes)
 {
@@ -254,9 +270,15 @@ fsp_err_t RM_COMMS_SPI_Write (rm_comms_ctrl_t * const p_api_ctrl, uint8_t * cons
  * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_INVALID_ARGUMENT Read bytes and write bytes are not the same.
+ * @retval FSP_ERR_INTERNAL         RTOS mutex/semaphore failure error.
+ * @retval FSP_ERR_UNSUPPORTED      Not supported by selected RTOS.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
- *
+ *         This function calls:
+ *           * @ref spi_api_t::open
+ *           * @ref spi_api_t::read
+ *           * @ref spi_api_t::write
+ *           * @ref spi_api_t::writeRead
  **********************************************************************************************************************/
 fsp_err_t RM_COMMS_SPI_WriteRead (rm_comms_ctrl_t * const            p_api_ctrl,
                                   rm_comms_write_read_params_t const write_read_params)
@@ -292,11 +314,18 @@ fsp_err_t RM_COMMS_SPI_WriteRead (rm_comms_ctrl_t * const            p_api_ctrl,
  * @param      p_dest            Buffer to store received data in.
  * @param[in]  bytes             Number of transfers
  *
- * @retval     FSP_SUCCESS       Transfer was started successfully.
- * @retval     FSP_ERR_ASSERTION An argument is invalid.
- * @retval     FSP_ERR_NOT_OPEN  Module is not open..
- * @return                       See @ref RENESAS_ERROR_CODES for other possible return codes. This function internally
- *                               calls @ref transfer_api_t::reconfigure.
+ * @retval     FSP_SUCCESS         Transfer was started successfully.
+ * @retval     FSP_ERR_ASSERTION   An argument is invalid.
+ * @retval     FSP_ERR_NOT_OPEN    Module is not open..
+ * @retval     FSP_ERR_INTERNAL    RTOS mutex/semaphore failure error.
+ * @retval     FSP_ERR_UNSUPPORTED Not supported by selected RTOS.
+ * @return                         See @ref RENESAS_ERROR_CODES for other possible return codes.
+ *                                 This function calls:
+ *                                   * @ref spi_api_t::open
+ *                                   * @ref spi_api_t::read
+ *                                   * @ref spi_api_t::write
+ *                                   * @ref spi_api_t::writeRead
+ *                                   * @ref transfer_api_t::reconfigure
  **********************************************************************************************************************/
 static fsp_err_t rm_comms_spi_read_write_common (rm_comms_ctrl_t       * p_api_ctrl,
                                                  rm_comms_spi_op_t const rw,

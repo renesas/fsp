@@ -63,7 +63,6 @@ static fsp_err_t motor_inner_handle_tuner(motor_pm_foc_inner_instance_ctrl_t * p
  *
  * @param[in,out] p_ctrl  Pointer to motor PM FOC instance control structure
  *
- * @retval None
  **********************************************************************************************************************/
 void rm_motor_inner_init (motor_pm_foc_instance_ctrl_t * const p_ctrl)
 {
@@ -236,7 +235,6 @@ void rm_motor_inner_init (motor_pm_foc_instance_ctrl_t * const p_ctrl)
  *
  * @param[in,out] p_ctrl  Pointer to motor inner instance control structure
  *
- * @retval None
  **********************************************************************************************************************/
 void rm_motor_inner_close (motor_pm_foc_inner_instance_ctrl_t * const p_ctrl)
 {
@@ -272,7 +270,6 @@ void rm_motor_inner_close (motor_pm_foc_inner_instance_ctrl_t * const p_ctrl)
  *
  * @param[in,out] p_ctrl  Pointer to motor inner instance control structure
  *
- * @retval None
  **********************************************************************************************************************/
 void rm_motor_inner_reset (motor_pm_foc_inner_instance_ctrl_t * const p_ctrl)
 {
@@ -313,7 +310,6 @@ void rm_motor_inner_reset (motor_pm_foc_inner_instance_ctrl_t * const p_ctrl)
  * @param[in,out] p_ctrl  Pointer to motor PM FOC instance control structure
  * @param[in]     p_cfg   Pointer to motor algorithm configuration structure
  *
- * @retval None
  **********************************************************************************************************************/
 void rm_motor_inner_parameter_update (motor_pm_foc_instance_ctrl_t * const p_ctrl,
                                       motor_algorithm_cfg_t const * const  p_cfg)
@@ -348,7 +344,6 @@ void rm_motor_inner_parameter_update (motor_pm_foc_instance_ctrl_t * const p_ctr
  * @param[in]  p_cfg        Pointer to motor algorithm configuration structure
  * @param[out] p_speed_rpm  Pointer to output speed value [rpm]
  *
- * @retval None
  **********************************************************************************************************************/
 void rm_motor_inner_speed_get (motor_pm_foc_instance_ctrl_t * const p_ctrl,
                                motor_algorithm_cfg_t const * const  p_cfg,
@@ -372,7 +367,6 @@ void rm_motor_inner_speed_get (motor_pm_foc_instance_ctrl_t * const p_ctrl,
  *
  * @param[in] p_args  Pointer to HAL driver callback arguments
  *
- * @retval None
  **********************************************************************************************************************/
 void rm_motor_inner_cyclic (motor_hal_driver_callback_args_t * p_args)
 {
@@ -465,12 +459,26 @@ void rm_motor_inner_cyclic (motor_hal_driver_callback_args_t * p_args)
                         /* Angle & speed process */
                         motor_inner_angle_cyclic(p_instance_ctrl);
 
-                        /* Current control */
-                        motor_inner_phase_voltage_get(p_instance->p_ctrl, &temp_get_voltage);
+                        switch (p_instance_ctrl->p_from_pos_speed->mode_sensor)
+                        {
+                            case MOTOR_CTRLMODE_VUVW_REF:
+                            {
+                                f_ref[0] = p_instance_ctrl->p_from_pos_speed->v_u_ref_ow;
+                                f_ref[1] = p_instance_ctrl->p_from_pos_speed->v_v_ref_ow;
+                                f_ref[2] = p_instance_ctrl->p_from_pos_speed->v_w_ref_ow;
+                                break;
+                            }
 
-                        f_ref[0] = temp_get_voltage.v_u_ref;
-                        f_ref[1] = temp_get_voltage.v_v_ref;
-                        f_ref[2] = temp_get_voltage.v_w_ref;
+                            default:
+                            {
+                                /* Current control */
+                                motor_inner_phase_voltage_get(p_instance->p_ctrl, &temp_get_voltage);
+                                f_ref[0] = temp_get_voltage.v_u_ref;
+                                f_ref[1] = temp_get_voltage.v_v_ref;
+                                f_ref[2] = temp_get_voltage.v_w_ref;
+                                break;
+                            }
+                        }
 
                         /* Space vector modulation */
                         p_driver_instance->p_api->phaseVoltageSet(p_driver_instance->p_ctrl,
@@ -521,7 +529,6 @@ void rm_motor_inner_cyclic (motor_hal_driver_callback_args_t * p_args)
  * @param[in]  p_ctrl     Pointer to motor PM FOC instance control structure
  * @param[out] p_voltage  Pointer to voltage output structure
  *
- * @retval None
  **********************************************************************************************************************/
 static void motor_inner_phase_voltage_get (motor_pm_foc_instance_ctrl_t    * p_ctrl,
                                            motor_inner_get_voltage_t * const p_voltage)
@@ -535,13 +542,27 @@ static void motor_inner_phase_voltage_get (motor_pm_foc_instance_ctrl_t    * p_c
         (motor_pm_foc_extended_cfg_t *) p_ctrl->p_cfg->p_extend;
     motor_pm_foc_inner_instance_ctrl_t * p_inner_instance_ctrl = p_ctrl->p_inner_instance_ctrl;
 
-    /* Feedback control (Current) */
-    motor_inner_pi_calculation(p_inner_instance_ctrl);
+    /* Injecting Pulse voltage */
+    if (MOTOR_CTRLMODE_VDVQ_REF == p_inner_instance_ctrl->p_from_pos_speed->mode_sensor)
+    {
+        p_inner_instance_ctrl->p_to_outer_copy->v_d_ref = p_inner_instance_ctrl->p_from_pos_speed->v_d_ref_inj;
+        p_inner_instance_ctrl->p_to_outer_copy->v_q_ref = p_inner_instance_ctrl->p_from_pos_speed->v_q_ref_inj;
+    }
+    else
+    {
+        /* Feedback control (Current) */
+        motor_inner_pi_calculation(p_inner_instance_ctrl);
 
-    /* Decoupling control */
-    rm_motor_decoupling(p_inner_instance_ctrl->p_from_outer->i_d_ref, p_inner_instance_ctrl->p_from_outer->i_q_ref,
-                        *(p_inner_instance_ctrl->p_speed_el), &(p_inner_instance_ctrl->p_to_outer_copy->v_d_ref),
-                        &(p_inner_instance_ctrl->p_to_outer_copy->v_q_ref), p_extended_cfg->pm_motor_parameter);
+        /* Decoupling control */
+        rm_motor_decoupling(p_inner_instance_ctrl->p_from_outer->i_d_ref,
+                            p_inner_instance_ctrl->p_from_outer->i_q_ref,
+                            *(p_inner_instance_ctrl->p_speed_el),
+                            &(p_inner_instance_ctrl->p_to_outer_copy->v_d_ref),
+                            &(p_inner_instance_ctrl->p_to_outer_copy->v_q_ref),
+                            p_extended_cfg->pm_motor_parameter);
+        p_inner_instance_ctrl->p_to_outer_copy->v_d_ref += p_inner_instance_ctrl->p_from_pos_speed->v_d_ref_inj;
+        p_inner_instance_ctrl->p_to_outer_copy->v_q_ref += p_inner_instance_ctrl->p_from_pos_speed->v_q_ref_inj;
+    }
 
     /* Limit voltage vector */
     rm_motor_voltage_limit(&p_inner_instance_ctrl->p_to_outer_copy->v_d_ref,
@@ -593,7 +614,6 @@ static void motor_inner_phase_voltage_get (motor_pm_foc_instance_ctrl_t    * p_c
  *
  * @param[in,out] p_ctrl  Pointer to motor inner instance control structure
  *
- * @retval None
  **********************************************************************************************************************/
 static void motor_inner_angle_cyclic (motor_pm_foc_inner_instance_ctrl_t * p_ctrl)
 {
@@ -630,7 +650,6 @@ static void motor_inner_angle_cyclic (motor_pm_foc_inner_instance_ctrl_t * p_ctr
  *
  * @param[in,out] p_ctrl  Pointer to motor inner instance control structure
  *
- * @retval None
  **********************************************************************************************************************/
 static void motor_inner_reset (motor_pm_foc_inner_instance_ctrl_t * p_ctrl)
 {
@@ -679,7 +698,6 @@ static void motor_inner_reset (motor_pm_foc_inner_instance_ctrl_t * p_ctrl)
  *
  * @param[in,out] p_ctrl  Pointer to motor inner instance control structure
  *
- * @retval None
  **********************************************************************************************************************/
 static void motor_inner_pi_calculation (motor_pm_foc_inner_instance_ctrl_t * p_ctrl)
 {
@@ -699,7 +717,6 @@ static void motor_inner_pi_calculation (motor_pm_foc_inner_instance_ctrl_t * p_c
  *
  * @param[out] p_output  Pointer to shared data structure to be reset
  *
- * @retval None
  **********************************************************************************************************************/
 static void motor_inner_reset_shared_data (motor_shared_inner_to_outer_foc_t * p_output)
 {
@@ -721,7 +738,6 @@ static void motor_inner_reset_shared_data (motor_shared_inner_to_outer_foc_t * p
  * @param[in]     p_cfg            Pointer to motor algorithm configuration
  * @param[in,out] p_error_flags    Pointer to error flags
  *
- * @retval None
  **********************************************************************************************************************/
 static void rm_motor_inner_error_check (motor_pm_foc_inner_instance_ctrl_t * p_instance_ctrl,
                                         const motor_algorithm_cfg_t        * p_cfg,
@@ -769,6 +785,13 @@ static void rm_motor_inner_error_check (motor_pm_foc_inner_instance_ctrl_t * p_i
         error_flags |= MOTOR_PM_FOC_ERROR_LOW_VOLTAGE;
     }
 
+    /* HFI failure error check */
+    if ((MOTOR_CTRLMODE_VDVQ_REF == p_instance_ctrl->p_from_pos_speed->mode_sensor) &&
+        (p_instance_ctrl->p_from_pos_speed->sensor_error_flag & MOTOR_SENSOR_ERROR_HFI_MASK))
+    {
+        error_flags |= MOTOR_PM_FOC_ERROR_HFI_FAIL;
+    }
+
     /* If any error is detected, immediately stop the motor and notify */
     if (error_flags != MOTOR_PM_FOC_ERROR_NONE)
     {
@@ -791,7 +814,6 @@ static void rm_motor_inner_error_check (motor_pm_foc_inner_instance_ctrl_t * p_i
  * @param[in]  p_ctrl        Pointer to motor inner instance control structure
  * @param[out] p_error_flags Pointer to error flags
  *
- * @retval None
  **********************************************************************************************************************/
 void rm_motor_inner_error_get (motor_pm_foc_inner_instance_ctrl_t * p_ctrl, uint32_t * p_error_flags)
 {
@@ -809,6 +831,7 @@ void rm_motor_inner_error_get (motor_pm_foc_inner_instance_ctrl_t * p_ctrl, uint
  * @param[in]     p_driver_instance  Pointer to motor HAL driver instance
  *
  * @retval FSP_SUCCESS  Successfully handled tuner processing
+ * @retval FSP_ERR_ASSERTION A pointer argument is NULL.
  **********************************************************************************************************************/
 static fsp_err_t motor_inner_handle_tuner (motor_pm_foc_inner_instance_ctrl_t * p_instance_ctrl,
                                            motor_tuner_instance_t const       * p_tuner_instance,
@@ -913,7 +936,6 @@ static fsp_err_t motor_inner_handle_tuner (motor_pm_foc_inner_instance_ctrl_t * 
  * @param[in]  p_ctrl           Pointer to motor inner instance control structure
  * @param[out] p_inner_mode_data Pointer to inner-to-outer mode data structure
  *
- * @retval None
  **********************************************************************************************************************/
 void rm_motor_inner_outer_ref_ctrl_mode_get (motor_pm_foc_inner_instance_ctrl_t * p_ctrl,
                                              motor_mode_inner_to_outer_t        * p_inner_mode_data)

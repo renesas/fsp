@@ -622,10 +622,17 @@
  #define BSP_PRV_LOCO_USED                        (0)
 #endif
 
+/* On some MCUs, low-speed mode can only be entered when ICLK is equal to PCLKB. */
+#if BSP_FEATURE_CGC_LOW_SPEED_ICLK_MATCHES_PCLKB
+ #define BSP_PRV_LOW_SPEED_ICLK_PCLKB_VALID       (BSP_CFG_ICLK_DIV == BSP_CFG_PCLKB_DIV)
+#else
+ #define BSP_PRV_LOW_SPEED_ICLK_PCLKB_VALID       (1)
+#endif
+
 /* Determine the optimal operating speed mode to apply after clock configuration based on the startup clock
  * frequency. */
 #if BSP_STARTUP_ICLK_HZ <= BSP_FEATURE_CGC_LOW_SPEED_MAX_FREQ_HZ && !BSP_PRV_PLL_USED && !BSP_PRV_PLL2_USED && \
-    (BSP_FEATURE_CGC_LOW_SPEED_SUPPORT_MAIN_OSC || !BSP_PRV_MAIN_OSC_USED)
+    (BSP_FEATURE_CGC_LOW_SPEED_SUPPORT_MAIN_OSC || !BSP_PRV_MAIN_OSC_USED) && BSP_PRV_LOW_SPEED_ICLK_PCLKB_VALID
  #define BSP_PRV_STARTUP_OPERATING_MODE           (BSP_PRV_OPERATING_MODE_LOW_SPEED)
 #elif BSP_STARTUP_ICLK_HZ <= BSP_FEATURE_CGC_MIDDLE_SPEED_MAX_FREQ_HZ
  #define BSP_PRV_STARTUP_OPERATING_MODE           (BSP_PRV_OPERATING_MODE_MIDDLE_SPEED)
@@ -828,7 +835,7 @@ static uint16_t g_pre_sleep_sckdivcr2;
 #endif
 
 /*******************************************************************************************************************//**
- * @internal
+ * @cond INC_INTERNAL_DOC_SEC
  * @addtogroup BSP_MCU_PRV Internal BSP Documentation
  * @ingroup RENESAS_INTERNAL
  * @{
@@ -2529,7 +2536,8 @@ void bsp_clock_init (void)
         bsp_prv_software_delay_loop(BSP_DELAY_LOOPS_CALCULATE(BSP_PRV_MAX_HOCO_CYCLES_PER_US));
  #endif
 
- #if BSP_MCU_GROUP_RA8_GEN2 && (BSP_CFG_CPU_CORE == 0)
+ #if BSP_MCU_GROUP_RA8_GEN2
+  #if (BSP_CFG_CPU_CORE == 0)
 
         /* Do not access the CM85 ITCM, DTCM, I-Cache, or D-Cache during voltage scaling change. */
         /* Disable CM85 I-Cache allocations and invalidate for later coherence. */
@@ -2539,17 +2547,20 @@ void bsp_clock_init (void)
         MEMSYSCTL->MSCR &= ~(MEMSYSCTL_MSCR_ICACTIVE_Msk | MEMSYSCTL_MSCR_DCACTIVE_Msk);
         __DSB();
         __ISB();
+  #endif
 
         /* Always set not high VSCR_1 (non-default), change before enabling PLL.
          * - Note this will consume more power than necessary for certain configurations. See User Manual for more information. */
         R_SYSTEM->VSCR_b.VSCM = 0x1U;
         FSP_HARDWARE_REGISTER_WAIT(R_SYSTEM->VSCR_b.VSCMTSF, 0U);
+  #if (BSP_CFG_CPU_CORE == 0)
 
         /* Re-enable CM85 I-Cache and D-Cache lookups and allow allocations per CCR.xC (TZ banked) bits . */
         MEMSYSCTL->MSCR |= (MEMSYSCTL_MSCR_ICACTIVE_Msk | MEMSYSCTL_MSCR_DCACTIVE_Msk);
         __DSB();
         __ISB();
         SCB_EnableICache();
+  #endif
  #endif
 
         R_SYSTEM->PLLCR = 0U;
@@ -3536,4 +3547,6 @@ fsp_err_t R_BSP_SubclockInitialize ()
 
 #endif
 
-/** @} (end addtogroup BSP_MCU_PRV) */
+/** @} (end addtogroup BSP_MCU_PRV)
+ * @endcond (end cond INC_INTERNAL_DOC_SEC)
+ */

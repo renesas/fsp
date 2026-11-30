@@ -108,7 +108,7 @@ fsp_err_t RM_MESH_GENERIC_DTT_SRV_GetTime(rm_ble_mesh_model_server_ctrl_t * cons
                                           rm_mesh_generic_dtt_srv_transtion_time_info_t * const p_info);
 
 /*******************************************************************************************************************//**
- * @} (end addgroup RM_MESH_GENERIC_DTT_SRV)
+ * @} (end addtogroup RM_MESH_GENERIC_DTT_SRV)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

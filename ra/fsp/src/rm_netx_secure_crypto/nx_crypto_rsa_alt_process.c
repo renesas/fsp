@@ -79,7 +79,7 @@ UINT sce_nx_crypto_rsa_operation (const UCHAR * exponent,
         NX_CRYPTO_MEMCPY(aligned_modulus, modulus, modulus_length);
 
         /* Unformatted public key : This is an Encryption operation */
-        uint8_t padded_exponent[4U] = {0};
+        uint8_t padded_exponent[4U] BSP_ALIGN_VARIABLE(4) = {0};
         NX_CRYPTO_MEMCPY(&padded_exponent[RM_NETX_SECURE_CRYPTO_RSA_EXPONENT_LENGTH_BYTES - exponent_length],
                          exponent,
                          exponent_length);
@@ -95,7 +95,7 @@ UINT sce_nx_crypto_rsa_operation (const UCHAR * exponent,
 
                 /* Create storage to hold the generated OEM key index */
                 sce_rsa4096_public_key_index_t formatted_rsa_public_key_output;
-                uint8_t formatted_rsa_public_key_input[HW_SCE_RSA4096_NE_KEY_BYTE_SIZE] = {0};
+                uint8_t formatted_rsa_public_key_input[HW_SCE_RSA4096_NE_KEY_BYTE_SIZE] BSP_ALIGN_VARIABLE(4) = {0};
                 NX_CRYPTO_MEMCPY(&formatted_rsa_public_key_input[0],
                                  (uint32_t *) aligned_modulus,
                                  HW_SCE_RSA_4096_KEY_N_LENGTH_BYTE_SIZE);
@@ -103,9 +103,9 @@ UINT sce_nx_crypto_rsa_operation (const UCHAR * exponent,
                                  (uint32_t *) padded_exponent,
                                  HW_SCE_RSA_4096_KEY_E_LENGTH_BYTE_SIZE);
 
-  #if (0U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED)
+  #if (0U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) && (0U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED)
 
-                /* RSA-4096 public key use plainkey on RSIP-E51A */
+                /* RSA-4096 public key use plainkey on RSIP-E51A, RSIP-E50D*/
                 err =
                     HW_SCE_GenerateOemKeyIndexPrivate(SCE_OEM_KEY_TYPE_PLAIN,
                                                       SCE_OEM_CMD_RSA4096_PUBLIC,
@@ -136,7 +136,7 @@ UINT sce_nx_crypto_rsa_operation (const UCHAR * exponent,
 
                 /* Create storage to hold the generated OEM key index */
                 sce_rsa3072_public_key_index_t formatted_rsa_public_key_output;
-                uint8_t formatted_rsa_public_key_input[HW_SCE_RSA3072_NE_KEY_BYTE_SIZE] = {0};
+                uint8_t formatted_rsa_public_key_input[HW_SCE_RSA3072_NE_KEY_BYTE_SIZE] BSP_ALIGN_VARIABLE(4) = {0};
                 NX_CRYPTO_MEMCPY(&formatted_rsa_public_key_input[0],
                                  (uint32_t *) aligned_modulus,
                                  HW_SCE_RSA_3072_KEY_N_LENGTH_BYTE_SIZE);
@@ -144,9 +144,9 @@ UINT sce_nx_crypto_rsa_operation (const UCHAR * exponent,
                                  (uint32_t *) padded_exponent,
                                  HW_SCE_RSA_3072_KEY_E_LENGTH_BYTE_SIZE);
 
-  #if (0U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED)
+  #if (0U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) && (0U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED)
 
-                /* RSA-3072 public key use plainkey format on RSIP-E51A */
+                /* RSA-3072 public key use plainkey format on RSIP-E51A, RSIP-E50D */
                 err =
                     HW_SCE_GenerateOemKeyIndexPrivate(SCE_OEM_KEY_TYPE_PLAIN,
                                                       SCE_OEM_CMD_RSA3072_PUBLIC,
@@ -177,7 +177,7 @@ UINT sce_nx_crypto_rsa_operation (const UCHAR * exponent,
 
                 /* Create storage to hold the generated OEM key index */
                 sce_rsa2048_public_key_index_t formatted_rsa_public_key_output;
-                uint8_t formatted_rsa_public_key_input[HW_SCE_RSA2048_NE_KEY_BYTE_SIZE] = {0};
+                uint8_t formatted_rsa_public_key_input[HW_SCE_RSA2048_NE_KEY_BYTE_SIZE] BSP_ALIGN_VARIABLE(4) = {0};
                 NX_CRYPTO_MEMCPY(&formatted_rsa_public_key_input[0],
                                  aligned_modulus,
                                  HW_SCE_RSA_2048_KEY_N_LENGTH_BYTE_SIZE);
@@ -185,9 +185,9 @@ UINT sce_nx_crypto_rsa_operation (const UCHAR * exponent,
                                  (uint32_t *) padded_exponent,
                                  HW_SCE_RSA_2048_KEY_E_LENGTH_BYTE_SIZE);
 
-  #if (0U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED)
+  #if (0U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) && (0U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED)
 
-                /* RSA-3072 public key use plainkey format on RSIP-E51A */
+                /* RSA-3072 public key use plainkey format on RSIP-E51A, RSIP-E50D */
                 err =
                     HW_SCE_GenerateOemKeyIndexPrivate(SCE_OEM_KEY_TYPE_PLAIN,
                                                       SCE_OEM_CMD_RSA2048_PUBLIC,
@@ -218,7 +218,7 @@ UINT sce_nx_crypto_rsa_operation (const UCHAR * exponent,
 
                 /* Create storage to hold the generated OEM key index */
                 sce_rsa1024_public_key_index_t formatted_rsa_public_key_output;
-                uint8_t formatted_rsa_public_key_input[HW_SCE_RSA1024_NE_KEY_BYTE_SIZE] = {0};
+                uint8_t formatted_rsa_public_key_input[HW_SCE_RSA1024_NE_KEY_BYTE_SIZE] BSP_ALIGN_VARIABLE(4) = {0};
                 NX_CRYPTO_MEMCPY(&formatted_rsa_public_key_input[0],
                                  aligned_modulus,
                                  HW_SCE_RSA_1024_KEY_N_LENGTH_BYTE_SIZE);
@@ -226,7 +226,7 @@ UINT sce_nx_crypto_rsa_operation (const UCHAR * exponent,
                                  (uint32_t *) padded_exponent,
                                  HW_SCE_RSA_1024_KEY_E_LENGTH_BYTE_SIZE);
 
-  #if (0U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) /* RSA-1024 public key use plainkey format on RSIP-E51A */
+  #if (0U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) && (0U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) /* RSA-1024 public key use plainkey format on RSIP-E51A, RSIP-E50D */
                 err =
                     HW_SCE_GenerateOemKeyIndexPrivate(SCE_OEM_KEY_TYPE_PLAIN,
                                                       SCE_OEM_CMD_RSA1024_PUBLIC,

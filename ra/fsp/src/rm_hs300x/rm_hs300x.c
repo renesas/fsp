@@ -109,6 +109,9 @@ rm_hs300x_api_t const g_hs300x_on_hs300x =
  * @retval FSP_SUCCESS              HS300X successfully configured.
  * @retval FSP_ERR_ASSERTION        Null pointer, or one or more configuration options is invalid.
  * @retval FSP_ERR_ALREADY_OPEN     Module is already open.  This module can only be opened once.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::open
  **********************************************************************************************************************/
 fsp_err_t RM_HS300X_Open (rm_hs300x_ctrl_t * const p_api_ctrl, rm_hs300x_cfg_t const * const p_cfg)
 {
@@ -172,6 +175,9 @@ fsp_err_t RM_HS300X_Close (rm_hs300x_ctrl_t * const p_api_ctrl)
  * @retval FSP_SUCCESS              Successfully started.
  * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::write
  **********************************************************************************************************************/
 fsp_err_t RM_HS300X_MeasurementStart (rm_hs300x_ctrl_t * const p_api_ctrl)
 {
@@ -199,6 +205,9 @@ fsp_err_t RM_HS300X_MeasurementStart (rm_hs300x_ctrl_t * const p_api_ctrl)
  * @retval FSP_SUCCESS              Successfully data decoded.
  * @retval FSP_ERR_ASSERTION        Null pointer, or one or more configuration options is invalid.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::read
  **********************************************************************************************************************/
 fsp_err_t RM_HS300X_Read (rm_hs300x_ctrl_t * const p_api_ctrl, rm_hs300x_raw_data_t * const p_raw_data)
 {
@@ -288,6 +297,9 @@ fsp_err_t RM_HS300X_DataCalculate (rm_hs300x_ctrl_t * const     p_api_ctrl,
  * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_UNSUPPORTED      Programming mode is not supported.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::write
  **********************************************************************************************************************/
 fsp_err_t RM_HS300X_ProgrammingModeEnter (rm_hs300x_ctrl_t * const p_api_ctrl)
 {
@@ -336,6 +348,10 @@ fsp_err_t RM_HS300X_ProgrammingModeEnter (rm_hs300x_ctrl_t * const p_api_ctrl)
  * @retval FSP_ERR_ABORTED          Communication is aborted.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_UNSUPPORTED      Programming mode is not supported.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::read
+ *             * @ref rm_comms_api_t::write
  **********************************************************************************************************************/
 fsp_err_t RM_HS300X_ResolutionChange (rm_hs300x_ctrl_t * const     p_api_ctrl,
                                       rm_hs300x_data_type_t const  data_type,
@@ -451,6 +467,10 @@ fsp_err_t RM_HS300X_ResolutionChange (rm_hs300x_ctrl_t * const     p_api_ctrl,
  * @retval FSP_ERR_ABORTED          Communication is aborted.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_UNSUPPORTED      Programming mode is not supported.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::read
+ *             * @ref rm_comms_api_t::write
  **********************************************************************************************************************/
 fsp_err_t RM_HS300X_SensorIdGet (rm_hs300x_ctrl_t * const p_api_ctrl, uint32_t * const p_sensor_id)
 {
@@ -584,6 +604,9 @@ fsp_err_t RM_HS300X_SensorIdGet (rm_hs300x_ctrl_t * const p_api_ctrl, uint32_t *
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_INVALID_MODE     Module is not entering the programming mode.
  * @retval FSP_ERR_UNSUPPORTED      Programming mode is not supported.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::write
  **********************************************************************************************************************/
 fsp_err_t RM_HS300X_ProgrammingModeExit (rm_hs300x_ctrl_t * const p_api_ctrl)
 {
@@ -619,7 +642,7 @@ fsp_err_t RM_HS300X_ProgrammingModeExit (rm_hs300x_ctrl_t * const p_api_ctrl)
 }
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup HS300X)
+ * @} (end addtogroup RM_HS300X)
  **********************************************************************************************************************/
 
 /*******************************************************************************************************************//**

@@ -13,6 +13,7 @@
 #include "r_ble_gtl.h"
 #include "r_ble_gtl_security.h"
 #include "rm_ble_abs_gtl_storage.h"
+#include "r_ble_gtl_spihddr_master.h"
 
 /***********************************************************************************************************************
  * Defines

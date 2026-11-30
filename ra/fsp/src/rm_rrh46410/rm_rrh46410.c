@@ -158,6 +158,14 @@ static fsp_err_t           rm_rrh46410_stabilizaiton_check(rm_rrh46410_instance_
  * @retval FSP_ERR_ALREADY_OPEN     Module is already open.  This module can only be opened once.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::callbackSet
+ *         * @ref external_irq_api_t::callbackSet
+ *         * @ref external_irq_api_t::enable
+ *         * @ref rm_comms_api_t::open
+ *         * @ref external_irq_api_t::open
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 fsp_err_t RM_RRH46410_Open (rm_zmod4xxx_ctrl_t * const p_api_ctrl, rm_zmod4xxx_cfg_t const * const p_cfg)
 {
@@ -245,6 +253,9 @@ fsp_err_t RM_RRH46410_Close (rm_zmod4xxx_ctrl_t * const p_api_ctrl)
  * @retval FSP_ERR_NOT_OPEN         Module is not opened configured.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 fsp_err_t RM_RRH46410_MeasurementStart (rm_zmod4xxx_ctrl_t * const p_api_ctrl)
 {
@@ -277,6 +288,9 @@ fsp_err_t RM_RRH46410_MeasurementStart (rm_zmod4xxx_ctrl_t * const p_api_ctrl)
  * @retval FSP_ERR_NOT_OPEN         Module is not opened configured.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 fsp_err_t RM_RRH46410_MeasurementStop (rm_zmod4xxx_ctrl_t * const p_api_ctrl)
 {
@@ -305,6 +319,9 @@ fsp_err_t RM_RRH46410_MeasurementStop (rm_zmod4xxx_ctrl_t * const p_api_ctrl)
  * @retval FSP_ERR_NOT_OPEN         Module is not opened configured.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 fsp_err_t RM_RRH46410_Read (rm_zmod4xxx_ctrl_t * const p_api_ctrl, rm_zmod4xxx_raw_data_t * const p_raw_data)
 {
@@ -333,6 +350,7 @@ fsp_err_t RM_RRH46410_Read (rm_zmod4xxx_ctrl_t * const p_api_ctrl, rm_zmod4xxx_r
  * @retval FSP_ERR_NOT_OPEN                        Module is not opened configured.
  * @retval FSP_ERR_UNSUPPORTED                     Unsupported operation mode.
  * @retval FSP_ERR_SENSOR_MEASUREMENT_NOT_FINISHED Measurement is not finished.
+ * @retval FSP_ERR_SENSOR_IN_STABILIZATION         Module is in stabilization phase.
  **********************************************************************************************************************/
 fsp_err_t RM_RRH46410_Iaq2ndGenDataCalculate (rm_zmod4xxx_ctrl_t * const         p_api_ctrl,
                                               rm_zmod4xxx_raw_data_t * const     p_raw_data,
@@ -391,6 +409,7 @@ fsp_err_t RM_RRH46410_Iaq2ndGenDataCalculate (rm_zmod4xxx_ctrl_t * const        
  * @retval FSP_ERR_NOT_OPEN                        Module is not opened configured.
  * @retval FSP_ERR_UNSUPPORTED                     Unsupported operation mode.
  * @retval FSP_ERR_SENSOR_MEASUREMENT_NOT_FINISHED Measurement is not finished.
+ * @retval FSP_ERR_SENSOR_IN_STABILIZATION         Module is in stabilization phase.
  **********************************************************************************************************************/
 fsp_err_t RM_RRH46410_PbaqDataCalculate (rm_zmod4xxx_ctrl_t * const      p_api_ctrl,
                                          rm_zmod4xxx_raw_data_t * const  p_raw_data,
@@ -444,6 +463,11 @@ fsp_err_t RM_RRH46410_PbaqDataCalculate (rm_zmod4xxx_ctrl_t * const      p_api_c
  * @retval FSP_SUCCESS                            Successfully humidity is set.
  * @retval FSP_ERR_ASSERTION                      Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN                       Module is not opened configured.
+ * @retval FSP_ERR_TIMEOUT                        Communication timed out.
+ * @retval FSP_ERR_ABORTED                        Communication aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 fsp_err_t RM_RRH46410_TemperatureAndHumiditySet (rm_zmod4xxx_ctrl_t * const p_api_ctrl,
                                                  float                      temperature,
@@ -626,6 +650,9 @@ static fsp_err_t rm_rrh46410_stabilizaiton_check (rm_rrh46410_instance_ctrl_t * 
  * @retval FSP_SUCCESS              Successfully read.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 static fsp_err_t rm_rrh46410_i2c_read (rm_rrh46410_instance_ctrl_t * const p_ctrl,
                                        rm_comms_write_read_params_t const  params)
@@ -674,6 +701,9 @@ static fsp_err_t rm_rrh46410_i2c_read (rm_rrh46410_instance_ctrl_t * const p_ctr
  * @retval FSP_SUCCESS              Successfully start.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 static fsp_err_t rm_rrh46410_start_measurement (rm_rrh46410_instance_ctrl_t * const p_ctrl)
 {
@@ -708,6 +738,9 @@ static fsp_err_t rm_rrh46410_start_measurement (rm_rrh46410_instance_ctrl_t * co
  * @retval FSP_SUCCESS              Successfully stop.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 static fsp_err_t rm_rrh46410_stop_measurement (rm_rrh46410_instance_ctrl_t * const p_ctrl)
 {
@@ -742,6 +775,9 @@ static fsp_err_t rm_rrh46410_stop_measurement (rm_rrh46410_instance_ctrl_t * con
  * @retval FSP_SUCCESS              Successfully read.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 static fsp_err_t rm_rrh46410_read_measurement_result (rm_rrh46410_instance_ctrl_t * const p_ctrl,
                                                       uint8_t * const                     p_raw_data)
@@ -776,6 +812,9 @@ static fsp_err_t rm_rrh46410_read_measurement_result (rm_rrh46410_instance_ctrl_
  * @retval FSP_SUCCESS              Successfully set.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 static fsp_err_t rm_rrh46410_humidty_set (rm_rrh46410_instance_ctrl_t * const p_ctrl, float const humidity)
 {

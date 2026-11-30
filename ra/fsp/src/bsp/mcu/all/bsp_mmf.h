@@ -17,7 +17,7 @@
  **********************************************************************************************************************/
 #include "bsp_api.h"
 
-/** Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
+/* Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
 FSP_HEADER
 
 /***********************************************************************************************************************
@@ -134,7 +134,7 @@ __STATIC_INLINE fsp_err_t R_BSP_MemoryMirrorAddrSet (const uint32_t addr)
 #endif
 }
 
-/** Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
+/* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
 FSP_FOOTER
 #endif
 

@@ -57,6 +57,8 @@ static fsp_err_t rm_http_da16xxx_read_header(http_onchip_da16xxx_instance_ctrl_t
                                              char                                * p_resp_buf,
                                              uint32_t                              length);
 
+static char * rm_http_da16xxx_strcasestr(const char * p_haystack, const char * p_needle);
+
 /***********************************************************************************************************************
  * Public Functions Implementation
  **********************************************************************************************************************/
@@ -77,6 +79,9 @@ static fsp_err_t rm_http_da16xxx_read_header(http_onchip_da16xxx_instance_ctrl_t
  * @retval FSP_ERR_ASSERTION        Parameter checking was unsuccessful.
  * @retval FSP_ERR_INVALID_ARGUMENT Data size is too large or NULL.
  * @retval FSP_ERR_ALREADY_OPEN     The instance has already been opened.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref at_transport_da16xxx_api_t::statusGet
  **********************************************************************************************************************/
 fsp_err_t RM_HTTP_DA16XXX_Open (http_onchip_da16xxx_instance_ctrl_t   * p_ctrl,
                                 http_onchip_da16xxx_cfg_t const * const p_cfg)
@@ -256,8 +261,6 @@ fsp_err_t RM_HTTP_DA16XXX_Open (http_onchip_da16xxx_instance_ctrl_t   * p_ctrl,
  * @retval FSP_ERR_WIFI_FAILED      Error occurred with command to Wifi module.
  * @retval FSP_ERR_ASSERTION        Parameter checking was unsuccessful.
  * @retval FSP_ERR_NOT_OPEN         The instance has not been opened.
- * @retval FSP_ERR_INVALID_ARGUMENT Data size is too large.
- * @retval FSP_ERR_INVALID_DATA     Data was not received correctly.
  **********************************************************************************************************************/
 fsp_err_t RM_HTTP_DA16XXX_Send (http_onchip_da16xxx_instance_ctrl_t * p_ctrl,
                                 http_onchip_da16xxx_request_t       * p_request,
@@ -373,7 +376,6 @@ fsp_err_t RM_HTTP_DA16XXX_Start (http_onchip_da16xxx_instance_ctrl_t * p_ctrl, h
  * @retval FSP_SUCCESS              Function completed successfully.
  * @retval FSP_ERR_WIFI_FAILED      Error occurred with command to Wifi module.
  * @retval FSP_ERR_ASSERTION        Parameter checking was unsuccessful.
- * @retval FSP_ERR_INVALID_ARGUMENT SSl enable is either null or incorrect.
  * @retval FSP_ERR_NOT_OPEN         The instance has not been opened.
  **********************************************************************************************************************/
 fsp_err_t RM_HTTP_DA16XXX_Stop (http_onchip_da16xxx_instance_ctrl_t * p_ctrl)
@@ -606,13 +608,13 @@ static fsp_err_t rm_http_da16xxx_read_header (http_onchip_da16xxx_instance_ctrl_
 
     FSP_ERROR_RETURN(NULL != ptr, FSP_ERR_INVALID_DATA);
 
-    /* Check for length of data */
-    ptr = strstr(ptr, "Content-Length: ");
+    /* Check for length of data (case-insensitive) */
+    ptr = rm_http_da16xxx_strcasestr(ptr, "Content-Length:");
 
     FSP_ERROR_RETURN(NULL != ptr, FSP_ERR_INVALID_DATA);
 
     /* Advance pointer and track start of header data length */
-    ptr = ptr + strlen("Content-Length: ");
+    ptr = ptr + strlen("Content-Length:");
 
     /* Parse data length for payload size (expected length) */
     content_length = strtol(ptr, NULL, 10);
@@ -666,4 +668,64 @@ static fsp_err_t rm_http_da16xxx_read_header (http_onchip_da16xxx_instance_ctrl_
     FSP_ERROR_RETURN(0x00 == (strtol(ptr, NULL, 10)), FSP_ERR_INVALID_DATA);
 
     return FSP_SUCCESS;
+}
+
+/*******************************************************************************************************************//**
+ * Converts an uppercase ASCII character to lowercase.
+ *
+ * @param[in]  c                   Character to convert.
+ *
+ * @return     Lowercase character, or original character if not uppercase.
+ **********************************************************************************************************************/
+static inline char rm_http_da16xxx_to_lower (char c)
+{
+    if ((c >= 'A') && (c <= 'Z'))
+    {
+        return (char) (c + ('a' - 'A'));
+    }
+
+    return c;
+}
+
+/*******************************************************************************************************************//**
+ * Case-insensitive search for a substring within a string.
+ *
+ * @param[in]  p_haystack          Pointer to the string to search in.
+ * @param[in]  p_needle            Pointer to the substring to search for.
+ *
+ * @return     Pointer to the beginning of the substring, or NULL if not found.
+ **********************************************************************************************************************/
+static char * rm_http_da16xxx_strcasestr (const char * p_haystack, const char * p_needle)
+{
+    if ((NULL == p_haystack) || (NULL == p_needle))
+    {
+        return NULL;
+    }
+
+    size_t needle_len = strlen(p_needle);
+
+    for ( ; *p_haystack != '\0'; p_haystack++)
+    {
+        size_t i;
+        for (i = 0; i < needle_len; i++)
+        {
+            if (p_haystack[i] == '\0')
+            {
+                return NULL;
+            }
+
+            if (rm_http_da16xxx_to_lower(p_haystack[i]) !=
+                rm_http_da16xxx_to_lower(p_needle[i]))
+            {
+                break;
+            }
+        }
+
+        if (i == needle_len)
+        {
+            return (char *) p_haystack;
+        }
+    }
+
+    return NULL;
 }

@@ -14,13 +14,9 @@
 /***********************************************************************************************************************
  * Macro definitions
  ***********************************************************************************************************************/
-#define MTR_VOLT_COMP_LIMIT          (20.0F * 2.0F / 1000.0F) ///< Compensation limit voltage factor, PWM carrier 20kHz * deadtime 2us / 1000Hz = 0.04 -> 4% duty
-#define MTR_VOLT_ERR_COMP_ENABLE     (1)
-#define MTR_VOLT_COMP_REF_VOLTAGE    (24.0F)
-
-/***********************************************************************************************************************
- * Prototype definition
- ***********************************************************************************************************************/
+#define MTR_VOLT_COMP_LIMIT          (20.0F * 2.0F / 1000.0F) /* Compensation limit voltage factor, PWM carrier 20kHz * deadtime 2us / 1000Hz = 0.04 -> 4% duty */
+#define MTR_VOLT_ERR_COMP_ENABLE     (1)                      /* Flag value that enables voltage error compensation */
+#define MTR_VOLT_COMP_REF_VOLTAGE    (24.0F)                  /* Default reference DC bus voltage for compensation [V] */
 
 /***********************************************************************************************************************
  * @brief Calculates compensation voltage from three-phase motor currents.
@@ -78,9 +74,7 @@ inline void rm_motor_volt_error_comp_calc (float * p_f4_i_array, motor_volt_erro
         f4_i_vec[2]  = -p_f4_i_array[2];
     }
 
-    /*============================================*/
     /*  U phase compensation voltage calculation  */
-    /*============================================*/
     if (f4_i_vec[0] < st_volt_comp->f_comp_i[2])
     {
         if (f4_i_vec[0] >= st_volt_comp->f_comp_i[1])
@@ -124,9 +118,7 @@ inline void rm_motor_volt_error_comp_calc (float * p_f4_i_array, motor_volt_erro
 
     st_volt_comp->f_volt_comp_array[0] = f4_i_sign[0] * f4_temp[0];
 
-    /*============================================*/
     /*  V phase compensation voltage calculation  */
-    /*============================================*/
     if (f4_i_vec[1] < st_volt_comp->f_comp_i[2])
     {
         if (f4_i_vec[1] >= st_volt_comp->f_comp_i[1])
@@ -170,9 +162,7 @@ inline void rm_motor_volt_error_comp_calc (float * p_f4_i_array, motor_volt_erro
 
     st_volt_comp->f_volt_comp_array[1] = f4_i_sign[1] * f4_temp[1];
 
-    /*============================================*/
     /*  W phase compensation voltage calculation  */
-    /*============================================*/
     if (f4_i_vec[2] < st_volt_comp->f_comp_i[2])
     {
         if (f4_i_vec[2] >= st_volt_comp->f_comp_i[1])
@@ -236,7 +226,7 @@ void rm_motor_volt_error_comp_init (motor_volt_error_comp_t * st_volt_comp)
     float   f4_temp0;
     float   f4_temp1;
 
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < MOTOR_VOLT_ERR_COMP_PHASE_ARRAY_SIZE; i++)
     {
         st_volt_comp->f_volt_comp_array[i] = 0.0F;
     }
@@ -290,7 +280,7 @@ void rm_motor_volt_error_comp_reset (motor_volt_error_comp_t * st_volt_comp)
 {
     uint8_t i;
 
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < MOTOR_VOLT_ERR_COMP_PHASE_ARRAY_SIZE; i++)
     {
         st_volt_comp->f_volt_comp_array[i] = 0.0F;
     }
@@ -322,14 +312,10 @@ void rm_motor_volt_error_comp_main (motor_volt_error_comp_t * st_volt_comp,
     {
         st_volt_comp->f_vdc = f4_vdc;
 
-        /*===============================================*/
-        /* Calculate compensation voltage limit          */
-        /*===============================================*/
+        /* Calculate compensation voltage limit */
         st_volt_comp->f_volt_comp_limit = st_volt_comp->f_comp_limit_factor * st_volt_comp->f_vdc;
 
-        /*===============================================*/
-        /*      Calculate compensation voltage           */
-        /*===============================================*/
+        /* Calculate compensation voltage */
         rm_motor_volt_error_comp_calc(p_f4_i_array, st_volt_comp);
 
         p_f4_v_array[0] += st_volt_comp->f_volt_comp_array[0];
@@ -377,7 +363,7 @@ void rm_motor_volt_error_comp_set_table (motor_volt_error_comp_t * st_volt_comp,
 
     st_volt_comp->f_comp_vdc_ref = 1.0f;
 
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < MOTOR_VOLT_ERR_COMP_PHASE_ARRAY_SIZE; i++)
     {
         st_volt_comp->f_volt_comp_array[i] = 0.0f;
     }

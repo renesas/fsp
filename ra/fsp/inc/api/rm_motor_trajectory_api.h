@@ -197,7 +197,7 @@ typedef struct st_motor_trajectory_instance
 } motor_trajectory_instance_t;
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup MOTOR_TRAJECTORY_API)
+ * @} (end defgroup MOTOR_TRAJECTORY_API)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

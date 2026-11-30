@@ -60,7 +60,7 @@ int aes_xts_setkey_generic (mbedtls_aes_context * ctx, const unsigned char * key
     const unsigned char * p_internal_key = key;
 
     /* Create storage to hold the generated OEM key index. Size = Largest key size possible. */
-    uint8_t encrypted_aes_key[SIZE_AES_XTS_256BIT_KEYLEN_BITS_WRAPPED] = {0};
+    uint8_t encrypted_aes_key[SIZE_AES_XTS_256BIT_KEYLEN_BITS_WRAPPED] BSP_ALIGN_VARIABLE(4) = {0};
 
     switch (keybits)
     {
@@ -140,7 +140,7 @@ int aes_setkey_generic (mbedtls_aes_context * ctx, const unsigned char * key, un
     BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED || BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED
 
     /* Create storage to hold the generated OEM key index. Size = Largest key size possible. */
-    uint8_t encrypted_aes_key[SIZE_AES_192BIT_KEYLEN_BYTES_WRAPPED] = {0};
+    uint8_t encrypted_aes_key[SIZE_AES_192BIT_KEYLEN_BYTES_WRAPPED] BSP_ALIGN_VARIABLE(4) = {0};
    #endif
     switch (keybits)
     {
@@ -592,8 +592,8 @@ int mbedtls_internal_aes_encrypt_xts (mbedtls_aes_context * ctx,
     uint32_t text_bitlen     = length * 8;
     uint32_t input_data_size = 0;
     uint32_t copy_size       = 0;
-    uint8_t  local_input[HW_SCE_AES_BLOCK_BYTE_SIZE * 2];
-    uint8_t  local_output[HW_SCE_AES_BLOCK_BYTE_SIZE * 2];
+    uint8_t  local_input[HW_SCE_AES_BLOCK_BYTE_SIZE * 2]  BSP_ALIGN_VARIABLE(4);
+    uint8_t  local_output[HW_SCE_AES_BLOCK_BYTE_SIZE * 2] BSP_ALIGN_VARIABLE(4);
     uint32_t indata_key_type = 0;
 
     if (ctx->nr == 10)
@@ -864,8 +864,8 @@ int mbedtls_internal_aes_decrypt_xts (mbedtls_aes_context * ctx,
     uint32_t text_bitlen     = length * 8;
     uint32_t input_data_size = 0;
     uint32_t copy_size       = 0;
-    uint8_t  local_input[HW_SCE_AES_BLOCK_BYTE_SIZE * 2];
-    uint8_t  local_output[HW_SCE_AES_BLOCK_BYTE_SIZE * 2];
+    uint8_t  local_input[HW_SCE_AES_BLOCK_BYTE_SIZE * 2]  BSP_ALIGN_VARIABLE(4);
+    uint8_t  local_output[HW_SCE_AES_BLOCK_BYTE_SIZE * 2] BSP_ALIGN_VARIABLE(4);
     uint32_t indata_key_type = 0;
 
     if (ctx->nr == 10)

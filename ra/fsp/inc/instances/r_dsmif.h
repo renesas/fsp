@@ -408,7 +408,7 @@ fsp_err_t R_DSMIF_ErrorDetectionEnable(adc_ctrl_t * p_ctrl);
 fsp_err_t R_DSMIF_ErrorStatusGet(adc_ctrl_t * p_ctrl, dsmif_error_status_t * p_error_status);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup DSMIF)
+ * @} (end addtogroup DSMIF)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

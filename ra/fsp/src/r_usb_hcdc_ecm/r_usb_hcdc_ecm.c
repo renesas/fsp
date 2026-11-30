@@ -183,6 +183,8 @@ void usb_hcdc_ecm_call_callback(usb_hcdc_ecm_instance_ctrl_t * p_instance_ctrl,
  * @retval  FSP_SUCCESS                             Channel opened successfully.
  * @retval  FSP_ERR_USB_NOT_OPEN                    USB module is not open..
  * @retval  FSP_ERR_ALREADY_OPEN                    RTOS internal error.
+ * @retval  FSP_ERR_ASSERTION                       Parameter is NULL error.
+ * @retval  FSP_ERR_INTERNAL                        RTOS internal error.
  ***********************************************************************************************************************/
 fsp_err_t R_USB_HCDC_ECM_Open (ether_ctrl_t * const p_ctrl, ether_cfg_t const * const p_cfg)
 {
@@ -244,6 +246,8 @@ fsp_err_t R_USB_HCDC_ECM_Open (ether_ctrl_t * const p_ctrl, ether_cfg_t const * 
  * @brief Disables interrupts. Removes power and releases hardware lock. Implements @ref ether_api_t::close.
  *
  * @retval  FSP_SUCCESS                                 Channel successfully closed.
+ * @retval  FSP_ERR_ASSERTION                           Pointer to ETHER control block is NULL.
+ * @retval  FSP_ERR_NOT_OPEN                            The control block has not been opened.
  *
  ***********************************************************************************************************************/
 fsp_err_t R_USB_HCDC_ECM_Close (ether_ctrl_t * const p_ctrl)
@@ -314,7 +318,9 @@ fsp_err_t R_USB_HCDC_ECM_RxBufferUpdate (ether_ctrl_t * const p_ctrl, void * con
  *  Implements @ref ether_api_t::linkProcess.
  *
  * @retval  FSP_SUCCESS                                 Link is up.
- * @retval  FSP_ERR_USB_FAILED                          Link is not up.
+ * @retval  FSP_ERR_ASSERTION                           Pointer to ETHER control block is NULL.
+ * @retval  FSP_ERR_NOT_OPEN                            The control block has not been opened.
+ * @retval  FSP_ERR_ETHER_ERROR_LINK                    Link is not up.
  ***********************************************************************************************************************/
 fsp_err_t R_USB_HCDC_ECM_LinkProcess (ether_ctrl_t * const p_ctrl)
 {
@@ -358,6 +364,9 @@ fsp_err_t R_USB_HCDC_ECM_WakeOnLANEnable (ether_ctrl_t * const p_ctrl)
  * @retval  FSP_SUCCESS                                 Processing completed successfully.
  * @retval  FSP_ERR_NOT_OPEN                            The control block has not been opened.
  * @retval  FSP_ERR_INVALID_STATE                       USB data read failure.
+ * @retval  FSP_ERR_ASSERTION                           Pointer to ETHER control block is NULL.
+ * @retval  FSP_ERR_INVALID_POINTER                     Value of the pointer is NULL.
+ * @retval  FSP_ERR_USB_FAILED                          The function could not be completed successfully.
  ***********************************************************************************************************************/
 fsp_err_t R_USB_HCDC_ECM_Read (ether_ctrl_t * const p_ctrl, void * const p_buffer, uint32_t * const p_length_bytes)
 {
@@ -400,6 +409,15 @@ fsp_err_t R_USB_HCDC_ECM_Read (ether_ctrl_t * const p_ctrl, void * const p_buffe
  * @retval  FSP_ERR_NOT_OPEN                            The control block has not been opened.
  * @retval  FSP_ERR_INVALID_STATE                       USB data write failure.
  * @retval  FSP_ERR_INVALID_ARGUMENT                    Value of the send frame size is out of range.
+ * @retval  FSP_ERR_ASSERTION                           Pointer to ETHER control block is NULL.
+ * @retval  FSP_ERR_INVALID_POINTER                     Value of the pointer is NULL.
+ * @retval  FSP_ERR_USB_FAILED                          The function could not be completed successfully.
+ * @retval  FSP_ERR_USB_BUSY                            Data write request already in process for USB device with
+ *                                                      same device address.
+ * @retval  FSP_ERR_USB_PARAMETER                       Parameter error.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *           * @ref R_USB_Write
  ***********************************************************************************************************************/
 fsp_err_t R_USB_HCDC_ECM_Write (ether_ctrl_t * const p_ctrl, void * const p_buffer, uint32_t const length)
 {
@@ -485,6 +503,7 @@ fsp_err_t R_USB_HCDC_ECM_TxStatusGet (ether_ctrl_t * const p_ctrl, void * const 
  *
  * @retval  FSP_SUCCESS                  Callback updated successfully.
  * @retval  FSP_ERR_NO_CALLBACK_MEMORY   p_callback is non-secure and p_callback_memory is either secure or NULL.
+ * @retval  FSP_ERR_ASSERTION            A required pointer is NULL.
  **********************************************************************************************************************/
 fsp_err_t R_USB_HCDC_ECM_CallbackSet (ether_ctrl_t * const          p_api_ctrl,
                                       void (                      * p_callback)(ether_callback_args_t *),
@@ -527,7 +546,7 @@ fsp_err_t R_USB_HCDC_ECM_CallbackSet (ether_ctrl_t * const          p_api_ctrl,
 }                                      /* End of function R_USB_HCDC_ECM_CallbackSet() */
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup USB_ECM)
+ * @} (end addtogroup USB_HCDC_ECM)
  **********************************************************************************************************************/
 
 /***********************************************************************************************************************

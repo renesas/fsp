@@ -85,7 +85,7 @@ UINT sce_nx_crypto_ecdh_key_pair_import (NX_CRYPTO_ECDH * ecdh_ptr,
                      sizeof(ecdh_ptr->nx_crypto_ecdh_private_key_buffer));
 
     uint32_t local_private_wrapped_key[RM_NETX_SECURE_CRYPTO_LARGEST_FORMATTED_ECC_PUBLIC_KEY_WORDS]     = {0};
-    uint8_t  padded_plain_key[RM_NETX_SECURE_CRYPTO_ECC_192_224_256_PLAIN_PADDED_PRIVATE_KEY_SIZE_BYTES] = {0};
+    uint8_t  padded_plain_key[RM_NETX_SECURE_CRYPTO_ECC_192_224_256_PLAIN_PADDED_PRIVATE_KEY_SIZE_BYTES] BSP_ALIGN_VARIABLE(4) = {0};
 
     /* Check if the user is trying to import a plain private key */
     if (plain_private_key_len == local_private_key_len)
@@ -242,6 +242,7 @@ UINT sce_nx_crypto_ecdh_compute_secret (NX_CRYPTO_ECDH * ecdh_ptr,
     uint32_t pub_key[HW_SCE_ECC_PUBLIC_KEY_MANAGEMENT_INFO1_WORD_SIZE + (HW_SCE_ECC_P384_PUBLIC_KEY_BYTE_SIZE / 4U) +
                      HW_SCE_ECC_PUBLIC_KEY_MANAGEMENT_INFO2_WORD_SIZE] = {0};
     NX_CRYPTO_MEMCPY(pub_key, &remote_public_key[1], ((((curve->nx_crypto_ec_bits + 7) >> 3) << 1)));
+    uint32_t shared_secret[HW_SCE_ECC_P384_PUBLIC_KEY_BYTE_SIZE / 4U] = {0};
 
     /* Generate ECC key pair based on the curve type & size */
     if (curve->nx_crypto_ec_id == NX_CRYPTO_EC_SECP384R1)
@@ -251,8 +252,7 @@ UINT sce_nx_crypto_ecdh_compute_secret (NX_CRYPTO_ECDH * ecdh_ptr,
                                                    (uint32_t *) ecdh_ptr->nx_crypto_ecdh_private_key_buffer,
                                                    pub_key,
                                                    &DomainParam_NIST_P384[0],
-                                                   (uint32_t *) share_secret_key_ptr); 
-                                                   
+                                                   shared_secret);
     }
     else if (curve->nx_crypto_ec_id == NX_CRYPTO_EC_SECP256R1)
     {
@@ -261,14 +261,14 @@ UINT sce_nx_crypto_ecdh_compute_secret (NX_CRYPTO_ECDH * ecdh_ptr,
                                                    (uint32_t *) ecdh_ptr->nx_crypto_ecdh_private_key_buffer,
                                                    pub_key,
                                                    &DomainParam_NIST_P256[0],
-                                                   (uint32_t *) share_secret_key_ptr);
+                                                   shared_secret);
     }
     else if (curve->nx_crypto_ec_id == NX_CRYPTO_EC_SECP224R1)
     {
         cmd = RM_NETX_CRYPTO_CHANGE_ULONG_ENDIAN(RM_NETX_SECURE_CRYPTO_ECC_224_CURVE_OPERATION);
 
         /* Buffer to store the padded (unformatted) public key as expected by SCE */
-        uint8_t padded_plain_public_key[RM_NETX_SECURE_CRYPTO_ECC_256_PLAIN_PUBLIC_KEY_SIZE_BYTES] = {0};
+        uint8_t padded_plain_public_key[RM_NETX_SECURE_CRYPTO_ECC_256_PLAIN_PUBLIC_KEY_SIZE_BYTES] BSP_ALIGN_VARIABLE(4) = {0};
 
         /* Copy x-coordinate with 4 bytes padding. Exclude 0x04 ASN constant */
         memcpy(&padded_plain_public_key[4U], pub_key, RM_NETX_SECURE_CRYPTO_ECC_224_COORDINATE_SIZE_BYTES);
@@ -283,16 +283,21 @@ UINT sce_nx_crypto_ecdh_compute_secret (NX_CRYPTO_ECDH * ecdh_ptr,
                                                    (uint32_t *) ecdh_ptr->nx_crypto_ecdh_private_key_buffer,
                                                    (uint32_t *) padded_plain_public_key,
                                                    &DomainParam_NIST_P256[0],
-                                                   (uint32_t *) share_secret_key_ptr);
+                                                   shared_secret);
     }
     else
     {
         return NX_CRYTPO_MISSING_ECC_CURVE;
     }
 
-    FSP_ERROR_RETURN((FSP_SUCCESS == err), NX_CRYPTO_NOT_SUCCESSFUL);
+    if (FSP_SUCCESS == err)
+    {
+        *actual_share_secret_key_len = ((curve->nx_crypto_ec_bits + 7) >> 3);
+        NX_CRYPTO_MEMCPY(share_secret_key_ptr, shared_secret, *actual_share_secret_key_len);
+    }
 
-    *actual_share_secret_key_len = ((curve->nx_crypto_ec_bits + 7) >> 3);
+    NX_CRYPTO_MEMSET(shared_secret, 0, sizeof(shared_secret));
+    FSP_ERROR_RETURN((FSP_SUCCESS == err), NX_CRYPTO_NOT_SUCCESSFUL);
 
     return NX_CRYPTO_SUCCESS;
 }

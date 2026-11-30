@@ -16,7 +16,7 @@
 FSP_HEADER
 
 /*****************************************************************************************************************//**
- * @ingroup SCI_B_SPI
+ * @addtogroup SCI_B_SPI
  * @{
  ********************************************************************************************************************/
 
@@ -79,8 +79,7 @@ typedef struct st_sci_b_spi_extended_cfg
 {
     sci_b_spi_div_setting_t clk_div;
 
-    /** Clock source to generate SCK can either be selected as PCLK or SCISPICLK. */
-    sci_b_spi_clock_source_t clock_source;
+    sci_b_spi_clock_source_t clock_source;           ///< Clock source to generate SCK can either be selected as PCLK or SCISPICLK.
 
     sci_b_spi_rx_sampling_delay_t rx_sampling_delay; ///< Receive sampling timing adjustment
 
@@ -149,5 +148,5 @@ FSP_FOOTER
 #endif
 
 /*******************************************************************************************************************//**
- * @} (end ingroup SCI_B_SPI)
+ * @} (end addtogroup SCI_B_SPI)
  **********************************************************************************************************************/

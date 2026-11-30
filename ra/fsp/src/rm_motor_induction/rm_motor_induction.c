@@ -163,6 +163,12 @@ const motor_api_t g_motor_on_motor_induction =
  *
  * @note
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref motor_current_api_t::open
+ *         * @ref motor_speed_api_t::open
+ *         * @ref motor_inertia_estimate_api_t::open
+ *         * @ref motor_return_origin_api_t::open
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_INDUCTION_Open (motor_ctrl_t * const p_ctrl, motor_cfg_t const * const p_cfg)
 {
@@ -256,6 +262,12 @@ fsp_err_t RM_MOTOR_INDUCTION_Open (motor_ctrl_t * const p_ctrl, motor_cfg_t cons
  *
  * @note
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref motor_current_api_t::close
+ *         * @ref motor_speed_api_t::close
+ *         * @ref motor_inertia_estimate_api_t::close
+ *         * @ref motor_return_origin_api_t::close
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_INDUCTION_Close (motor_ctrl_t * const p_ctrl)
 {
@@ -456,6 +468,9 @@ fsp_err_t RM_MOTOR_INDUCTION_ErrorSet (motor_ctrl_t * const p_ctrl, motor_error_
  *
  * @note
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref motor_speed_api_t::speedReferenceSet
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_INDUCTION_SpeedSet (motor_ctrl_t * const p_ctrl, float const speed_rpm)
 {
@@ -490,6 +505,9 @@ fsp_err_t RM_MOTOR_INDUCTION_SpeedSet (motor_ctrl_t * const p_ctrl, float const 
  *
  * @note
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref motor_speed_api_t::positionReferenceSet
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_INDUCTION_PositionSet (motor_ctrl_t * const                      p_ctrl,
                                           motor_speed_position_data_t const * const p_position)
@@ -559,6 +577,9 @@ fsp_err_t RM_MOTOR_INDUCTION_StatusGet (motor_ctrl_t * const p_ctrl, uint8_t * c
  *
  * @note
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref motor_current_api_t::parameterGet
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_INDUCTION_AngleGet (motor_ctrl_t * const p_ctrl, float * const p_angle_rad)
 {
@@ -598,6 +619,9 @@ fsp_err_t RM_MOTOR_INDUCTION_AngleGet (motor_ctrl_t * const p_ctrl, float * cons
  *
  * @note
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref motor_current_api_t::parameterGet
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_INDUCTION_SpeedGet (motor_ctrl_t * const p_ctrl, float * const p_speed_rpm)
 {
@@ -637,6 +661,10 @@ fsp_err_t RM_MOTOR_INDUCTION_SpeedGet (motor_ctrl_t * const p_ctrl, float * cons
  *
  * @note
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref motor_driver_api_t::currentGet
+ *         * @ref motor_current_api_t::parameterGet
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_INDUCTION_ErrorCheck (motor_ctrl_t * const p_ctrl, uint16_t * const p_error)
 {
@@ -822,6 +850,9 @@ fsp_err_t RM_MOTOR_INDUCTION_FunctionSelect (motor_ctrl_t * const p_ctrl, motor_
  *
  * @note
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref motor_inertia_estimate_api_t::start
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_INDUCTION_InertiaEstimateStart (motor_ctrl_t * const p_ctrl)
 {
@@ -867,6 +898,9 @@ fsp_err_t RM_MOTOR_INDUCTION_InertiaEstimateStart (motor_ctrl_t * const p_ctrl)
  *
  * @note
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref motor_inertia_estimate_api_t::stop
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_INDUCTION_InertiaEstimateStop (motor_ctrl_t * const p_ctrl)
 {
@@ -912,6 +946,9 @@ fsp_err_t RM_MOTOR_INDUCTION_InertiaEstimateStop (motor_ctrl_t * const p_ctrl)
  *
  * @note
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref motor_return_origin_api_t::start
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_INDUCTION_ReturnOriginStart (motor_ctrl_t * const p_ctrl)
 {
@@ -957,6 +994,9 @@ fsp_err_t RM_MOTOR_INDUCTION_ReturnOriginStart (motor_ctrl_t * const p_ctrl)
  *
  * @note
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref motor_return_origin_api_t::stop
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_INDUCTION_ReturnOriginStop (motor_ctrl_t * const p_ctrl)
 {

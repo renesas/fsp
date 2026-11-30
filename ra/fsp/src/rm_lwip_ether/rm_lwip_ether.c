@@ -235,7 +235,7 @@ void rm_lwip_ether_callback (ether_callback_args_t * p_args)
     }
 }
 
-/** @} (end addtogroup GPT) */
+/** @} (end addtogroup RM_LWIP_ETHER) */
 
 /*******************************************************************************************************************//**
  * Private Functions
@@ -365,7 +365,7 @@ static void rm_lwip_ether_input (rm_lwip_ether_instance_t * p_lwip_instance)
         p_rx_buffer = memp_malloc_pool(p_lwip_instance->p_cfg->p_rx_buffers_mempool);
         if (NULL == p_rx_buffer)
         {
-            memp_free_pool(p_custom_pbuf->p_lwip_instance->p_cfg->p_rx_pbuf_mempool, p_custom_pbuf);
+            memp_free_pool(p_lwip_instance->p_cfg->p_rx_pbuf_mempool, p_custom_pbuf);
             break;
         }
 

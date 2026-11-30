@@ -81,7 +81,7 @@ fsp_err_t R_DAC_Stop(dac_ctrl_t * p_api_ctrl);
 fsp_err_t R_DAC_Close(dac_ctrl_t * p_api_ctrl);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup DAC)
+ * @} (end addtogroup DAC)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

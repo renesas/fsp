@@ -230,7 +230,7 @@ fsp_err_t RM_MESH_HEALTH_SERVER_PublishCurrentStatus(rm_ble_mesh_health_server_c
                                                      uint16_t                                 length);
 
 /*******************************************************************************************************************//**
- * @} (end addgroup RM_MESH_HEALTH_SRV)
+ * @} (end addtogroup RM_MESH_HEALTH_SRV)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

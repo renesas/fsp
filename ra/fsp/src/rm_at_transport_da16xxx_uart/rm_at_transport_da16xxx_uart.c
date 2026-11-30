@@ -355,12 +355,12 @@ static bool rm_at_transport_da16xxx_fifo_get (rm_at_transport_da16xxx_fifo_t * p
  *  @param[in]  p_ctrl       Pointer to Transport layer instance control structure.
  *  @param[in]  p_cfg        Pointer to pin configuration structure.
  *
- *  @retval FSP_SUCCESS              WIFI_DA16XXX successfully configured.
- *  @retval FSP_ERR_ASSERTION        The parameter p_cfg or p_instance_ctrl is NULL.
- *  @retval FSP_ERR_OUT_OF_MEMORY    There is no more heap memory available.
- *  @retval FSP_ERR_WIFI_FAILED      Error occurred with command to Wifi module.
- *  @retval FSP_ERR_ALREADY_OPEN     Module is already open.  This module can only be opened once.
- *  @retval FSP_ERR_WIFI_INIT_FAILED WiFi module initialization failed.
+ *  @retval FSP_SUCCESS                   WIFI_DA16XXX successfully configured.
+ *  @retval FSP_ERR_ASSERTION             The parameter p_cfg or p_instance_ctrl is NULL.
+ *  @retval FSP_ERR_OUT_OF_MEMORY         There is no more heap memory available.
+ *  @retval FSP_ERR_WIFI_FAILED           Error occurred with command to Wifi module.
+ *  @retval FSP_ERR_ALREADY_OPEN          Module is already open.  This module can only be opened once.
+ *  @retval FSP_ERR_WIFI_INIT_FAILED      WiFi module initialization failed.
  **********************************************************************************************************************/
 fsp_err_t rm_at_transport_da16xxx_uartOpen (at_transport_da16xxx_ctrl_t * const      p_ctrl,
                                             at_transport_da16xxx_cfg_t const * const p_cfg)
@@ -725,8 +725,10 @@ fsp_err_t rm_at_transport_da16xxx_statusGet (at_transport_da16xxx_ctrl_t * const
  * @param[in]  p_ctrl               Pointer to Transport layer instance control structure.
  * @param[in]  p_at_cmd              Pointer to AT command data structure.
  *
- * @retval FSP_SUCCESS              Function completed successfully.
- * @retval FSP_ERR_WIFI_FAILED      Error occurred with command to Wifi module.
+ * @retval     FSP_SUCCESS          Function completed successfully.
+ * @retval     FSP_ERR_WIFI_FAILED  Error occurred with command to Wifi module.
+ * @retval     FSP_ERR_ASSERTION    The parameter p_ctrl or p_at_cmd is NULL.
+ * @retval     FSP_ERR_NOT_OPEN     The Transport layer instance is not open.
  **********************************************************************************************************************/
 fsp_err_t rm_at_transport_da16xxx_uart_atCommandSendThreadSafe (at_transport_da16xxx_ctrl_t * const p_ctrl,
                                                                 at_transport_da16xxx_data_t       * p_at_cmd)
@@ -975,9 +977,28 @@ void rm_at_transport_da16xxx_uart_callback (uart_callback_args_t * p_args)
  * @param[in]  p_ctrl               Pointer to Transport layer instance control structure.
  * @param[in]  p_at_cmd              Pointer to Transport layer instance data structure.
  *
- * @retval FSP_SUCCESS              Function completed successfully.
- * @retval FSP_ERR_WIFI_FAILED      Error occurred with command to Wifi module.
- * @retval FSP_ERR_ASSERTION        Assertion error occurred.
+ * @retval     FSP_SUCCESS                    Function completed successfully.
+ * @retval     FSP_ERR_WIFI_FAILED            Error occurred with command to Wifi module.
+ * @retval     FSP_ERR_ASSERTION              Assertion error occurred.
+ * @retval     FSP_ERR_NOT_OPEN               The Transport layer instance is not open.
+ * @retval     FSP_ERR_WIFI_UNKNOWN_AT_CMD    DA16XXX Unknown AT command Error.
+ * @retval     FSP_ERR_WIFI_INSUF_PARAM       DA16XXX Insufficient parameter.
+ * @retval     FSP_ERR_WIFI_TOO_MANY_PARAMS   DA16XXX Too many parameters.
+ * @retval     FSP_ERR_WIFI_INV_PARAM_VAL     DA16XXX Wrong parameter value.
+ * @retval     FSP_ERR_UNSUPPORTED            Selected mode not supported by this API.
+ * @retval     FSP_ERR_WIFI_AP_NOT_CONNECTED  DA16XXX Not connected to an AP or Communication peer.
+ * @retval     FSP_ERR_WIFI_NO_RESULT         DA16XXX No result.
+ * @retval     FSP_ERR_WIFI_RSP_BUF_OVFLW     DA16XXX Response buffer overflow.
+ * @retval     FSP_ERR_WIFI_FUNC_NOT_CONFIG   DA16XXX Function is not configured.
+ * @retval     FSP_ERR_TIMEOUT                Timeout error
+ * @retval     FSP_ERR_WIFI_NVRAM_WR_FAIL     DA16XXX NVRAM write failure
+ * @retval     FSP_ERR_WIFI_RET_MEM_WR_FAIL   DA16XXX Retention memory write failure
+ * @retval     FSP_ERR_WIFI_UNKNOWN_ERR       DA16XXX unknown error
+ * @retval     FSP_ERR_INVALID_DATA           Accuracy of data is not guaranteed
+ * @retval     FSP_ERR_INTERNAL               Internal error
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref uart_api_t::write
  **********************************************************************************************************************/
 fsp_err_t rm_at_transport_da16xxx_uart_atCommandSend (at_transport_da16xxx_ctrl_t * const p_ctrl,
                                                       at_transport_da16xxx_data_t       * p_at_cmd)
@@ -1131,8 +1152,10 @@ fsp_err_t rm_at_transport_da16xxx_uart_atCommandSend (at_transport_da16xxx_ctrl_
  *  @param[in]  p_ctrl               Pointer to Transport layer instance control structure.
  *  @param[in] mutex_flag           Flags for the mutex.
  *
- * @retval FSP_SUCCESS              Function completed successfully.
- * @retval FSP_ERR_WIFI_FAILED      Error occurred giving the mutex.
+ * @retval     FSP_SUCCESS          Function completed successfully.
+ * @retval     FSP_ERR_WIFI_FAILED  Error occurred giving the mutex.
+ * @retval     FSP_ERR_ASSERTION    The parameter p_ctrl is NULL.
+ * @retval     FSP_ERR_NOT_OPEN     The Transport layer instance is not open.
  **********************************************************************************************************************/
 fsp_err_t rm_at_transport_da16xxx_uart_giveMutex (at_transport_da16xxx_ctrl_t * const p_ctrl, uint32_t mutex_flag)
 {
@@ -1179,8 +1202,10 @@ fsp_err_t rm_at_transport_da16xxx_uart_giveMutex (at_transport_da16xxx_ctrl_t * 
  *  @param[in]  p_ctrl               Pointer to Transport layer instance control structure.
  *  @param[in] mutex_flag           Flags for the mutex.
  *
- * @retval FSP_SUCCESS              Function completed successfully.
- * @retval FSP_ERR_WIFI_FAILED      Error occurred taking the mutex.
+ * @retval     FSP_SUCCESS          Function completed successfully.
+ * @retval     FSP_ERR_WIFI_FAILED  Error occurred taking the mutex.
+ * @retval     FSP_ERR_ASSERTION    The parameter p_ctrl is NULL.
+ * @retval     FSP_ERR_NOT_OPEN     The Transport layer instance is not open.
  **********************************************************************************************************************/
 fsp_err_t rm_at_transport_da16xxx_uart_takeMutex (at_transport_da16xxx_ctrl_t * const p_ctrl, uint32_t mutex_flag)
 {

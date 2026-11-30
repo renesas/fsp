@@ -220,4 +220,4 @@ BSP_CMSE_NONSECURE_ENTRY void bsp_sdram_secure_sdclk_enable (void)
  #endif
 #endif
 
-/** @} (end addtogroup BSP_SDRAM) */
+/** @} (end defgroup BSP_SDRAM) */

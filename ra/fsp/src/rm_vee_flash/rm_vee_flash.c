@@ -220,6 +220,12 @@ const rm_vee_api_t g_rm_vee_on_flash =
  * @retval FSP_ERR_TIMEOUT           Interrupts disabled outside of VEE
  * @retval FSP_ERR_NOT_INITIALIZED   Corruption found. A refresh is required.
  * @retval FSP_ERR_INVALID_ARGUMENT  The supplied configuration is invalid.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref flash_api_t::blankCheck
+ *         * @ref flash_api_t::erase
+ *         * @ref flash_api_t::open
+ *         * @ref flash_api_t::write
  **********************************************************************************************************************/
 fsp_err_t RM_VEE_FLASH_Open (rm_vee_ctrl_t * const p_api_ctrl, rm_vee_cfg_t const * const p_cfg)
 {
@@ -356,6 +362,10 @@ fsp_err_t RM_VEE_FLASH_Open (rm_vee_ctrl_t * const p_api_ctrl, rm_vee_cfg_t cons
  *                                   in hardware.
  * @retval FSP_ERR_TIMEOUT           Flash write timed out (Should not be possible when flash bgo is used).
  * @retval FSP_ERR_NOT_INITIALIZED   Corruption found. A refresh is required.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref flash_api_t::blankCheck
+ *         * @ref flash_api_t::write
  **********************************************************************************************************************/
 fsp_err_t RM_VEE_FLASH_RecordWrite (rm_vee_ctrl_t * const p_api_ctrl,
                                     uint32_t const        rec_id,
@@ -405,6 +415,10 @@ fsp_err_t RM_VEE_FLASH_RecordWrite (rm_vee_ctrl_t * const p_api_ctrl,
  * @retval FSP_ERR_TIMEOUT           Flash write timed out (Should not be possible when flash bgo is used).
  * @retval FSP_ERR_UNSUPPORTED       Reference data is not supported in the current configuration.
  * @retval FSP_ERR_NOT_INITIALIZED   Corruption found. A refresh is required.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref flash_api_t::blankCheck
+ *         * @ref flash_api_t::write
  **********************************************************************************************************************/
 fsp_err_t RM_VEE_FLASH_RefDataWrite (rm_vee_ctrl_t * const p_api_ctrl, uint8_t const * const p_ref_data)
 {
@@ -577,6 +591,10 @@ fsp_err_t RM_VEE_FLASH_RefDataPtrGet (rm_vee_ctrl_t * const p_api_ctrl, uint8_t 
  * @retval FSP_ERR_INVALID_MODE      The operation cannot be started in the current mode.
  * @retval FSP_ERR_TIMEOUT           Flash write timed out (Should not be possible when flash bgo is used).
  * @retval FSP_ERR_NOT_INITIALIZED   Corruption found. A refresh is required.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref flash_api_t::blankCheck
+ *         * @ref flash_api_t::write
  **********************************************************************************************************************/
 fsp_err_t RM_VEE_FLASH_Refresh (rm_vee_ctrl_t * const p_api_ctrl)
 {
@@ -608,6 +626,11 @@ fsp_err_t RM_VEE_FLASH_Refresh (rm_vee_ctrl_t * const p_api_ctrl)
  * @retval FSP_ERR_ASSERTION         An input parameter is NULL.
  * @retval FSP_ERR_TIMEOUT           Flash write timed out (Should not be possible when flash bgo is used).
  * @retval FSP_ERR_NOT_INITIALIZED   Corruption found. A refresh is required.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref flash_api_t::blankCheck
+ *         * @ref flash_api_t::erase
+ *         * @ref flash_api_t::write
  **********************************************************************************************************************/
 fsp_err_t RM_VEE_FLASH_Format (rm_vee_ctrl_t * const p_api_ctrl, uint8_t const * const p_ref_data)
 {
@@ -764,7 +787,7 @@ fsp_err_t RM_VEE_FLASH_Close (rm_vee_ctrl_t * const p_api_ctrl)
 }
 
 /*******************************************************************************************************************//**
- * @} (end defgroup RM_VEE_FLASH)
+ * @} (end addtogroup RM_VEE_FLASH)
  **********************************************************************************************************************/
 
 /*******************************************************************************************************************//**
@@ -778,6 +801,11 @@ fsp_err_t RM_VEE_FLASH_Close (rm_vee_ctrl_t * const p_api_ctrl)
  * @retval FSP_ERR_PE_FAILURE       This error indicates that a flash programming, erase, or blankcheck operation has failed
  * @retval FSP_ERR_TIMEOUT          Flash write timed out (Should not be possible when flash bgo is used).
  * @retval FSP_ERR_NOT_INITIALIZED  Corruption found. A refresh is required.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref flash_api_t::blankCheck
+ *         * @ref flash_api_t::erase
+ *         * @ref flash_api_t::write
  **********************************************************************************************************************/
 static fsp_err_t rm_vee_internal_open (rm_vee_flash_instance_ctrl_t * const p_ctrl)
 {
@@ -851,6 +879,11 @@ static fsp_err_t rm_vee_internal_open (rm_vee_flash_instance_ctrl_t * const p_ct
  * @retval FSP_ERR_PE_FAILURE       This error indicates that a flash programming, erase, or blankcheck operation has failed
  * @retval FSP_ERR_TIMEOUT          Flash write timed out (Should not be possible when flash bgo is used).
  * @retval FSP_ERR_NOT_INITIALIZED  Corruption found. A refresh is required.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref flash_api_t::blankCheck
+ *         * @ref flash_api_t::erase
+ *         * @ref flash_api_t::write
  **********************************************************************************************************************/
 static fsp_err_t rm_vee_inspect_segments (rm_vee_flash_instance_ctrl_t * const p_ctrl)
 {
@@ -985,6 +1018,9 @@ static fsp_err_t rm_vee_inspect_segments (rm_vee_flash_instance_ctrl_t * const p
  * @retval FSP_ERR_PE_FAILURE       This error indicates that a flash programming, erase, or blankcheck operation has failed
  * @retval FSP_ERR_TIMEOUT          Flash write timed out (Should not be possible when flash bgo is used).
  * @retval FSP_ERR_NOT_INITIALIZED  Corruption found. A refresh is required.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref flash_api_t::erase
  **********************************************************************************************************************/
 static fsp_err_t rm_vee_blocking_erase_segment (rm_vee_flash_instance_ctrl_t * const p_ctrl,
                                                 uint32_t                             seg_addr,
@@ -1020,6 +1056,9 @@ static fsp_err_t rm_vee_blocking_erase_segment (rm_vee_flash_instance_ctrl_t * c
  * @retval FSP_ERR_PE_FAILURE       This error indicates that a flash programming, erase, or blankcheck operation has failed
  * @retval FSP_ERR_TIMEOUT          Flash write timed out (Should not be possible when flash bgo is used).
  * @retval FSP_ERR_NOT_INITIALIZED  Corruption found. A refresh is required.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref flash_api_t::blankCheck
  **********************************************************************************************************************/
 static fsp_err_t rm_vee_load_record_table (rm_vee_flash_instance_ctrl_t * const p_ctrl, bool initial_load)
 {
@@ -1198,6 +1237,9 @@ static fsp_err_t rm_vee_inspect_new_refdata (rm_vee_flash_instance_ctrl_t * cons
  * @retval FSP_SUCCESS              Successful.
  * @retval FSP_ERR_PE_FAILURE       This error indicates that a flash programming, erase, or blankcheck operation has failed
  * @retval FSP_ERR_TIMEOUT          Flash write timed out (Should not be possible when flash bgo is used).
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref flash_api_t::blankCheck
  **********************************************************************************************************************/
 static fsp_err_t rm_vee_blocking_blankcheck (rm_vee_flash_instance_ctrl_t * const p_ctrl,
                                              uint32_t                             addr,
@@ -1254,6 +1296,9 @@ static fsp_err_t rm_vee_blocking_blankcheck (rm_vee_flash_instance_ctrl_t * cons
  * @retval FSP_SUCCESS           Successful.
  * @retval FSP_ERR_PE_FAILURE    This error indicates that a flash programming, erase, or blankcheck operation has failed
  * @retval FSP_ERR_TIMEOUT       Flash write timed out (Should not be possible when flash bgo is used).
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref flash_api_t::erase
  **********************************************************************************************************************/
 static fsp_err_t rm_vee_blocking_erase (rm_vee_flash_instance_ctrl_t * const p_ctrl, uint32_t addr, uint32_t num_blocks)
 {
@@ -1298,6 +1343,9 @@ static fsp_err_t rm_vee_blocking_erase (rm_vee_flash_instance_ctrl_t * const p_c
  * @retval FSP_SUCCESS           Successful.
  * @retval FSP_ERR_PE_FAILURE    This error indicates that a flash programming, erase, or blankcheck operation has failed
  * @retval FSP_ERR_TIMEOUT       Flash write timed out (Should not be possible when flash bgo is used).
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref flash_api_t::write
  **********************************************************************************************************************/
 static fsp_err_t rm_vee_blocking_write (rm_vee_flash_instance_ctrl_t * const p_ctrl,
                                         uint32_t                             src_addr,
@@ -1353,6 +1401,10 @@ static fsp_err_t rm_vee_blocking_write (rm_vee_flash_instance_ctrl_t * const p_c
  * @retval FSP_ERR_PE_FAILURE       This error indicates that a flash programming, erase, or blankcheck operation has failed
  * @retval FSP_ERR_TIMEOUT          Flash write timed out (Should not be possible when flash bgo is used).
  * @retval FSP_ERR_NOT_INITIALIZED  Corruption found. A refresh is required.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref flash_api_t::blankCheck
+ *         * @ref flash_api_t::write
  **********************************************************************************************************************/
 static fsp_err_t rm_vee_internal_write_rec (rm_vee_flash_instance_ctrl_t * const p_ctrl,
                                             uint32_t                             rec_id,
@@ -1418,6 +1470,10 @@ static fsp_err_t rm_vee_internal_write_rec (rm_vee_flash_instance_ctrl_t * const
  * @retval FSP_ERR_PE_FAILURE       This error indicates that a flash programming, erase, or blankcheck operation has failed
  * @retval FSP_ERR_TIMEOUT          Flash write timed out (Should not be possible when flash bgo is used).
  * @retval FSP_ERR_NOT_INITIALIZED  Corruption found. A refresh is required.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref flash_api_t::blankCheck
+ *         * @ref flash_api_t::write
  **********************************************************************************************************************/
 static fsp_err_t rm_vee_start_seg_refresh (rm_vee_flash_instance_ctrl_t * const p_ctrl,
                                            rm_vee_flash_refresh_refresh_t       refresh_type,
@@ -1886,6 +1942,10 @@ static void rm_vee_flash_err_handle (rm_vee_flash_instance_ctrl_t * const p_ctrl
  * @retval FSP_ERR_PE_FAILURE       This error indicates that a flash programming, erase, or blankcheck operation has failed
  * @retval FSP_ERR_TIMEOUT          Flash write timed out (Should not be possible when flash bgo is used).
  * @retval FSP_ERR_NOT_INITIALIZED  Corruption found. A refresh is required.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref flash_api_t::blankCheck
+ *         * @ref flash_api_t::write
  **********************************************************************************************************************/
 static fsp_err_t rm_vee_refresh_next_data_source (rm_vee_flash_instance_ctrl_t * const p_ctrl)
 {
@@ -1976,6 +2036,9 @@ static uint32_t rm_vee_get_next_id (rm_vee_flash_instance_ctrl_t * const p_ctrl)
  * @retval FSP_ERR_PE_FAILURE       This error indicates that a flash programming, erase, or blankcheck operation has failed
  * @retval FSP_ERR_TIMEOUT          Flash write timed out (Should not be possible when flash bgo is used).
  * @retval FSP_ERR_NOT_INITIALIZED  Corruption found. A refresh is required.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref flash_api_t::blankCheck
  **********************************************************************************************************************/
 static fsp_err_t rm_vee_init_record_xfer (rm_vee_flash_instance_ctrl_t * const p_ctrl, uint32_t id)
 {
@@ -2039,6 +2102,9 @@ static void rm_vee_init_refdata_xfer (rm_vee_flash_instance_ctrl_t * const p_ctr
  * @param  state     State to store in the vee control structure (specifies transfer type - record or reference data).
  *
  * @retval FSP_SUCCESS    Successfully started transfer of next chunk of data.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref flash_api_t::write
  **********************************************************************************************************************/
 static fsp_err_t rm_vee_xfer_next_chunk (rm_vee_flash_instance_ctrl_t * const p_ctrl, rm_vee_flash_prv_states_t state)
 {
@@ -2091,6 +2157,9 @@ static fsp_err_t rm_vee_xfer_next_chunk (rm_vee_flash_instance_ctrl_t * const p_
  * @retval FSP_ERR_PE_FAILURE       This error indicates that a flash programming, erase, or blankcheck operation has failed
  * @retval FSP_ERR_TIMEOUT          Flash write timed out (Should not be possible when flash bgo is used).
  * @retval FSP_ERR_NOT_INITIALIZED  Corruption found. A refresh is required.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref flash_api_t::blankCheck
  **********************************************************************************************************************/
 static fsp_err_t rm_vee_restore_previous_seg (rm_vee_flash_instance_ctrl_t * const p_ctrl)
 {
@@ -2114,6 +2183,9 @@ static fsp_err_t rm_vee_restore_previous_seg (rm_vee_flash_instance_ctrl_t * con
  * This function starts the write process for a segment header.
  *
  * @param  p_ctrl              Pointer to the control block
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref flash_api_t::write
  **********************************************************************************************************************/
 static fsp_err_t rm_vee_write_seg_hdr (rm_vee_flash_instance_ctrl_t * const p_ctrl)
 {

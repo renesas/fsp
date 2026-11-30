@@ -67,7 +67,7 @@ fsp_err_t R_MIPI_CSI_StatusGet(mipi_csi_ctrl_t * const p_api_ctrl, mipi_csi_stat
 fsp_err_t R_MIPI_CSI_Read(mipi_csi_ctrl_t * const p_api_ctrl, mipi_csi_short_packet_t * p_data);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup MIPI_CSI)
+ * @} (end addtogroup MIPI_CSI)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

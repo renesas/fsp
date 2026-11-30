@@ -87,7 +87,7 @@ fsp_err_t R_VIN_CaptureStart(capture_ctrl_t * const p_api_ctrl, uint8_t * const 
 fsp_err_t R_VIN_StatusGet(capture_ctrl_t * const p_api_ctrl, capture_status_t * p_status);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup VIN)
+ * @} (end addtogroup VIN)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

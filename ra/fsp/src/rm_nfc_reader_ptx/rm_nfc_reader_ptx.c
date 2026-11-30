@@ -303,6 +303,7 @@ fsp_err_t RM_NFC_READER_PTX_CardRegistryGet (nfc_reader_ptx_instance_ctrl_t * co
  * @retval FSP_ERR_ASSERTION        Assertion error occurred.
  * @retval FSP_ERR_NOT_OPEN         Module is not opened yet.
  * @retval FSP_ERR_INVALID_STATE    NFC module is not in the discovered/selection state.
+ * @retval FSP_ERR_INVALID_ARGUMENT Card activation failed with the provided parameters.
  **********************************************************************************************************************/
 fsp_err_t RM_NFC_READER_PTX_CardActivate (nfc_reader_ptx_instance_ctrl_t * const p_ctrl,
                                           ptxIoTRd_CardParams_t * const          p_card_params,
@@ -479,6 +480,7 @@ fsp_err_t RM_NFC_READER_PTX_PowerModeSet (nfc_reader_ptx_instance_ctrl_t * const
  * @retval FSP_ERR_NOT_OPEN         Module is not opened yet.
  * @retval FSP_ERR_ALREADY_OPEN     NDEF API add-on was already initialized.
  * @retval FSP_ERR_UNSUPPORTED      NDEF API add-on was not included in project configuration.
+ * @retval FSP_ERR_INVALID_DATA     NDEF API add-on failed to initialize.
  **********************************************************************************************************************/
 fsp_err_t RM_NFC_READER_PTX_NDEF_Init (nfc_reader_ptx_instance_ctrl_t * const p_ctrl,
                                        nfc_reader_ptx_data_info_t * const     p_data_info)
@@ -639,6 +641,7 @@ fsp_err_t RM_NFC_READER_PTX_NDEF_Lock (nfc_reader_ptx_instance_ctrl_t * const p_
  * @retval FSP_ERR_ALREADY_OPEN     Native-Tag API add-on was already initialized.
  * @retval FSP_ERR_INVALID_ARGUMENT Invalid input parameters to the function.
  * @retval FSP_ERR_UNSUPPORTED      Native-Tag API add-on was not included in project configuration.
+ * @retval FSP_ERR_INVALID_MODE     No tags were initialized.
  **********************************************************************************************************************/
 fsp_err_t RM_NFC_READER_PTX_Native_Tag_Init (nfc_reader_ptx_instance_ctrl_t * const p_ctrl,
                                              nfc_reader_ptx_data_info_t * const     p_data_info,
@@ -1243,6 +1246,7 @@ fsp_err_t RM_NFC_READER_PTX_Native_Tag_Lock (nfc_reader_ptx_instance_ctrl_t * co
  * @retval FSP_ERR_INVALID_STATE    NFC module is not in the activated state.
  * @retval FSP_ERR_INVALID_ARGUMENT Invalid input parameters to the function.
  * @retval FSP_ERR_UNSUPPORTED      Native-Tag API add-on not enabled, or tag type not supported.
+ * @retval FSP_ERR_INVALID_MODE     One of the available tag types was not selected.
  **********************************************************************************************************************/
 fsp_err_t RM_NFC_READER_PTX_Native_Tag_Sleep (nfc_reader_ptx_instance_ctrl_t * const           p_ctrl,
                                               nfc_reader_ptx_native_tag_sleep_params_t * const p_sleep_params,

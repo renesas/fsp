@@ -2307,6 +2307,62 @@ rsip_ret_t r_rsip_wrapper_p2e_ch1 (const uint32_t InData_KeyIndex[], const uint3
 
 #endif
 
+rsip_ret_t r_rsip_wrapper_pda_aes128gcm (const uint32_t InData_KeyIndex[],
+                                         const uint32_t InData_IV[],
+                                         const uint32_t InData_DataA[],
+                                         const uint32_t InData_DataALen[],
+                                         const uint32_t InData_EncAPDU[],
+                                         const uint32_t InData_EncAPDULen[],
+                                         const uint32_t InData_DataT[],
+                                         const uint32_t InData_DataTLen[],
+                                         uint32_t       OutData_Data1[],
+                                         uint32_t       OutData_KeyIndex[],
+                                         uint32_t       OutData_Data2[],
+                                         uint32_t       MAX_CNT)
+{
+    return r_rsip_pda(InData_KeyIndex,
+                      &gs_cmd[CMD_AES_IV_TYPE_PLAIN],
+                      InData_IV,
+                      InData_DataA,
+                      InData_DataALen,
+                      InData_EncAPDU,
+                      InData_EncAPDULen,
+                      InData_DataT,
+                      InData_DataTLen,
+                      OutData_Data1,
+                      OutData_KeyIndex,
+                      OutData_Data2,
+                      MAX_CNT);
+}
+
+rsip_ret_t r_rsip_wrapper_pdb_aes256gcm (const uint32_t InData_KeyIndex[],
+                                         const uint32_t InData_IV[],
+                                         const uint32_t InData_DataA[],
+                                         const uint32_t InData_DataALen[],
+                                         const uint32_t InData_EncAPDU[],
+                                         const uint32_t InData_EncAPDULen[],
+                                         const uint32_t InData_DataT[],
+                                         const uint32_t InData_DataTLen[],
+                                         uint32_t       OutData_Data1[],
+                                         uint32_t       OutData_KeyIndex[],
+                                         uint32_t       OutData_Data2[],
+                                         uint32_t       MAX_CNT)
+{
+    return r_rsip_pdb(InData_KeyIndex,
+                      &gs_cmd[CMD_AES_IV_TYPE_PLAIN],
+                      InData_IV,
+                      InData_DataA,
+                      InData_DataALen,
+                      InData_EncAPDU,
+                      InData_EncAPDULen,
+                      InData_DataT,
+                      InData_DataTLen,
+                      OutData_Data1,
+                      OutData_KeyIndex,
+                      OutData_Data2,
+                      MAX_CNT);
+}
+
 /***********************************************************************************************************************
  * Private Functions
  **********************************************************************************************************************/

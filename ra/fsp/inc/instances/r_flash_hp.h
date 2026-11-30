@@ -19,7 +19,6 @@ FSP_HEADER
 #include "r_flash_hp_cfg.h"
 
 /*******************************************************************************************************************//**
- * @ingroup HAL_Library
  * @addtogroup FLASH_HP
  * @{
  **********************************************************************************************************************/
@@ -141,7 +140,7 @@ fsp_err_t R_FLASH_HP_UserLockableAreaWrite(flash_ctrl_t * const p_api_ctrl,
                                            uint32_t const       num_bytes);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup FLASH_HP)
+ * @} (end addtogroup FLASH_HP)
  **********************************************************************************************************************/
 #if !BSP_FEATURE_FLASH_HP_VERSION
  #error "r_flash_hp is not a supported module for this board type."

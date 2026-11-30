@@ -108,7 +108,7 @@ fsp_err_t RM_RAI_DATA_COLLECTOR_SnapshotStop(rai_data_collector_ctrl_t * const p
 fsp_err_t RM_RAI_DATA_COLLECTOR_Close(rai_data_collector_ctrl_t * const p_api_ctrl);
 
 /*******************************************************************************************************************//**
- * @} (end addgroup RM_RAI_DATA_COLLECTOR)
+ * @} (end addtogroup RM_RAI_DATA_COLLECTOR)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

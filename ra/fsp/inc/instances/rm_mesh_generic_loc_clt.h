@@ -185,7 +185,7 @@ fsp_err_t RM_MESH_GENERIC_LOC_CLT_LocationLocalSetUnacknowledged(rm_ble_mesh_mod
                                                                  void const * const                      parameter);
 
 /*******************************************************************************************************************//**
- * @} (end addgroup RM_MESH_GENERIC_LOC_CLT)
+ * @} (end addtogroup RM_MESH_GENERIC_LOC_CLT)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

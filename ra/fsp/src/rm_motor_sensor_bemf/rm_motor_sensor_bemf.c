@@ -88,7 +88,6 @@ const motor_sensor_api_t g_motor_sensor_on_motor_sensor_bemf =
  * @retval FSP_SUCCESS              MTR_ANGL_EST successfully configured.
  * @retval FSP_ERR_ASSERTION        Null pointer, or one or more configuration options is invalid.
  * @retval FSP_ERR_ALREADY_OPEN     Module is already open.  This module can only be opened once.
- * @retval FSP_ERR_INVALID_ARGUMENT Configuration parameter error.
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_SENSOR_BEMF_Open (motor_sensor_ctrl_t * const p_ctrl, motor_sensor_cfg_t const * const p_cfg)
 {
@@ -135,7 +134,6 @@ fsp_err_t RM_MOTOR_SENSOR_BEMF_Open (motor_sensor_ctrl_t * const p_ctrl, motor_s
  *
  * @retval FSP_SUCCESS              Successfully closed.
  * @retval FSP_ERR_ASSERTION        Null pointer.
- * @retval FSP_ERR_NOT_OPEN         Module is not open.
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_SENSOR_BEMF_Close (motor_sensor_ctrl_t * const p_ctrl)
 {
@@ -167,7 +165,6 @@ fsp_err_t RM_MOTOR_SENSOR_BEMF_Close (motor_sensor_ctrl_t * const p_ctrl)
  *
  * @retval FSP_SUCCESS              Successfully reset.
  * @retval FSP_ERR_ASSERTION        Null pointer.
- * @retval FSP_ERR_NOT_OPEN         Module is not open.
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_SENSOR_BEMF_Reset (motor_sensor_ctrl_t * const p_ctrl)
 {
@@ -210,7 +207,6 @@ fsp_err_t RM_MOTOR_SENSOR_BEMF_Reset (motor_sensor_ctrl_t * const p_ctrl)
  *
  * @retval FSP_SUCCESS              Successfully data is update.
  * @retval FSP_ERR_ASSERTION        Null pointer.
- * @retval FSP_ERR_NOT_OPEN         Module is not open.
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_SENSOR_BEMF_ParameterUpdate (motor_sensor_ctrl_t * const      p_ctrl,
                                                 motor_sensor_cfg_t const * const p_cfg)
@@ -282,6 +278,8 @@ fsp_err_t RM_MOTOR_SENSOR_BEMF_ParameterUpdate (motor_sensor_ctrl_t * const     
  * @param[out] p_out_extra_data       Pointer to extra output data structure pointer.
  *
  * @retval FSP_SUCCESS                Successfully set pointers.
+ * @retval FSP_ERR_ASSERTION          Null pointer.
+ * @retval FSP_ERR_NOT_OPEN           Module is not open.
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_SENSOR_BEMF_AngleSpeedInit (motor_sensor_ctrl_t * const          p_ctrl,
                                                float                             ** pp_speed,
@@ -335,6 +333,7 @@ fsp_err_t RM_MOTOR_SENSOR_BEMF_AngleSpeedInit (motor_sensor_ctrl_t * const      
  *
  * @retval FSP_SUCCESS         Calculation successful.
  * @retval FSP_ERR_ASSERTION   Null pointer or not open.
+ * @retval FSP_ERR_NOT_OPEN    Module is not open.
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_SENSOR_BEMF_AngleSpeedCalc (motor_sensor_ctrl_t * const        p_ctrl,
                                                motor_sensor_input_inner_t * const p_input_inner,

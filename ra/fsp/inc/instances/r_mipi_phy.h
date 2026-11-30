@@ -157,7 +157,7 @@ fsp_err_t r_mipi_phy_open(mipi_phy_ctrl_t * const p_api_ctrl, mipi_phy_cfg_t con
 fsp_err_t r_mipi_phy_close(mipi_phy_ctrl_t * const p_api_ctrl);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup MIPI_PHY)
+ * @} (end addtogroup MIPI_PHY)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

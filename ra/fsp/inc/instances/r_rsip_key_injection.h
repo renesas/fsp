@@ -26,6 +26,8 @@ FSP_HEADER
  * Typedef definitions
  **********************************************************************************************************************/
 
+/** @cond DOXYGEN_EXCLUDE */
+
 /* Key types */
 typedef enum e_rsip_key_type
 {
@@ -55,6 +57,8 @@ typedef enum e_rsip_key_type
     RSIP_KEY_TYPE_HMAC_SHA512_256             = 33,          // hmac sha 512/256
     RSIP_KEY_TYPE_MAKE_ENUM_LONG              = 0xFFFFFFFFUL // Make this enum 32-bit data
 } rsip_key_type_t;
+
+/** @endcond */
 
 /**********************************************************************************************************************
  * Exported global variables

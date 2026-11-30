@@ -186,6 +186,43 @@ FSP_HEADER
 
 #define SCE_INSTALL_KEY_RING_INDEX (0) /* 0-15 */
 
+/* ML-DSA parameter sets. */
+#define SCE_MLDSA_44                    (0U)
+#define SCE_MLDSA_65                    (1U)
+#define SCE_MLDSA_87                    (2U)
+
+/* Encoded plaintext public-key payload sizes, excluding descriptors or wrapped-key metadata. */
+#define SCE_MLDSA_44_PUBLIC_KEY_BYTE_SIZE    (1312U)
+#define SCE_MLDSA_65_PUBLIC_KEY_BYTE_SIZE    (1952U)
+#define SCE_MLDSA_87_PUBLIC_KEY_BYTE_SIZE    (2592U)
+
+/* Signature sizes for both regular ML-DSA and HashML-DSA. */
+#define SCE_MLDSA_44_SIGNATURE_BYTE_SIZE     (2420U)
+#define SCE_MLDSA_65_SIGNATURE_BYTE_SIZE     (3309U)
+#define SCE_MLDSA_87_SIGNATURE_BYTE_SIZE     (4627U)
+
+/* ML-DSA pre-hash algorithms. SCE_MLDSA_HASH_NONE selects regular ML-DSA. */
+#define SCE_MLDSA_HASH_NONE             (0U)
+#define SCE_MLDSA_HASH_SHA_224          (1U)
+#define SCE_MLDSA_HASH_SHA_256          (2U)
+#define SCE_MLDSA_HASH_SHA_384          (3U)
+#define SCE_MLDSA_HASH_SHA_512          (4U)
+#define SCE_MLDSA_HASH_SHA3_224         (5U)
+#define SCE_MLDSA_HASH_SHA3_256         (6U)
+#define SCE_MLDSA_HASH_SHA3_384         (7U)
+#define SCE_MLDSA_HASH_SHA3_512         (8U)
+#define SCE_MLDSA_HASH_SHAKE128         (9U)
+#define SCE_MLDSA_HASH_SHAKE256         (10U)
+
+/* ML-DSA public key types. */
+#define SCE_MLDSA_KEY_TYPE_PLAINTEXT    (0U)
+#define SCE_MLDSA_KEY_TYPE_WRAPPED      (1U)
+
+/* Empty ML-DSA context. */
+#define SCE_MLDSA_CONTEXT_NONE           (NULL)
+#define SCE_MLDSA_CONTEXT_NONE_LENGTH    (0U)
+#define SCE_MLDSA_CONTEXT_MAX_LENGTH    (255U)
+
 /**********************************************************************************************************************
  * Typedef definitions
  **********************************************************************************************************************/
@@ -456,6 +493,21 @@ typedef struct sce_ecdh_handle
     uint8_t  flag_call_read_public;    ///< control flag of calling function
     uint8_t  flag_call_shared_secret;  ///< control flag of calling function
 } sce_ecdh_handle_t;
+
+/** The work area for ML-DSA signature verification. DO NOT MODIFY. */
+typedef struct sce_pqc_handle
+{
+    uint32_t id;        ///< Serial number of this handle
+    uint32_t algorithm; ///< ML-DSA parameter set
+} sce_pqc_handle_t;
+
+/** ML-DSA public key descriptor. Key payload must remain valid and unchanged through VerifyFinal. */
+typedef struct sce_mldsa_public_key
+{
+    uint32_t  type;        ///< SCE_MLDSA_KEY_TYPE_PLAINTEXT or SCE_MLDSA_KEY_TYPE_WRAPPED
+    uint8_t * pdata;       ///< Representation payload, not an enclosing key structure. Plaintext must be 4-byte aligned.
+    uint32_t  data_length; ///< Payload length in bytes; future wrapped payloads may include key-management information.
+} sce_mldsa_public_key_t;
 
 /** SCE Control block. Allocate an instance specific control block to pass into the API calls.
  * @par Implemented as
@@ -2176,6 +2228,67 @@ typedef struct st_sce_api
                                                           sce_tls_p256_ecc_wrapped_key_t *tls_p256_ecc_wrapped_key,
                                                           uint32_t *sce_pre_master_secret);
 
+    /** Initializes ML-DSA (FIPS 204) signature verification.
+     * @par Implemented as
+     * - @ref R_SCE_MLDSA_SignatureVerifyInit()
+     *
+     * @note This function is only functional when the SCE_CFG_PQC_MLDSA_VERIFY_ENABLED build-time configuration
+     *       option is enabled. When disabled, it returns FSP_ERR_UNSUPPORTED.
+     * @note Signature and plaintext public-key buffers must remain valid and unchanged through VerifyFinal.
+     * @note Only an empty context is currently supported. Valid nonempty contexts return FSP_ERR_UNSUPPORTED.
+     *       The context buffer need only remain valid during Init; future support will copy it internally.
+     * @note Init pointer, length, and alignment checks are enabled by SCE_CFG_PARAM_CHECKING_ENABLE.
+     *       When disabled, callers must supply valid inputs. Unsupported-feature checks remain enabled.
+     *
+     * @param[in,out] handle           ML-DSA verification handle (work area).
+     * @param[in]     algorithm        ML-DSA parameter set: SCE_MLDSA_44, SCE_MLDSA_65, or SCE_MLDSA_87.
+     * @param[in]     hash_algorithm   SCE_MLDSA_HASH_NONE for regular ML-DSA, or an SCE_MLDSA_HASH_* pre-hash.
+     * @param[in]     signature        Signature to verify.
+     * @param[in]     signature_length Signature length in bytes.
+     * @param[in]     public_key       Public key used to verify the signature.
+     * @param[in]     context          Context bytes, or SCE_MLDSA_CONTEXT_NONE for an empty context.
+     * @param[in]     context_length   Context length in bytes (0-255), or SCE_MLDSA_CONTEXT_NONE_LENGTH.
+     *                                Zero ignores the context pointer; NULL requires zero length.
+     *
+     * @return See R_SCE_MLDSA_SignatureVerifyInit() for return codes.
+     */
+    /* TODO: Discuss explicit parameters versus a configuration structure or configuration fields in the handle. */
+    fsp_err_t (* MLDSA_SignatureVerifyInit)(sce_pqc_handle_t             * handle,
+                                            uint32_t                       algorithm,
+                                            uint32_t                       hash_algorithm,
+                                            uint8_t                      * signature,
+                                            uint32_t                       signature_length,
+                                            sce_mldsa_public_key_t const * public_key,
+                                            uint8_t const               * context,
+                                            uint32_t                       context_length);
+
+    /** Updates ML-DSA signature verification with a message fragment or pre-hash.
+     * @par Implemented as
+     * - @ref R_SCE_MLDSA_SignatureVerifyUpdate()
+     *
+     * @note For regular ML-DSA, pass message fragments. For HashML-DSA, pass the externally calculated pre-hash
+     *       selected by the hash_algorithm supplied to MLDSA_SignatureVerifyInit.
+     *
+     * @param[in,out] handle         ML-DSA verification handle (work area).
+     * @param[in]     message        Message fragment or pre-hash covered by the signature.
+     * @param[in]     message_length Message fragment or pre-hash length in bytes.
+     *
+     * @return See R_SCE_MLDSA_SignatureVerifyUpdate() for return codes.
+     */
+    fsp_err_t (* MLDSA_SignatureVerifyUpdate)(sce_pqc_handle_t * handle,
+                                              uint8_t          * message,
+                                              uint32_t           message_length);
+
+    /** Finalizes ML-DSA signature verification.
+     * @par Implemented as
+     * - @ref R_SCE_MLDSA_SignatureVerifyFinal()
+     *
+     * @param[in,out] handle ML-DSA verification handle (work area).
+     *
+     * @return See R_SCE_MLDSA_SignatureVerifyFinal() for return codes.
+     */
+    fsp_err_t (* MLDSA_SignatureVerifyFinal)(sce_pqc_handle_t * handle);
+
 } sce_api_t;
 
 /** This structure encompasses everything that is needed to use an instance of this interface. */
@@ -2192,5 +2305,5 @@ FSP_FOOTER
 #endif                                 /* R_SCE_API_H */
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup SCE_PROTECTED_API)
+ * @} (end defgroup SCE_PROTECTED_API)
  **********************************************************************************************************************/

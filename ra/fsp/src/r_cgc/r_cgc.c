@@ -1690,7 +1690,7 @@ static bool r_cgc_subosc_mode_possible (uint32_t sckdivcr)
 #if !BSP_FEATURE_CGC_REGISTER_SET_B
 
 /*******************************************************************************************************************//**
- * Verifies divisor, oscillation stop, and PLL settings to determine if low-speed or low-voltage mode is possible.
+ * Verifies divisor(s), oscillation stop, and PLL settings to determine if low-speed or low-voltage mode is possible.
  * Maximum frequency must be verified outside this function. Checks if low voltage mode is possible if
  * BSP_CFG_USE_LOW_VOLTAGE_MODE is set, otherwise checks if low speed mode is possible.
  *
@@ -1714,6 +1714,19 @@ static bool r_cgc_low_speed_or_voltage_mode_possible (uint32_t sckdivcr, uint8_t
 
     /* MOSC must be stopped in low speed mode. */
     if (1U != R_SYSTEM->MOSCCR)
+    {
+        return false;
+    }
+ #endif
+
+ #if BSP_FEATURE_CGC_LOW_SPEED_ICLK_MATCHES_PCLKB
+
+    /* Some devices have an additional constraint where ICLK must be equal to PCLKB when entering and exiting Low-speed mode.
+     * If this constraint is not satisfied, then the OPCCR register may not be updated.
+     * See "Setting Operating Power Control Mode" section in the device's user manual for more details.
+     */
+    if (((sckdivcr & R_SYSTEM_SCKDIVCR_ICK_Msk) >> R_SYSTEM_SCKDIVCR_ICK_Pos) !=
+        ((sckdivcr & R_SYSTEM_SCKDIVCR_PCKB_Msk) >> R_SYSTEM_SCKDIVCR_PCKB_Pos))
     {
         return false;
     }

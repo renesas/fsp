@@ -446,7 +446,7 @@ typedef struct st_display_instance
  * Public Functions
  **********************************************************************************************************************/
 
-/* @} (end defgroup DISPLAY_API) */
+/** @} (end defgroup DISPLAY_API) */
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
 FSP_FOOTER

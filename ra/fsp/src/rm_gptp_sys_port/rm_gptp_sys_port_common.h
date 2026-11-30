@@ -10,9 +10,6 @@
 /***********************************************************************************************************************
  * Includes
  **********************************************************************************************************************/
-#if (2 != BSP_CFG_RTOS)
- #include "r_timer_api.h"
-#endif
 
 /* Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
 FSP_HEADER
@@ -21,14 +18,20 @@ FSP_HEADER
  * Typedef definitions
  **********************************************************************************************************************/
 
+/** Callback Function Parameter Data */
+typedef struct st_gptp_sys_port_callback_args
+{
+    uint8_t * p_recv_buffer;           ///< Receive buffer that is not gptp frame.
+    uint32_t  recv_buffer_size;        ///< Receive buffer size.
+} gptp_sys_port_callback_args_t;
+
 /** Configuration parameters. */
 typedef struct st_gptp_sys_port_cfg
 {
-#if (2 != BSP_CFG_RTOS)
-    const timer_instance_t * p_timer_instance; ///< Pointer to timer instance.
-#endif
-    void       * p_context;                    ///< Placeholder for user data.
-    void const * p_extend;                     ///< Placeholder for extension data.
+    void (* p_callback)(gptp_sys_port_callback_args_t * p_args); ///< Callback invoked when a non-gPTP frame is received.
+
+    void       * p_context;                                      ///< Placeholder for user data.
+    void const * p_extend;                                       ///< Placeholder for extension data.
 } gptp_sys_port_cfg_t;
 
 /** Control block.  Allocate an instance specific control block to pass into the API calls. */

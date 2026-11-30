@@ -15,7 +15,7 @@
  * @{
  **********************************************************************************************************************/
 
-/** Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
+/* Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
 FSP_HEADER
 
 #if BSP_TZ_SECURE_BUILD || BSP_TZ_NONSECURE_BUILD
@@ -26,7 +26,7 @@ BSP_CMSE_NONSECURE_ENTRY fsp_err_t R_BSP_ClockUpdateCallbackSet(bsp_clock_update
 
 /** @} (end addtogroup BSP_MCU) */
 
-/** Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
+/* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
 FSP_FOOTER
 
 #endif

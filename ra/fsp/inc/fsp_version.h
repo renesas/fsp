@@ -31,7 +31,7 @@ extern "C" {
  #define FSP_VERSION_MAJOR (6U)
 
 /** FSP pack minor version. */
- #define FSP_VERSION_MINOR (6U)
+ #define FSP_VERSION_MINOR (7U)
 
 /** FSP pack patch version. */
  #define FSP_VERSION_PATCH (0U)
@@ -40,10 +40,10 @@ extern "C" {
  #define FSP_VERSION_BUILD           (0U)
 
 /** Public FSP version name. */
- #define FSP_VERSION_STRING          ("6.6.0")
+ #define FSP_VERSION_STRING          ("6.7.0")
 
 /** Unique FSP version ID. */
- #define FSP_VERSION_BUILD_STRING    ("Built with Renesas Advanced Flexible Software Package version 6.6.0")
+ #define FSP_VERSION_BUILD_STRING    ("Built with Renesas Advanced Flexible Software Package version 6.7.0")
 
 /**********************************************************************************************************************
  * Typedef definitions
@@ -56,6 +56,7 @@ typedef union st_fsp_pack_version
     uint32_t version_id;
 
     /**
+     * @ingroup RENESAS_COMMON
      * Code version parameters, little endian order.
      */
     struct version_id_b_s

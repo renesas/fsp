@@ -62,6 +62,9 @@ static fsp_err_t rm_mqtt_da16xxx_optional_init(mqtt_onchip_da16xxx_instance_ctrl
  * @retval FSP_ERR_ASSERTION        The p_cfg instance is NULL.
  * @retval FSP_ERR_INVALID_ARGUMENT Data size is too large or NULL.
  * @retval FSP_ERR_ALREADY_OPEN     The instance has already been opened.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref at_transport_da16xxx_api_t::statusGet
  **********************************************************************************************************************/
 fsp_err_t RM_MQTT_DA16XXX_Open (mqtt_onchip_da16xxx_instance_ctrl_t   * p_ctrl,
                                 mqtt_onchip_da16xxx_cfg_t const * const p_cfg)

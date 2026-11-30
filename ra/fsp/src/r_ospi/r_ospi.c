@@ -338,6 +338,11 @@ fsp_err_t R_OSPI_XipExit (spi_flash_ctrl_t * const p_ctrl)
  * @retval FSP_ERR_INVALID_SIZE        Write operation crosses page-boundary.
  * @retval FSP_ERR_UNSUPPORTED         API not supported by OSPI - OctaRAM.
  * @retval FSP_ERR_WRITE_FAILED        The write enable bit was not set.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref transfer_api_t::infoGet
+ *             * @ref transfer_api_t::reconfigure
+ *             * @ref transfer_api_t::softwareStart
  **********************************************************************************************************************/
 fsp_err_t R_OSPI_Write (spi_flash_ctrl_t * const p_ctrl,
                         uint8_t const * const    p_src,

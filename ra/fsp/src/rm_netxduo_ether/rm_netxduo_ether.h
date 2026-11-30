@@ -18,6 +18,7 @@ FSP_HEADER
   #ifndef RM_NETXDUO_ETHER_RECEIVE_THREAD_STACK_SIZE
    #define RM_NETXDUO_ETHER_RECEIVE_THREAD_STACK_SIZE    1024
   #endif
+
  #endif
 
 typedef struct
@@ -52,6 +53,10 @@ typedef struct
 
     /* Index into the receive descriptor list. */
     UINT rx_packet_index;
+
+    /* True when a receive slot might have no NetX packet. It is checked at the start of the reception, so that the slots
+     * are searched only when there is something to fill. */
+    bool rx_slot_empty;
  #endif
 
     /* Multicast MAC addresses to process during packet reception. */

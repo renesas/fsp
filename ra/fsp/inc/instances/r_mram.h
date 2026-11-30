@@ -114,7 +114,7 @@ fsp_err_t R_MRAM_UserLockableAreaWrite(flash_ctrl_t * const p_api_ctrl,
                                        uint32_t const       num_bytes);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup MRAM)
+ * @} (end addtogroup MRAM)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

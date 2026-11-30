@@ -186,7 +186,7 @@ fsp_err_t R_TAU_Close(timer_ctrl_t * const p_ctrl);
 fsp_err_t R_TAU_LinMeasurementFuncSwitch(timer_ctrl_t * const p_ctrl, tau_function_t func);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup TAU)
+ * @} (end addtogroup TAU)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

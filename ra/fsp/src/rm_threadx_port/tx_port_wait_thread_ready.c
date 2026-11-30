@@ -170,12 +170,20 @@ void * _tx_port_wait_thread_ready (void)
  #elif BSP_FEATURE_LPM_HAS_LPSCR
         if (R_SYSTEM_LPSCR_LPMD_Msk & g_saved_lpm_state)
         {
+
+   #if BSP_TZ_NONSECURE_BUILD
+            /* Save register protect value */
+            g_prcr = R_SYSTEM->PRCR_NS;
+
+            /* Unlock LPM peripheral registers */
+            R_SYSTEM->PRCR_NS = RM_THREADX_PORT_PRCR_UNLOCK_LPM_REGISTER_ACCESS;
+   #else
             /* Save register protect value */
             g_prcr = R_SYSTEM->PRCR;
 
             /* Unlock LPM peripheral registers */
             R_SYSTEM->PRCR = RM_THREADX_PORT_PRCR_UNLOCK_LPM_REGISTER_ACCESS;
-
+   #endif
             /* Clear to set to sleep low power mode (not standby or deep standby) */
             R_SYSTEM->LPSCR = 0U;
         }
@@ -214,9 +222,13 @@ void * _tx_port_wait_thread_ready (void)
         {
             /* Restore LPM Mode */
             R_SYSTEM->LPSCR = (uint8_t) g_saved_lpm_state;
-
+   #if BSP_TZ_NONSECURE_BUILD
+            /* Restore register lock */
+            R_SYSTEM->PRCR_NS = (uint16_t) (RM_THREADX_PORT_PRCR_LOCK_LPM_REGISTER_ACCESS | g_prcr);
+   #else
             /* Restore register lock */
             R_SYSTEM->PRCR = (uint16_t) (RM_THREADX_PORT_PRCR_LOCK_LPM_REGISTER_ACCESS | g_prcr);
+   #endif
         }
  #endif
 

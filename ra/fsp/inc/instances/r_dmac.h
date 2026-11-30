@@ -46,6 +46,13 @@ FSP_HEADER
 
 typedef transfer_callback_args_t dmac_callback_args_t;
 
+/** Free-running mode setting. */
+typedef enum e_dmac_transfer_keep
+{
+    DMAC_TRANSFER_KEEP_DISABLED = 0,   // Free-running mode disabled
+    DMAC_TRANSFER_KEEP_ENABLED  = 1,   // Free-running mode enabled
+} dmac_transfer_keep_t;
+
 /** Control block used by driver. DO NOT INITIALIZE - this structure will be initialized in @ref transfer_api_t::open. */
 typedef struct st_dmac_instance_ctrl
 {
@@ -71,6 +78,9 @@ typedef struct st_dmac_extended_cfg
 
     /** Source ring buffer size for @ref TRANSFER_MODE_REPEAT_BLOCK. */
     uint16_t src_buffer_size;
+
+    /** Enable free-running operation using DMTMD.TKP in non-normal modes. In normal mode, set length to 0. */
+    dmac_transfer_keep_t transfer_keep;
 
     /** Select which event will trigger the transfer.
      *  @note Select ELC_EVENT_NONE for software activation in order to use softwareStart and softwareStart to trigger
@@ -131,5 +141,5 @@ FSP_FOOTER
 #endif
 
 /*******************************************************************************************************************//**
- * @} (end defgroup DMAC)
+ * @} (end addtogroup DMAC)
  **********************************************************************************************************************/

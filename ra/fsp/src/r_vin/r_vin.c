@@ -65,6 +65,9 @@ static void vin_call_callback(vin_instance_ctrl_t * p_ctrl, capture_callback_arg
  * @retval FSP_SUCCESS                     The channel was successfully opened.
  * @retval FSP_ERR_ASSERTION               One or both of the parameters was NULL.
  * @retval FSP_ERR_ALREADY_OPEN            The instance is already opened.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *           * mipi_csi_api_t::open
  **********************************************************************************************************************/
 fsp_err_t R_VIN_Open (capture_ctrl_t * const p_api_ctrl, capture_cfg_t const * const p_cfg)
 {
@@ -156,6 +159,10 @@ fsp_err_t R_VIN_Open (capture_ctrl_t * const p_api_ctrl, capture_cfg_t const * c
  * @retval   FSP_SUCCESS           The channel is successfully closed.
  * @retval   FSP_ERR_ASSERTION     p_api_ctrl is NULL.
  * @retval   FSP_ERR_NOT_OPEN      Instance is not open.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * close
+ *         * stop
  **********************************************************************************************************************/
 fsp_err_t R_VIN_Close (capture_ctrl_t * const p_api_ctrl)
 {
@@ -197,11 +204,13 @@ fsp_err_t R_VIN_Close (capture_ctrl_t * const p_api_ctrl)
  *  - NOTE: For best results, camera should not be transmitting data until after VIN capture start has been called.
  *
  * @retval   FSP_SUCCESS                Data is successfully written to the D/A Converter.
- * @retval   FSP_ERR_ASSERTION          p_api_ctrl is NULL.
+ * @retval   FSP_ERR_ASSERTION          One or both input parameters were NULL or invalid.
  * @retval   FSP_ERR_NOT_OPEN           Instance is not open.
- * @retval   FSP_ERR_IN_USE             The physical interface is currently in use.
  * @retval   FSP_ERR_INVALID_STATE      VIN is already in video mode.
  * @retval   FSP_ERR_UNSUPPORTED        p_buffer parameter is not supported.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *           * mipi_csi_api_t::start
  **********************************************************************************************************************/
 fsp_err_t R_VIN_CaptureStart (capture_ctrl_t * const p_api_ctrl, uint8_t * const p_buffer)
 {
@@ -306,17 +315,21 @@ fsp_err_t R_VIN_StatusGet (capture_ctrl_t * const p_api_ctrl, capture_status_t *
  * Private helper functions
  **********************************************************************************************************************/
 
-/*************************************************************************************************************************************
- * Capture Stop - Follow procedure outlined in Figure "Stopping capture operation" in the VIN section  of the relevant hardware manual
- *************************************************************************************************************************************/
+/*******************************************************************************************************************//**
+ * @brief Capture Stop - Follow procedure outlined in Figure "Stopping capture operation" in the VIN section  of the relevant hardware manual
+ *
+ * @retval  FSP_SUCCESS                         VIN stopped successfully.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * stop
+ **********************************************************************************************************************/
 static fsp_err_t vin_stop (vin_instance_ctrl_t * const p_ctrl)
 {
     capture_cfg_t const * const p_cfg    = p_ctrl->p_cfg;
     vin_extended_cfg_t const  * p_extend = p_cfg->p_extend;
 
-    fsp_err_t err = R_VIN->MC_b.ME ? FSP_SUCCESS : FSP_ERR_INVALID_STATE;
-    FSP_ERROR_LOG(err);
-    FSP_PARAMETER_NOT_USED(err);       /* Suppress dead store when FSP_ERROR_LOG is not enabled */
+    /* Log an error if VIN was not enabled when stopped */
+    FSP_ERROR_LOG(R_VIN->MC_b.ME ? FSP_SUCCESS : FSP_ERR_INVALID_STATE);
 
     R_VIN->MC_b.ME = 0;                // Stop VIN
     R_VIN->FC_b.CC = 0;                // Disable VIN continuous capture mode
@@ -329,7 +342,7 @@ static fsp_err_t vin_stop (vin_instance_ctrl_t * const p_ctrl)
     /* Stop MIPI CSI */
     mipi_csi_api_t const * p_csi_api  = p_extend->p_mipi_csi_instance->p_api;
     mipi_csi_ctrl_t      * p_csi_ctrl = p_extend->p_mipi_csi_instance->p_ctrl;
-    err = p_csi_api->stop(p_csi_ctrl);
+    fsp_err_t              err        = p_csi_api->stop(p_csi_ctrl);
     FSP_ERROR_LOG(err);
 
     R_VIN->MC_b.SCLE = 0;              // Disable UDS scaling

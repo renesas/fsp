@@ -87,10 +87,13 @@ const three_phase_api_t g_gpt_three_phase_on_gpt_three_phase =
  * Example:
  * @snippet r_gpt_three_phase_example.c R_GPT_THREE_PHASE_Open
  *
- * @retval FSP_SUCCESS                    Initialization was successful.
- * @retval FSP_ERR_ASSERTION              A required input pointer is NULL.
- * @retval FSP_ERR_ALREADY_OPEN           Module is already open.
- * @retval FSP_ERR_INVALID_ARGUMENT       Dead time is 0 or exceeds the valid duty range in Complementary PWM modes.
+ * @retval     FSP_SUCCESS                     Initialization was successful.
+ * @retval     FSP_ERR_ASSERTION               A required input pointer is NULL.
+ * @retval     FSP_ERR_ALREADY_OPEN            Module is already open.
+ * @retval     FSP_ERR_INVALID_ARGUMENT        Dead time is 0 or exceeds the valid duty range in Complementary PWM modes.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref R_GPT_Open
  **********************************************************************************************************************/
 fsp_err_t R_GPT_THREE_PHASE_Open (three_phase_ctrl_t * const p_ctrl, three_phase_cfg_t const * const p_cfg)
 {
@@ -409,9 +412,12 @@ fsp_err_t R_GPT_THREE_PHASE_DutyCycleSet (three_phase_ctrl_t * const       p_ctr
  * structure.
  * Implements @ref three_phase_api_t::callbackSet.
  *
- * @retval  FSP_SUCCESS                  Callback updated successfully.
- * @retval  FSP_ERR_ASSERTION            A required pointer is NULL.
- * @retval  FSP_ERR_NOT_OPEN             The control block has not been opened.
+ * @retval     FSP_SUCCESS                 Callback updated successfully.
+ * @retval     FSP_ERR_ASSERTION           A required pointer is NULL.
+ * @retval     FSP_ERR_NOT_OPEN            The control block has not been opened.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref R_GPT_CallbackSet
  **********************************************************************************************************************/
 fsp_err_t R_GPT_THREE_PHASE_CallbackSet (three_phase_ctrl_t * const    p_ctrl,
                                          void (                      * p_callback)(timer_callback_args_t *),

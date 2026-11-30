@@ -156,7 +156,7 @@ typedef struct st_motor_return_origin_instance
 } motor_return_origin_instance_t;
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup MOTOR_RETURN_ORIGIN_API)
+ * @} (end defgroup MOTOR_RETURN_ORIGIN_API)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

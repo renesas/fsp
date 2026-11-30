@@ -111,6 +111,13 @@ static void     rm_rrh47000_process_in_callback(rm_air_sensor_ctrl_t * const    
  * @retval FSP_ERR_ASSERTION            Null pointer, or one or more configuration options is invalid.
  * @retval FSP_ERR_ALREADY_OPEN         Module is already open.  This module can only be opened once.
  * @retval FSP_ERR_INVALID_DATA         Checksum error occurs.
+ * @retval FSP_ERR_TIMEOUT              Communication timed out.
+ * @retval FSP_ERR_ABORTED              Communication aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::open
+ *             * @ref rm_comms_api_t::write
+ *             * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 fsp_err_t RM_RRH47000_Open (rm_air_sensor_ctrl_t * const p_api_ctrl, rm_air_sensor_cfg_t const * const p_cfg)
 {
@@ -214,6 +221,9 @@ fsp_err_t RM_RRH47000_Close (rm_air_sensor_ctrl_t * const p_api_ctrl)
  * @retval FSP_ERR_NOT_OPEN         Module is not opened configured.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 fsp_err_t RM_RRH47000_Read (rm_air_sensor_ctrl_t * const p_api_ctrl, rm_air_sensor_raw_data_t * const p_raw_data)
 {
@@ -311,6 +321,9 @@ fsp_err_t RM_RRH47000_DataCalculate (rm_air_sensor_ctrl_t * const           p_ap
  * @retval FSP_ERR_INVALID_POINTER  Pointer is NULL.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 fsp_err_t RM_RRH47000_FirmwareVersionGet (rm_air_sensor_ctrl_t * const    p_api_ctrl,
                                           rm_air_sensor_version_t * const p_version)
@@ -462,6 +475,9 @@ static void rm_rrh47000_process_in_callback (rm_air_sensor_ctrl_t * const       
  * @retval FSP_SUCCESS              Successfully read.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 static fsp_err_t rm_rrh47000_i2c_read (rm_rrh47000_instance_ctrl_t * const p_ctrl,
                                        rm_comms_write_read_params_t const  params)
@@ -510,6 +526,9 @@ static fsp_err_t rm_rrh47000_i2c_read (rm_rrh47000_instance_ctrl_t * const p_ctr
  * @retval FSP_SUCCESS              successfully configured.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::write
  **********************************************************************************************************************/
 static fsp_err_t rm_rrh47000_i2c_write (rm_rrh47000_instance_ctrl_t * const p_ctrl,
                                         uint8_t * const                     p_src,
@@ -559,6 +578,9 @@ static fsp_err_t rm_rrh47000_i2c_write (rm_rrh47000_instance_ctrl_t * const p_ct
  * @retval FSP_SUCCESS              Successfully read.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 static fsp_err_t rm_rrh47000_read_measurement_results (rm_rrh47000_instance_ctrl_t * const p_ctrl,
                                                        uint8_t * const                     p_raw_data)
@@ -590,6 +612,9 @@ static fsp_err_t rm_rrh47000_read_measurement_results (rm_rrh47000_instance_ctrl
  * @retval FSP_SUCCESS              Successfully read.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 static fsp_err_t rm_rrh47000_get_abc (rm_rrh47000_instance_ctrl_t * const p_ctrl, uint8_t * const p_setting_data)
 {
@@ -620,6 +645,9 @@ static fsp_err_t rm_rrh47000_get_abc (rm_rrh47000_instance_ctrl_t * const p_ctrl
  * @retval FSP_SUCCESS              Successfully read.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::write
  **********************************************************************************************************************/
 static fsp_err_t rm_rrh47000_set_abc (rm_rrh47000_instance_ctrl_t * const p_ctrl, uint8_t * const p_setting_data)
 {
@@ -648,6 +676,9 @@ static fsp_err_t rm_rrh47000_set_abc (rm_rrh47000_instance_ctrl_t * const p_ctrl
  * @retval FSP_SUCCESS              Successfully read.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 static fsp_err_t rm_rrh47000_read_firmware_version (rm_rrh47000_instance_ctrl_t * const p_ctrl,
                                                     rm_air_sensor_version_t * const     p_version)

@@ -110,6 +110,12 @@ const ethercat_ssc_port_api_t g_ethercat_ssc_port_on_ethercat_ssc_port =
  * @retval  FSP_ERR_INVALID_ARGUMENT                Irq number lower then 0.
  * @retval  FSP_ERR_INVALID_HW_CONDITION            ESC EEPROM loading error
  * @retval  FSP_ERR_TIMEOUT                         ESC EEPROM loading timeout error
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref timer_api_t::callbackSet
+ *         * @ref ether_phy_api_t::chipInit
+ *         * @ref timer_api_t::open
+ *         * @ref timer_api_t::start
  ***********************************************************************************************************************/
 fsp_err_t RM_ETHERCAT_SSC_PORT_Open (ethercat_ssc_port_ctrl_t * const      p_ctrl,
                                      ethercat_ssc_port_cfg_t const * const p_cfg)
@@ -294,7 +300,7 @@ fsp_err_t RM_ETHERCAT_SSC_PORT_Close (ethercat_ssc_port_ctrl_t * const p_ctrl)
 }                                      /* End of function RM_ETHERCAT_SSC_PORT_Close() */
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup ETHERCAT_SSC_PORT)
+ * @} (end addtogroup RM_ETHERCAT_SSC_PORT)
  **********************************************************************************************************************/
 
 /***********************************************************************************************************************

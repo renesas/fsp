@@ -64,8 +64,11 @@ fsp_err_t rm_comms_i2c_os_recursive_mutex_release(rm_comms_i2c_mutex_t const * p
 /*******************************************************************************************************************//**
  * @brief Checks if the I2C driver module is open.
  *
- * @retval FSP_SUCCESS                  successfully configured.
+ * @retval FSP_SUCCESS                  Bus status check successful.
  * @retval FSP_ERR_COMMS_BUS_NOT_OPEN   I2C driver is not open.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref i2c_master_api_t::statusGet
  **********************************************************************************************************************/
 fsp_err_t rm_comms_i2c_bus_status_check (rm_comms_ctrl_t * const p_api_ctrl)
 {
@@ -85,7 +88,13 @@ fsp_err_t rm_comms_i2c_bus_status_check (rm_comms_ctrl_t * const p_api_ctrl)
 /*******************************************************************************************************************//**
  * @brief Read data from the device using the I2C driver module.
  *
- * @retval FSP_SUCCESS              successfully configured.
+ * @retval FSP_SUCCESS              Bus read successful.
+ * @retval FSP_ERR_INTERNAL         RTOS mutex/semaphore failure error.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref i2c_master_api_t::callbackSet
+ *             * @ref i2c_master_api_t::read
+ *             * @ref i2c_master_api_t::slaveAddressSet
  **********************************************************************************************************************/
 fsp_err_t rm_comms_i2c_bus_read (rm_comms_ctrl_t * const p_api_ctrl, uint8_t * const p_dest, uint32_t const bytes)
 {
@@ -142,7 +151,13 @@ fsp_err_t rm_comms_i2c_bus_read (rm_comms_ctrl_t * const p_api_ctrl, uint8_t * c
 /*******************************************************************************************************************//**
  * @brief Write data to the device using the I2C driver module.
  *
- * @retval FSP_SUCCESS              successfully configured.
+ * @retval FSP_SUCCESS              Bus write successful.
+ * @retval FSP_ERR_INTERNAL         RTOS mutex/semaphore failure error.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref i2c_master_api_t::callbackSet
+ *             * @ref i2c_master_api_t::slaveAddressSet
+ *             * @ref i2c_master_api_t::write
  **********************************************************************************************************************/
 fsp_err_t rm_comms_i2c_bus_write (rm_comms_ctrl_t * const p_api_ctrl, uint8_t * const p_src, uint32_t const bytes)
 {
@@ -190,7 +205,13 @@ fsp_err_t rm_comms_i2c_bus_write (rm_comms_ctrl_t * const p_api_ctrl, uint8_t * 
 /*******************************************************************************************************************//**
  * @brief  Writes to I2C bus, then reads with restart.
  *
- * @retval FSP_SUCCESS              successfully configured.
+ * @retval FSP_SUCCESS              Bus write-read successful.
+ * @retval FSP_ERR_INTERNAL         RTOS mutex/semaphore failure error.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref i2c_master_api_t::callbackSet
+ *             * @ref i2c_master_api_t::slaveAddressSet
+ *             * @ref i2c_master_api_t::write
  **********************************************************************************************************************/
 fsp_err_t rm_comms_i2c_bus_write_read (rm_comms_ctrl_t * const            p_api_ctrl,
                                        rm_comms_write_read_params_t const write_read_params)
@@ -340,7 +361,12 @@ void rm_comms_i2c_process_in_callback (rm_comms_ctrl_t * const p_api_ctrl, rm_co
 /*******************************************************************************************************************//**
  * @brief Reconfigure I2C bus.
  *
- * @retval FSP_SUCCESS              successfully configured.
+ * @retval FSP_SUCCESS              Bus reconfiguration successful.
+ * @retval FSP_ERR_INTERNAL         RTOS mutex/semaphore failure error.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref i2c_master_api_t::callbackSet
+ *             * @ref i2c_master_api_t::slaveAddressSet
  **********************************************************************************************************************/
 static fsp_err_t rm_comms_i2c_bus_reconfigure (rm_comms_ctrl_t * const p_api_ctrl)
 {
@@ -382,11 +408,11 @@ static fsp_err_t rm_comms_i2c_bus_reconfigure (rm_comms_ctrl_t * const p_api_ctr
 
 #if BSP_CFG_RTOS
 
-/**********************************************************************************************************************
+/*******************************************************************************************************************//**
  * @brief Acquire a recursive mutex.
  *
- * @retval FSP_SUCCESS              successfully configured.
- * @retval FSP_ERR_INTERNAL         RTOS internal error.
+ * @retval FSP_SUCCESS              Mutex acquired successfully.
+ * @retval FSP_ERR_INTERNAL         RTOS mutex/semaphore failure error.
  *********************************************************************************************************************/
 fsp_err_t rm_comms_i2c_os_recursive_mutex_acquire (rm_comms_i2c_mutex_t const * p_mutex, uint32_t const timeout)
 {
@@ -403,11 +429,11 @@ fsp_err_t rm_comms_i2c_os_recursive_mutex_acquire (rm_comms_i2c_mutex_t const * 
     return FSP_SUCCESS;
 }
 
-/**********************************************************************************************************************
+/*******************************************************************************************************************//**
  * @brief Release a recursive mutex.
  *
- * @retval FSP_SUCCESS              successfully configured.
- * @retval FSP_ERR_INTERNAL         RTOS internal error.
+ * @retval FSP_SUCCESS              Mutex released successfully.
+ * @retval FSP_ERR_INTERNAL         RTOS mutex/semaphore failure error.
  *********************************************************************************************************************/
 fsp_err_t rm_comms_i2c_os_recursive_mutex_release (rm_comms_i2c_mutex_t const * p_mutex)
 {
@@ -424,11 +450,11 @@ fsp_err_t rm_comms_i2c_os_recursive_mutex_release (rm_comms_i2c_mutex_t const * 
     return FSP_SUCCESS;
 }
 
-/**********************************************************************************************************************
+/*******************************************************************************************************************//**
  * @brief Acquire a semaphore.
  *
- * @retval FSP_SUCCESS              successfully configured.
- * @retval FSP_ERR_INTERNAL         RTOS internal error.
+ * @retval FSP_SUCCESS              Semaphore acquired successfully.
+ * @retval FSP_ERR_INTERNAL         RTOS semaphore failure error.
  *********************************************************************************************************************/
 static fsp_err_t rm_comms_i2c_os_semaphore_acquire (rm_comms_i2c_semaphore_t const * p_semaphore,
                                                     uint32_t const                   timeout)
@@ -446,11 +472,11 @@ static fsp_err_t rm_comms_i2c_os_semaphore_acquire (rm_comms_i2c_semaphore_t con
     return FSP_SUCCESS;
 }
 
-/**********************************************************************************************************************
+/*******************************************************************************************************************//**
  * @brief Release a semaphore from an interrupt.
  *
- * @retval FSP_SUCCESS              successfully configured.
- * @retval FSP_ERR_INTERNAL         RTOS internal error.
+ * @retval FSP_SUCCESS              Semaphore released successfully.
+ * @retval FSP_ERR_INTERNAL         RTOS mutex/semaphore failure error.
  *********************************************************************************************************************/
 static fsp_err_t rm_comms_i2c_os_semaphore_release_from_ISR (rm_comms_i2c_semaphore_t const * p_semaphore)
 {

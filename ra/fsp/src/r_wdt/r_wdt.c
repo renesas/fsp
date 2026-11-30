@@ -611,13 +611,14 @@ static uint32_t r_wdt_clock_divider_get (wdt_clock_division_t division)
     return shift;
 }
 
+#if WDT_PRV_NMI_SUPPORTED
+
 /*******************************************************************************************************************//**
  * Initialize the NMI.
  *
  * @param[in]    p_instance_ctrl   Pointer to instance control structure
  * @param[in]    p_cfg             Pointer to configuration structure
  **********************************************************************************************************************/
-#if WDT_PRV_NMI_SUPPORTED
 static void r_wdt_nmi_initialize (wdt_instance_ctrl_t * const p_instance_ctrl, wdt_cfg_t const * const p_cfg)
 {
     /* Initialize global pointer to WDT for NMI callback use.  */

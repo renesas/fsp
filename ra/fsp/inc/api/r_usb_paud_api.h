@@ -53,6 +53,7 @@ FSP_HEADER
 /** Audio Control Settings */
 typedef struct st_usb_paud_audio_control
 {
+    /** Audio control identifier */
     union
     {
         uint32_t    ep_addr;        ///< Endpoint Address (bEndpointAddress of Endpoint Descriptor)
@@ -80,5 +81,5 @@ FSP_FOOTER
 #endif                                 /* R_USB_PAUD_API_H */
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup USB_PAUD_API)
+ * @} (end defgroup USB_PAUD_API)
  **********************************************************************************************************************/

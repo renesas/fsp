@@ -372,7 +372,7 @@ fsp_err_t RM_MESH_LIGHT_HSL_CLT_SaturationSetUnacknowledged(rm_ble_mesh_model_cl
                                                             void const * const                      p_parameter);
 
 /*******************************************************************************************************************//**
- * @} (end addgroup RM_MESH_LIGHT_HSL_CLT)
+ * @} (end addtogroup RM_MESH_LIGHT_HSL_CLT)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

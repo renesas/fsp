@@ -1516,7 +1516,6 @@ static fsp_err_t r_flash_lp_cf_erase (flash_lp_instance_ctrl_t * const p_ctrl,
  * @param[in]  p_ctrl                Pointer to the Flash control block
  *
  * @retval     FSP_SUCCESS           Data successfully written (non-BGO) mode or operation successfully started (BGO).
- * @retval     FSP_ERR_IN_USE        Command still executing.
  * @retval     FSP_ERR_WRITE_FAILED  Status is indicating a Programming error for the requested operation. This may be
  *                                   returned if the requested Flash area is not blank.
  * @retval     FSP_ERR_TIMEOUT       Timed out waiting for the Flash sequencer to become ready.

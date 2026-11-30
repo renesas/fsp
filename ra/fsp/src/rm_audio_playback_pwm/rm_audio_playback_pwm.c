@@ -72,6 +72,10 @@ const audio_playback_api_t g_audio_playback_on_audio_playback_pwm =
  * @retval FSP_ERR_ALREADY_OPEN         Module already open.
  * @retval FSP_ERR_ASSERTION            One or more pointers point to NULL or callback is NULL.
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref timer_api_t::open
+ *             * @ref transfer_api_t::open
  ***********************************************************************************************************************/
 fsp_err_t RM_AUDIO_PLAYBACK_PWM_Open (audio_playback_ctrl_t * const      p_api_ctrl,
                                       audio_playback_cfg_t const * const p_cfg)
@@ -133,6 +137,10 @@ fsp_err_t RM_AUDIO_PLAYBACK_PWM_Open (audio_playback_ctrl_t * const      p_api_c
  * @retval FSP_ERR_NOT_OPEN     Driver not open.
  * @retval FSP_ERR_ASSERTION    Pointer pointing to NULL.
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref timer_api_t::close
+ *             * @ref transfer_api_t::close
  * @note This function will close all the lower level HAL drivers as well.
  **********************************************************************************************************************/
 fsp_err_t RM_AUDIO_PLAYBACK_PWM_Close (audio_playback_ctrl_t * const p_api_ctrl)
@@ -172,6 +180,9 @@ fsp_err_t RM_AUDIO_PLAYBACK_PWM_Close (audio_playback_ctrl_t * const p_api_ctrl)
  *                                  This function calls
  *                                  * timer_api_t::start
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref timer_api_t::start
  **********************************************************************************************************************/
 fsp_err_t RM_AUDIO_PLAYBACK_PWM_Start (audio_playback_ctrl_t * const p_api_ctrl)
 {
@@ -201,6 +212,9 @@ fsp_err_t RM_AUDIO_PLAYBACK_PWM_Start (audio_playback_ctrl_t * const p_api_ctrl)
  * @retval FSP_ERR_NOT_OPEN         Driver not open.
  *                                  This function calls
  *                                  * timer_api_t::stop
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref timer_api_t::stop
  **********************************************************************************************************************/
 fsp_err_t RM_AUDIO_PLAYBACK_PWM_Stop (audio_playback_ctrl_t * const p_api_ctrl)
 {
@@ -231,6 +245,9 @@ fsp_err_t RM_AUDIO_PLAYBACK_PWM_Stop (audio_playback_ctrl_t * const p_api_ctrl)
  *                                  This function calls
  *                                  * transfer_api_t::reset
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref transfer_api_t::reset
  **********************************************************************************************************************/
 fsp_err_t RM_AUDIO_PLAYBACK_PWM_Play (audio_playback_ctrl_t * const p_api_ctrl,
                                       void const * const            p_buffer,
@@ -261,18 +278,18 @@ fsp_err_t RM_AUDIO_PLAYBACK_PWM_Play (audio_playback_ctrl_t * const p_api_ctrl,
     return FSP_SUCCESS;
 }
 
-/** @} (end defgroup RM_AUDIO_PLAYBACK_PWM) */
+/** @} (end addtogroup RM_AUDIO_PLAYBACK_PWM) */
 
 /***********************************************************************************************************************
  * Private Functions
  **********************************************************************************************************************/
+#if AUDIO_PLAYBACK_PWM_DMAC_SUPPORT_ENABLE
 
 /*******************************************************************************************************************//**
  * Callback function intercepted from DMAC driver.
  *
  * @param[in]  p_args Callback data can be used to identify what triggered the interrupt.
  **********************************************************************************************************************/
-#if AUDIO_PLAYBACK_PWM_DMAC_SUPPORT_ENABLE
 void rm_audio_playback_pwm_callback_dmac (dmac_callback_args_t * p_args)
 {
     /* Recover context from ISR. */
@@ -294,7 +311,6 @@ void rm_audio_playback_pwm_callback_dmac (dmac_callback_args_t * p_args)
  *
  * @param[in]  p_args Callback data can be used to identify what triggered the interrupt.
  **********************************************************************************************************************/
-
 void rm_audio_playback_pwm_callback_timer (timer_callback_args_t * p_args)
 {
     /* Recover context from ISR. */

@@ -26,12 +26,12 @@
  * Exported global functions (to be accessed by other files)
  ***********************************************************************************************************************/
 
-uint16_t rm_motor_mtpa_run(const motor_parameter_ramp_t * p_mtr, float * p_f4_id_ref, float * p_f4_iq_ref);
-uint16_t rm_motor_mtpa_wekn_judge(const motor_parameter_ramp_t * p_mtr,
-                                  float                          f4_speed_rad,
-                                  float                          f4_va_max,
-                                  float                          f4_idref_mtpa,
-                                  float                          f4_idref_weak,
-                                  float                        * p_f4_id_ref);
+void rm_motor_mtpa_run(const motor_parameter_ramp_t * p_mtr, float * p_f4_id_ref, float * p_f4_iq_ref);
+void rm_motor_mtpa_wekn_judge(const motor_parameter_ramp_t * p_mtr,
+                              float                          f4_speed_rad,
+                              float                          f4_va_max,
+                              float                          f4_idref_mtpa,
+                              float                          f4_idref_weak,
+                              float                        * p_f4_id_ref);
 
 #endif                                 /* RM_MOTOR_LIB_MTPA_H */

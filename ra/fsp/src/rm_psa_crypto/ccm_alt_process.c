@@ -241,8 +241,8 @@ int sce_ccm_crypt_and_tag (mbedtls_ccm_context * ctx,
     uint32_t              header_length       = 0;
     uint32_t              input_length        = 0;
     uint32_t              offset_length       = 0;
-    uint8_t               work_buffer[HW_SCE_AES_CCM_B_FORMAT_BYTE_SIZE] = {0};
-    uint8_t               mac_buff[HW_SCE_MAC_SIZE] = {0};
+    uint8_t               work_buffer[HW_SCE_AES_CCM_B_FORMAT_BYTE_SIZE] BSP_ALIGN_VARIABLE(4) = {0};
+    uint8_t               mac_buff[HW_SCE_MAC_SIZE]                      BSP_ALIGN_VARIABLE(4) = {0};
 
     /*
      * Check length requirements: SP800-38C A.1

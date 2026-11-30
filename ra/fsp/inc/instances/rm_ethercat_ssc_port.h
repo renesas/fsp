@@ -93,7 +93,7 @@ fsp_err_t RM_ETHERCAT_SSC_PORT_Open(ethercat_ssc_port_ctrl_t * const      p_ctrl
 fsp_err_t RM_ETHERCAT_SSC_PORT_Close(ethercat_ssc_port_ctrl_t * const p_ctrl);
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup ETHERCAT_SSC_PORT)
+ * @} (end addtogroup RM_ETHERCAT_SSC_PORT)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

@@ -1127,9 +1127,10 @@ fsp_err_t R_SCE_ECDH_secp256r1_SharedSecretCalculate (sce_ecdh_handle_t         
  * @param[in]     shared_secret_wrapped_key Z wrapped key calculated by R_SCE_ECDH_secp256r1_SharedSecretCalculate
  * @param[in]     key_type                  Derived key type (0: AES-128, 1: AES-256, 2:SHA256-HMAC, 3: AES-GCM-128 with IV)
  * @param[in]     kdf_type                  Algorithm used for key derivation calculation (0: SHA-256, 1:SHA256-HMAC)
- * @param[in]     other_info                Additional data used for key derivation calculation:
- *                                          AlgorithmID || PartyUInfo || PartyVInfo
- * @param[in]     other_info_length         Data length of other_info (up to 147 byte units)
+ * @param[in]     other_info                Additional data used for key derivation calculation.
+ *                                          Input a value of the concatenated data such as 
+ *                                          (AlgorithmID || PartyUInfo || PartyVInfo || SuppPubInfo || SuppPrivInfo)
+ * @param[in]     other_info_length         Byte length of other_info (from 23 to 147 byte units)
  * @param[in]     salt_wrapped_key          Salt wrapped key (Input NULL when kdf_type is 0.)
  * @param[in,out] wrapped_key               Wrapped key corresponding to key_type.
  *                                          When the value of key_type is 2, an SHA256-HMAC wrapped key is output.
@@ -1301,6 +1302,7 @@ fsp_err_t R_SCE_ECDH_secp256r1_KeyDerivation (sce_ecdh_handle_t          * handl
  * @retval FSP_ERR_CRYPTO_SCE_PARAMETER         Input parameter illegal
  * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal error occurred.
  * @retval FSP_ERR_CRYPTO_SCE_PROHIBIT_FUNCTION An invalid function was called.
+ * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
  **********************************************************************************************************************/
 static fsp_err_t set_ecdsa_hash_data (sce_ecdsa_byte_data_t * p_message_hash,
                                       uint32_t              * data_buff,

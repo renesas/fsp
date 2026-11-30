@@ -67,6 +67,10 @@ const rai_data_collector_api_t g_dc_on_rai_data_collector =
  * @retval FSP_ERR_ASSERTION            One or more pointers point to NULL or callback is NULL.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref timer_api_t::open
+ *         * @ref timer_api_t::callbackSet
+ *         * @ref transfer_api_t::open
  ***********************************************************************************************************************/
 fsp_err_t RM_RAI_DATA_COLLECTOR_Open (rai_data_collector_ctrl_t * const      p_api_ctrl,
                                       rai_data_collector_cfg_t const * const p_cfg)
@@ -228,6 +232,9 @@ fsp_err_t RM_RAI_DATA_COLLECTOR_BufferReset (rai_data_collector_ctrl_t * const p
  * @retval FSP_ERR_UNSUPPORTED          No snapshot mode channel
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref timer_api_t::reset
+ *         * @ref timer_api_t::start
  **********************************************************************************************************************/
 fsp_err_t RM_RAI_DATA_COLLECTOR_SnapshotStart (rai_data_collector_ctrl_t * const p_api_ctrl)
 {
@@ -261,6 +268,9 @@ fsp_err_t RM_RAI_DATA_COLLECTOR_SnapshotStart (rai_data_collector_ctrl_t * const
  * @retval FSP_ERR_UNSUPPORTED   No snapshot mode channel
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref transfer_api_t::disable
+ *         * @ref timer_api_t::stop
  **********************************************************************************************************************/
 fsp_err_t RM_RAI_DATA_COLLECTOR_SnapshotStop (rai_data_collector_ctrl_t * const p_api_ctrl)
 {
@@ -369,6 +379,9 @@ fsp_err_t RM_RAI_DATA_COLLECTOR_ChannelWrite (rai_data_collector_ctrl_t * const 
  * @retval FSP_ERR_NOT_OPEN      Module not open.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref timer_api_t::close
+ *         * @ref transfer_api_t::close
  **********************************************************************************************************************/
 fsp_err_t RM_RAI_DATA_COLLECTOR_Close (rai_data_collector_ctrl_t * const p_api_ctrl)
 {

@@ -150,10 +150,12 @@ typedef enum e_cgc_pin_output_control
  * functions. */
 typedef struct st_cgc_divider_cfg
 {
+    /** SCKDIVCR fields */
     union
     {
         uint32_t sckdivcr_w;                   ///< System clock Division control register
 
+        /** SCKDIVCR bit fields */
         struct
         {
             cgc_sys_clock_div_t pclkd_div : 4; ///< Divider value for PCLKD
@@ -167,10 +169,12 @@ typedef struct st_cgc_divider_cfg
         } sckdivcr_b;
     };
 
+    /** SCKDIVCR2 fields */
     union
     {
         uint8_t sckdivcr2;                      ///< System clock Division control register 2
 
+        /** SCKDIVCR2 bit fields */
         struct
         {
             cgc_sys_clock_div_t cpuclk_div : 4; ///< Divider value for CPUCLK

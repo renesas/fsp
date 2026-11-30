@@ -40,17 +40,24 @@
  **********************************************************************************************************************/
 
 /*******************************************************************************************************************//**
- * Verify root CA certificate.
+ * This API verifies a root CA certificate bundle for use by the TLS cooperation function.
  *
- * @param[in]  public_key_type              key type
- * @param[in]  certificate                  certificates.
- * @param[in]  certificate_length           byte size of certificates.
- * @param[in]  public_key_n_start_position  start position of public key n.
- * @param[in]  public_key_n_end_position    end position of public key n.
- * @param[in]  public_key_e_start_position  start position of public key e.
- * @param[in]  public_key_e_end_position    end position of public key e.
- * @param[in]  signature                    signature for certificates.
- * @param[out] encrypted_root_public_key    public key for RSA 2048bit.
+ * @param[in]  public_key_type              Public key type included in certificate. (0: RSA 2048-bit, 2: ECC P-256)
+ * @param[in]  certificate                  Root CA certificate bundle. (DER format)
+ * @param[in]  certificate_length           Byte length of root CA certificate bundle. (Maximum size is 2^31-1 byte)
+ * @param[in]  public_key_n_start_position  Public key start byte position relative to address specified by parameter certificate.
+ *                                          (public_key_type 0: n, 2: Qx)
+ * @param[in]  public_key_n_end_position    Public key end byte position relative to address specified by parameter certificate.
+ *                                          (public_key_type 0: n, 2: Qx)
+ * @param[in]  public_key_e_start_position  Public key start byte position relative to address specified by parameter certificate.
+ *                                          (public_key_type 0: e, 2: Qy)
+ * @param[in]  public_key_e_end_position    Public key end byte position relative to address specified by parameter certificate.
+ *                                          (public_key_type 0: e, 2: Qy)
+ * @param[in]  signature                    Signature data for root CA certificate bundle. The signature data size is 256 bytes.
+ *                                          The signature format is RSA-2048 PSS with SHA-256.
+ * @param[out] encrypted_root_public_key    Encrypted ECC P-256 or RSA-2048 public key. Use this value as the
+ *                                          encrypted_input_public_key parameter input to R_SCE_TLS_CertificateVerify().
+ *                                          (public_key_type 0: 560 bytes, 2: 96 bytes)
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed
@@ -101,18 +108,26 @@ fsp_err_t R_SCE_TLS_RootCertificateVerify (uint32_t   public_key_type,
 }
 
 /*******************************************************************************************************************//**
- * Verify server certificate and intermediate certificate.
+ * This API verifies the signature of a server certificate or intermediate certificate used by the TLS cooperation function.
  *
- * @param[in]  public_key_type             key type
- * @param[in]  encrypted_input_public_key  public key.
- * @param[in]  certificate                 certificates.
- * @param[in]  certificate_length          byte size of certificates.
- * @param[in]  signature                   signature for certificates.
- * @param[in]  public_key_n_start_position start position of public key n.
- * @param[in]  public_key_n_end_position   end position of public key n.
- * @param[in]  public_key_e_start_position start position of public key e.
- * @param[in]  public_key_e_end_position   end position of public key e.
- * @param[out] encrypted_output_public_key public key for RSA 2048bit.
+ * @param[in]  public_key_type             Public key type included in certificate.
+ *                                         (0: RSA 2048-bit (for sha256WithRsaEncryption), 2: ECC P-256 (for ecdsa-with-SHA256))
+ * @param[in]  encrypted_input_public_key  Encrypted public key. Use the value of encrypted_root_public_key output by
+ *                                         R_SCE_TLS_RootCertificateVerify().
+ * @param[in]  certificate                 Certificate bundle. (DER format)
+ * @param[in]  certificate_length          Byte length of certificate bundle. (Maximum size is 2^31-1 byte)
+ * @param[in]  signature                   Signature data for certificate bundle.
+ *                                         (public_key_type 0: 256 bytes, 2: 64 bytes "r (256 bits) || s (256 bits)")
+ * @param[in]  public_key_n_start_position Public key start byte position relative to address specified by parameter certificate.
+ *                                         (public_key_type 0: n, 2: Qx)
+ * @param[in]  public_key_n_end_position   Public key end byte position relative to address specified by parameter certificate.
+ *                                         (public_key_type 0: n, 2: Qx)
+ * @param[in]  public_key_e_start_position Public key start byte position relative to address specified by parameter certificate.
+ *                                         (public_key_type 0: e, 2: Qy)
+ * @param[in]  public_key_e_end_position   Public key end byte position relative to address specified by parameter certificate.
+ *                                         (public_key_type 0: e, 2: Qy)
+ * @param[out] encrypted_output_public_key Encrypted public key. Use this value as the encrypted_public_key parameter input to
+ *                                         R_SCE_TLS_PreMasterSecretEncryptWithRSA2048() or R_SCE_TLS_ServerKeyExchangeVerify().
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed
@@ -165,9 +180,11 @@ fsp_err_t R_SCE_TLS_CertificateVerify (uint32_t   public_key_type,
 }
 
 /*******************************************************************************************************************//**
- * Generate encrypted pre-master secret.
+ * This API generates an encrypted ephemeral pre-master secret for use by the TLS cooperation function.
  *
- * @param[out]    sce_pre_master_secret pre-master secret value for SCE.
+ * @param[out] sce_pre_master_secret   Encrypted ephemeral pre-master secret data. Use this value as the sce_pre_master_secret parameter
+ *                                     input to R_SCE_TLS_MasterSecretGenerate() or R_SCE_TLS_PreMasterSecretEncryptWithRSA2048().
+ *                                     The data size is 20 words (80 bytes).
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed
@@ -183,13 +200,24 @@ fsp_err_t R_SCE_TLS_PreMasterSecretGenerateForRSA2048 (uint32_t * sce_pre_master
 }
 
 /*******************************************************************************************************************//**
- * Generate encrypted master secret.
+ * This API generates an encrypted master secret for use by the TLS cooperation function.
  *
- * @param[in]     select_cipher_suite    cipher suite type
- * @param[in]     sce_pre_master_secret  pre-master secret value for SCE.
- * @param[in]     client_random          random value reported ClientHello.
- * @param[in]     server_random          random value reported ServerHello.
- * @param[out]    sce_master_secret      master secret value with SCE-specific conversion.
+ * @param[in]     select_cipher_suite    Cipher suite selection.
+ *                                       @arg 0: TLS_RSA_WITH_AES_128_CBC_SHA
+ *                                       @arg 1: TLS_RSA_WITH_AES_256_CBC_SHA
+ *                                       @arg 2: TLS_RSA_WITH_AES_128_CBC_SHA256
+ *                                       @arg 3: TLS_RSA_WITH_AES_256_CBC_SHA256
+ *                                       @arg 4: TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256
+ *                                       @arg 5: TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256
+ *                                       @arg 6: TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+ *                                       @arg 7: TLS_ECDHE_RSSA_WITH_AES_128_GCM_SHA256
+ * @param[in]     sce_pre_master_secret  Encrypted ephemeral pre-master secret data. Use the value of sce_pre_master_secret output by
+ *                                       R_SCE_TLS_PreMasterSecretGenerateForRSA2048() or R_SCE_TLS_PreMasterSecretGenerateForECC_secp256r1().
+ * @param[in]     client_random          32-byte random number value reported by ClientHello.
+ * @param[in]     server_random          32-byte random number value reported by ServerHello.
+ * @param[out]    sce_master_secret      Encrypted ephemeral master secret data. Use this value as the sce_master_secret parameter input to
+ *                                       R_SCE_TLS_SessionKeyGenerate() or R_SCE_TLS_VerifyDataGenerate().
+ *                                       The data size is 20 words (80 bytes).
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed
@@ -219,11 +247,12 @@ fsp_err_t R_SCE_TLS_MasterSecretGenerate (uint32_t   select_cipher_suite,
 }
 
 /*******************************************************************************************************************//**
- * Output the result encrypted pre-master secret with RSA 2048bit
+ * This API encrypts a pre-master secret in RSA-2048 mode, using a public key from the input data, for use by the TLS cooperation function.
  *
- * @param[in]     encrypted_public_key        public key data.
- * @param[in]     sce_pre_master_secret       pre-master secret value.
- * @param[out]    encrypted_pre_master_secret the value encrypted pre-master secret.
+ * @param[in]     encrypted_public_key        Encrypted public key data. Use the value of encrypted_output_public_key output by
+ *                                            R_SCE_TLS_CertificateVerify(). The data size is 140 words (560 bytes).
+ * @param[in]     sce_pre_master_secret       Encrypted ephemeral pre-master secret data, output by R_SCE_TLS_PreMasterSecretGenerateForRSA2048().
+ * @param[out]    encrypted_pre_master_secret Pre-master secret data that was encrypted in RSA-2048 mode using public_key.
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed
@@ -245,19 +274,28 @@ fsp_err_t R_SCE_TLS_PreMasterSecretEncryptWithRSA2048 (uint32_t * encrypted_publ
 }
 
 /*******************************************************************************************************************//**
- * Output various key information.
+ * This API outputs TLS common keys for use by the TLS cooperation function.
  *
- * @param[in]     select_cipher_suite       Key suite information number.
- * @param[in]     sce_master_secret         master secret value.
- * @param[in]     client_random             random value reported ClientHello.
- * @param[in]     server_random             random value reported ServerHello.
- * @param[in]     nonce_explicit            nonce value
- * @param[out]    client_mac_wrapped_key    the mac key during communication from client to server.
- * @param[out]    server_mac_wrapped_key    the mac key during communication from server to client.
- * @param[out]    client_crypto_wrapped_key the crypto key during communication from client to server.
- * @param[out]    server_crypto_wrapped_key the crypto key during communication from server to client.
- * @param[in]     client_initial_vector     not use.
- * @param[in]     server_initial_vector     not use.
+ * @param[in]     select_cipher_suite       Cipher suite selection.
+ *                                          @arg 0: TLS_RSA_WITH_AES_128_CBC_SHA
+ *                                          @arg 1: TLS_RSA_WITH_AES_256_CBC_SHA
+ *                                          @arg 2: TLS_RSA_WITH_AES_128_CBC_SHA256
+ *                                          @arg 3: TLS_RSA_WITH_AES_256_CBC_SHA256
+ *                                          @arg 4: TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256
+ *                                          @arg 5: TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256
+ *                                          @arg 6: TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+ *                                          @arg 7: TLS_ECDHE_RSSA_WITH_AES_128_GCM_SHA256
+ * @param[in]     sce_master_secret         Encrypted ephemeral master secret data. Use the value of sce_master_secret
+ *                                          output by R_SCE_TLS_MasterSecretGenerate().
+ * @param[in]     client_random             32-byte random number value reported by ClientHello.
+ * @param[in]     server_random             32-byte random number value reported by ServerHello.
+ * @param[in]     nonce_explicit            Nonce used by AES-128 GCM cipher suite. (select_cipher_suite = 6, 7: 8 bytes)
+ * @param[out]    client_mac_wrapped_key    MAC wrapped key for client to server communication.
+ * @param[out]    server_mac_wrapped_key    MAC wrapped key for server to client communication.
+ * @param[out]    client_crypto_wrapped_key AES common wrapped key for client to server communication.
+ * @param[out]    server_crypto_wrapped_key AES common wrapped key for server to client communication.
+ * @param[in]     client_initial_vector     Nothing is output.
+ * @param[in]     server_initial_vector     Nothing is output.
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed
@@ -359,12 +397,12 @@ fsp_err_t R_SCE_TLS_SessionKeyGenerate (uint32_t                     select_ciph
 }
 
 /*******************************************************************************************************************//**
- * Generate verify data.
+ * This API generates verify data for use by the TLS cooperation function.
  *
- * @param[in]     select_verify_data Select Client/Server data.
- * @param[in]     sce_master_secret  master secret data.
- * @param[in]     hand_shake_hash    TLS hand shake message SHA256 HASH value.
- * @param[out]    verify_data        verify data.
+ * @param[in]     select_verify_data Client/server selection. (0: Generate verify data sent by client, 1: Generate verify data sent by server)
+ * @param[in]     sce_master_secret  Encrypted ephemeral master secret data. Use the value of sce_master_secret output by R_SCE_TLS_MasterSecretGenerate().
+ * @param[in]     hand_shake_hash    SHA-256 hash value for entire TLS handshake message.
+ * @param[out]    verify_data        Verification data for Finished message.
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed
@@ -393,15 +431,20 @@ fsp_err_t R_SCE_TLS_VerifyDataGenerate (uint32_t   select_verify_data,
 }
 
 /*******************************************************************************************************************//**
- * Retrives ECDH public key.
+ * This API verifies a ServerKeyExchange signature, using the input public key data, for use by the TLS cooperation function.
+ * If the signature is verified successfully, the ephemeral ECDH public key used by R_SCE_TLS_PreMasterSecretGenerateForECC_secp256r1()
+ * is encrypted and output.
  *
- * @param[in]     public_key_type                     key type
- * @param[in]     client_random                       random value reported ClientHello.
- * @param[in]     server_random                       random value reported ServerHello.
- * @param[in]     server_ephemeral_ecdh_public_key    Ephemeral ECDH public key from Server.
- * @param[in]     server_key_exchange_signature       Server Key Exchange sigunature.
- * @param[in]     encrypted_public_key                encrypted public key.
- * @param[out]    encrypted_ephemeral_ecdh_public_key encrypted Ephemeral ECDH public key.
+ * @param[in]     public_key_type                     Public key type (0: RSA 2048-bit, 2: ECC P-256)
+ * @param[in]     client_random                       32-byte random number value reported by ClientHello.
+ * @param[in]     server_random                       32-byte random number value reported by ServerHello.
+ * @param[in]     server_ephemeral_ecdh_public_key    Ephemeral ECDH public key (uncompressed format) received from server.
+ *                                                    (0 padding (24 bits) || 04 (8 bits) || Qx (256 bits) || Qy (256 bits))
+ * @param[in]     server_key_exchange_signature       ServerKeyExchange signature data. (public_key_type 0: 256 bytes, 2: 64 bytes)
+ * @param[in]     encrypted_public_key                Encrypted public key for signature verification. Use the value of encrypted_output_public_key output by
+ *                                                    R_SCE_TLS_CertificateVerify(). (public_key_type 0: 140 words (560 bytes), 2:24 words (96 bytes))
+ * @param[out]    encrypted_ephemeral_ecdh_public_key Encrypted ephemeral ECDH public key used by R_SCE_TLS_PreMasterSecretGenerateForECC_secp256r1().
+ *                                                    The data size is 24 words (96 bytes).
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed
@@ -438,11 +481,13 @@ fsp_err_t R_SCE_TLS_ServerKeyExchangeVerify (uint32_t   public_key_type,
 }
 
 /*******************************************************************************************************************//**
- * Generate encrypted pre-master secret.
+ * This API generates an encrypted pre-master secret, using the input key data, for use by the TLS cooperation function.
  *
- * @param[in]     encrypted_public_key     encrypted public key
- * @param[in]     tls_p256_ecc_wrapped_key P-256 ECC key index.
- * @param[out]    sce_pre_master_secret    encrypted pre-master secret value for SCE.
+ * @param[in]     encrypted_public_key     Ephemeral ECDH public key. Use the value of encrypted_ephemeral_ecdh_public_key output by
+ *                                         R_SCE_TLS_ServerKeyExchangeVerify().
+ * @param[in]     tls_p256_ecc_wrapped_key Ephemeral ECC secret wrapped key. Use the value of tls_p256_ecc_wrapped_key output by
+ *                                         R_SCE_TLS_ECC_secp256r1_EphemeralWrappedKeyPairGenerate().
+ * @param[out]    sce_pre_master_secret    Encrypted ephemeral pre-master secret data. 16 words (64 bytes) of data is output.
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed

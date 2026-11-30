@@ -103,7 +103,7 @@ UINT sce_nx_crypto_gcm_encrypt_init (NX_CRYPTO_AES * aes_ctx,
     uint32_t   key_type[1]      = {RM_NETX_SECURE_CRYPTO_SCE9_AES_GCM_KEY_TYPE_GENERAL};
     uint32_t   length_remaining = 0;
     uint32_t   input_length     = additional_len;
-    uint8_t    work_buffer[NX_CRYPTO_GCM_BLOCK_SIZE] = {0};
+    uint8_t    work_buffer[NX_CRYPTO_GCM_BLOCK_SIZE] BSP_ALIGN_VARIABLE(4) = {0};
     uint32_t * aad = (uint32_t *) additional_data;
     length_remaining = additional_len % NX_CRYPTO_GCM_BLOCK_SIZE;
     input_length    -= length_remaining;

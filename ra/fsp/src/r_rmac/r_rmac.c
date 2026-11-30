@@ -16,36 +16,43 @@
  * Macro definitions
  **********************************************************************************************************************/
 
-#define RMAC_OPEN                                   (('R' << 24U) | ('M' << 16U) | ('A' << 8U) | ('C' << 0U))
+#define LAYER3_SWITCH_REGISTER_SIZE                  (32)
+#define LAYER3_SWITCH_INTERRUPT_REGISTER_OFFSET      (0x10)
+#if RMAC_CFG_TAS_BASED_FRAME_TRANSMISSION == 1
+ #define LAYER3_SWITCH_TX_DESCRIPTOR_IPV_BIT_MASK    (0x07)
+#endif
 
-#define RMAC_ETHA_REG_SIZE                          (R_ETHA1_BASE - R_ETHA0_BASE)
-#define RMAC_RMAC_REG_SIZE                          (R_RMAC1_BASE - R_RMAC0_BASE)
+#define RMAC_OPEN                                    (('R' << 24U) | ('M' << 16U) | ('A' << 8U) | ('C' << 0U))
+
+#define RMAC_ETHA_REG_SIZE                           (R_ETHA1_BASE - R_ETHA0_BASE)
+#define RMAC_RMAC_REG_SIZE                           (R_RMAC1_BASE - R_RMAC0_BASE)
+#define RMAC_REGISTER_SIZE                           (32)
+#define RMAC_FWPBFC_REGISTER_OFFSET                  (0x10)
+#define RMAC_INTERRUPT_REGISTER_OFFSET               (0x10)
 
 /* Register values */
-#define RMAC_REG_MRAFC_PROMISCUOUS_VALUE            (R_RMAC0_MRAFC_UCENE_Msk | R_RMAC0_MRAFC_MCENE_Msk |    \
-                                                     R_RMAC0_MRAFC_BCENE_Msk | R_RMAC0_MRAFC_BCACE_Msk |    \
-                                                     R_RMAC0_MRAFC_NDAREE_Msk | R_RMAC0_MRAFC_SDSFREE_Msk | \
-                                                     R_RMAC0_MRAFC_NSAREE_Msk | R_RMAC0_MRAFC_UCENP_Msk |   \
-                                                     R_RMAC0_MRAFC_MCENP_Msk | R_RMAC0_MRAFC_BCENP_Msk |    \
-                                                     R_RMAC0_MRAFC_BCACP_Msk | R_RMAC0_MRAFC_NDAREP_Msk |   \
-                                                     R_RMAC0_MRAFC_SDSFREP_Msk | R_RMAC0_MRAFC_NSAREP_Msk)
+#define RMAC_REG_MRAFC_PROMISCUOUS_VALUE             (R_RMAC0_MRAFC_UCENE_Msk | R_RMAC0_MRAFC_MCENE_Msk |    \
+                                                      R_RMAC0_MRAFC_BCENE_Msk | R_RMAC0_MRAFC_BCACE_Msk |    \
+                                                      R_RMAC0_MRAFC_NDAREE_Msk | R_RMAC0_MRAFC_SDSFREE_Msk | \
+                                                      R_RMAC0_MRAFC_NSAREE_Msk | R_RMAC0_MRAFC_UCENP_Msk |   \
+                                                      R_RMAC0_MRAFC_MCENP_Msk | R_RMAC0_MRAFC_BCENP_Msk |    \
+                                                      R_RMAC0_MRAFC_BCACP_Msk | R_RMAC0_MRAFC_NDAREP_Msk |   \
+                                                      R_RMAC0_MRAFC_SDSFREP_Msk | R_RMAC0_MRAFC_NSAREP_Msk)
+#define R_MFWD_FWPBFC0_PBDV_P2_Msk                   (0x4UL)
 
 /* For descriptor fields */
-#define RMAC_DESCRIPTOR_FIELD_DS_UPPER_MASK         (0xF00)
-#define RMAC_DESCRIPTOR_FIELD_DS_LOWER_MASK         (0x00FF)
-#define RMAC_DESCRIPTOR_FIELD_DS_UPPER_POSITION     (0x8)
-#define RMAC_DESCRIPTOR_FIELD_DV_MASK               (0x7F)
-#define RMAC_DESCRIPTOR_FIELD_PTR_UPPER_MASK        (0xFF00000000)
-#define RMAC_DESCRIPTOR_FIELD_PTR_LOWER_MASK        (0xFFFFFFFF)
-#define RMAC_DESCRIPTOR_FIELD_PTR_UPPER_POSITION    (32)
+#define RMAC_DESCRIPTOR_FIELD_DS_UPPER_MASK          (0xF00)
+#define RMAC_DESCRIPTOR_FIELD_DS_LOWER_MASK          (0x00FF)
+#define RMAC_DESCRIPTOR_FIELD_DS_UPPER_POSITION      (0x8)
+#define RMAC_DESCRIPTOR_FIELD_DV_MASK                (0x7F)
+#define RMAC_DESCRIPTOR_FIELD_PTR_UPPER_MASK         (0xFF00000000)
+#define RMAC_DESCRIPTOR_FIELD_PTR_LOWER_MASK         (0xFFFFFFFF)
+#define RMAC_DESCRIPTOR_FIELD_PTR_UPPER_POSITION     (32)
 
-/* Definition of the maximum / minimum number of data that can be sent at one time in the Ethernet */
-#define RMAC_MAXIMUM_FRAME_SIZE                     (1514U) /* Maximum number of transmitted data */
-#define RMAC_MINIMUM_FRAME_SIZE                     (60U)   /* Minimum number of transmitted data */
-#define RMAC_NO_DATA                                (0)
+#define RMAC_NO_RX_PORT_INDICATE                     (0xFFU)
 
 /* Invalid value that mean all queue is not running or not available. */
-#define RMAC_INVALID_QUEUE_INDEX                    (0xFFFFFFFF)
+#define RMAC_INVALID_QUEUE_INDEX                     (0xFFFFFFFF)
 
 /* Increments a index and wraps around to 0 if it exceeds the maximum value */
 #define RMAC_INCREMENT_DESCRIPTOR_QUEUE_INDEX(x, max)    (x = (x + 1) % max)
@@ -88,20 +95,38 @@ static fsp_err_t rmac_link_status_check(rmac_instance_ctrl_t * const p_instance_
 
 static void rmac_call_callback(rmac_instance_ctrl_t  * p_instance_ctrl,
                                ether_callback_args_t * p_callback_args);
-static void      r_rmac_switch_interrupt_callback(ether_switch_callback_args_t * p_args);
-static fsp_err_t r_rmac_set_rx_buffer(rmac_instance_ctrl_t * p_instance_ctrl,
-                                      rmac_buffer_node_t   * p_buffer_node);
-static fsp_err_t r_rmac_set_tx_buffer(rmac_instance_ctrl_t * p_instance_ctrl,
-                                      void                 * p_write_buffer,
-                                      uint32_t               frame_length,
-                                      uint32_t               queue_index);
-static fsp_err_t            r_rmac_start_tx_queue(rmac_instance_ctrl_t * p_instance_ctrl, uint32_t queue_index);
+static void                 r_rmac_switch_interrupt_callback(ether_switch_callback_args_t * p_args);
 static void                 r_rmac_disable_reception(rmac_instance_ctrl_t * p_instance_ctrl);
 static rmac_buffer_node_t * r_rmac_buffer_dequeue(rmac_buffer_queue_t * p_queue);
-static void                 r_rmac_buffer_enqueue(rmac_buffer_queue_t * p_queue, rmac_buffer_node_t * p_node);
-static fsp_err_t            r_rmac_get_rx_queue(rmac_instance_ctrl_t * p_instance_ctrl, uint32_t queue_index);
-static fsp_err_t            r_rmac_set_rx_queue(rmac_instance_ctrl_t * p_instance_ctrl, uint32_t queue_index);
-static fsp_err_t            r_rmac_get_tx_timestamp(rmac_instance_ctrl_t * p_instance_ctrl);
+static void                 r_rmac_buffer_enqueue(rmac_buffer_queue_t * p_queue,
+                                                  rmac_buffer_node_t  * p_node);
+static layer3_switch_tx_descriptor_t * r_rmac_get_next_tx_descriptor_in_ring_queue(
+    layer3_switch_tx_descriptor_t * p_current_tx_descriptor,
+    layer3_switch_tx_descriptor_t * p_begin_tx_descriptor,
+    layer3_switch_tx_descriptor_t * p_terminal_linkfix_tx_descriptor);
+static layer3_switch_rx_descriptor_t * r_rmac_get_next_rx_descriptor_in_ring_queue(
+    layer3_switch_rx_descriptor_t * p_current_rx_descriptor,
+    layer3_switch_rx_descriptor_t * p_begin_rx_descriptor,
+    layer3_switch_rx_descriptor_t * p_terminal_linkfix_rx_descriptor);
+static void r_rmac_layer3_switch_stop_rx_descriptor_queue(ether_ctrl_t * p_ctrl);
+static void r_rmac_set_received_frame_to_node(rmac_buffer_node_t                  * p_node,
+                                              layer3_switch_rx_descriptor_t const * p_descriptor);
+static bool r_rmac_is_rx_ring_full(
+    layer3_switch_rx_descriptor_t const * p_reading_descriptor,
+    layer3_switch_rx_descriptor_t const * p_begin_rx_descriptor,
+    layer3_switch_rx_descriptor_t const * p_terminal_linkfix_rx_descriptor);
+static void r_rmac_set_tx_descriptor(rmac_instance_ctrl_t          * p_instance_ctrl,
+                                     layer3_switch_tx_descriptor_t * p_descriptor,
+                                     void                          * p_buffer,
+                                     uint32_t                        size,
+                                     uint8_t                         ddfw_request,
+                                     uint8_t                         tx_port);
+static layer3_switch_tx_descriptor_t * r_rmac_get_hw_current_tx_descriptor(rmac_instance_ctrl_t * p_instance_ctrl);
+
+#if LAYER3_SWITCH_CFG_GPTP_ENABLE
+static fsp_err_t r_rmac_get_tx_timestamp(rmac_instance_ctrl_t * p_instance_ctrl);
+
+#endif
 
 /***********************************************************************************************************************
  * ISR prototypes
@@ -150,11 +175,14 @@ const ether_api_t g_ether_on_rmac =
  * @retval  FSP_ERR_ASSERTION                       Pointer to ETHER control block or configuration structure is NULL.
  * @retval  FSP_ERR_ALREADY_OPEN                    Control block has already been opened or channel is being used by another
  *                                                  instance. Call close() then open() to reconfigure.
- * @retval  FSP_ERR_ETHER_ERROR_PHY_COMMUNICATION   Initialization of PHY-LSI failed.
  * @retval  FSP_ERR_INVALID_CHANNEL                 Invalid channel number is given.
  * @retval  FSP_ERR_INVALID_POINTER                 Pointer to extend config structure or MAC address is NULL.
- * @retval  FSP_ERR_INVALID_ARGUMENT                Interrupt is not enabled.
- * @retval  FSP_ERR_ETHER_PHY_ERROR_LINK            Initialization of PHY-LSI failed.
+ * @retval  FSP_ERR_INVALID_ARGUMENT                Buffers are not set in non zero-copy mode.
+ * @retval  FSP_ERR_UNSUPPORTED                     Padding is not supported. Padding must be disabled.
+ * @return                                          See @ref RENESAS_ERROR_CODES or functions called by this function for other possible
+ *                                                  return codes. This function calls:
+ *                                                      * @ref ether_switch_api_t::open
+ *                                                      * @ref R_LAYER3_SWITCH_CreateDescriptorQueue
  **********************************************************************************************************************/
 fsp_err_t R_RMAC_Open (ether_ctrl_t * const p_ctrl, ether_cfg_t const * const p_cfg)
 {
@@ -184,7 +212,15 @@ fsp_err_t R_RMAC_Open (ether_ctrl_t * const p_ctrl, ether_cfg_t const * const p_
     p_instance_ctrl->link_change           = ETHER_LINK_CHANGE_NO_CHANGE;
     p_instance_ctrl->previous_link_status  = ETHER_PREVIOUS_LINK_STATUS_DOWN;
     p_instance_ctrl->wake_on_lan           = ETHER_WAKE_ON_LAN_DISABLE;
-    p_instance_ctrl->p_last_sent_buffer    = NULL;
+
+    /* Initialize the next reading index for the RX Ring descriptor queue */
+    p_instance_ctrl->next_isr_read_descriptor_index = 0;
+    p_instance_ctrl->rx_initialized_buffer_num      = 0;
+    p_instance_ctrl->p_rx_descriptor_src_port       = NULL;
+
+    p_instance_ctrl->p_next_reclaim_tx_descriptor = NULL;
+    p_instance_ctrl->p_last_tx_descriptor         = NULL;
+    p_instance_ctrl->p_tx_descriptor_dst_port     = NULL;
 
     /* Initialize configuration of Ethernet module. */
     p_instance_ctrl->p_cfg = p_cfg;
@@ -209,10 +245,10 @@ fsp_err_t R_RMAC_Open (ether_ctrl_t * const p_ctrl, ether_cfg_t const * const p_
     }
 
     /* Open ethernet switch module.  */
-    err = p_ether_switch->p_api->open(p_ether_switch->p_ctrl, p_ether_switch->p_cfg);
+    fsp_err_t switch_err = p_ether_switch->p_api->open(p_ether_switch->p_ctrl, p_ether_switch->p_cfg);
 
     /* Already open is acceptable because switch module is common for each RMAC port. */
-    if ((FSP_SUCCESS == err) || (FSP_ERR_ALREADY_OPEN == err))
+    if ((FSP_SUCCESS == switch_err) || (FSP_ERR_ALREADY_OPEN == switch_err))
     {
         /* Initialize the Ethernet buffer */
         rmac_init_buffers(p_instance_ctrl);
@@ -220,7 +256,16 @@ fsp_err_t R_RMAC_Open (ether_ctrl_t * const p_ctrl, ether_cfg_t const * const p_
         /* Create descriptor queues. */
         err = rmac_init_descriptor_queues(p_instance_ctrl);
     }
+    else
+    {
+        err = switch_err;
+    }
 
+    /*
+     * Port-based forwarding to CPU is not enabled here even if the switch is already open (the 2nd channel or reopen)
+     * because it should be enabled after the RX descriptor queue is started. It is enabled by
+     * R_LAYER3_SWITCH_StartDescriptorQueue() according to the port configuration of r_layer3_switch.
+     */
     if (FSP_SUCCESS == err)
     {
         p_instance_ctrl->open = RMAC_OPEN;
@@ -251,14 +296,23 @@ fsp_err_t R_RMAC_Close (ether_ctrl_t * const p_ctrl)
 
     p_extend = (rmac_extended_cfg_t *) p_instance_ctrl->p_cfg->p_extend;
 
+    /* Disable port-based forwarding of the ports of the RX queue and RX data interrupt, and Reset RX queue. */
+    r_rmac_disable_reception(p_instance_ctrl);
+
     /* Reset port configuration to disable IRQ on the switch. */
     port_cfg.p_callback = NULL;
     R_LAYER3_SWITCH_ConfigurePort(p_extend->p_ether_switch->p_ctrl, p_instance_ctrl->p_cfg->channel, &port_cfg);
 
     /* Disable IRQ. */
     p_instance_ctrl->p_reg_rmac->MMID2_b.MPDID = 1;
-    NVIC_DisableIRQ(p_extend->rmpi_irq);
-    R_FSP_IsrContextSet(p_extend->rmpi_irq, NULL);
+
+    /* The magic packet detection interrupt is optional. FSP_INVALID_VECTOR (negative) is set when it is not used, and it
+     * must not be used as the index of the ISR context array. */
+    if (0 <= p_extend->rmpi_irq)
+    {
+        NVIC_DisableIRQ(p_extend->rmpi_irq);
+        R_FSP_IsrContextSet(p_extend->rmpi_irq, NULL);
+    }
 
     /* Initialize the flags */
     p_instance_ctrl->link_establish_status = ETHER_LINK_ESTABLISH_STATUS_DOWN;
@@ -294,7 +348,7 @@ fsp_err_t R_RMAC_BufferRelease (ether_ctrl_t * const p_ctrl)
 #if (RMAC_CFG_PARAM_CHECKING_ENABLE)
     FSP_ASSERT(p_instance_ctrl);
     FSP_ERROR_RETURN(RMAC_OPEN == p_instance_ctrl->open, FSP_ERR_NOT_OPEN);
-    FSP_ERROR_RETURN(p_instance_ctrl->p_cfg->pp_ether_buffers != NULL, FSP_ERR_ASSERTION)
+    FSP_ERROR_RETURN(p_instance_ctrl->p_cfg->pp_ether_buffers != NULL, FSP_ERR_ASSERTION);
 #endif
 
     /* When the Link up processing is not completed, return error */
@@ -306,8 +360,8 @@ fsp_err_t R_RMAC_BufferRelease (ether_ctrl_t * const p_ctrl)
 
     if (NULL != p_read_buffer_node)
     {
-        /* Try to set to the buffer */
-        r_rmac_set_rx_buffer(p_instance_ctrl, p_read_buffer_node);
+        /* Return to rx_empty_buffer_queue for reuse */
+        r_rmac_buffer_enqueue(&p_instance_ctrl->rx_empty_buffer_queue, p_read_buffer_node);
     }
     else
     {
@@ -323,15 +377,14 @@ fsp_err_t R_RMAC_BufferRelease (ether_ctrl_t * const p_ctrl)
  * @retval  FSP_SUCCESS                             Processing completed successfully.
  * @retval  FSP_ERR_ASSERTION                       A pointer argument is NULL.
  * @retval  FSP_ERR_NOT_OPEN                        The control block has not been opened.
- * @retval  FSP_ERR_INVALID_POINTER                 The pointer of buffer is NULL or not aligned on a 32-bit boundary.
+ * @retval  FSP_ERR_INVALID_POINTER                 The pointer of buffer is NULL.
  * @retval  FSP_ERR_INVALID_MODE                    Driver is configured to non zero copy mode.
- * @retval  FSP_ERR_BUFFER_EMPTY                    There is no available internal RX buffer.
+ * @retval  FSP_ERR_ETHER_RECEIVE_BUFFER_ACTIVE     There are no buffers to update.
  ***********************************************************************************************************************/
 fsp_err_t R_RMAC_RxBufferUpdate (ether_ctrl_t * const p_ctrl, void * const p_buffer)
 {
     fsp_err_t              err             = FSP_SUCCESS;
     rmac_instance_ctrl_t * p_instance_ctrl = (rmac_instance_ctrl_t *) p_ctrl;
-    rmac_buffer_node_t   * p_read_buffer_node;
 
     /* Check argument */
 #if (RMAC_CFG_PARAM_CHECKING_ENABLE)
@@ -339,30 +392,94 @@ fsp_err_t R_RMAC_RxBufferUpdate (ether_ctrl_t * const p_ctrl, void * const p_buf
     FSP_ERROR_RETURN(RMAC_OPEN == p_instance_ctrl->open, FSP_ERR_NOT_OPEN);
     FSP_ERROR_RETURN(NULL != p_buffer, FSP_ERR_INVALID_POINTER);
     FSP_ERROR_RETURN(ETHER_ZEROCOPY_ENABLE == p_instance_ctrl->p_cfg->zerocopy, FSP_ERR_INVALID_MODE);
+    FSP_ERROR_RETURN(p_instance_ctrl->p_cfg->pp_ether_buffers == NULL, FSP_ERR_ASSERTION);
 #endif
 
-    if (p_instance_ctrl->rx_initialized_buffer_num < p_instance_ctrl->p_cfg->num_rx_descriptors)
-    {
-        p_instance_ctrl->rx_initialized_buffer_num++;
-    }
+    rmac_extended_cfg_t           * p_extend               = (rmac_extended_cfg_t *) p_instance_ctrl->p_cfg->p_extend;
+    layer3_switch_instance_ctrl_t * p_switch_instance_ctrl = p_extend->p_ether_switch->p_ctrl;
+    layer3_switch_rx_descriptor_t   rx_descriptor          = {0};
+    layer3_switch_rx_descriptor_t * p_updating_descriptor  =
+        (layer3_switch_rx_descriptor_t *) p_extend->p_rx_queue_list[0].queue_cfg.p_descriptor_array;
 
-    /* Discard unreleased buffer and set the passed new buffer. */
-    p_read_buffer_node = r_rmac_buffer_dequeue(&p_instance_ctrl->rx_unreleased_buffer_queue);
-
-    /* When the unreleased buffer queue is empty, use the buffer node pool. */
-    if (NULL == p_read_buffer_node)
+    /* Set the buffer when buffers are not set to descriptors in rmac_init_descriptors. */
+    if (p_instance_ctrl->rx_initialized_buffer_num < p_extend->p_rx_queue_list[0].queue_cfg.array_length - 1)
     {
-        p_read_buffer_node = r_rmac_buffer_dequeue(&p_instance_ctrl->buffer_node_pool);
-    }
+        FSP_CRITICAL_SECTION_DEFINE;
+        FSP_CRITICAL_SECTION_ENTER;
 
-    if (NULL != p_read_buffer_node)
-    {
-        p_read_buffer_node->p_buffer = p_buffer;
-        r_rmac_set_rx_buffer(p_instance_ctrl, p_read_buffer_node);
+        /* Disable port-based forwarding of the ports of the RX queue and RX data interrupt. */
+        r_rmac_layer3_switch_stop_rx_descriptor_queue(p_ctrl);
+
+        for (uint32_t j = 0; j < p_extend->p_rx_queue_list[0].queue_cfg.array_length - 1; j++)
+        {
+            /* Increase the size of the ring descriptor queue with each call */
+            if ((LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY == p_updating_descriptor->basic.dt) ||
+                (LAYER3_SWITCH_DESCRIPTOR_TYPE_LINKFIX == p_updating_descriptor->basic.dt))
+            {
+                rx_descriptor.basic.ds_h = (RMAC_DESCRIPTOR_FIELD_DS_UPPER_MASK & RMAC_MAXIMUM_FRAME_SIZE) >>
+                                           RMAC_DESCRIPTOR_FIELD_DS_UPPER_POSITION;
+                rx_descriptor.basic.ds_l  = RMAC_DESCRIPTOR_FIELD_DS_LOWER_MASK & RMAC_MAXIMUM_FRAME_SIZE;
+                rx_descriptor.basic.dt    = LAYER3_SWITCH_DESCRIPTOR_TYPE_FEMPTY;
+                rx_descriptor.basic.die   = 1;
+                rx_descriptor.basic.ptr_h =
+                    (RMAC_DESCRIPTOR_FIELD_PTR_UPPER_MASK &
+                     (uint64_t) (uintptr_t) p_buffer) >>
+                    RMAC_DESCRIPTOR_FIELD_PTR_UPPER_POSITION;
+                rx_descriptor.basic.ptr_l = RMAC_DESCRIPTOR_FIELD_PTR_LOWER_MASK &
+                                            (uintptr_t) p_buffer;
+                memcpy(p_updating_descriptor, &rx_descriptor, sizeof(layer3_switch_rx_descriptor_t));
+                p_instance_ctrl->rx_initialized_buffer_num++;
+                break;
+            }
+
+            p_updating_descriptor++;
+        }
+
+        /* Set LINKFIX to the terminal descriptor for the ring descriptor queue */
+        layer3_switch_rx_descriptor_t * p_target_rx_descriptor_queue =
+            (layer3_switch_rx_descriptor_t *) p_extend->p_rx_queue_list[0].queue_cfg.p_descriptor_array;
+        layer3_switch_rx_descriptor_t * p_terminal_linkfix_descriptor =
+            &(p_target_rx_descriptor_queue[p_instance_ctrl->rx_initialized_buffer_num]);
+        layer3_switch_rx_descriptor_t * p_start_descriptor = &(p_target_rx_descriptor_queue[0]);
+        rx_descriptor.basic.ptr_h =
+            (RMAC_DESCRIPTOR_FIELD_PTR_UPPER_MASK &
+             (uint64_t) (uintptr_t) p_start_descriptor) >>
+            RMAC_DESCRIPTOR_FIELD_PTR_UPPER_POSITION;
+        rx_descriptor.basic.ptr_l = RMAC_DESCRIPTOR_FIELD_PTR_LOWER_MASK &
+                                    (uintptr_t) p_start_descriptor;
+        rx_descriptor.basic.dt   = LAYER3_SWITCH_DESCRIPTOR_TYPE_LINKFIX;
+        rx_descriptor.basic.ds_h = 0;
+        rx_descriptor.basic.ds_l = 0;
+        rx_descriptor.basic.die  = 0;
+        memcpy(p_terminal_linkfix_descriptor, &rx_descriptor, sizeof(layer3_switch_rx_descriptor_t));
+
+        /* Enable rx_queue_ready */
+        p_switch_instance_ctrl->p_queues_status[p_extend->p_rx_queue_list[0].index].rx_available = true;
+
+        /* Reload RX queue. */
+        err =
+            R_LAYER3_SWITCH_StartDescriptorQueue(p_extend->p_ether_switch->p_ctrl, p_extend->p_rx_queue_list[0].index);
+        if (FSP_SUCCESS == err)
+        {
+            p_instance_ctrl->next_isr_read_descriptor_index = 0;
+        }
+
+        FSP_CRITICAL_SECTION_EXIT;
     }
+    /* Add the buffer to rx_empty_buffer_queue when all descriptors has been initialized. */
     else
     {
-        err = FSP_ERR_BUFFER_EMPTY;
+        rmac_buffer_node_t * p_buffer_node = r_rmac_buffer_dequeue(&p_instance_ctrl->buffer_node_pool);
+        if (NULL != p_buffer_node)
+        {
+            p_buffer_node->p_buffer = p_buffer;
+            r_rmac_buffer_enqueue(&p_instance_ctrl->rx_empty_buffer_queue, p_buffer_node);
+            err = FSP_SUCCESS;
+        }
+        else
+        {
+            err = FSP_ERR_ETHER_RECEIVE_BUFFER_ACTIVE;
+        }
     }
 
     return err;
@@ -376,12 +493,11 @@ fsp_err_t R_RMAC_RxBufferUpdate (ether_ctrl_t * const p_ctrl, void * const p_buf
  * @retval  FSP_ERR_ASSERTION                           Pointer to ETHER control block is NULL.
  * @retval  FSP_ERR_NOT_OPEN                            The control block has not been opened.
  * @retval  FSP_ERR_ETHER_ERROR_LINK                    Link is down.
- * @retval  FSP_ERR_ETHER_ERROR_PHY_COMMUNICATION       When reopening the PHY interface initialization of the PHY-LSI failed.
- * @retval  FSP_ERR_ALREADY_OPEN                        When reopening the PHY interface it was already opened.
- * @retval  FSP_ERR_INVALID_CHANNEL                     When reopening the PHY interface an invalid channel was passed.
- * @retval  FSP_ERR_INVALID_POINTER                     When reopening the PHY interface the MAC address pointer was NULL.
- * @retval  FSP_ERR_INVALID_ARGUMENT                    When reopening the PHY interface the interrupt was not enabled.
- * @retval  FSP_ERR_ETHER_PHY_ERROR_LINK                Initialization of the PHY-LSI failed.
+ * @return                                              See @ref RENESAS_ERROR_CODES or functions called by this function for other possible
+ *                                                      return codes. This function calls:
+ *                                                          * @ref ether_phy_api_t::linkPartnerAbilityGet
+ *                                                          * @ref R_LAYER3_SWITCH_LinkStatusCheck
+ *                                                          * @ref R_LAYER3_SWITCH_StartDescriptorQueue
  ***********************************************************************************************************************/
 fsp_err_t R_RMAC_LinkProcess (ether_ctrl_t * const p_ctrl)
 {
@@ -430,7 +546,8 @@ fsp_err_t R_RMAC_LinkProcess (ether_ctrl_t * const p_ctrl)
         /* Initialize the Ethernet buffer */
         rmac_init_buffers(p_instance_ctrl);
 
-        /* Initialize receive and transmit descriptors */
+        /* Initialize receive and transmit descriptors.
+         * Data interrupt and port-bassed forwarding are enabled after link up. */
         rmac_init_descriptors(p_instance_ctrl);
 
         /* Configure reception filters. */
@@ -490,7 +607,10 @@ fsp_err_t R_RMAC_LinkProcess (ether_ctrl_t * const p_ctrl)
  * @retval  FSP_ERR_ASSERTION                           Pointer to ETHER control block is NULL.
  * @retval  FSP_ERR_NOT_OPEN                            The control block has not been opened.
  * @retval  FSP_ERR_ETHER_ERROR_LINK                    Auto-negotiation is not completed, and reception is not enabled.
- * @retval  FSP_ERR_ETHER_PHY_ERROR_LINK                Initialization of PHY-LSI failed.
+ * @retval  FSP_ERR_INVALID_ARGUMENT                    The magic packet detection interrupt is not enabled.
+ * @return                                              See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *                                                      This function calls:
+ *                                                          * @ref R_LAYER3_SWITCH_LinkStatusCheck
  ***********************************************************************************************************************/
 fsp_err_t R_RMAC_WakeOnLANEnable (ether_ctrl_t * const p_ctrl)
 {
@@ -506,6 +626,12 @@ fsp_err_t R_RMAC_WakeOnLANEnable (ether_ctrl_t * const p_ctrl)
     /* When the Link up processing is not completed, return error */
     FSP_ERROR_RETURN(ETHER_LINK_ESTABLISH_STATUS_UP == p_instance_ctrl->link_establish_status,
                      FSP_ERR_ETHER_ERROR_LINK);
+
+    /* The magic packet detection interrupt must be enabled in the configuration. FSP_INVALID_VECTOR (negative) is set
+     * when it is not used, and it must not be passed to the IRQ functions. This is checked regardless of the parameter
+     * checking because the IRQ functions write the memory by using the IRQ number as the index. */
+    rmac_extended_cfg_t const * p_extend = (rmac_extended_cfg_t const *) p_instance_ctrl->p_cfg->p_extend;
+    FSP_ERROR_RETURN(0 <= p_extend->rmpi_irq, FSP_ERR_INVALID_ARGUMENT);
 
     /* When the Link up processing is completed */
     /* Change to the magic packet detection mode. */
@@ -537,10 +663,7 @@ fsp_err_t R_RMAC_WakeOnLANEnable (ether_ctrl_t * const p_ctrl)
  * @retval  FSP_ERR_NOT_OPEN                            The control block has not been opened.
  * @retval  FSP_ERR_ETHER_ERROR_NO_DATA                 There is no data in receive buffer.
  * @retval  FSP_ERR_ETHER_ERROR_LINK                    Auto-negotiation is not completed, and reception is not enabled.
- * @retval  FSP_ERR_ETHER_ERROR_FILTERING               Multicast Frame filter is enable, and Multicast Address Frame is
- *                                                      received.
  * @retval  FSP_ERR_INVALID_POINTER                     Value of the pointer is NULL.
- * @retval  FSP_ERR_BUFFER_EMPTY                        There is no available internal RX buffer.
  * @retval  FSP_ERR_INVALID_SIZE                        The buffer size is smaller than  @ref ether_cfg_t::ether_buffer_size.
  ***********************************************************************************************************************/
 fsp_err_t R_RMAC_Read (ether_ctrl_t * const p_ctrl, void * const p_buffer, uint32_t * const length_bytes)
@@ -550,8 +673,7 @@ fsp_err_t R_RMAC_Read (ether_ctrl_t * const p_ctrl, void * const p_buffer, uint3
     rmac_buffer_node_t   * p_read_buffer_node = NULL; /* Buffer location controlled by the Ethernet driver */
     uint32_t               received_size      = RMAC_NO_DATA;
     uint8_t              * p_read_buffer      = NULL;
-    uint8_t             ** pp_read_buffer     = (uint8_t **) p_buffer;
-    rmac_extended_cfg_t  * p_extend;
+    uint8_t                rx_port            = RMAC_NO_RX_PORT_INDICATE;
 
     /* Check argument */
 #if (RMAC_CFG_PARAM_CHECKING_ENABLE)
@@ -564,12 +686,18 @@ fsp_err_t R_RMAC_Read (ether_ctrl_t * const p_ctrl, void * const p_buffer, uint3
  #endif
 #endif
 
-    /* (1) Retrieve the receive buffer location controlled by the  descriptor. */
+    uint8_t ** pp_read_buffer   = (uint8_t **) p_buffer;
+    uint16_t * p_rx_port_number = p_instance_ctrl->p_rx_descriptor_src_port;
+#if LAYER3_SWITCH_CFG_GPTP_ENABLE
+    rmac_timestamp_t * p_rx_timestamp = p_instance_ctrl->p_rx_timestamp;
+#endif
+    p_instance_ctrl->p_rx_descriptor_src_port = NULL;
+    p_instance_ctrl->p_rx_timestamp           = NULL;
+
+    /* (1) Retrieve the receive buffer location controlled by the descriptor. */
     /* When the Link up processing is not completed, return error */
     FSP_ERROR_RETURN(ETHER_LINK_ESTABLISH_STATUS_UP == p_instance_ctrl->link_establish_status,
                      FSP_ERR_ETHER_ERROR_LINK);
-
-    p_extend = (rmac_extended_cfg_t *) p_instance_ctrl->p_cfg->p_extend;
 
     FSP_CRITICAL_SECTION_DEFINE;
     FSP_CRITICAL_SECTION_ENTER;
@@ -579,6 +707,7 @@ fsp_err_t R_RMAC_Read (ether_ctrl_t * const p_ctrl, void * const p_buffer, uint3
     {
         p_read_buffer = p_read_buffer_node->p_buffer;
         received_size = p_read_buffer_node->size;
+        rx_port       = p_read_buffer_node->rx_port;
     }
 
     /* When there is data to receive */
@@ -587,15 +716,18 @@ fsp_err_t R_RMAC_Read (ether_ctrl_t * const p_ctrl, void * const p_buffer, uint3
 #if LAYER3_SWITCH_CFG_GPTP_ENABLE
 
         /* Get timestamp. */
-        if (NULL != p_instance_ctrl->p_rx_timestamp)
+        if (NULL != p_rx_timestamp)
         {
-            p_instance_ctrl->p_rx_timestamp->ns        = p_read_buffer_node->timestamp.ns;
-            p_instance_ctrl->p_rx_timestamp->sec_lower = p_read_buffer_node->timestamp.sec_lower;
-
-            /* Clear for next read. */
-            p_instance_ctrl->p_rx_timestamp = NULL;
+            p_rx_timestamp->ns        = p_read_buffer_node->timestamp.ns;
+            p_rx_timestamp->sec_lower = p_read_buffer_node->timestamp.sec_lower;
         }
 #endif
+
+        /* Get the port number on which the buffer has been received. */
+        if (NULL != p_rx_port_number)
+        {
+            *p_rx_port_number = rx_port;
+        }
 
         if (ETHER_ZEROCOPY_DISABLE == p_instance_ctrl->p_cfg->zerocopy)
         {
@@ -606,15 +738,29 @@ fsp_err_t R_RMAC_Read (ether_ctrl_t * const p_ctrl, void * const p_buffer, uint3
             /* (3) Read the receive data from the receive buffer controlled by the descriptor,
              * and then release the receive buffer. */
 
-            /* Read a pending buffer, try to set this buffer to the descriptor queue. If failed, it will be enqueued to the buffer pool. */
-            r_rmac_set_rx_buffer(p_instance_ctrl, p_read_buffer_node);
+            /* Initialize the read buffer and that size */
+            memset(p_read_buffer, 0x00, received_size);
+            p_read_buffer_node->size = 0;
+
+            /* Return to rx_empty_buffer_queue for reuse */
+            r_rmac_buffer_enqueue(&p_instance_ctrl->rx_empty_buffer_queue, p_read_buffer_node);
         }
         else
         {
             *pp_read_buffer = p_read_buffer;
 
-            /* Add this buffer to the buffer pool. It becomes reusable after being released via the BufferRelease API. */
-            r_rmac_buffer_enqueue(&p_instance_ctrl->rx_unreleased_buffer_queue, p_read_buffer_node);
+            if (p_instance_ctrl->p_cfg->pp_ether_buffers != NULL)
+            {
+                /* Add this buffer to the buffer pool. It becomes reusable after being released via the BufferRelease API. */
+                r_rmac_buffer_enqueue(&p_instance_ctrl->rx_unreleased_buffer_queue, p_read_buffer_node);
+            }
+            else
+            {
+                /* Don't reuse the buffer when buffers are allocated by the upper module, because they should be freed by that module. */
+                p_read_buffer_node->p_buffer = NULL;
+                p_read_buffer_node->size     = 0;
+                r_rmac_buffer_enqueue(&p_instance_ctrl->buffer_node_pool, p_read_buffer_node);
+            }
         }
 
         *length_bytes = received_size;
@@ -623,20 +769,6 @@ fsp_err_t R_RMAC_Read (ether_ctrl_t * const p_ctrl, void * const p_buffer, uint3
     else
     {
         err = FSP_ERR_ETHER_ERROR_NO_DATA;
-
-        if (RMAC_INVALID_QUEUE_INDEX == p_instance_ctrl->rx_running_queue_index)
-        {
-            /*Try to set a new empty buffer and restart reception. */
-            fsp_err_t serr = R_LAYER3_SWITCH_StartDescriptorQueue(p_extend->p_ether_switch->p_ctrl,
-                                                                  p_extend->p_rx_queue_list[p_instance_ctrl->
-                                                                                            read_queue_index].index);
-            if (FSP_SUCCESS == serr)
-            {
-                p_instance_ctrl->rx_running_queue_index = p_instance_ctrl->read_queue_index;
-            }
-
-            RMAC_INCREMENT_DESCRIPTOR_QUEUE_INDEX(p_instance_ctrl->read_queue_index, p_extend->rx_queue_num);
-        }
     }
 
     FSP_CRITICAL_SECTION_EXIT;
@@ -657,7 +789,10 @@ fsp_err_t R_RMAC_Read (ether_ctrl_t * const p_ctrl, void * const p_buffer, uint3
  * @retval  FSP_ERR_ETHER_ERROR_TRANSMIT_BUFFER_FULL    Transmit buffer is not empty.
  * @retval  FSP_ERR_INVALID_POINTER                     Value of the pointer is NULL.
  * @retval  FSP_ERR_INVALID_ARGUMENT                    Value of the send frame size is out of range.
- * @retval  FSP_ERR_BUFFER_EMPTY                        There is no available internal TX buffer.
+ * @retval  FSP_ERR_OVERFLOW                            Descriptor queue is full.
+ * @return                                              See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *                                                      This function calls:
+ *                                                          * @ref R_LAYER3_SWITCH_SetDescriptor
  ***********************************************************************************************************************/
 fsp_err_t R_RMAC_Write (ether_ctrl_t * const p_ctrl, void * const p_buffer, uint32_t const frame_length)
 {
@@ -667,7 +802,12 @@ fsp_err_t R_RMAC_Write (ether_ctrl_t * const p_ctrl, void * const p_buffer, uint
 
     void               * p_write_buffer;
     rmac_buffer_node_t * p_write_buffer_node = NULL;
-    uint32_t             next_write_queue;
+    uint8_t              ddfw_tx_port_number = BSP_FEATURE_ETHER_NUM_CHANNELS;
+
+#if RMAC_CFG_TAS_BASED_FRAME_TRANSMISSION == 1
+    rmac_send_ctrl_tag_t   send_ctrl   = {0};
+    rmac_send_ctrl_tag_t * p_send_ctrl = NULL;
+#endif
 
     /* Check argument */
 #if (RMAC_CFG_PARAM_CHECKING_ENABLE)
@@ -679,18 +819,45 @@ fsp_err_t R_RMAC_Write (ether_ctrl_t * const p_ctrl, void * const p_buffer, uint
     FSP_ERROR_RETURN(p_instance_ctrl->p_cfg->ether_buffer_size >= frame_length, FSP_ERR_OVERFLOW);
 #endif
 
-    p_extend         = (rmac_extended_cfg_t *) p_instance_ctrl->p_cfg->p_extend;
-    next_write_queue = p_instance_ctrl->write_queue_index;
+    /* p_tx_descriptor_dst_port must be set for each call to this Write function even when the previous call was failed. */
+    if (NULL != p_instance_ctrl->p_tx_descriptor_dst_port)
+    {
+        ddfw_tx_port_number = *p_instance_ctrl->p_tx_descriptor_dst_port;
+        p_instance_ctrl->p_tx_descriptor_dst_port = NULL;
+        if (BSP_FEATURE_ETHER_NUM_CHANNELS <= ddfw_tx_port_number)
+        {
+            return FSP_ERR_INVALID_ARGUMENT;
+        }
+    }
+
+    p_extend = (rmac_extended_cfg_t *) p_instance_ctrl->p_cfg->p_extend;
+    layer3_switch_instance_ctrl_t * p_switch_instance_ctrl =
+        (layer3_switch_instance_ctrl_t *) p_extend->p_ether_switch->p_ctrl;
 
     /* When the Link up processing is not completed, return error */
     FSP_ERROR_RETURN(ETHER_LINK_ESTABLISH_STATUS_UP == p_instance_ctrl->link_establish_status,
                      FSP_ERR_ETHER_ERROR_LINK);
 
+    volatile uint32_t * p_gwca_gwtrc_reg;
+
+    /* Get a pointer to GWTRCi register. Use GWTRC0 register for queue 0-31, GWTRC1 register for queue 32-63. */
+    p_gwca_gwtrc_reg = &(p_switch_instance_ctrl->p_gwca_reg->GWTRC0) +
+                       ((p_extend->p_tx_queue_list[0].index) / LAYER3_SWITCH_REGISTER_SIZE);
+
+    FSP_CRITICAL_SECTION_DEFINE;
+    FSP_CRITICAL_SECTION_ENTER;
+
     /* Get TX buffer. */
     if (ETHER_ZEROCOPY_DISABLE == p_instance_ctrl->p_cfg->zerocopy)
     {
         p_write_buffer_node = r_rmac_buffer_dequeue(&p_instance_ctrl->tx_empty_buffer_queue);
-        FSP_ERROR_RETURN(NULL != p_write_buffer_node, FSP_ERR_ETHER_ERROR_TRANSMIT_BUFFER_FULL);
+        if (NULL == p_write_buffer_node)
+        {
+            FSP_CRITICAL_SECTION_EXIT;
+
+            return FSP_ERR_ETHER_ERROR_TRANSMIT_BUFFER_FULL;
+        }
+
         p_write_buffer_node->size = frame_length;
 
         /* Get a buffer from internal buffers. */
@@ -698,99 +865,173 @@ fsp_err_t R_RMAC_Write (ether_ctrl_t * const p_ctrl, void * const p_buffer, uint
 
         /* Copy data to the transmit buffer. */
         memcpy(p_write_buffer, p_buffer, frame_length);
+
+#if RMAC_CFG_TAS_BASED_FRAME_TRANSMISSION == 1
+
+        /* Extract the tags used for transmission control. */
+        memcpy(&send_ctrl, &p_buffer[RMAC_SEND_CTRL_TAG_POS], sizeof(rmac_send_ctrl_tag_t));
+        p_send_ctrl = &send_ctrl;
+#endif
     }
     else
     {
         /* In zerocopy mode, use a passed buffer. */
         p_write_buffer = p_buffer;
+
+#if RMAC_CFG_TAS_BASED_FRAME_TRANSMISSION == 1
+
+        /* Extract the tags used for transmission control. */
+        p_send_ctrl = (rmac_send_ctrl_tag_t *) &p_buffer[RMAC_SEND_CTRL_TAG_POS];
+#endif
     }
 
-    FSP_CRITICAL_SECTION_DEFINE;
-    FSP_CRITICAL_SECTION_ENTER;
-
-    /* If a pending buffer exists, this buffer will be also pending. */
-    if (NULL != p_instance_ctrl->tx_pending_buffer_queue.p_head)
+    /* Set the buffer to the pending TX buffer node. */
+    if (NULL == p_write_buffer_node)
     {
-        err = FSP_ERR_ETHER_ERROR_TRANSMIT_BUFFER_FULL;
+        p_write_buffer_node = r_rmac_buffer_dequeue(&p_instance_ctrl->buffer_node_pool);
+
+        /* In zerocopy mode, R_RMAC_TxStatusGet must be executed after TX complete interrupts to free a completed buffers.
+         * Because TX buffers must be freed by the upper module. */
+        if (NULL == p_write_buffer_node)
+        {
+            FSP_CRITICAL_SECTION_EXIT;
+
+            return FSP_ERR_ETHER_ERROR_TRANSMIT_BUFFER_FULL;
+        }
+
+        /* Set the buffer to got node. */
+        p_write_buffer_node->p_buffer = p_write_buffer;
+        p_write_buffer_node->size     = frame_length;
+    }
+
+    if (BSP_FEATURE_ETHER_NUM_CHANNELS > ddfw_tx_port_number)
+    {
+        p_write_buffer_node->request_tx_ddfw = 1U;
+        p_write_buffer_node->tx_port         = ddfw_tx_port_number;
     }
     else
     {
-        /* If the write target is the running queue, don't write to the descriptor queue. */
-        if (RMAC_INVALID_QUEUE_INDEX != p_instance_ctrl->tx_running_queue_index)
+        p_write_buffer_node->request_tx_ddfw = 0U;
+        p_write_buffer_node->tx_port         = 0U;
+    }
+
+    /* Send the oldest data first. */
+    r_rmac_buffer_enqueue(&p_instance_ctrl->tx_pending_buffer_queue, p_write_buffer_node);
+
+    /* Get the descriptor that the hardware uses now. */
+    layer3_switch_tx_descriptor_t * p_hw_current_descriptor =
+        r_rmac_get_hw_current_tx_descriptor(p_instance_ctrl);
+
+    layer3_switch_tx_descriptor_t * p_target_tx_descriptor_queue =
+        (layer3_switch_tx_descriptor_t *) p_extend->p_tx_queue_list[0].queue_cfg.p_descriptor_array;
+
+    layer3_switch_tx_descriptor_t * p_terminal_linkfix_descriptor =
+        &(p_target_tx_descriptor_queue[p_extend->p_tx_queue_list[0].queue_cfg.array_length - 1]);
+
+    layer3_switch_tx_descriptor_t * p_setting_descriptor = p_hw_current_descriptor;
+    layer3_switch_tx_descriptor_t * p_sent_descriptor    = NULL;
+
+    /* Check hardware to finish sending data */
+    if (!((*p_gwca_gwtrc_reg) & (1 << (p_extend->p_tx_queue_list[0].index))))
+    {
+        /* Set pending buffers to TX descriptors as much as possible, or Retrieve empty buffers. */
+        for (uint32_t i = 0; i < (p_extend->p_tx_queue_list[0].queue_cfg.array_length - 1); i++)
         {
-            next_write_queue = p_instance_ctrl->tx_running_queue_index;
-            RMAC_INCREMENT_DESCRIPTOR_QUEUE_INDEX(next_write_queue, p_extend->tx_queue_num);
+            void   * p_sending_buffer    = NULL;
+            uint32_t sending_buffer_size = 0;
+            uint8_t  ddfw_request        = 0;
+            uint8_t  sending_tx_port     = 0;
+
+            /* buffers maybe set in Write. */
+            if (LAYER3_SWITCH_DESCRIPTOR_TYPE_FSINGLE == p_setting_descriptor->basic.dt)
+            {
+                /* Skip this descriptor because this has sending data. */
+                /* Set next descriptor pointer with considering back to top. */
+                p_setting_descriptor = r_rmac_get_next_tx_descriptor_in_ring_queue(p_setting_descriptor,
+                                                                                   p_target_tx_descriptor_queue,
+                                                                                   p_terminal_linkfix_descriptor);
+                continue;
+            }
+
+            /* Retrieve the oldest TX pending buffer. */
+            rmac_buffer_node_t * p_sending_buffer_node =
+                r_rmac_buffer_dequeue(&p_instance_ctrl->tx_pending_buffer_queue);
+            if (NULL != p_sending_buffer_node)
+            {
+                p_sending_buffer    = p_sending_buffer_node->p_buffer;
+                sending_buffer_size = p_sending_buffer_node->size;
+                ddfw_request        = p_sending_buffer_node->request_tx_ddfw;
+                sending_tx_port     = p_sending_buffer_node->tx_port;
+            }
+            else
+            {
+                break;
+            }
+
+            /* Each FEMPTY descriptors include a empty buffer. */
+            if (LAYER3_SWITCH_DESCRIPTOR_TYPE_FEMPTY == p_setting_descriptor->basic.dt)
+            {
+                if (NULL != p_sending_buffer_node)
+                {
+                    /* Reuse the pending_buffer_node and the buffer */
+                    p_sending_buffer_node->p_buffer = (void *) p_setting_descriptor->basic.ptr_l;
+                    r_rmac_buffer_enqueue(&p_instance_ctrl->tx_empty_buffer_queue, p_sending_buffer_node);
+                    p_sending_buffer_node = NULL;
+
+                    /* Reset the descriptor */
+                    p_setting_descriptor->basic.ptr_l = (uintptr_t) NULL;
+                    p_setting_descriptor->basic.dt    = LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY;
+                }
+            }
+
+            /* Return the buffer_node to pool. */
+            if (NULL != p_sending_buffer_node)
+            {
+                r_rmac_buffer_enqueue(&p_instance_ctrl->buffer_node_pool, p_sending_buffer_node);
+            }
+
+            /* Send the pending buffer when it exists */
+            if ((NULL != p_sending_buffer) && (LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY == p_setting_descriptor->basic.dt))
+            {
+                /* Set the frame to the descriptor. The descriptor type is set at the end of the function. */
+                p_sent_descriptor = p_setting_descriptor;
+                r_rmac_set_tx_descriptor(p_instance_ctrl,
+                                         p_setting_descriptor,
+                                         p_sending_buffer,
+                                         sending_buffer_size,
+                                         ddfw_request,
+                                         sending_tx_port);
+
+#if RMAC_CFG_TAS_BASED_FRAME_TRANSMISSION == 1
+                if (p_send_ctrl->ipv_enable)
+                {
+                    p_setting_descriptor->info1_tx.ipv =
+                        (uint8_t) (p_send_ctrl->ipv & LAYER3_SWITCH_TX_DESCRIPTOR_IPV_BIT_MASK);
+                }
+#endif
+            }
+
+            /* Set next descriptor pointer with considering back to top. */
+            p_setting_descriptor = r_rmac_get_next_tx_descriptor_in_ring_queue(p_setting_descriptor,
+                                                                               p_target_tx_descriptor_queue,
+                                                                               p_terminal_linkfix_descriptor);
+        }
+
+        if (NULL == p_sent_descriptor)
+        {
+            p_instance_ctrl->p_last_tx_descriptor = p_hw_current_descriptor;
         }
         else
         {
-            next_write_queue = p_instance_ctrl->write_queue_index;
+            p_instance_ctrl->p_last_tx_descriptor = p_sent_descriptor;
         }
 
-        err =
-            r_rmac_set_tx_buffer(p_instance_ctrl, p_write_buffer, frame_length,
-                                 p_extend->p_tx_queue_list[next_write_queue].index);
-
-        /* Try to write to the next queue. */
-        if (FSP_ERR_OVERFLOW == err)
-        {
-            RMAC_INCREMENT_DESCRIPTOR_QUEUE_INDEX(next_write_queue, p_extend->tx_queue_num);
-            if (p_instance_ctrl->tx_running_queue_index != next_write_queue)
-            {
-                err =
-                    r_rmac_set_tx_buffer(p_instance_ctrl, p_write_buffer, frame_length,
-                                         p_extend->p_tx_queue_list[next_write_queue].index);
-            }
-        }
+        /* Request to Send */
+        *p_gwca_gwtrc_reg = (*p_gwca_gwtrc_reg) |
+                            (1 << ((p_extend->p_tx_queue_list[0].index) % LAYER3_SWITCH_REGISTER_SIZE));
     }
 
     FSP_CRITICAL_SECTION_EXIT;
-
-    if (FSP_SUCCESS == err)
-    {
-        /* If non-zerocoy mode, move the internal buffer node to the pool. */
-        if (ETHER_ZEROCOPY_DISABLE == p_instance_ctrl->p_cfg->zerocopy)
-        {
-            r_rmac_buffer_enqueue(&p_instance_ctrl->buffer_node_pool, p_write_buffer_node);
-        }
-    }
-    else
-    {
-        /* Copy the zerocopy buffer to a new buffer node. */
-        if (NULL == p_write_buffer_node)
-        {
-            p_write_buffer_node = r_rmac_buffer_dequeue(&p_instance_ctrl->buffer_node_pool);
-            FSP_ERROR_RETURN(NULL != p_write_buffer_node, FSP_ERR_ETHER_ERROR_TRANSMIT_BUFFER_FULL);
-            p_write_buffer_node->p_buffer = p_write_buffer;
-            p_write_buffer_node->size     = frame_length;
-        }
-
-        /* If write process fails, add the buffer to the pending queue. */
-        r_rmac_buffer_enqueue(&p_instance_ctrl->tx_pending_buffer_queue, p_write_buffer_node);
-        err = FSP_SUCCESS;
-    }
-
-    /* Check if all TX queues are stopped. */
-    if (p_instance_ctrl->tx_running_queue_index == RMAC_INVALID_QUEUE_INDEX)
-    {
-        FSP_CRITICAL_SECTION_ENTER;
-
-        /* When all TX queues are stopped, start transmission  */
-        if (FSP_SUCCESS ==
-            r_rmac_start_tx_queue(p_instance_ctrl, p_extend->p_tx_queue_list[next_write_queue].index))
-        {
-            p_instance_ctrl->tx_running_queue_index = next_write_queue;
-        }
-        else
-        {
-            p_instance_ctrl->tx_running_queue_index = RMAC_INVALID_QUEUE_INDEX;
-        }
-
-        RMAC_INCREMENT_DESCRIPTOR_QUEUE_INDEX(next_write_queue, p_extend->tx_queue_num);
-
-        FSP_CRITICAL_SECTION_EXIT;
-    }
-
-    p_instance_ctrl->write_queue_index = next_write_queue;
 
     return err;
 }                                      /* End of function R_RMAC_Write() */
@@ -806,23 +1047,29 @@ fsp_err_t R_RMAC_Write (ether_ctrl_t * const p_ctrl, void * const p_buffer, uint
  ***********************************************************************************************************************/
 fsp_err_t R_RMAC_TxStatusGet (ether_ctrl_t * const p_ctrl, void * const p_buffer_address)
 {
-    rmac_instance_ctrl_t * p_instance_ctrl       = (rmac_instance_ctrl_t *) p_ctrl;
-    uint8_t             ** p_sent_buffer_address = (uint8_t **) p_buffer_address;
+    rmac_instance_ctrl_t * p_instance_ctrl = (rmac_instance_ctrl_t *) p_ctrl;
     fsp_err_t              err;
 
 #if (RMAC_CFG_PARAM_CHECKING_ENABLE)
     FSP_ASSERT(p_instance_ctrl);
     FSP_ERROR_RETURN(RMAC_OPEN == p_instance_ctrl->open, FSP_ERR_NOT_OPEN);
     FSP_ERROR_RETURN(NULL != p_buffer_address, FSP_ERR_INVALID_POINTER);
+    FSP_ERROR_RETURN(ETHER_ZEROCOPY_ENABLE == p_instance_ctrl->p_cfg->zerocopy, FSP_ERR_INVALID_MODE);
 #endif
+
+    uint8_t ** p_sent_buffer_address = (uint8_t **) p_buffer_address;
 
     FSP_CRITICAL_SECTION_DEFINE;
     FSP_CRITICAL_SECTION_ENTER;
 
-    if (NULL != p_instance_ctrl->p_last_sent_buffer)
+    /* The Buffer which had included a sending data is retrieved from FEMPTY descriptor in ISR callback or Write function. */
+    rmac_buffer_node_t * p_last_sended_buffer_node = r_rmac_buffer_dequeue(&p_instance_ctrl->tx_empty_buffer_queue);
+    if (NULL != p_last_sended_buffer_node)
     {
-        *p_sent_buffer_address              = p_instance_ctrl->p_last_sent_buffer;
-        p_instance_ctrl->p_last_sent_buffer = NULL;
+        *p_sent_buffer_address              = p_last_sended_buffer_node->p_buffer;
+        p_last_sended_buffer_node->p_buffer = NULL;
+        p_last_sended_buffer_node->size     = 0;
+        r_rmac_buffer_enqueue(&p_instance_ctrl->buffer_node_pool, p_last_sended_buffer_node);
         err = FSP_SUCCESS;
     }
     else
@@ -834,7 +1081,7 @@ fsp_err_t R_RMAC_TxStatusGet (ether_ctrl_t * const p_ctrl, void * const p_buffer
     FSP_CRITICAL_SECTION_EXIT;
 
     return err;
-}                                      /* End of function R_RMAC_VersionGet() */
+}                                      /* End of function R_RMAC_TxStatusGet() */
 
 /*******************************************************************************************************************//**
  * Updates the user callback with the option to provide memory for the callback argument structure.
@@ -893,6 +1140,7 @@ fsp_err_t R_RMAC_CallbackSet (ether_ctrl_t * const          p_api_ctrl,
  * @retval  FSP_SUCCESS                             Processing completed successfully.
  * @retval  FSP_ERR_ASSERTION                       A pointer argument is NULL.
  * @retval  FSP_ERR_NOT_OPEN                        The control block has not been opened.
+ * @retval  FSP_ERR_INVALID_POINTER                 Pointer to an argument is NULL.
  ***********************************************************************************************************************/
 fsp_err_t R_RMAC_SetWriteConfig (ether_ctrl_t * const p_ctrl, rmac_write_cfg_t * const p_write_cfg)
 {
@@ -916,6 +1164,7 @@ fsp_err_t R_RMAC_SetWriteConfig (ether_ctrl_t * const p_ctrl, rmac_write_cfg_t *
  * @retval  FSP_SUCCESS                             Processing completed successfully.
  * @retval  FSP_ERR_ASSERTION                       A pointer argument is NULL.
  * @retval  FSP_ERR_NOT_OPEN                        The control block has not been opened.
+ * @retval  FSP_ERR_INVALID_POINTER                 Pointer to an argument is NULL.
  ***********************************************************************************************************************/
 fsp_err_t R_RMAC_GetTxTimestamp (ether_ctrl_t * const p_ctrl, rmac_timestamp_t * const p_timestamp)
 {
@@ -928,12 +1177,17 @@ fsp_err_t R_RMAC_GetTxTimestamp (ether_ctrl_t * const p_ctrl, rmac_timestamp_t *
     FSP_ERROR_RETURN(RMAC_OPEN == p_instance_ctrl->open, FSP_ERR_NOT_OPEN);
 #endif
 
+    FSP_CRITICAL_SECTION_DEFINE;
+    FSP_CRITICAL_SECTION_ENTER;
+
     p_timestamp->ns        = p_instance_ctrl->tx_timestamp.ns;
     p_timestamp->sec_lower = p_instance_ctrl->tx_timestamp.sec_lower;
 
     /* Clear timestamp */
     p_instance_ctrl->tx_timestamp.ns        = 0;
     p_instance_ctrl->tx_timestamp.sec_lower = 0;
+
+    FSP_CRITICAL_SECTION_EXIT;
 
     return FSP_SUCCESS;
 }
@@ -944,6 +1198,7 @@ fsp_err_t R_RMAC_GetTxTimestamp (ether_ctrl_t * const p_ctrl, rmac_timestamp_t *
  * @retval  FSP_SUCCESS                             Processing completed successfully.
  * @retval  FSP_ERR_ASSERTION                       A pointer argument is NULL.
  * @retval  FSP_ERR_NOT_OPEN                        The control block has not been opened.
+ * @retval  FSP_ERR_INVALID_POINTER                 Pointer to an argument is NULL.
  ***********************************************************************************************************************/
 fsp_err_t R_RMAC_GetRxTimestamp (ether_ctrl_t * const p_ctrl, rmac_timestamp_t * const p_timestamp)
 {
@@ -977,7 +1232,8 @@ fsp_err_t R_RMAC_GetRxTimestamp (ether_ctrl_t * const p_ctrl, rmac_timestamp_t *
  * @retval  FSP_ERR_ASSERTION            Pointer to RMAC control block or configuration structure is NULL
  * @retval  FSP_ERR_INVALID_CHANNEL      Invalid channel number is given.
  * @retval  FSP_ERR_INVALID_POINTER      Pointer to MAC address is NULL.
- * @retval  FSP_ERR_INVALID_ARGUMENT     Irq number lower then 0.
+ * @retval  FSP_ERR_INVALID_ARGUMENT     Buffers are not set in non zero-copy mode.
+ * @retval  FSP_ERR_UNSUPPORTED          Padding is not supported. Padding must be disabled.
  **********************************************************************************************************************/
 static fsp_err_t rmac_open_param_check (rmac_instance_ctrl_t const * const p_instance_ctrl,
                                         ether_cfg_t const * const          p_cfg)
@@ -1073,6 +1329,9 @@ static void rmac_configure_reception_filter (rmac_instance_ctrl_t const * const 
  * @retval  FSP_ERR_ETHER_ERROR_LINK    Auto-negotiation of PHY-LSI is not completed
  *                                      or result of Auto-negotiation is abnormal.
  *
+ * @return                                              See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *                                                      This function calls:
+ *                                                          * @ref R_LAYER3_SWITCH_StartDescriptorQueue
  ***********************************************************************************************************************/
 static fsp_err_t rmac_do_link (rmac_instance_ctrl_t * const                 p_instance_ctrl,
                                const layer3_switch_magic_packet_detection_t mode)
@@ -1082,6 +1341,7 @@ static fsp_err_t rmac_do_link (rmac_instance_ctrl_t * const                 p_in
     rmac_extended_cfg_t          * p_rmac_extended_cfg;
     layer3_switch_extended_cfg_t * p_switch_extended_cfg;
     const ether_phy_instance_t   * p_phy_instance;
+    volatile uint32_t            * p_gwca_gwdid_reg;
 
     layer3_switch_port_cfg_t port_cfg = {0};
     uint32_t                 line_speed_duplex;
@@ -1096,16 +1356,18 @@ static fsp_err_t rmac_do_link (rmac_instance_ctrl_t * const                 p_in
 
     p_rmac_extended_cfg   = (rmac_extended_cfg_t *) p_instance_ctrl->p_cfg->p_extend;
     p_switch_extended_cfg = (layer3_switch_extended_cfg_t *) p_rmac_extended_cfg->p_ether_switch->p_cfg->p_extend;
+    const layer3_switch_instance_ctrl_t * p_ether_switch_ctrl = p_rmac_extended_cfg->p_ether_switch->p_ctrl;
 
     for (uint8_t j = 0;
          (j <= ((BSP_FEATURE_ETHER_NUM_CHANNELS - 1) / (sizeof(uint32_t) * 8))) && (FSP_SUCCESS == link_result);
          j++)
     {
-        for (uint8_t i = 0;
-             (p_instance_ctrl->last_link_up_ports.link_status[j] >= (1U << i)) && (FSP_SUCCESS == link_result);
-             i++)
+        /* The ports that have become link up and whose link speed has not been configured yet. */
+        uint32_t pending_ports = p_instance_ctrl->last_link_up_ports.link_status[j];
+
+        for (uint8_t i = 0; (pending_ports >= (1U << i)) && (FSP_SUCCESS == link_result); i++)
         {
-            if (p_instance_ctrl->last_link_up_ports.link_status[j] & (1U << i))
+            if (pending_ports & (1U << i))
             {
                 p_phy_instance =
                     (ether_phy_instance_t *) p_switch_extended_cfg->p_ether_phy_instances[i +
@@ -1119,6 +1381,13 @@ static fsp_err_t rmac_do_link (rmac_instance_ctrl_t * const                 p_in
                                                                            &line_speed_duplex,
                                                                            &local_pause,
                                                                            &partner_pause);
+
+                if (FSP_SUCCESS == link_result)
+                {
+                    /* The link speed of this port has been configured. The ports that failed are kept so that they are
+                     * configured when this function is called again. */
+                    p_instance_ctrl->last_link_up_ports.link_status[j] &= ~(1U << i);
+                }
             }
         }
     }
@@ -1135,28 +1404,30 @@ static fsp_err_t rmac_do_link (rmac_instance_ctrl_t * const                 p_in
              * Until then, reception is kept disabled.
              */
             port_cfg.forwarding_to_cpu_enable = false;
-            R_LAYER3_SWITCH_ConfigurePort(p_rmac_extended_cfg->p_ether_switch->p_ctrl,
-                                          p_instance_ctrl->p_cfg->channel,
-                                          &port_cfg);
-
-            /* Reload RX queue. */
-            if (NULL != p_instance_ctrl->p_cfg->pp_ether_buffers)
-            {
-                p_instance_ctrl->rx_running_queue_index = 0;
-                err = R_LAYER3_SWITCH_StartDescriptorQueue(p_rmac_extended_cfg->p_ether_switch->p_ctrl,
-                                                           p_rmac_extended_cfg->p_rx_queue_list[0].index);
-            }
 
             /* Set callback for switch data interrupt. */
             port_cfg.p_callback        = r_rmac_switch_interrupt_callback;
             port_cfg.p_context         = p_instance_ctrl;
             port_cfg.p_callback_memory = NULL;
-
-            /* Enable reception. */
-            port_cfg.forwarding_to_cpu_enable = true;
             R_LAYER3_SWITCH_ConfigurePort(p_rmac_extended_cfg->p_ether_switch->p_ctrl,
                                           p_instance_ctrl->p_cfg->channel,
                                           &port_cfg);
+
+            /* Disable GWCA data interrupts for the RX queues used by this port */
+            p_gwca_gwdid_reg = (uint32_t *) ((uintptr_t) &(p_ether_switch_ctrl->p_gwca_reg->GWDID0) +
+                                             ((p_rmac_extended_cfg->p_rx_queue_list[0].index / RMAC_REGISTER_SIZE) *
+                                              RMAC_INTERRUPT_REGISTER_OFFSET));
+
+            /* Set bit field of this queue. */
+            *p_gwca_gwdid_reg = (*p_gwca_gwdid_reg) |
+                                (1 << (p_rmac_extended_cfg->p_rx_queue_list[0].index % RMAC_REGISTER_SIZE));
+
+            /* Reload RX queue. */
+            if (NULL != p_instance_ctrl->p_cfg->pp_ether_buffers)
+            {
+                err = R_LAYER3_SWITCH_StartDescriptorQueue(p_rmac_extended_cfg->p_ether_switch->p_ctrl,
+                                                           p_rmac_extended_cfg->p_rx_queue_list[0].index);
+            }
         }
         else
         {
@@ -1183,7 +1454,9 @@ static fsp_err_t rmac_do_link (rmac_instance_ctrl_t * const                 p_in
  *
  * @retval  FSP_SUCCESS:                  Link is up
  * @retval  FSP_ERR_ETHER_ERROR_LINK:     Link is down
- * @retval  FSP_ERR_ETHER_PHY_ERROR_LINK  Initialization of PHY-LSI failed.
+ * @return                                              See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *                                                      This function calls:
+ *                                                          * @ref R_LAYER3_SWITCH_LinkStatusCheck
  **********************************************************************************************************************/
 static fsp_err_t rmac_link_status_check (rmac_instance_ctrl_t * const p_instance_ctrl)
 {
@@ -1245,14 +1518,15 @@ static fsp_err_t rmac_link_status_check (rmac_instance_ctrl_t * const p_instance
         }
     }
 
-    if (err == FSP_SUCCESS)
+    for (uint8_t i = 0; i <= ((BSP_FEATURE_ETHER_NUM_CHANNELS - 1) / (sizeof(uint32_t) * 8)); i++)
     {
-        for (uint8_t i = 0; i <= ((BSP_FEATURE_ETHER_NUM_CHANNELS - 1) / (sizeof(uint32_t) * 8)); i++)
-        {
-            /* Save ports that have just transitioned to link up */
-            p_instance_ctrl->last_link_up_ports.link_status[i] = link_status.link_status[i] &
-                                                                 ~p_instance_ctrl->current_link_up_ports.link_status[i];
-        }
+        /* Save ports that have just transitioned to link up. The ports whose link speed has not been configured yet
+         * (rmac_do_link() failed or the link was not established as a whole) are kept, and the ports that became link
+         * down are removed. */
+        p_instance_ctrl->last_link_up_ports.link_status[i] =
+            (p_instance_ctrl->last_link_up_ports.link_status[i] |
+             (link_status.link_status[i] & ~p_instance_ctrl->current_link_up_ports.link_status[i])) &
+            link_status.link_status[i];
     }
 
     /* Update current link up ports for next comparison */
@@ -1326,7 +1600,7 @@ static void rmac_call_callback (rmac_instance_ctrl_t * p_instance_ctrl, ether_ca
  ***********************************************************************************************************************/
 static void rmac_init_descriptors (rmac_instance_ctrl_t * const p_instance_ctrl)
 {
-    layer3_switch_descriptor_t descriptor = {0};
+    layer3_switch_rx_descriptor_t rx_descriptor = {0};
 
     rmac_extended_cfg_t * p_extend      = (rmac_extended_cfg_t *) p_instance_ctrl->p_cfg->p_extend;
     uint32_t              buffers_index = 0;
@@ -1342,11 +1616,10 @@ static void rmac_init_descriptors (rmac_instance_ctrl_t * const p_instance_ctrl)
     p_instance_ctrl->rx_empty_buffer_queue.p_tail = NULL;
 
     /* Enable Data interrupt for RX descriptor. */
-    descriptor.basic.die = 1;
+    rx_descriptor.basic.die = 1;
 
     /* Initialize variables that used for RX. */
-    p_instance_ctrl->read_queue_index                  = 0;
-    p_instance_ctrl->rx_running_queue_index            = RMAC_INVALID_QUEUE_INDEX;
+    p_instance_ctrl->next_isr_read_descriptor_index    = 0;
     p_instance_ctrl->rx_completed_buffer_queue.p_head  = NULL;
     p_instance_ctrl->rx_completed_buffer_queue.p_tail  = NULL;
     p_instance_ctrl->rx_unreleased_buffer_queue.p_head = NULL;
@@ -1354,55 +1627,72 @@ static void rmac_init_descriptors (rmac_instance_ctrl_t * const p_instance_ctrl)
 
     if (NULL != p_instance_ctrl->p_cfg->pp_ether_buffers)
     {
-        p_instance_ctrl->rx_initialized_buffer_num = p_instance_ctrl->p_cfg->num_rx_descriptors;
+        /* Set initializing buffer count. */
+        p_instance_ctrl->rx_initialized_buffer_num = p_extend->p_rx_queue_list[0].queue_cfg.array_length - 1;
 
         /* Settings for RX descriptors */
-        descriptor.basic.ds_h = (RMAC_DESCRIPTOR_FIELD_DS_UPPER_MASK & RMAC_MAXIMUM_FRAME_SIZE) >>
-                                RMAC_DESCRIPTOR_FIELD_DS_UPPER_POSITION;
-        descriptor.basic.ds_l = RMAC_DESCRIPTOR_FIELD_DS_LOWER_MASK & RMAC_MAXIMUM_FRAME_SIZE;
-        descriptor.basic.dt   = LAYER3_SWITCH_DESCRIPTOR_TYPE_FEMPTY;
+        rx_descriptor.basic.ds_h = (RMAC_DESCRIPTOR_FIELD_DS_UPPER_MASK & RMAC_MAXIMUM_FRAME_SIZE) >>
+                                   RMAC_DESCRIPTOR_FIELD_DS_UPPER_POSITION;
+        rx_descriptor.basic.ds_l = RMAC_DESCRIPTOR_FIELD_DS_LOWER_MASK & RMAC_MAXIMUM_FRAME_SIZE;
+        rx_descriptor.basic.dt   = LAYER3_SWITCH_DESCRIPTOR_TYPE_FEMPTY;
     }
     else
     {
+        /* Zero-copy: RxBufferUpdate() supplies the buffers again after every link-up. */
         p_instance_ctrl->rx_initialized_buffer_num = 0;
     }
 
-    /* Initialize descriptors of each RX queue if buffers are allocated by configuration. */
-    for (uint32_t i = 0; i < p_extend->rx_queue_num; i++)
+    /* Initialize descriptors of the RX ring queue if buffers are allocated by configuration. */
+    for (uint32_t j = 0; j < p_extend->p_rx_queue_list[0].queue_cfg.array_length - 1; j++)
     {
-        /* For each RX descriptor exclude the last. */
-        for (uint32_t j = 0; j < p_extend->p_rx_queue_list[0].queue_cfg.array_length - 1; j++)
+        /* Get a node without buffer. */
+        p_buffer_node           = &p_extend->p_buffer_node_list[nodes_index];
+        p_buffer_node->p_buffer = NULL;
+        nodes_index++;
+
+        if (NULL != p_instance_ctrl->p_cfg->pp_ether_buffers)
         {
-            /* Get a node without buffer. */
-            p_buffer_node           = &p_extend->p_buffer_node_list[nodes_index];
-            p_buffer_node->p_buffer = NULL;
-            nodes_index++;
+            rx_descriptor.basic.ptr_h =
+                (RMAC_DESCRIPTOR_FIELD_PTR_UPPER_MASK &
+                 (uint64_t) (uintptr_t) p_instance_ctrl->p_cfg->pp_ether_buffers[buffers_index]) >>
+                RMAC_DESCRIPTOR_FIELD_PTR_UPPER_POSITION;
+            rx_descriptor.basic.ptr_l = RMAC_DESCRIPTOR_FIELD_PTR_LOWER_MASK &
+                                        (uintptr_t) p_instance_ctrl->p_cfg->pp_ether_buffers[buffers_index];
 
-            if (NULL != p_instance_ctrl->p_cfg->pp_ether_buffers)
-            {
-                descriptor.basic.ptr_h =
-                    (RMAC_DESCRIPTOR_FIELD_PTR_UPPER_MASK &
-                     (uint64_t) (uintptr_t) p_instance_ctrl->p_cfg->pp_ether_buffers[buffers_index]) >>
-                    RMAC_DESCRIPTOR_FIELD_PTR_UPPER_POSITION;
-                descriptor.basic.ptr_l = RMAC_DESCRIPTOR_FIELD_PTR_LOWER_MASK &
-                                         (uintptr_t) p_instance_ctrl->p_cfg->pp_ether_buffers[buffers_index];
+            /* Set data to descriptor. */
+            R_LAYER3_SWITCH_SetDescriptor(p_extend->p_ether_switch->p_ctrl,
+                                          p_extend->p_rx_queue_list[0].index,
+                                          (void *) &rx_descriptor);
 
-                /* Set data to descriptor. */
-                R_LAYER3_SWITCH_SetDescriptor(p_extend->p_ether_switch->p_ctrl,
-                                              p_extend->p_rx_queue_list[i].index,
-                                              &descriptor);
-
-                /* Add to RX buffer pool without a buffer. */
-                r_rmac_buffer_enqueue(&p_instance_ctrl->buffer_node_pool, p_buffer_node);
-                buffers_index++;
-            }
-            else
-            {
-                /* Add to unreleased buffer queue without a buffer. */
-                r_rmac_buffer_enqueue(&p_instance_ctrl->rx_unreleased_buffer_queue, p_buffer_node);
-            }
+            /* Add to RX buffer pool without a buffer. */
+            r_rmac_buffer_enqueue(&p_instance_ctrl->buffer_node_pool, p_buffer_node);
+            buffers_index++;
+        }
+        else
+        {
+            /* Add to buffer_node_pool because this node has no buffer. */
+            r_rmac_buffer_enqueue(&p_instance_ctrl->buffer_node_pool, p_buffer_node);
         }
     }
+
+    /* Set LINKFIX to the terminal descriptor for the ring descriptor queue */
+    uint32_t terminal_descriptor_index = p_extend->p_rx_queue_list[0].queue_cfg.array_length - 1;
+    layer3_switch_rx_descriptor_t * p_target_rx_descriptor_queue =
+        (layer3_switch_rx_descriptor_t *) p_extend->p_rx_queue_list[0].queue_cfg.p_descriptor_array;
+    layer3_switch_rx_descriptor_t * p_terminal_linkfix_rx_descriptor =
+        &(p_target_rx_descriptor_queue[terminal_descriptor_index]);
+    layer3_switch_rx_descriptor_t * p_start_rx_descriptor = &(p_target_rx_descriptor_queue[0]);
+    rx_descriptor.basic.ptr_h =
+        (RMAC_DESCRIPTOR_FIELD_PTR_UPPER_MASK &
+         (uint64_t) (uintptr_t) p_start_rx_descriptor) >>
+        RMAC_DESCRIPTOR_FIELD_PTR_UPPER_POSITION;
+    rx_descriptor.basic.ptr_l = RMAC_DESCRIPTOR_FIELD_PTR_LOWER_MASK &
+                                (uintptr_t) p_start_rx_descriptor;
+    rx_descriptor.basic.dt   = LAYER3_SWITCH_DESCRIPTOR_TYPE_LINKFIX;
+    rx_descriptor.basic.ds_h = 0;
+    rx_descriptor.basic.ds_l = 0;
+    rx_descriptor.basic.die  = 0;
+    memcpy(p_terminal_linkfix_rx_descriptor, &rx_descriptor, sizeof(layer3_switch_rx_descriptor_t));
 
     /* Save the remaining reception buffers as reserves. */
     if (NULL != p_instance_ctrl->p_cfg->pp_ether_buffers)
@@ -1418,44 +1708,61 @@ static void rmac_init_descriptors (rmac_instance_ctrl_t * const p_instance_ctrl)
     }
 
     /* Settings for TX descriptors.*/
-    /* Initialize variables that used for TX. */
-    p_instance_ctrl->write_queue_index      = 0;
-    p_instance_ctrl->tx_running_queue_index = RMAC_INVALID_QUEUE_INDEX;
+    layer3_switch_tx_descriptor_t tx_descriptor = {0};
 
+    /* Initialize variables that used for TX. */
+    p_instance_ctrl->p_next_reclaim_tx_descriptor   = NULL;
+    p_instance_ctrl->p_last_tx_descriptor           = NULL;
     p_instance_ctrl->tx_pending_buffer_queue.p_head = NULL;
     p_instance_ctrl->tx_pending_buffer_queue.p_tail = NULL;
 
     /* Set descriptor type as terminate descriptor. TX descriptors will be set actual buffer in Write() API. */
-    descriptor.basic.dt    = LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY;
-    descriptor.basic.ptr_h = 0;
-    descriptor.basic.ptr_l = (uintptr_t) NULL;
-    descriptor.basic.ds_h  = 0;
-    descriptor.basic.ds_l  = 0;
-    descriptor.basic.die   = 0;
-    descriptor.basic.ds_l  = 0;
+    tx_descriptor.basic.dt    = LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY;
+    tx_descriptor.basic.ptr_h = 0;
+    tx_descriptor.basic.ptr_l = (uintptr_t) NULL;
+    tx_descriptor.basic.ds_h  = 0;
+    tx_descriptor.basic.ds_l  = 0;
+    tx_descriptor.basic.die   = 0;
+    tx_descriptor.basic.ds_l  = 0;
 
-    /* Initialize descriptors of each TX queue */
-    for (uint32_t i = 0; i < p_extend->tx_queue_num; i++)
+    /* Initialize descriptors of the TX ring queue */
+    for (uint32_t j = 0; j < p_extend->p_tx_queue_list[0].queue_cfg.array_length - 1; j++)
     {
-        /* For each TX descriptor exclude the last. */
-        for (uint32_t j = 0; j < p_extend->p_tx_queue_list[0].queue_cfg.array_length - 1; j++)
-        {
-            /* Set data to descriptor. */
-            R_LAYER3_SWITCH_SetDescriptor(p_extend->p_ether_switch->p_ctrl,
-                                          p_extend->p_tx_queue_list[i].index,
-                                          &descriptor);
-        }
-
-        /* Performing a null transmission to initialize the TX queue.  */
-        R_LAYER3_SWITCH_StartDescriptorQueue(p_extend->p_ether_switch->p_ctrl, p_extend->p_tx_queue_list[i].index);
+        /* Set data to descriptor. */
+        R_LAYER3_SWITCH_SetDescriptor(p_extend->p_ether_switch->p_ctrl,
+                                      p_extend->p_tx_queue_list[0].index,
+                                      (void *) &tx_descriptor);
     }
+
+    /* Set LINKFIX to the terminal descriptor for the ring descriptor queue */
+    terminal_descriptor_index = p_extend->p_tx_queue_list[0].queue_cfg.array_length - 1;
+    layer3_switch_tx_descriptor_t * p_target_tx_descriptor_queue =
+        (layer3_switch_tx_descriptor_t *) p_extend->p_tx_queue_list[0].queue_cfg.p_descriptor_array;
+    layer3_switch_tx_descriptor_t * p_terminal_linkfix_tx_descriptor =
+        &(p_target_tx_descriptor_queue[terminal_descriptor_index]);
+    layer3_switch_tx_descriptor_t * p_start_tx_descriptor = &(p_target_tx_descriptor_queue[0]);
+    tx_descriptor.basic.ptr_h =
+        (RMAC_DESCRIPTOR_FIELD_PTR_UPPER_MASK &
+         (uint64_t) (uintptr_t) p_start_tx_descriptor) >>
+        RMAC_DESCRIPTOR_FIELD_PTR_UPPER_POSITION;
+    tx_descriptor.basic.ptr_l = RMAC_DESCRIPTOR_FIELD_PTR_LOWER_MASK &
+                                (uintptr_t) p_start_tx_descriptor;
+    tx_descriptor.basic.dt   = LAYER3_SWITCH_DESCRIPTOR_TYPE_LINKFIX;
+    tx_descriptor.basic.ds_h = 0;
+    tx_descriptor.basic.ds_l = 0;
+    tx_descriptor.basic.die  = 0;
+    memcpy(p_terminal_linkfix_tx_descriptor, &tx_descriptor, sizeof(layer3_switch_tx_descriptor_t));
+
+    /* Performing a null transmission to initialize the TX queue.  */
+    R_LAYER3_SWITCH_StartDescriptorQueue(p_extend->p_ether_switch->p_ctrl, p_extend->p_tx_queue_list[0].index);
 
     /* Save the remaining transmit buffers as reserves. */
     while (nodes_index < p_extend->buffer_node_num)
     {
         p_buffer_node = &p_extend->p_buffer_node_list[nodes_index];
         nodes_index++;
-        if ((ETHER_ZEROCOPY_DISABLE == p_instance_ctrl->p_cfg->zerocopy) &&
+        if ((p_instance_ctrl->p_cfg->pp_ether_buffers != NULL) &&
+            (ETHER_ZEROCOPY_DISABLE == p_instance_ctrl->p_cfg->zerocopy) &&
             (buffers_index < (p_instance_ctrl->p_cfg->num_tx_descriptors + p_instance_ctrl->p_cfg->num_rx_descriptors)))
         {
             p_buffer_node->p_buffer = p_instance_ctrl->p_cfg->pp_ether_buffers[buffers_index];
@@ -1501,22 +1808,23 @@ static void rmac_init_buffers (rmac_instance_ctrl_t * const p_instance_ctrl)
     }
 }                                      /* End of function rmac_init_buffers() */
 
+/*******************************************************************************************************************//**
+ * @brief Creates the TX and RX descriptor queues in the layer 3 switch.
+ *
+ * @retval  FSP_SUCCESS                         Processing completed successfully.
+ * @return                                              See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *                                                      This function calls:
+ *                                                          * @ref R_LAYER3_SWITCH_CreateDescriptorQueue
+ **********************************************************************************************************************/
 static fsp_err_t rmac_init_descriptor_queues (rmac_instance_ctrl_t * const p_instance_ctrl)
 {
     rmac_extended_cfg_t * p_extend = (rmac_extended_cfg_t *) p_instance_ctrl->p_cfg->p_extend;
     fsp_err_t             err      = FSP_SUCCESS;
 
     /* Initialize TX queues. */
-    for (uint32_t i = 0; i < p_extend->tx_queue_num; i++)
-    {
-        err = R_LAYER3_SWITCH_CreateDescriptorQueue(p_extend->p_ether_switch->p_ctrl,
-                                                    &p_extend->p_tx_queue_list[i].index,
-                                                    &p_extend->p_tx_queue_list[i].queue_cfg);
-        if (FSP_SUCCESS != err)
-        {
-            break;
-        }
-    }
+    err = R_LAYER3_SWITCH_CreateDescriptorQueue(p_extend->p_ether_switch->p_ctrl,
+                                                &p_extend->p_tx_queue_list[0].index,
+                                                &p_extend->p_tx_queue_list[0].queue_cfg);
 
 #if LAYER3_SWITCH_CFG_GPTP_ENABLE
     if (FSP_SUCCESS == err)
@@ -1531,190 +1839,9 @@ static fsp_err_t rmac_init_descriptor_queues (rmac_instance_ctrl_t * const p_ins
     if (FSP_SUCCESS == err)
     {
         /* Initialize RX queues. */
-        for (uint32_t i = 0; i < p_extend->rx_queue_num; i++)
-        {
-            err = R_LAYER3_SWITCH_CreateDescriptorQueue(p_extend->p_ether_switch->p_ctrl,
-                                                        &p_extend->p_rx_queue_list[i].index,
-                                                        &p_extend->p_rx_queue_list[i].queue_cfg);
-            if (FSP_SUCCESS != err)
-            {
-                break;
-            }
-        }
-    }
-
-    return err;
-}
-
-/***********************************************************************************************************************
- * Reset RX descriptor. If a buffer is passed, set it to descriptor.
- * When all descriptors in the queue are reset, increment index of the queue and restart next queue.
- ***********************************************************************************************************************/
-static fsp_err_t r_rmac_set_rx_buffer (rmac_instance_ctrl_t * p_instance_ctrl, rmac_buffer_node_t * p_buffer_node)
-{
-    rmac_extended_cfg_t      * p_extend   = (rmac_extended_cfg_t *) p_instance_ctrl->p_cfg->p_extend;
-    layer3_switch_descriptor_t descriptor = {0};
-    fsp_err_t err;
-
-    FSP_ERROR_RETURN(NULL != p_buffer_node, FSP_ERR_BUFFER_EMPTY);
-
-    /* Reset descriptor as waiting for reception.  */
-    descriptor.basic.err  = 0;
-    descriptor.basic.ds_h = (RMAC_DESCRIPTOR_FIELD_DS_UPPER_MASK & RMAC_MAXIMUM_FRAME_SIZE) >>
-                            RMAC_DESCRIPTOR_FIELD_DS_UPPER_POSITION;
-    descriptor.basic.ds_l = RMAC_DESCRIPTOR_FIELD_DS_LOWER_MASK & RMAC_MAXIMUM_FRAME_SIZE;
-    descriptor.basic.dt   = LAYER3_SWITCH_DESCRIPTOR_TYPE_FEMPTY;
-    descriptor.basic.die  = 1;
-
-    /* Update the buffer when a new buffer is passed. */
-    descriptor.basic.ptr_h =
-        (RMAC_DESCRIPTOR_FIELD_PTR_UPPER_MASK & (uint64_t) (uintptr_t) p_buffer_node->p_buffer) >>
-        RMAC_DESCRIPTOR_FIELD_PTR_UPPER_POSITION;
-    descriptor.basic.ptr_l = RMAC_DESCRIPTOR_FIELD_PTR_LOWER_MASK & (uintptr_t) p_buffer_node->p_buffer;
-
-    /* Set new buffer to the descriptor. */
-    if (RMAC_INVALID_QUEUE_INDEX != p_instance_ctrl->rx_running_queue_index)
-    {
-        p_instance_ctrl->read_queue_index = p_instance_ctrl->rx_running_queue_index;
-        RMAC_INCREMENT_DESCRIPTOR_QUEUE_INDEX(p_instance_ctrl->read_queue_index, p_extend->rx_queue_num);
-    }
-
-    err =
-        R_LAYER3_SWITCH_SetDescriptor(p_extend->p_ether_switch->p_ctrl,
-                                      p_extend->p_rx_queue_list[p_instance_ctrl->read_queue_index].index, &descriptor);
-
-    if (FSP_SUCCESS == err)
-    {
-        r_rmac_buffer_enqueue(&p_instance_ctrl->buffer_node_pool, p_buffer_node);
-    }
-    else
-    {
-        /* Failed to set to the descriptor, store the buffer. */
-        r_rmac_buffer_enqueue(&p_instance_ctrl->rx_empty_buffer_queue, p_buffer_node);
-        if (FSP_ERR_OVERFLOW == err)
-        {
-            /* If any RX queue is not running, restart this queue. */
-            if ((RMAC_INVALID_QUEUE_INDEX == p_instance_ctrl->rx_running_queue_index) &&
-                (p_instance_ctrl->rx_initialized_buffer_num == p_instance_ctrl->p_cfg->num_rx_descriptors))
-            {
-                fsp_err_t serr = R_LAYER3_SWITCH_StartDescriptorQueue(p_extend->p_ether_switch->p_ctrl,
-                                                                      p_extend->p_rx_queue_list[p_instance_ctrl->
-                                                                                                read_queue_index].index);
-                if (FSP_SUCCESS == serr)
-                {
-                    p_instance_ctrl->rx_running_queue_index = p_instance_ctrl->read_queue_index;
-                }
-                else
-                {
-                    p_instance_ctrl->rx_running_queue_index = RMAC_INVALID_QUEUE_INDEX;
-                }
-            }
-
-            RMAC_INCREMENT_DESCRIPTOR_QUEUE_INDEX(p_instance_ctrl->read_queue_index, p_extend->rx_queue_num);
-        }
-    }
-
-    return err;
-}
-
-/***********************************************************************************************************************
- * Set a buffer to the TX descriptor queue.
- ***********************************************************************************************************************/
-static fsp_err_t r_rmac_set_tx_buffer (rmac_instance_ctrl_t * p_instance_ctrl,
-                                       void                 * p_write_buffer,
-                                       uint32_t               frame_length,
-                                       uint32_t               queue_index)
-{
-    layer3_switch_descriptor_t descriptor = {0};
-    fsp_err_t                      err;
-    rmac_extended_cfg_t          * p_extend               = (rmac_extended_cfg_t *) p_instance_ctrl->p_cfg->p_extend;
-    layer3_switch_extended_cfg_t * p_layer3_switch_extend =
-        (layer3_switch_extended_cfg_t *) p_extend->p_ether_switch->p_cfg->p_extend;
-
-    /* Set the buffer address to the descriptor. */
-    descriptor.basic.ptr_h = (RMAC_DESCRIPTOR_FIELD_PTR_UPPER_MASK & (uint64_t) (uintptr_t) p_write_buffer) >>
-                             RMAC_DESCRIPTOR_FIELD_PTR_UPPER_POSITION;
-    descriptor.basic.ptr_l = RMAC_DESCRIPTOR_FIELD_PTR_LOWER_MASK & (uintptr_t) p_write_buffer;
-
-    /* Configure transmission descriptor. */
-    descriptor.basic.ds_h = (RMAC_DESCRIPTOR_FIELD_DS_UPPER_MASK & frame_length) >>
-                            RMAC_DESCRIPTOR_FIELD_DS_UPPER_POSITION;
-    descriptor.basic.ds_l   = RMAC_DESCRIPTOR_FIELD_DS_LOWER_MASK & frame_length;
-    descriptor.basic.dt     = LAYER3_SWITCH_DESCRIPTOR_TYPE_FSINGLE;
-    descriptor.basic.die    = 1;
-    descriptor.info1_tx.fmt = (uint8_t) (p_extend->transmission_descriptor_format & 0x1);
-
-    /*
-     * If the TX descriptor uses the direct descriptor format, set DV to select the destination ports.
-     * Otherwise, forwarding rules are used and DV is ignored.
-     */
-    if (RMAC_TRANSMISSION_DESCRIPTOR_FORMAT_DIRECT == descriptor.info1_tx.fmt)
-    {
-        descriptor.info1_tx.dv = RMAC_DESCRIPTOR_FIELD_DV_MASK & (1 << p_instance_ctrl->p_cfg->channel);
-    }
-    else
-    {
-        descriptor.info1_tx.dv = 0;
-    }
-
-    if (RMAC_WRITE_CFG_TX_TIMESTAMP_ENABLE == p_instance_ctrl->write_cfg.tx_timestamp_enable)
-    {
-        descriptor.info1_tx.txc = 1;
-        descriptor.info1_tx.tn  =
-            (uint8_t) (p_layer3_switch_extend->gptp_timer_numbers[p_instance_ctrl->p_cfg->channel] & 0x1);
-        descriptor.info1_tx.tsun =
-            ((uint8_t) ((p_instance_ctrl->p_cfg->channel & RMAC_TS_CHANNEL_MASK) << RMAC_TS_SEQUENCE_NUMBER_POS) |
-             (uint8_t) ((p_instance_ctrl->tx_timestamp_seq_num) & RMAC_TS_SEQUENCE_NUMBER_MASK));
-
-        p_instance_ctrl->tx_timestamp_seq_num = (p_instance_ctrl->tx_timestamp_seq_num + 1) &
-                                                RMAC_TS_SEQUENCE_NUMBER_MASK;
-    }
-    else
-    {
-        descriptor.info1_tx.txc  = 0;
-        descriptor.info1_tx.tn   = 0;
-        descriptor.info1_tx.tsun = 0;
-    }
-
-    err =
-        R_LAYER3_SWITCH_SetDescriptor(p_extend->p_ether_switch->p_ctrl, queue_index, &descriptor);
-
-    return err;
-}
-
-/***********************************************************************************************************************
- * Start a TX descriptor queue.
- ***********************************************************************************************************************/
-static fsp_err_t r_rmac_start_tx_queue (rmac_instance_ctrl_t * p_instance_ctrl, uint32_t queue_index)
-{
-    layer3_switch_descriptor_t descriptor = {0};
-    fsp_err_t             err             = FSP_SUCCESS;
-    rmac_extended_cfg_t * p_extend        = (rmac_extended_cfg_t *) p_instance_ctrl->p_cfg->p_extend;
-
-    /* Try to set a terminate descriptor to imply the end of the queue. */
-    descriptor.basic.dt = LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY;
-
-    while (FSP_SUCCESS == err)
-    {
-        err = R_LAYER3_SWITCH_SetDescriptor(p_extend->p_ether_switch->p_ctrl, queue_index, &descriptor);
-    }
-
-    /* Start transmission. */
-    err = R_LAYER3_SWITCH_StartDescriptorQueue(p_extend->p_ether_switch->p_ctrl, queue_index);
-
-    if (RMAC_WRITE_CFG_TX_TIMESTAMP_ENABLE == p_instance_ctrl->write_cfg.tx_timestamp_enable)
-    {
-        for (uint32_t i = 0; i < RMAC_GET_TX_TIMESTAMP_WAIT_TIME; i++)
-        {
-            /* If found tx timestamp, break from wait time. */
-            if (FSP_SUCCESS == r_rmac_get_tx_timestamp(p_instance_ctrl))
-            {
-                break;
-            }
-        }
-
-        /* Clear write configuration for next write */
-        p_instance_ctrl->write_cfg.tx_timestamp_enable = 0;
+        err = R_LAYER3_SWITCH_CreateDescriptorQueue(p_extend->p_ether_switch->p_ctrl,
+                                                    &p_extend->p_rx_queue_list[0].index,
+                                                    &p_extend->p_rx_queue_list[0].queue_cfg);
     }
 
     return err;
@@ -1725,39 +1852,37 @@ static fsp_err_t r_rmac_start_tx_queue (rmac_instance_ctrl_t * p_instance_ctrl, 
  **********************************************************************************************************************/
 static void r_rmac_disable_reception (rmac_instance_ctrl_t * p_instance_ctrl)
 {
-    rmac_extended_cfg_t      * p_extend   = (rmac_extended_cfg_t *) p_instance_ctrl->p_cfg->p_extend;
-    layer3_switch_port_cfg_t   port_cfg   = {0};
-    layer3_switch_descriptor_t descriptor = {0};
-
-    /* When magic packet detection is enabled, disable data interrupt. */
-    port_cfg.p_callback = NULL;
-
-    /* Disable CPU reception from this port. */
-    port_cfg.forwarding_to_cpu_enable = false;
-    R_LAYER3_SWITCH_ConfigurePort(p_extend->p_ether_switch->p_ctrl, p_instance_ctrl->p_cfg->channel, &port_cfg);
+    rmac_extended_cfg_t * p_extend =
+        (rmac_extended_cfg_t *) p_instance_ctrl->p_cfg->p_extend;
+    layer3_switch_instance_ctrl_t * p_ether_switch_ctrl = p_extend->p_ether_switch->p_ctrl;
+    layer3_switch_rx_descriptor_t   rx_descriptor       = {0};
 
     FSP_CRITICAL_SECTION_DEFINE;
     FSP_CRITICAL_SECTION_ENTER;
 
+    /* Disable port-based forwarding of the ports of the RX queue and RX data interrupt. */
+    r_rmac_layer3_switch_stop_rx_descriptor_queue((ether_ctrl_t *) p_instance_ctrl);
+
+    /* Reset queue status to execute R_LAYER3_SWITCH_SetDescriptor. */
+    uint32_t rx_ring_queue_index = p_extend->p_rx_queue_list[0].index;
+    p_ether_switch_ctrl->p_queues_status[rx_ring_queue_index].rx_available = false;
+    p_ether_switch_ctrl->p_queues_status[rx_ring_queue_index].head         = 0;
+    p_ether_switch_ctrl->p_queues_status[rx_ring_queue_index].tail         = 0;
+
     /* Set the all RX descriptors to stop state. */
-    descriptor.basic.dt = LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY;
-    for (uint32_t j = 0; j < p_extend->rx_queue_num; ++j)
+    rx_descriptor.basic.dt = LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY;
+
+    for (uint32_t i = 0; i < p_extend->p_rx_queue_list[0].queue_cfg.array_length; i++)
     {
-        /* Perform starting reception to initialize queue status. */
-        R_LAYER3_SWITCH_StartDescriptorQueue(p_extend->p_ether_switch->p_ctrl, p_extend->p_rx_queue_list[j].index);
-
-        for (uint32_t i = 0; i < p_extend->p_rx_queue_list[j].queue_cfg.array_length; i++)
-        {
-            R_LAYER3_SWITCH_SetDescriptor(p_extend->p_ether_switch->p_ctrl,
-                                          p_extend->p_rx_queue_list[j].index,
-                                          &descriptor);
-        }
-
-        /* Perform starting reception to initialize queue status. */
-        R_LAYER3_SWITCH_StartDescriptorQueue(p_extend->p_ether_switch->p_ctrl, p_extend->p_rx_queue_list[j].index);
+        R_LAYER3_SWITCH_SetDescriptor(p_extend->p_ether_switch->p_ctrl,
+                                      p_extend->p_rx_queue_list[0].index,
+                                      (void *) &rx_descriptor);
     }
 
-    p_instance_ctrl->rx_running_queue_index = RMAC_INVALID_QUEUE_INDEX;
+    /* Reset queue status to set descriptors when executing R_LAYER3_SWITCH_SetDescriptor again. */
+    p_ether_switch_ctrl->p_queues_status[rx_ring_queue_index].rx_available = false;
+    p_ether_switch_ctrl->p_queues_status[rx_ring_queue_index].head         = 0;
+    p_ether_switch_ctrl->p_queues_status[rx_ring_queue_index].tail         = 0;
 
     FSP_CRITICAL_SECTION_EXIT;
 }
@@ -1815,111 +1940,244 @@ static void r_rmac_buffer_enqueue (rmac_buffer_queue_t * p_queue, rmac_buffer_no
     FSP_CRITICAL_SECTION_EXIT;
 }
 
-static fsp_err_t r_rmac_get_rx_queue (rmac_instance_ctrl_t * p_instance_ctrl, uint32_t queue_index)
+/*
+ * Get the pointer of next TX descriptor in the ring queue. The hardware may point to the terminal LINKFIX descriptor
+ * (GWAARSR1), and the next one of it is the first descriptor.
+ */
+static layer3_switch_tx_descriptor_t * r_rmac_get_next_tx_descriptor_in_ring_queue (
+    layer3_switch_tx_descriptor_t * p_current_tx_descriptor,
+    layer3_switch_tx_descriptor_t * p_begin_tx_descriptor,
+    layer3_switch_tx_descriptor_t * p_terminal_linkfix_tx_descriptor)
 {
-    rmac_extended_cfg_t      * p_extend = (rmac_extended_cfg_t *) p_instance_ctrl->p_cfg->p_extend;
-    layer3_switch_descriptor_t descriptor;
-    rmac_buffer_node_t       * p_buffer_node = NULL;
-    fsp_err_t get_err;
+    layer3_switch_tx_descriptor_t * p_checking_descriptor = p_begin_tx_descriptor;
 
-    /* Read all descriptors in the queue. */
-    get_err = R_LAYER3_SWITCH_GetDescriptor(p_extend->p_ether_switch->p_ctrl, queue_index, &descriptor);
-    while (FSP_SUCCESS == get_err)
+    if (p_current_tx_descriptor != p_terminal_linkfix_tx_descriptor)
     {
-        /* Store the read buffer as the RX completed buffer. */
-        p_buffer_node = r_rmac_buffer_dequeue(&p_instance_ctrl->buffer_node_pool);
-        if (NULL != p_buffer_node)
+        p_checking_descriptor = (p_current_tx_descriptor + 1);
+        if (p_checking_descriptor == p_terminal_linkfix_tx_descriptor)
         {
-            if ((RMAC_INVALID_QUEUE_INDEX != p_instance_ctrl->rx_running_queue_index) &&
-                (queue_index != p_extend->p_rx_queue_list[p_instance_ctrl->rx_running_queue_index].index))
-            {
-                /* When the queue raising this interrupt is not the same as the currently running queue, discard data. */
-                p_buffer_node->p_buffer = (void *) (uintptr_t) descriptor.basic.ptr_l;
-                r_rmac_buffer_enqueue(&p_instance_ctrl->rx_empty_buffer_queue, p_buffer_node);
-            }
-            else
-            {
-                /* Store the received buffer. */
-                p_buffer_node->p_buffer = (void *) (uintptr_t) descriptor.basic.ptr_l;
-                p_buffer_node->size     =
-                    (uint32_t) ((descriptor.basic.ds_h << RMAC_DESCRIPTOR_FIELD_DS_UPPER_POSITION) +
-                                descriptor.basic.ds_l);
-                r_rmac_buffer_enqueue(&p_instance_ctrl->rx_completed_buffer_queue, p_buffer_node);
+            p_checking_descriptor = p_begin_tx_descriptor;
+        }
+    }
 
+    return p_checking_descriptor;
+}
+
+/*
+ * Get the pointer of next RX descriptor in the ring queue. The next one of the terminal LINKFIX descriptor is the first
+ * descriptor in the same way as the TX descriptors.
+ */
+static layer3_switch_rx_descriptor_t * r_rmac_get_next_rx_descriptor_in_ring_queue (
+    layer3_switch_rx_descriptor_t * p_current_rx_descriptor,
+    layer3_switch_rx_descriptor_t * p_begin_rx_descriptor,
+    layer3_switch_rx_descriptor_t * p_terminal_linkfix_rx_descriptor)
+{
+    layer3_switch_rx_descriptor_t * p_checking_descriptor = p_begin_rx_descriptor;
+
+    if (p_current_rx_descriptor != p_terminal_linkfix_rx_descriptor)
+    {
+        p_checking_descriptor = (p_current_rx_descriptor + 1);
+        if (p_checking_descriptor == p_terminal_linkfix_rx_descriptor)
+        {
+            p_checking_descriptor = p_begin_rx_descriptor;
+        }
+    }
+
+    return p_checking_descriptor;
+}
+
+/* Store the information of the received frame in the RX descriptor to the buffer node. */
+static void r_rmac_set_received_frame_to_node (rmac_buffer_node_t                  * p_node,
+                                               layer3_switch_rx_descriptor_t const * p_descriptor)
+{
+    p_node->p_buffer = (void *) (uintptr_t) p_descriptor->basic.ptr_l;
+    p_node->size     = (uint32_t) ((p_descriptor->basic.ds_h << RMAC_DESCRIPTOR_FIELD_DS_UPPER_POSITION) +
+                                   p_descriptor->basic.ds_l);
+    p_node->rx_port = (uint8_t) p_descriptor->info1_rx.spn;
 #if LAYER3_SWITCH_CFG_GPTP_ENABLE
 
-                /* Get timestamp. */
-                if (1 == descriptor.reception_ethernet_descriptor.tsv)
-                {
-                    p_buffer_node->timestamp.ns        = descriptor.reception_ethernet_descriptor.tsns;
-                    p_buffer_node->timestamp.sec_lower = descriptor.reception_ethernet_descriptor.tss;
-                }
-                else
-                {
-                    p_buffer_node->timestamp.ns        = 0;
-                    p_buffer_node->timestamp.sec_lower = 0;
-                }
-#endif
-            }
-        }
-
-        get_err = R_LAYER3_SWITCH_GetDescriptor(p_extend->p_ether_switch->p_ctrl, queue_index, &descriptor);
-    }
-
-    return get_err;
-}
-
-static fsp_err_t r_rmac_set_rx_queue (rmac_instance_ctrl_t * p_instance_ctrl, uint32_t queue_index)
-{
-    rmac_extended_cfg_t      * p_extend = (rmac_extended_cfg_t *) p_instance_ctrl->p_cfg->p_extend;
-    layer3_switch_descriptor_t descriptor;
-    rmac_buffer_node_t       * p_new_buffer_node = NULL;
-    fsp_err_t set_err = FSP_SUCCESS;
-
-    /* When get the all descriptors in the queue, set new descriptors. */
-    while (FSP_SUCCESS == set_err)
+    /* Get timestamp. */
+    if (1 == p_descriptor->reception_ethernet_descriptor.tsv)
     {
-        p_new_buffer_node = r_rmac_buffer_dequeue(&p_instance_ctrl->rx_empty_buffer_queue);
-        if (NULL != p_new_buffer_node)
-        {
-            descriptor.basic.err  = 0;
-            descriptor.basic.ds_h = (RMAC_DESCRIPTOR_FIELD_DS_UPPER_MASK & RMAC_MAXIMUM_FRAME_SIZE) >>
-                                    RMAC_DESCRIPTOR_FIELD_DS_UPPER_POSITION;
-            descriptor.basic.ds_l  = RMAC_DESCRIPTOR_FIELD_DS_LOWER_MASK & RMAC_MAXIMUM_FRAME_SIZE;
-            descriptor.basic.dt    = LAYER3_SWITCH_DESCRIPTOR_TYPE_FEMPTY;
-            descriptor.basic.die   = 1;
-            descriptor.basic.ptr_h =
-                (RMAC_DESCRIPTOR_FIELD_PTR_UPPER_MASK & (uint64_t) (uintptr_t) p_new_buffer_node->p_buffer) >>
-                RMAC_DESCRIPTOR_FIELD_PTR_UPPER_POSITION;
-            descriptor.basic.ptr_l = RMAC_DESCRIPTOR_FIELD_PTR_LOWER_MASK &
-                                     (uintptr_t) p_new_buffer_node->p_buffer;
-        }
-        else
-        {
-            /* If no buffer is available, set LEMPTY. */
-            descriptor.basic.dt    = LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY;
-            descriptor.basic.ptr_l = 0;
-        }
+        p_node->timestamp.ns        = p_descriptor->reception_ethernet_descriptor.tsns;
+        p_node->timestamp.sec_lower = p_descriptor->reception_ethernet_descriptor.tss;
+    }
+    else
+    {
+        p_node->timestamp.ns        = 0;
+        p_node->timestamp.sec_lower = 0;
+    }
+#endif
+}
 
-        set_err = R_LAYER3_SWITCH_SetDescriptor(p_extend->p_ether_switch->p_ctrl, queue_index, &descriptor);
-        if (NULL != p_new_buffer_node)
+/*
+ * Get the TX descriptor that the hardware is working on, or processes next (GWAARSR1). The hardware may point to the
+ * terminal LINKFIX descriptor. It processes the first descriptor next, and the LINKFIX descriptor must not be
+ * overwritten by a frame.
+ */
+static layer3_switch_tx_descriptor_t * r_rmac_get_hw_current_tx_descriptor (rmac_instance_ctrl_t * p_instance_ctrl)
+{
+    rmac_extended_cfg_t           * p_extend               = (rmac_extended_cfg_t *) p_instance_ctrl->p_cfg->p_extend;
+    layer3_switch_instance_ctrl_t * p_switch_instance_ctrl = p_extend->p_ether_switch->p_ctrl;
+    layer3_switch_tx_descriptor_t * p_begin_descriptor     =
+        (layer3_switch_tx_descriptor_t *) p_extend->p_tx_queue_list[0].queue_cfg.p_descriptor_array;
+    layer3_switch_tx_descriptor_t * p_terminal_descriptor =
+        &(p_begin_descriptor[p_extend->p_tx_queue_list[0].queue_cfg.array_length - 1]);
+
+    /* Set dummy value to clear AXI searching address. */
+    p_switch_instance_ctrl->p_gwca_reg->GWAARSS_b.AARA = R_GWCA0_GWAARSS_AARA_Msk &
+                                                         ((p_extend->p_tx_queue_list[0].index) + 1);
+    FSP_HARDWARE_REGISTER_WAIT(p_switch_instance_ctrl->p_gwca_reg->GWAARSR0_b.AARS, 0);
+
+    /* Get descriptor address that hardware use now. */
+    p_switch_instance_ctrl->p_gwca_reg->GWAARSS_b.AARA = R_GWCA0_GWAARSS_AARA_Msk &
+                                                         (p_extend->p_tx_queue_list[0].index);
+    FSP_HARDWARE_REGISTER_WAIT(p_switch_instance_ctrl->p_gwca_reg->GWAARSR0_b.AARS, 0);
+
+    layer3_switch_tx_descriptor_t * p_hw_current_descriptor =
+        (layer3_switch_tx_descriptor_t *) p_switch_instance_ctrl->p_gwca_reg->GWAARSR1;
+
+    if (p_hw_current_descriptor == p_terminal_descriptor)
+    {
+        p_hw_current_descriptor = p_begin_descriptor;
+    }
+
+    return p_hw_current_descriptor;
+}
+
+/*
+ * Set the frame to the TX descriptor. The hardware may be processing the descriptors before this one while the queue is
+ * running (the TX interrupt handler adds the descriptor), and it takes the descriptor as valid as soon as the
+ * descriptor type is changed from LEMPTY to FSINGLE. So the descriptor type is written last, after the other fields
+ * are completed.
+ */
+static void r_rmac_set_tx_descriptor (rmac_instance_ctrl_t          * p_instance_ctrl,
+                                      layer3_switch_tx_descriptor_t * p_descriptor,
+                                      void                          * p_buffer,
+                                      uint32_t                        size,
+                                      uint8_t                         ddfw_request,
+                                      uint8_t                         tx_port)
+{
+    rmac_extended_cfg_t          * p_extend               = (rmac_extended_cfg_t *) p_instance_ctrl->p_cfg->p_extend;
+    layer3_switch_extended_cfg_t * p_layer3_switch_extend =
+        (layer3_switch_extended_cfg_t *) p_extend->p_ether_switch->p_cfg->p_extend;
+
+    /* Set the buffer address to the descriptor. */
+    p_descriptor->basic.ptr_h =
+        (RMAC_DESCRIPTOR_FIELD_PTR_UPPER_MASK & (uint64_t) (uintptr_t) (p_buffer)) >>
+        RMAC_DESCRIPTOR_FIELD_PTR_UPPER_POSITION;
+    p_descriptor->basic.ptr_l = RMAC_DESCRIPTOR_FIELD_PTR_LOWER_MASK & (uintptr_t) (p_buffer);
+
+    /* Configure transmission descriptor. */
+    p_descriptor->basic.ds_h = (RMAC_DESCRIPTOR_FIELD_DS_UPPER_MASK & (size)) >>
+                               RMAC_DESCRIPTOR_FIELD_DS_UPPER_POSITION;
+    p_descriptor->basic.ds_l = RMAC_DESCRIPTOR_FIELD_DS_LOWER_MASK & (size);
+    p_descriptor->basic.die  = 1;
+
+    /* Configure the direct descriptor forwarding. */
+    if (ddfw_request)
+    {
+        /* Requests for each buffer are given superior priority. */
+        p_descriptor->info1_tx.fmt = RMAC_TRANSMISSION_DESCRIPTOR_FORMAT_DIRECT;
+        p_descriptor->info1_tx.dv  = RMAC_DESCRIPTOR_FIELD_DV_MASK & (1 << tx_port);
+    }
+    else if ((p_extend->transmission_descriptor_format & 0x1))
+    {
+        /* This is being left in place to maintain compatibility. */
+        p_descriptor->info1_tx.fmt = (uint8_t) (p_extend->transmission_descriptor_format & 0x1);
+        p_descriptor->info1_tx.dv  = RMAC_DESCRIPTOR_FIELD_DV_MASK & (1 << p_instance_ctrl->p_cfg->channel);
+    }
+    else
+    {
+        p_descriptor->info1_tx.fmt = RMAC_TRANSMISSION_DESCRIPTOR_FORMAT_ETHERNET;
+        p_descriptor->info1_tx.dv  = 0;
+    }
+
+    if (RMAC_WRITE_CFG_TX_TIMESTAMP_ENABLE == p_instance_ctrl->write_cfg.tx_timestamp_enable)
+    {
+        p_descriptor->info1_tx.txc = 1;
+        p_descriptor->info1_tx.tn  =
+            (uint8_t) (p_layer3_switch_extend->gptp_timer_numbers[p_instance_ctrl->p_cfg->channel] & 0x1);
+        p_descriptor->info1_tx.tsun =
+            ((uint8_t) ((p_instance_ctrl->p_cfg->channel & RMAC_TS_CHANNEL_MASK) << RMAC_TS_SEQUENCE_NUMBER_POS) |
+             (uint8_t) ((p_instance_ctrl->tx_timestamp_seq_num) & RMAC_TS_SEQUENCE_NUMBER_MASK));
+
+        p_instance_ctrl->tx_timestamp_seq_num = (p_instance_ctrl->tx_timestamp_seq_num + 1) &
+                                                RMAC_TS_SEQUENCE_NUMBER_MASK;
+    }
+    else
+    {
+        p_descriptor->info1_tx.txc  = 0;
+        p_descriptor->info1_tx.tn   = 0;
+        p_descriptor->info1_tx.tsun = 0;
+    }
+
+    /* The hardware uses the descriptor when the descriptor type is changed. Complete the other fields before it, and
+     * make the descriptor visible to the hardware before the caller requests to send. */
+    FSP_DSB();
+    p_descriptor->basic.dt = LAYER3_SWITCH_DESCRIPTOR_TYPE_FSINGLE;
+    FSP_DSB();
+}
+
+/*
+ * Check whether all the descriptors of the ring hold the received frames. The descriptor before the oldest unread one is
+ * the newest one, so it holds a frame only when the received frames occupy the whole ring.
+ */
+static bool r_rmac_is_rx_ring_full (layer3_switch_rx_descriptor_t const * p_reading_descriptor,
+                                    layer3_switch_rx_descriptor_t const * p_begin_rx_descriptor,
+                                    layer3_switch_rx_descriptor_t const * p_terminal_linkfix_rx_descriptor)
+{
+    bool full = false;
+
+    if (p_terminal_linkfix_rx_descriptor != p_begin_rx_descriptor)
+    {
+        layer3_switch_rx_descriptor_t const * p_newest_descriptor =
+            (p_reading_descriptor == p_begin_rx_descriptor) ? (p_terminal_linkfix_rx_descriptor - 1) :
+            (p_reading_descriptor - 1);
+
+        full = (LAYER3_SWITCH_DESCRIPTOR_TYPE_FEMPTY != p_newest_descriptor->basic.dt) &&
+               (LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY != p_newest_descriptor->basic.dt) &&
+               (LAYER3_SWITCH_DESCRIPTOR_TYPE_LINKFIX != p_newest_descriptor->basic.dt);
+    }
+
+    return full;
+}
+
+/* Stop the ring RX descriptor queue. */
+static void r_rmac_layer3_switch_stop_rx_descriptor_queue (ether_ctrl_t * p_ctrl)
+{
+    rmac_instance_ctrl_t          * p_instance_ctrl        = (rmac_instance_ctrl_t *) p_ctrl;
+    rmac_extended_cfg_t           * p_extend               = (rmac_extended_cfg_t *) p_instance_ctrl->p_cfg->p_extend;
+    layer3_switch_instance_ctrl_t * p_switch_instance_ctrl = p_extend->p_ether_switch->p_ctrl;
+    volatile uint32_t             * p_mfwd_fwpbfc_reg;
+
+    /*
+     * Disable port-based forwarding to prevent AXI error before disabling data interrupts.
+     * The RX queue receives the frames of all the ports in the ports of the queue (port-based forwarding for
+     * reception), so the forwarding of all of them is disabled, not only the forwarding of the port of this channel.
+     */
+    uint32_t stopping_ports = p_extend->p_rx_queue_list[0].queue_cfg.ports | (1U << p_instance_ctrl->p_cfg->channel);
+    for (uint32_t port = 0; port < BSP_FEATURE_ETHER_NUM_CHANNELS; port++)
+    {
+        if (0U != (stopping_ports & (1U << port)))
         {
-            if (FSP_SUCCESS == set_err)
-            {
-                /* Store the buffer node. */
-                r_rmac_buffer_enqueue(&p_instance_ctrl->buffer_node_pool, p_new_buffer_node);
-            }
-            else
-            {
-                /* Back the buffer node to the pool. */
-                r_rmac_buffer_enqueue(&p_instance_ctrl->rx_empty_buffer_queue, p_new_buffer_node);
-            }
+            p_mfwd_fwpbfc_reg =
+                (uint32_t *) ((uintptr_t) &(R_MFWD->FWPBFC0) + (port * RMAC_FWPBFC_REGISTER_OFFSET));
+            *p_mfwd_fwpbfc_reg &= ~R_MFWD_FWPBFC0_PBDV_P2_Msk;
         }
     }
 
-    return set_err;
+    /* Disable GWCA data interrupts for the RX queues used by this port */
+    volatile uint32_t * p_gwca_gwdid_reg;
+    p_gwca_gwdid_reg = (uint32_t *) ((uintptr_t) &(p_switch_instance_ctrl->p_gwca_reg->GWDID0) +
+                                     ((p_extend->p_rx_queue_list[0].index / RMAC_REGISTER_SIZE) *
+                                      RMAC_INTERRUPT_REGISTER_OFFSET));
+
+    /* Set bit field of this queue. */
+    *p_gwca_gwdid_reg = (*p_gwca_gwdid_reg) | (1 << (p_extend->p_rx_queue_list[0].index % RMAC_REGISTER_SIZE));
 }
 
+#if LAYER3_SWITCH_CFG_GPTP_ENABLE
 static fsp_err_t r_rmac_get_tx_timestamp (rmac_instance_ctrl_t * p_instance_ctrl)
 {
     fsp_err_t             err                 = FSP_ERR_NOT_FOUND;
@@ -1933,211 +2191,354 @@ static fsp_err_t r_rmac_get_tx_timestamp (rmac_instance_ctrl_t * p_instance_ctrl
     return err;
 }
 
+#endif
+
 /***********************************************************************************************************************
  * Function Name: r_rmac_switch_interrupt_callback
  * Description  : Callback for RX/TX data interrupts. This function set to switch module callback.
+ *                The user callback is notified of the event that corresponds to the interrupt.
  ***********************************************************************************************************************/
 static void r_rmac_switch_interrupt_callback (ether_switch_callback_args_t * p_args)
 {
-    rmac_instance_ctrl_t     * p_instance_ctrl          = (rmac_instance_ctrl_t *) p_args->p_context;
-    rmac_extended_cfg_t      * p_extend                 = (rmac_extended_cfg_t *) p_instance_ctrl->p_cfg->p_extend;
-    ether_callback_args_t      callback_args            = {0};
-    uint32_t                   next_running_queue_index = RMAC_INVALID_QUEUE_INDEX;
-    layer3_switch_descriptor_t descriptor;
-    rmac_buffer_node_t       * p_buffer_node = NULL;
-    fsp_err_t                  get_err       = FSP_SUCCESS;
-    fsp_err_t                  err           = FSP_SUCCESS;
+    rmac_instance_ctrl_t * p_instance_ctrl = (rmac_instance_ctrl_t *) p_args->p_context;
+    rmac_extended_cfg_t  * p_extend        = (rmac_extended_cfg_t *) p_instance_ctrl->p_cfg->p_extend;
+
+    /* The event is set at the head of each case. If it were left 0, ETHER_EVENT_WAKEON_LAN would be notified. */
+    ether_callback_args_t callback_args = {0};
+    rmac_buffer_node_t  * p_buffer_node = NULL;
 
     switch (p_args->event)
     {
         case ETHER_SWITCH_EVENT_TX_COMPLETE:
         {
+            layer3_switch_tx_descriptor_t * p_target_tx_descriptor_queue =
+                (layer3_switch_tx_descriptor_t *) p_extend->p_tx_queue_list[0].queue_cfg.p_descriptor_array;
+            layer3_switch_tx_descriptor_t * p_terminal_linkfix_descriptor =
+                &(p_target_tx_descriptor_queue[p_extend->p_tx_queue_list[0].queue_cfg.array_length - 1]);
+
+            /* Notify TX_COMPLETE for every TX interrupt even when there is nothing to reclaim. */
             callback_args.event = ETHER_EVENT_TX_COMPLETE;
-            get_err             = R_LAYER3_SWITCH_GetDescriptor(p_extend->p_ether_switch->p_ctrl,
-                                                                p_args->queue_index,
-                                                                &descriptor);
-            while (FSP_SUCCESS == get_err)
+
+            /* Reclaim finished buffers. The descriptors from the oldest one that has not been reclaimed to the one
+             * before the descriptor that the hardware is working on have been sent. Several descriptors are
+             * reclaimed at once when the TX interrupts are merged. */
+            layer3_switch_tx_descriptor_t * p_checking_finished_descriptor =
+                p_instance_ctrl->p_next_reclaim_tx_descriptor;
+            if (NULL == p_instance_ctrl->p_next_reclaim_tx_descriptor)
             {
-                /* If zerocopy is enabled, save the last sent buffer. */
-                if (ETHER_ZEROCOPY_ENABLE == p_instance_ctrl->p_cfg->zerocopy)
+                if (NULL != p_instance_ctrl->p_last_tx_descriptor)
                 {
-                    if (LAYER3_SWITCH_DESCRIPTOR_TYPE_FEMPTY == descriptor.basic.dt)
-                    {
-                        p_instance_ctrl->p_last_sent_buffer = (void *) (uintptr_t) descriptor.basic.ptr_l;
-                    }
+                    p_checking_finished_descriptor = p_instance_ctrl->p_last_tx_descriptor;
                 }
                 else
                 {
-                    /* Store the buffer to the buffer pool. */
-                    p_buffer_node = r_rmac_buffer_dequeue(&p_instance_ctrl->buffer_node_pool);
-                    if (NULL != p_buffer_node)
-                    {
-                        p_buffer_node->p_buffer = (void *) (uintptr_t) descriptor.basic.ptr_l;
-                        r_rmac_buffer_enqueue(&p_instance_ctrl->tx_empty_buffer_queue, p_buffer_node);
-                    }
+                    break;
                 }
-
-                get_err = R_LAYER3_SWITCH_GetDescriptor(p_extend->p_ether_switch->p_ctrl,
-                                                        p_args->queue_index,
-                                                        &descriptor);
             }
 
-            /* When finish transmission on the queue. */
-            if (get_err == FSP_ERR_NOT_INITIALIZED)
+            layer3_switch_tx_descriptor_t * p_reclaim_end_descriptor =
+                r_rmac_get_hw_current_tx_descriptor(p_instance_ctrl);
+
+            for (uint32_t i = 0; i < (p_extend->p_tx_queue_list[0].queue_cfg.array_length - 1); i++)
             {
-                p_buffer_node = r_rmac_buffer_dequeue(&p_instance_ctrl->tx_pending_buffer_queue);
-                while (NULL != p_buffer_node)
+                if (p_checking_finished_descriptor == p_reclaim_end_descriptor)
                 {
-                    err = r_rmac_set_tx_buffer(p_instance_ctrl,
-                                               p_buffer_node->p_buffer,
-                                               p_buffer_node->size,
-                                               p_args->queue_index);
+                    /* The hardware is working on this descriptor, or processes it next. */
+                    break;
+                }
 
-                    if (FSP_SUCCESS == err)
+                if (LAYER3_SWITCH_DESCRIPTOR_TYPE_FEMPTY == p_checking_finished_descriptor->basic.dt)
+                {
+                    if (p_checking_finished_descriptor->info1_tx.txc & 0x1)
                     {
-                        r_rmac_buffer_enqueue(&p_instance_ctrl->buffer_node_pool, p_buffer_node);
+#if LAYER3_SWITCH_CFG_GPTP_ENABLE
 
-                        /* Dequeue the next pending buffer. */
-                        p_buffer_node = r_rmac_buffer_dequeue(&p_instance_ctrl->tx_pending_buffer_queue);
+                        /* Get TX time-stamp */
+                        for (uint32_t k = 0; k < RMAC_GET_TX_TIMESTAMP_WAIT_TIME; k++)
+                        {
+                            /* If found tx timestamp, break from wait time. */
+                            if (FSP_SUCCESS == r_rmac_get_tx_timestamp(p_instance_ctrl))
+                            {
+                                /* Don't do duplicated search */
+                                p_checking_finished_descriptor->info1_tx.txc = 0;
+                                break;
+                            }
+                        }
+
+                        /* Clear write configuration for next write */
+                        p_instance_ctrl->write_cfg.tx_timestamp_enable = 0;
+#endif
+                    }
+
+                    rmac_buffer_node_t * p_finished_buffer_node = r_rmac_buffer_dequeue(
+                        &p_instance_ctrl->buffer_node_pool);
+                    if (NULL != p_finished_buffer_node)
+                    {
+                        /* Reuse the pending_buffer_node and the buffer */
+                        p_finished_buffer_node->p_buffer = (void *) p_checking_finished_descriptor->basic.ptr_l;
+                        r_rmac_buffer_enqueue(&p_instance_ctrl->tx_empty_buffer_queue, p_finished_buffer_node);
+                        p_finished_buffer_node = NULL;
+
+                        /* Reset the descriptor. */
+                        p_checking_finished_descriptor->basic.ptr_l = (uintptr_t) NULL;
+                        p_checking_finished_descriptor->basic.dt    = LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY;
                     }
                     else
                     {
-                        if (ETHER_ZEROCOPY_DISABLE == p_instance_ctrl->p_cfg->zerocopy)
-                        {
-                            r_rmac_buffer_enqueue(&p_instance_ctrl->tx_empty_buffer_queue, p_buffer_node);
-                        }
-                        else
-                        {
-                            r_rmac_buffer_enqueue(&p_instance_ctrl->buffer_node_pool, p_buffer_node);
-                        }
-
-                        p_buffer_node = NULL;
+                        /* Buffer_node shortage. Retry from this descriptor after. */
+                        break;
                     }
                 }
-
-                /* When pending TX data exits, start the next queue. */
-                next_running_queue_index = p_instance_ctrl->tx_running_queue_index;
-                RMAC_INCREMENT_DESCRIPTOR_QUEUE_INDEX(next_running_queue_index, p_extend->tx_queue_num);
-                err =
-                    r_rmac_start_tx_queue(p_instance_ctrl, p_extend->p_tx_queue_list[next_running_queue_index].index);
-
-                if (err == FSP_SUCCESS)
+                else if (LAYER3_SWITCH_DESCRIPTOR_TYPE_FSINGLE == p_checking_finished_descriptor->basic.dt)
                 {
-                    p_instance_ctrl->tx_running_queue_index = next_running_queue_index;
+                    /* This descriptor is being sent. The following descriptors are not finished yet. */
+                    break;
                 }
                 else
                 {
-                    p_instance_ctrl->tx_running_queue_index = RMAC_INVALID_QUEUE_INDEX;
+                    /* LEMPTY: This descriptor has already been reclaimed. */
                 }
+
+                p_checking_finished_descriptor =
+                    r_rmac_get_next_tx_descriptor_in_ring_queue(p_checking_finished_descriptor,
+                                                                p_target_tx_descriptor_queue,
+                                                                p_terminal_linkfix_descriptor);
             }
+
+            /* The oldest descriptor that has not been reclaimed. The next interrupt starts from here. */
+            p_instance_ctrl->p_next_reclaim_tx_descriptor = p_checking_finished_descriptor;
+
+            /* Get the descriptor that the hardware uses now. */
+            layer3_switch_instance_ctrl_t * p_switch_instance_ctrl  = p_extend->p_ether_switch->p_ctrl;
+            layer3_switch_tx_descriptor_t * p_hw_current_descriptor =
+                r_rmac_get_hw_current_tx_descriptor(p_instance_ctrl);
+
+            layer3_switch_tx_descriptor_t * p_setting_descriptor = p_hw_current_descriptor;
+            layer3_switch_tx_descriptor_t * p_sent_descriptor    = NULL;
+
+            /* Send pending buffers. */
+            for (uint32_t i = 0; i < (p_extend->p_tx_queue_list[0].queue_cfg.array_length - 1); i++)
+            {
+                void   * p_sending_buffer    = NULL;
+                uint32_t sending_buffer_size = 0;
+                uint8_t  ddfw_request        = 0;
+                uint8_t  sending_tx_port     = 0;
+
+                /* buffers maybe set in Write. */
+                if (LAYER3_SWITCH_DESCRIPTOR_TYPE_FSINGLE == p_setting_descriptor->basic.dt)
+                {
+                    /* Skip this descriptor because this has sending data. */
+                    p_setting_descriptor = r_rmac_get_next_tx_descriptor_in_ring_queue(p_setting_descriptor,
+                                                                                       p_target_tx_descriptor_queue,
+                                                                                       p_terminal_linkfix_descriptor);
+                    continue;
+                }
+
+                /* Retrieve the oldest TX pending buffer. */
+                rmac_buffer_node_t * p_sending_buffer_node = r_rmac_buffer_dequeue(
+                    &p_instance_ctrl->tx_pending_buffer_queue);
+                if (NULL != p_sending_buffer_node)
+                {
+                    p_sending_buffer    = p_sending_buffer_node->p_buffer;
+                    sending_buffer_size = p_sending_buffer_node->size;
+                    ddfw_request        = p_sending_buffer_node->request_tx_ddfw;
+                    sending_tx_port     = p_sending_buffer_node->tx_port;
+                }
+                else
+                {
+                    break;
+                }
+
+                /* Each FEMPTY descriptors include a empty buffer. */
+                if (LAYER3_SWITCH_DESCRIPTOR_TYPE_FEMPTY == p_setting_descriptor->basic.dt)
+                {
+                    if (NULL != p_sending_buffer_node)
+                    {
+                        /* Reuse the pending_buffer_node and the buffer */
+                        p_sending_buffer_node->p_buffer = (void *) p_setting_descriptor->basic.ptr_l;
+                        r_rmac_buffer_enqueue(&p_instance_ctrl->tx_empty_buffer_queue, p_sending_buffer_node);
+                        p_sending_buffer_node = NULL;
+
+                        /* Reset the descriptor. */
+                        p_setting_descriptor->basic.ptr_l = (uintptr_t) NULL;
+                        p_setting_descriptor->basic.dt    = LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY;
+                    }
+                }
+
+                /* Return the buffer_node to pool. */
+                if (NULL != p_sending_buffer_node)
+                {
+                    r_rmac_buffer_enqueue(&p_instance_ctrl->buffer_node_pool, p_sending_buffer_node);
+                }
+
+                /* Send the pending buffer when it exists */
+                if ((NULL != p_sending_buffer) &&
+                    (LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY == p_setting_descriptor->basic.dt))
+                {
+                    /* Set the frame to the descriptor. The descriptor type is set at the end of the function. */
+                    p_sent_descriptor = p_setting_descriptor;
+                    r_rmac_set_tx_descriptor(p_instance_ctrl,
+                                             p_setting_descriptor,
+                                             p_sending_buffer,
+                                             sending_buffer_size,
+                                             ddfw_request,
+                                             sending_tx_port);
+                }
+
+                /* Set next descriptor pointer with considering back to top. */
+                p_setting_descriptor = r_rmac_get_next_tx_descriptor_in_ring_queue(p_setting_descriptor,
+                                                                                   p_target_tx_descriptor_queue,
+                                                                                   p_terminal_linkfix_descriptor);
+            }
+
+            if (NULL == p_sent_descriptor)
+            {
+                p_instance_ctrl->p_last_tx_descriptor = p_hw_current_descriptor;
+            }
+            else
+            {
+                p_instance_ctrl->p_last_tx_descriptor = p_sent_descriptor;
+            }
+
+            /* Request to Send */
+            volatile uint32_t * p_gwca_gwtrc_reg;
+
+            /* Get a pointer to GWTRCi register. Use GWTRC0 register for queue 0-31, GWTRC1 register for queue 32-63. */
+            p_gwca_gwtrc_reg = &(p_switch_instance_ctrl->p_gwca_reg->GWTRC0) +
+                               ((p_extend->p_tx_queue_list[0].index) / LAYER3_SWITCH_REGISTER_SIZE);
+            *p_gwca_gwtrc_reg = (*p_gwca_gwtrc_reg) |
+                                (1 << ((p_extend->p_tx_queue_list[0].index) % LAYER3_SWITCH_REGISTER_SIZE));
 
             break;
         }
 
         case ETHER_SWITCH_EVENT_RX_COMPLETE:
         {
-            p_instance_ctrl->is_lost_rx_packet = false;
-
-            /* When the link is down, ignore this event. */
+            /* When the link is down, ignore this event. All the RX descriptors are stopped while the link is down. */
             FSP_ERROR_RETURN(ETHER_LINK_ESTABLISH_STATUS_UP == p_instance_ctrl->link_establish_status, );
 
-            /* Read all descriptors in the queue. */
-            err = r_rmac_get_rx_queue(p_instance_ctrl, p_args->queue_index);
-            if (FSP_ERR_NOT_INITIALIZED == err)
-            {
-                err = r_rmac_set_rx_queue(p_instance_ctrl, p_args->queue_index);
-            }
+            /* Notify RX_COMPLETE for every RX interrupt. It becomes RX_MESSAGE_LOST on buffer shortage. */
+            callback_args.event = ETHER_EVENT_RX_COMPLETE;
 
-            if (FSP_ERR_OVERFLOW == err)
-            {
-                /* Start reception on next queue. */
-                next_running_queue_index = p_instance_ctrl->rx_running_queue_index;
-                RMAC_INCREMENT_DESCRIPTOR_QUEUE_INDEX(next_running_queue_index, p_extend->rx_queue_num);
-                err =
-                    R_LAYER3_SWITCH_StartDescriptorQueue(p_extend->p_ether_switch->p_ctrl,
-                                                         p_extend->p_rx_queue_list[next_running_queue_index].index);
+            /* Check GWCA current descriptor */
+            /* Set dummy value to clear AXI searching address. */
+            layer3_switch_instance_ctrl_t * p_switch_instance_ctrl = p_extend->p_ether_switch->p_ctrl;
+            p_switch_instance_ctrl->p_gwca_reg->GWAARSS_b.AARA = R_GWCA0_GWAARSS_AARA_Msk &
+                                                                 ((p_extend->p_rx_queue_list[0].index) + 1);
+            FSP_HARDWARE_REGISTER_WAIT(p_switch_instance_ctrl->p_gwca_reg->GWAARSR0_b.AARS, 0);
 
-                if (FSP_SUCCESS == err)
+            /* Get descriptor address that hardware use now. */
+            p_switch_instance_ctrl->p_gwca_reg->GWAARSS_b.AARA = R_GWCA0_GWAARSS_AARA_Msk &
+                                                                 (p_extend->p_rx_queue_list[0].index);
+            FSP_HARDWARE_REGISTER_WAIT(p_switch_instance_ctrl->p_gwca_reg->GWAARSR0_b.AARS, 0);
+
+            layer3_switch_rx_descriptor_t * p_hw_current_descriptor =
+                (layer3_switch_rx_descriptor_t *) p_switch_instance_ctrl->p_gwca_reg->GWAARSR1;
+
+            /* Calculate the number of buffers to load */
+            layer3_switch_rx_descriptor_t * p_target_rx_descriptor_queue =
+                (layer3_switch_rx_descriptor_t *) p_extend->p_rx_queue_list[0].queue_cfg.p_descriptor_array;
+            layer3_switch_rx_descriptor_t * p_terminal_linkfix_descriptor =
+                &(p_target_rx_descriptor_queue[p_instance_ctrl->rx_initialized_buffer_num]);
+            layer3_switch_rx_descriptor_t * p_reading_descriptor =
+                &(p_target_rx_descriptor_queue[p_instance_ctrl->next_isr_read_descriptor_index]);
+            for (uint32_t i = 0; i < (p_extend->p_rx_queue_list[0].queue_cfg.array_length - 1); i++)
+            {
+                /* Load the buffer required.
+                 * A LEMPTY descriptor is the stopped state written by r_rmac_disable_reception(). It has no received
+                 * frame. It can be read by an interrupt that was pending when the reception was disabled, for example
+                 * when the wake-on-LAN mode is enabled (the link status stays up). */
+                if ((LAYER3_SWITCH_DESCRIPTOR_TYPE_FEMPTY != p_reading_descriptor->basic.dt) &&
+                    (LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY != p_reading_descriptor->basic.dt))
                 {
-                    p_instance_ctrl->rx_running_queue_index = next_running_queue_index;
+                    /* Just to be on the safe side. Don't access the descriptor which hardware is writing now.
+                     * When the ring is full, the hardware stays at the oldest unread descriptor to wait for an empty
+                     * descriptor, so the descriptor is not being written. If it were skipped, the received frames would
+                     * remain unread until the next frame arrives, because RX_MESSAGE_LOST is not notified together
+                     * with RX_COMPLETE by the switch driver. */
+                    if ((p_hw_current_descriptor == p_reading_descriptor) &&
+                        !r_rmac_is_rx_ring_full(p_reading_descriptor, p_target_rx_descriptor_queue,
+                                                p_terminal_linkfix_descriptor))
+                    {
+                        /* Access in the next interrupt */
+                        break;
+                    }
+
+                    /* Get the buffer point from the FSINGLE descriptor */
+                    void * p_new_buffer = NULL;
+
+                    /* Get buffer_node and new buffer */
+                    p_buffer_node = r_rmac_buffer_dequeue(&p_instance_ctrl->rx_empty_buffer_queue);
+                    if (NULL != p_buffer_node)
+                    {
+                        p_new_buffer = p_buffer_node->p_buffer;
+                        r_rmac_set_received_frame_to_node(p_buffer_node, p_reading_descriptor);
+                    }
+                    else
+                    {
+                        /* Shortage of RX buffer. Discard received frames and reuse the buffers.
+                         * The upper module recycles buffers via the Read function. */
+                        p_reading_descriptor->basic.ds_h =
+                            (RMAC_DESCRIPTOR_FIELD_DS_UPPER_MASK & RMAC_MAXIMUM_FRAME_SIZE) >>
+                            RMAC_DESCRIPTOR_FIELD_DS_UPPER_POSITION;
+                        p_reading_descriptor->basic.ds_l = RMAC_DESCRIPTOR_FIELD_DS_LOWER_MASK &
+                                                           RMAC_MAXIMUM_FRAME_SIZE;
+                        p_reading_descriptor->basic.dt = LAYER3_SWITCH_DESCRIPTOR_TYPE_FEMPTY;
+
+                        RMAC_INCREMENT_DESCRIPTOR_QUEUE_INDEX(p_instance_ctrl->next_isr_read_descriptor_index,
+                                                              (p_extend->p_rx_queue_list[0].queue_cfg.array_length -
+                                                               1));
+                        callback_args.event  = ETHER_EVENT_RX_MESSAGE_LOST;
+                        p_reading_descriptor = r_rmac_get_next_rx_descriptor_in_ring_queue(p_reading_descriptor,
+                                                                                           p_target_rx_descriptor_queue,
+                                                                                           p_terminal_linkfix_descriptor);
+
+                        /* All descriptors with received buffers should be reset even when buffer shortage
+                         * in order to prevent restarting the descriptor queue as much as possible. */
+                        continue;
+                    }
+
+                    if (LAYER3_SWITCH_DESCRIPTOR_TYPE_FSINGLE == p_reading_descriptor->basic.dt)
+                    {
+                        /* Set RX data to read */
+                        r_rmac_buffer_enqueue(&p_instance_ctrl->rx_completed_buffer_queue, p_buffer_node);
+                    }
+                    else
+                    {
+                        /* FSTART/FMID/FEND: ether_interface dose not support split buffers */
+                        memset(p_buffer_node->p_buffer, 0x00, p_instance_ctrl->p_cfg->ether_buffer_size);
+                        p_buffer_node->size = 0;
+
+                        /* ignore RX data */
+                        r_rmac_buffer_enqueue(&p_instance_ctrl->rx_empty_buffer_queue, p_buffer_node);
+                    }
+
+                    /* Set new buffer */
+                    p_reading_descriptor->basic.ptr_l = (uintptr_t) p_new_buffer;
+                    p_reading_descriptor->basic.ds_h  =
+                        (RMAC_DESCRIPTOR_FIELD_DS_UPPER_MASK & RMAC_MAXIMUM_FRAME_SIZE) >>
+                        RMAC_DESCRIPTOR_FIELD_DS_UPPER_POSITION;
+                    p_reading_descriptor->basic.ds_l = RMAC_DESCRIPTOR_FIELD_DS_LOWER_MASK & RMAC_MAXIMUM_FRAME_SIZE;
+                    p_reading_descriptor->basic.dt   = LAYER3_SWITCH_DESCRIPTOR_TYPE_FEMPTY;
+
+                    RMAC_INCREMENT_DESCRIPTOR_QUEUE_INDEX(p_instance_ctrl->next_isr_read_descriptor_index,
+                                                          (p_extend->p_rx_queue_list[0].queue_cfg.array_length - 1));
+
+                    p_reading_descriptor = r_rmac_get_next_rx_descriptor_in_ring_queue(p_reading_descriptor,
+                                                                                       p_target_rx_descriptor_queue,
+                                                                                       p_terminal_linkfix_descriptor);
                 }
                 else
                 {
-                    p_instance_ctrl->rx_running_queue_index = RMAC_INVALID_QUEUE_INDEX;
+                    /* Expect that finished reading all received frames, or the reception is stopped. */
+                    break;
                 }
             }
 
-            callback_args.event = ETHER_EVENT_RX_COMPLETE;
             break;
         }
 
         case ETHER_SWITCH_EVENT_RX_QUEUE_FULL:
-        {
-            p_instance_ctrl->is_lost_rx_packet = false;
-
-            /* When the link is down, ignore this event. */
-            FSP_ERROR_RETURN(ETHER_LINK_ESTABLISH_STATUS_UP == p_instance_ctrl->link_establish_status, );
-
-            if ((RMAC_INVALID_QUEUE_INDEX != p_instance_ctrl->rx_running_queue_index) &&
-                (p_args->queue_index == p_extend->p_rx_queue_list[p_instance_ctrl->rx_running_queue_index].index))
-            {
-                get_err = R_LAYER3_SWITCH_GetDescriptor(p_extend->p_ether_switch->p_ctrl,
-                                                        p_args->queue_index,
-                                                        &descriptor);
-                if (FSP_SUCCESS == get_err)
-                {
-                    /* Start reception on next queue. */
-                    next_running_queue_index = p_instance_ctrl->rx_running_queue_index;
-                    RMAC_INCREMENT_DESCRIPTOR_QUEUE_INDEX(next_running_queue_index, p_extend->rx_queue_num);
-                    err =
-                        R_LAYER3_SWITCH_StartDescriptorQueue(p_extend->p_ether_switch->p_ctrl,
-                                                             p_extend->p_rx_queue_list[next_running_queue_index].index);
-
-                    /* Store the read buffer as the RX completed buffer. */
-                    p_buffer_node = r_rmac_buffer_dequeue(&p_instance_ctrl->buffer_node_pool);
-                    if (NULL != p_buffer_node)
-                    {
-                        /* Store the received buffer. */
-                        p_buffer_node->p_buffer = (void *) (uintptr_t) descriptor.basic.ptr_l;
-                        p_buffer_node->size     =
-                            (uint32_t) ((descriptor.basic.ds_h << RMAC_DESCRIPTOR_FIELD_DS_UPPER_POSITION) +
-                                        descriptor.basic.ds_l);
-                        r_rmac_buffer_enqueue(&p_instance_ctrl->rx_completed_buffer_queue, p_buffer_node);
-
-#if LAYER3_SWITCH_CFG_GPTP_ENABLE
-
-                        /* Get timestamp. */
-                        if (1 == descriptor.reception_ethernet_descriptor.tsv)
-                        {
-                            p_buffer_node->timestamp.ns        = descriptor.reception_ethernet_descriptor.tsns;
-                            p_buffer_node->timestamp.sec_lower = descriptor.reception_ethernet_descriptor.tss;
-                        }
-                        else
-                        {
-                            p_buffer_node->timestamp.ns        = 0;
-                            p_buffer_node->timestamp.sec_lower = 0;
-                        }
-#endif
-                    }
-
-                    if (FSP_SUCCESS == err)
-                    {
-                        p_instance_ctrl->rx_running_queue_index = next_running_queue_index;
-                    }
-                    else
-                    {
-                        p_instance_ctrl->rx_running_queue_index = RMAC_INVALID_QUEUE_INDEX;
-                    }
-
-                    r_rmac_get_rx_queue(p_instance_ctrl, p_args->queue_index);
-                    r_rmac_set_rx_queue(p_instance_ctrl, p_args->queue_index);
-                }
-            }
-
-            callback_args.event = ETHER_EVENT_RX_COMPLETE;
-            break;
-        }
-
         case ETHER_SWITCH_EVENT_RX_MESSAGE_LOST:
         {
             /* When the link is down, ignore this event. */
@@ -2145,27 +2546,69 @@ static void r_rmac_switch_interrupt_callback (ether_switch_callback_args_t * p_a
 
             callback_args.event = ETHER_EVENT_RX_MESSAGE_LOST;
 
-            /* When the lost error occurs repeatedly, treat the queue as stopped. */
-            if (p_instance_ctrl->is_lost_rx_packet)
+            layer3_switch_rx_descriptor_t * p_target_rx_descriptor_queue =
+                (layer3_switch_rx_descriptor_t *) p_extend->p_rx_queue_list[0].queue_cfg.p_descriptor_array;
+            layer3_switch_rx_descriptor_t * p_terminal_linkfix_descriptor =
+                &(p_target_rx_descriptor_queue[p_instance_ctrl->rx_initialized_buffer_num]);
+            layer3_switch_rx_descriptor_t * p_resetting_descriptor =
+                &(p_target_rx_descriptor_queue[p_instance_ctrl->next_isr_read_descriptor_index]);
+
+            /* Reset the ring descriptor queue. The received frames are collected from the oldest descriptor that has
+             * not been read yet, in the order of reception, and the read position follows them in the same way as
+             * the RX_COMPLETE event. The descriptor that the hardware is accessing is not checked here, because
+             * the hardware waits at the oldest unread descriptor (GWAARSR1 points to it) when the queue is full. */
+            for (uint32_t i = 0; i < (p_extend->p_rx_queue_list[0].queue_cfg.array_length - 1); i++)
             {
-                r_rmac_get_rx_queue(p_instance_ctrl, p_args->queue_index);
-                r_rmac_set_rx_queue(p_instance_ctrl, p_args->queue_index);
-                p_instance_ctrl->rx_running_queue_index = RMAC_INVALID_QUEUE_INDEX;
-                p_instance_ctrl->is_lost_rx_packet      = false;
+                if ((LAYER3_SWITCH_DESCRIPTOR_TYPE_FEMPTY == p_resetting_descriptor->basic.dt) ||
+                    (LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY == p_resetting_descriptor->basic.dt) ||
+                    (LAYER3_SWITCH_DESCRIPTOR_TYPE_LINKFIX == p_resetting_descriptor->basic.dt))
+                {
+                    /* Finished reading all received frames, or the reception is stopped. */
+                    break;
+                }
+
+                /* Do not discard received frames as much as possible. */
+                if (p_resetting_descriptor->basic.dt == LAYER3_SWITCH_DESCRIPTOR_TYPE_FSINGLE)
+                {
+                    p_buffer_node = r_rmac_buffer_dequeue(&p_instance_ctrl->rx_empty_buffer_queue);
+                    if ((NULL != p_buffer_node) && (NULL != p_buffer_node->p_buffer))
+                    {
+                        void * p_new_buffer = p_buffer_node->p_buffer;
+
+                        /* Get RX buffer */
+                        r_rmac_set_received_frame_to_node(p_buffer_node, p_resetting_descriptor);
+
+                        /* Set RX data to read */
+                        r_rmac_buffer_enqueue(&p_instance_ctrl->rx_completed_buffer_queue, p_buffer_node);
+
+                        /* Set new buffer */
+                        p_resetting_descriptor->basic.ptr_l = (uintptr_t) p_new_buffer;
+                    }
+                }
+
+                /* The buffer is reused when rx_empty_buffer_node is shortage. */
+                p_resetting_descriptor->basic.ds_h =
+                    (RMAC_DESCRIPTOR_FIELD_DS_UPPER_MASK & RMAC_MAXIMUM_FRAME_SIZE) >>
+                    RMAC_DESCRIPTOR_FIELD_DS_UPPER_POSITION;
+                p_resetting_descriptor->basic.ds_l = RMAC_DESCRIPTOR_FIELD_DS_LOWER_MASK & RMAC_MAXIMUM_FRAME_SIZE;
+                p_resetting_descriptor->basic.dt   = LAYER3_SWITCH_DESCRIPTOR_TYPE_FEMPTY;
+
+                RMAC_INCREMENT_DESCRIPTOR_QUEUE_INDEX(p_instance_ctrl->next_isr_read_descriptor_index,
+                                                      (p_extend->p_rx_queue_list[0].queue_cfg.array_length - 1));
+                p_resetting_descriptor = r_rmac_get_next_rx_descriptor_in_ring_queue(p_resetting_descriptor,
+                                                                                     p_target_rx_descriptor_queue,
+                                                                                     p_terminal_linkfix_descriptor);
             }
 
-            if ((RMAC_INVALID_QUEUE_INDEX != p_instance_ctrl->rx_running_queue_index) &&
-                (p_args->queue_index == p_extend->p_rx_queue_list[p_instance_ctrl->rx_running_queue_index].index))
-            {
-                p_instance_ctrl->is_lost_rx_packet = true;
-            }
-
+            /* Do not call R_LAYER3_SWITCH_StartDescriptorQueue to prevent stopping the reception. */
             break;
         }
 
         default:
         {
-            break;
+
+            /* Do not notify the user of events that this driver does not handle. */
+            return;
         }
     }
 

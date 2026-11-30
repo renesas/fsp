@@ -495,7 +495,7 @@ fsp_err_t R_SAU_I2C_Close (i2c_master_ctrl_t * const p_api_ctrl)
 }
 
 /******************************************************************************************************************//**
- * @} (end defgroup SAU_I2C)
+ * @} (end addtogroup SAU_I2C)
  **********************************************************************************************************************/
 
 /**********************************************************************************************************************
@@ -832,6 +832,8 @@ static void r_sau_i2c_tei_handler (sau_i2c_instance_ctrl_t * const p_ctrl)
  * This function starts/restarts the IIC condition.
  *
  * @param[in]  p_ctrl         Instance control structure.
+ *
+ * @retval FSP_SUCCESS        Start condition generated successfully.
  **********************************************************************************************************************/
 fsp_err_t R_SAU_I2C_Start (sau_i2c_instance_ctrl_t * const p_ctrl)
 {
@@ -932,6 +934,8 @@ static void r_sau_i2c_hw_stop (sau_i2c_instance_ctrl_t * const p_ctrl)
  * This function stops the IIC condition.
  *
  * @param[in]  p_ctrl         Instance control structure.
+ *
+ * @retval FSP_SUCCESS        Stop condition generated successfully.
  **********************************************************************************************************************/
 fsp_err_t R_SAU_I2C_Stop (sau_i2c_instance_ctrl_t * const p_ctrl)
 {

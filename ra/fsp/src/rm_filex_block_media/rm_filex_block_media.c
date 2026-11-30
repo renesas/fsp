@@ -81,6 +81,8 @@ const rm_filex_block_media_api_t g_filex_on_block_media =
  * @retval FSP_ERR_ALREADY_OPEN     Module is already open.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_block_media_api_t::open
  **********************************************************************************************************************/
 fsp_err_t RM_FILEX_BLOCK_MEDIA_Open (rm_filex_block_media_ctrl_t * const      p_ctrl,
                                      rm_filex_block_media_cfg_t const * const p_cfg)
@@ -148,9 +150,8 @@ fsp_err_t RM_FILEX_BLOCK_MEDIA_Close (rm_filex_block_media_ctrl_t * const p_ctrl
  *                                  (p_fx_media->fx_media_driver_status).
  *                                  Possible values are documented in the FileX User Guide.
  *
- * @retval None
  *
- * @return Nothing, but updates FileX media control block.
+ * @note This function updates FileX media control block.
  **********************************************************************************************************************/
 void RM_FILEX_BLOCK_MEDIA_BlockDriver (FX_MEDIA * p_fx_media)
 {
@@ -193,10 +194,13 @@ void RM_FILEX_BLOCK_MEDIA_BlockDriver (FX_MEDIA * p_fx_media)
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
  *         This function calls:
- *             * @ref rm_block_media_api_t::open
- *             * @ref rm_block_media_api_t::mediaInit
- *             * @ref rm_block_media_api_t::infoGet
  *             * @ref rm_block_media_api_t::close
+ *             * @ref rm_block_media_api_t::infoGet
+ *             * @ref rm_block_media_api_t::mediaInit
+ *             * @ref rm_block_media_api_t::open
+ *             * @ref rm_block_media_api_t::read
+ *             * @ref rm_block_media_api_t::statusGet
+ *             * @ref rm_block_media_api_t::write
  *********************************************************************************************************************/
 static fsp_err_t rm_filex_block_media_driver_request_handler (FX_MEDIA * p_fx_media)
 {
@@ -443,6 +447,7 @@ void rm_filex_block_media_memory_callback (rm_block_media_callback_args_t * p_ar
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
  *         This function calls:
+ *             * @ref rm_block_media_api_t::statusGet
  *             * @ref rm_block_media_api_t::write
  **********************************************************************************************************************/
 static fsp_err_t rm_filex_block_media_write (rm_filex_block_media_instance_ctrl_t * p_instance_ctrl,
@@ -478,6 +483,7 @@ static fsp_err_t rm_filex_block_media_write (rm_filex_block_media_instance_ctrl_
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
  *         This function calls:
  *             * @ref rm_block_media_api_t::read
+ *             * @ref rm_block_media_api_t::statusGet
  **********************************************************************************************************************/
 static fsp_err_t rm_filex_block_media_read (rm_filex_block_media_instance_ctrl_t * p_instance_ctrl,
                                             uint8_t                              * p_dest_address,
@@ -505,6 +511,9 @@ static fsp_err_t rm_filex_block_media_read (rm_filex_block_media_instance_ctrl_t
  *
  * @retval     FSP_SUCCESS             Media device no longer busy.
  * @retval     FSP_ERR_INTERNAL        Error reported by lower layer driver callback.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_block_media_api_t::statusGet
  **********************************************************************************************************************/
 static fsp_err_t rm_filex_block_media_wait_event (rm_filex_block_media_instance_ctrl_t * p_instance_ctrl)
 {

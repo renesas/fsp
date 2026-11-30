@@ -489,13 +489,14 @@ fsp_err_t R_IWDT_CallbackSet (wdt_ctrl_t * const          p_ctrl,
  * Private Functions
  **********************************************************************************************************************/
 
+#if IWDT_PRV_NMI_SUPPORTED
+
 /*******************************************************************************************************************//**
  * Internal NMI ISR callback which calls the user provided callback passing the context provided by the user.
  *
  * @param[in]   irq     IRQ which has triggered the NMI interrupt.
  *
  **********************************************************************************************************************/
-#if IWDT_PRV_NMI_SUPPORTED
 static void iwdt_nmi_internal_callback (bsp_grp_irq_t irq)
 {
     FSP_PARAMETER_NOT_USED(irq);
@@ -569,13 +570,14 @@ static uint32_t iwdt_clock_divider_get (wdt_clock_division_t division)
     return shift;
 }
 
+#if IWDT_PRV_NMI_SUPPORTED
+
 /*******************************************************************************************************************//**
  * Initialize the NMI.
  *
  * @param[in]    p_instance_ctrl   Pointer to instance control structure
  * @param[in]    p_cfg             Pointer to configuration structure
  **********************************************************************************************************************/
-#if IWDT_PRV_NMI_SUPPORTED
 static void iwdt_nmi_initialize (iwdt_instance_ctrl_t * const p_instance_ctrl, wdt_cfg_t const * const p_cfg)
 {
     /* Initialize global pointer to WDT for NMI callback use.  */
@@ -594,6 +596,8 @@ static void iwdt_nmi_initialize (iwdt_instance_ctrl_t * const p_instance_ctrl, w
 
 #endif
 
+#if IWDT_CFG_PARAM_CHECKING_ENABLE
+
 /*******************************************************************************************************************//**
  * Parameter checking function for IWDT Open
  *
@@ -607,7 +611,6 @@ static void iwdt_nmi_initialize (iwdt_instance_ctrl_t * const p_instance_ctrl, w
  * @retval FSP_ERR_ALREADY_OPEN     Module is already open.  This module can only be opened once.
  * @retval FSP_ERR_INVALID_STATE    The security state of the NMI and the module do not match.
  **********************************************************************************************************************/
-#if IWDT_CFG_PARAM_CHECKING_ENABLE
 static fsp_err_t iwdt_parameter_checking (iwdt_instance_ctrl_t * const p_instance_ctrl, wdt_cfg_t const * const p_cfg)
 {
     /* Check that control and config structure pointers are valid. */

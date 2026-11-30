@@ -27,8 +27,13 @@
 
 /*******************************************************************************************************************//**
  * Initialize the SCE.
+ *
+ * @retval FSP_SUCCESS     SCE initialized successfully.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_McuSpecificInit
  **********************************************************************************************************************/
-fsp_err_t RM_TINCYRYPT_PORT_Init ()
+fsp_err_t RM_TINYCRYPT_PORT_Init ()
 {
     return HW_SCE_McuSpecificInit();
 }
@@ -42,9 +47,10 @@ fsp_err_t RM_TINCYRYPT_PORT_Init ()
  * @retval FSP_ERR_CRYPTO_UNKNOWN  An unknown error occurred.
  * @return                         See @ref RENESAS_ERROR_CODES or functions called by this function for other possible
  *                                         return codes.
- *
+ *                                 This function calls:
+ *                                 * HW_SCE_RNG_Read
  **********************************************************************************************************************/
-fsp_err_t RM_TINCYRYPT_PORT_TRNG_Read (uint8_t * const p_rngbuf, uint32_t num_req_bytes)
+fsp_err_t RM_TINYCRYPT_PORT_TRNG_Read (uint8_t * const p_rngbuf, uint32_t num_req_bytes)
 {
     fsp_err_t iret      = FSP_ERR_CRYPTO_UNKNOWN;
     uint32_t  nattempts = 0;
@@ -101,14 +107,14 @@ fsp_err_t RM_TINCYRYPT_PORT_TRNG_Read (uint8_t * const p_rngbuf, uint32_t num_re
  * @retval TC_CRYPTO_FAIL                   Random number generation failed.
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
  *         This function calls:
- *         * RM_TINCYRYPT_PORT_TRNG_Read
+ *         * RM_TINYCRYPT_PORT_TRNG_Read
  *
  **********************************************************************************************************************/
 
 int default_CSPRNG (uint8_t * dest, unsigned int size)
 {
     int tc_return = TC_CRYPTO_SUCCESS;;
-    if (FSP_SUCCESS == RM_TINCYRYPT_PORT_TRNG_Read(dest, size))
+    if (FSP_SUCCESS == RM_TINYCRYPT_PORT_TRNG_Read(dest, size))
     {
         tc_return = TC_CRYPTO_SUCCESS;
     }
@@ -123,3 +129,14 @@ int default_CSPRNG (uint8_t * dest, unsigned int size)
 /*******************************************************************************************************************/ /**
  * @} (end addtogroup RM_TINYCRYPT_PORT)
  **********************************************************************************************************************/
+
+/* Deprecated names kept for backward compatibility. Use RM_TINYCRYPT_PORT_* instead. */
+fsp_err_t RM_TINCYRYPT_PORT_Init (void)
+{
+    return RM_TINYCRYPT_PORT_Init();
+}
+
+fsp_err_t RM_TINCYRYPT_PORT_TRNG_Read (uint8_t * const p_rngbuf, uint32_t num_req_bytes)
+{
+    return RM_TINYCRYPT_PORT_TRNG_Read(p_rngbuf, num_req_bytes);
+}

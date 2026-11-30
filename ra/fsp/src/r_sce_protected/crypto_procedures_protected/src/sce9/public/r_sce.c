@@ -234,7 +234,10 @@ const sce_api_t g_sce_protected_on_sce =
     .TLS_SessionKeyGenerate                            = R_SCE_TLS_SessionKeyGenerate,
     .TLS_VerifyDataGenerate                            = R_SCE_TLS_VerifyDataGenerate,
     .TLS_ServerKeyExchangeVerify                       = R_SCE_TLS_ServerKeyExchangeVerify,
-    .TLS_PreMasterSecretGenerateForECC_secp256r1       = R_SCE_TLS_PreMasterSecretGenerateForECC_secp256r1
+    .TLS_PreMasterSecretGenerateForECC_secp256r1       = R_SCE_TLS_PreMasterSecretGenerateForECC_secp256r1,
+    .MLDSA_SignatureVerifyInit                         = R_SCE_MLDSA_SignatureVerifyInit,
+    .MLDSA_SignatureVerifyUpdate                       = R_SCE_MLDSA_SignatureVerifyUpdate,
+    .MLDSA_SignatureVerifyFinal                        = R_SCE_MLDSA_SignatureVerifyFinal
 };
 
 /*******************************************************************************************************************//**
@@ -341,6 +344,7 @@ fsp_err_t R_SCE_Open (sce_ctrl_t * const p_ctrl, sce_cfg_t const * const p_cfg)
     g_sha256hmacgen_private_id = 0;
     g_sha256hmacver_private_id = 0;
     g_ecdh256_private_id       = 0;
+    r_sce_pqc_reset();
 
     return error_code;
 }
@@ -364,6 +368,7 @@ fsp_err_t R_SCE_Close (sce_ctrl_t * const p_ctrl)
     FSP_ASSERT(p_instance_ctrl);
 #endif
 
+    r_sce_pqc_reset();
     p_instance_ctrl->open = 0;
     R_BSP_RegisterProtectDisable(BSP_REG_PROTECT_SAR);
 
@@ -392,7 +397,7 @@ fsp_err_t R_SCE_SoftwareReset (void)
 }
 
 /*******************************************************************************************************************//**
- * This API can generate 4 words random number.
+ * This API generates 16 bytes of random data.
  *
  * @param[in,out] random Stores 4words (16 bytes) random data.
  *
@@ -417,7 +422,6 @@ fsp_err_t R_SCE_RandomNumberGenerate (uint32_t * random)
  * This API outputs 128-bit AES wrapped key from a random number.
  *
  * This API generates a wrapped key from a random number in the SCE. Accordingly, user key input is unnecessary.
- * By encrypting data using the wrapped key is output by this API, dead copying of data can be prevented.
  *
  * @param[in,out] wrapped_key 128-bit AES wrapped key
  *
@@ -457,7 +461,6 @@ fsp_err_t R_SCE_AES128_WrappedKeyGenerate (sce_aes_wrapped_key_t * wrapped_key)
  * This API outputs 256-bit AES wrapped key from a random number.
  *
  * This API generates a wrapped key from a random number in the SCE. Accordingly, user key input is unnecessary.
- * By encrypting data using the wrapped key is output by this API, dead copying of data can be prevented.
  *
  * @param[in,out] wrapped_key 256-bit AES wrapped key
  *
@@ -490,12 +493,12 @@ fsp_err_t R_SCE_AES256_WrappedKeyGenerate (sce_aes_wrapped_key_t * wrapped_key)
 }
 
 /*******************************************************************************************************************//**
- * This API wraps 128-bit AES key within the user routine.
+ * This API takes a 128-bit AES key that has been wrapped by a Key-Update Key and outputs that key in HUK-wrapped form.
  *
- * @param[in] initial_vector Initialization vector when generating encrypted_key
- * @param[in] encrypted_key  User key encryptedand MAC appended
- * @param[in] key_update_key Key update keyring
- * @param[in,out] wrapped_key   128-bit AES wrapped key
+ * @param[in]     initial_vector Initialization vector when generating encrypted_key
+ * @param[in]     encrypted_key  User key encrypted and MAC appended
+ * @param[in]     key_update_key Key update keyring
+ * @param[in,out] wrapped_key    128-bit AES wrapped key
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
@@ -541,12 +544,12 @@ fsp_err_t R_SCE_AES128_EncryptedKeyWrap (uint8_t               * initial_vector,
 }
 
 /*******************************************************************************************************************//**
- * This API wraps 256-bit AES key within the user routine.
+ * This API takes a 256-bit AES key that has been wrapped by a Key-Update Key and outputs that key in HUK-wrapped form.
  *
- * @param[in] initial_vector Initialization vector when generating encrypted_key
- * @param[in] encrypted_key  User key encryptedand MAC appended
- * @param[in] key_update_key Key update keyring
- * @param[in,out] wrapped_key   256-bit AES wrapped key
+ * @param[in]     initial_vector Initialization vector when generating encrypted_key
+ * @param[in]     encrypted_key  User key encrypted and MAC appended
+ * @param[in]     key_update_key Key update keyring
+ * @param[in,out] wrapped_key    256-bit AES wrapped key
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
@@ -592,7 +595,8 @@ fsp_err_t R_SCE_AES256_EncryptedKeyWrap (uint8_t               * initial_vector,
 }
 
 /*******************************************************************************************************************//**
- * This API wraps 128-bit AES key within the user routine.
+ * This API performs RFC3394 key wrapping on an HUK-wrapped target key using the provided master wrapping key.
+ *
  * @param[in]  master_key          AES-128 key used for wrapping.
  * @param[in]  target_key_type     Selects key to be wrapped.
  * @param[in]  target_key          Key to be wrapped.
@@ -624,7 +628,8 @@ fsp_err_t R_SCE_AES128_RFC3394KeyWrap (sce_aes_wrapped_key_t * master_key,
 }
 
 /*******************************************************************************************************************//**
- * This API wraps 256-bit AES key within the user routine.
+ * This API performs RFC3394 key wrapping on an HUK-wrapped target key using the provided master wrapping key.
+ *
  * @param[in]  master_key          AES-256 key used for wrapping.
  * @param[in]  target_key_type     Selects key to be wrapped.
  * @param[in]  target_key          Key to be wrapped.
@@ -656,7 +661,8 @@ fsp_err_t R_SCE_AES256_RFC3394KeyWrap (sce_aes_wrapped_key_t * master_key,
 }
 
 /*******************************************************************************************************************//**
- * This API unwraps 128-bit AES key within the user routine.
+ * This API unwraps an RFC3394-wrapped key using the provided master key, creating an HUK-wrapped target key.
+ *
  * @param[in]  master_key          AES-128 key used for unwrapping.
  * @param[in]  target_key_type     Selects key to be unwrapped.
  * @param[in]  rfc3394_wrapped_key Wrapped key.
@@ -702,7 +708,8 @@ fsp_err_t R_SCE_AES128_RFC3394KeyUnwrap (sce_aes_wrapped_key_t * master_key,
 }
 
 /*******************************************************************************************************************//**
- * This API unwraps 256-bit AES key within the user routine.
+ * This API unwraps an RFC3394-wrapped key using the provided master key, creating an HUK-wrapped target key.
+ *
  * @param[in]  master_key          AES-256 key used for unwrapping.
  * @param[in]  target_key_type     Selects key to be unwrapped.
  * @param[in]  rfc3394_wrapped_key Wrapped key.
@@ -748,12 +755,12 @@ fsp_err_t R_SCE_AES256_RFC3394KeyUnwrap (sce_aes_wrapped_key_t * master_key,
 }
 
 /*******************************************************************************************************************//**
- * This API wraps HMAC-SHA256 key within the user routine.
+ * This API takes an HMAC-SHA256 key that has been wrapped by a Key-Update Key and outputs that key in HUK-wrapped form.
  *
- * @param[in] initial_vector Initialization vector when generating encrypted_key
- * @param[in] encrypted_key  User key encryptedand MAC appended
- * @param[in] key_update_key Key update keyring
- * @param[in,out] wrapped_key   HMAC-SHA256 wrapped key
+ * @param[in]     initial_vector Initialization vector when generating encrypted_key
+ * @param[in]     encrypted_key  User key encrypted and MAC appended
+ * @param[in]     key_update_key Key update keyring
+ * @param[in,out] wrapped_key    HMAC-SHA256 wrapped key
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
@@ -801,7 +808,6 @@ fsp_err_t R_SCE_SHA256HMAC_EncryptedKeyWrap (uint8_t                    * initia
 /*******************************************************************************************************************//**
  * This API outputs a wrapped key pair for a 1024-bit RSA public key and private key pair. These keys are generated
  * from a random value produced internally by the SCE. Consequently, there is no need to input a user key.
- * Dead copying of data can be prevented by encrypting the data using the wrapped key output by this API.
  * A public wrapped key is generated by wrapped_pair_key->pub_key, and a private wrapped key is generated by
  * wrapped_pair_key->priv_key. As the public key exponent, only 0x00010001 is generated.
  *
@@ -844,7 +850,6 @@ fsp_err_t R_SCE_RSA1024_WrappedKeyPairGenerate (sce_rsa1024_wrapped_pair_key_t *
 /*******************************************************************************************************************//**
  * This API outputs a wrapped key pair for a 2048-bit RSA public key and private key pair. These keys are generated
  * from a random value produced internally by the SCE. Consequently, there is no need to input a user key.
- * Dead copying of data can be prevented by encrypting the data using the wrapped key output by this API.
  * A public wrapped key is generated by wrapped_pair_key->pub_key, and a private wrapped key is generated by
  * wrapped_pair_key->priv_key. As the public key exponent, only 0x00010001 is generated.
  *
@@ -885,12 +890,12 @@ fsp_err_t R_SCE_RSA2048_WrappedKeyPairGenerate (sce_rsa2048_wrapped_pair_key_t *
 }
 
 /*******************************************************************************************************************//**
- * This API wraps 1024-bit RSA public key within the user routine.
+ * This API takes a 1024-bit RSA public key that has been wrapped by a Key-Update Key and outputs that key in HUK-wrapped form.
  *
- * @param[in] initial_vector Initialization vector when generating encrypted_key
- * @param[in] encrypted_key  User key encryptedand MAC appended
- * @param[in] key_update_key Key update keyring
- * @param[in,out] wrapped_key   1024-bit RSA public wrapped key
+ * @param[in]     initial_vector Initialization vector when generating encrypted_key
+ * @param[in]     encrypted_key  User key encrypted and MAC appended
+ * @param[in]     key_update_key Key update keyring
+ * @param[in,out] wrapped_key    1024-bit RSA public wrapped key
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
@@ -936,12 +941,12 @@ fsp_err_t R_SCE_RSA1024_EncryptedPublicKeyWrap (uint8_t                         
 }
 
 /*******************************************************************************************************************//**
- * This API wraps 1024-bit RSA private key within the user routine.
+ * This API takes a 1024-bit RSA private key that has been wrapped by a Key-Update Key and outputs that key in HUK-wrapped form.
  *
- * @param[in] initial_vector Initialization vector when generating encrypted_key
- * @param[in] encrypted_key  User key encryptedand MAC appended
- * @param[in] key_update_key Key update keyring
- * @param[in,out] wrapped_key   1024-bit RSA private wrapped key
+ * @param[in]     initial_vector Initialization vector when generating encrypted_key
+ * @param[in]     encrypted_key  User key encrypted and MAC appended
+ * @param[in]     key_update_key Key update keyring
+ * @param[in,out] wrapped_key    1024-bit RSA private wrapped key
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
@@ -987,12 +992,12 @@ fsp_err_t R_SCE_RSA1024_EncryptedPrivateKeyWrap (uint8_t                        
 }
 
 /*******************************************************************************************************************//**
- * This API wraps 2048-bit RSA public key within the user routine.
+ * This API takes a 2048-bit RSA public key that has been wrapped by a Key-Update Key and outputs that key in HUK-wrapped form.
  *
- * @param[in] initial_vector Initialization vector when generating encrypted_key
- * @param[in] encrypted_key  User key encryptedand MAC appended
- * @param[in] key_update_key Key update keyring
- * @param[in,out] wrapped_key   1024-bit RSA public wrapped key
+ * @param[in]     initial_vector Initialization vector when generating encrypted_key
+ * @param[in]     encrypted_key  User key encrypted and MAC appended
+ * @param[in]     key_update_key Key update keyring
+ * @param[in,out] wrapped_key    2048-bit RSA public wrapped key
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
@@ -1038,12 +1043,12 @@ fsp_err_t R_SCE_RSA2048_EncryptedPublicKeyWrap (uint8_t                         
 }
 
 /*******************************************************************************************************************//**
- * This API wraps 2048-bit RSA private key within the user routine.
+ * This API takes a 2048-bit RSA private key that has been wrapped by a Key-Update Key and outputs that key in HUK-wrapped form.
  *
- * @param[in] initial_vector Initialization vector when generating encrypted_key
- * @param[in] encrypted_key  User key encryptedand MAC appended
- * @param[in] key_update_key Key update keyring
- * @param[in,out] wrapped_key   2048-bit RSA private wrapped key
+ * @param[in]     initial_vector Initialization vector when generating encrypted_key
+ * @param[in]     encrypted_key  User key encrypted and MAC appended
+ * @param[in]     key_update_key Key update keyring
+ * @param[in,out] wrapped_key    2048-bit RSA private wrapped key
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
@@ -1089,12 +1094,12 @@ fsp_err_t R_SCE_RSA2048_EncryptedPrivateKeyWrap (uint8_t                        
 }
 
 /*******************************************************************************************************************//**
- * This API wraps 3072-bit RSA public key within the user routine.
+ * This API takes a 3072-bit RSA public key that has been wrapped by a Key-Update Key and outputs that key in HUK-wrapped form.
  *
- * @param[in] initial_vector Initialization vector when generating encrypted_key
- * @param[in] encrypted_key  User key encryptedand MAC appended
- * @param[in] key_update_key Key update keyring
- * @param[in,out] wrapped_key   3072-bit RSA public wrapped key
+ * @param[in]     initial_vector Initialization vector when generating encrypted_key
+ * @param[in]     encrypted_key  User key encrypted and MAC appended
+ * @param[in]     key_update_key Key update keyring
+ * @param[in,out] wrapped_key    3072-bit RSA public wrapped key
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
@@ -1140,12 +1145,12 @@ fsp_err_t R_SCE_RSA3072_EncryptedPublicKeyWrap (uint8_t                         
 }
 
 /*******************************************************************************************************************//**
- * This API wraps 4096-bit RSA public key within the user routine.
+ * This API takes a 4096-bit RSA public key that has been wrapped by a Key-Update Key and outputs that key in HUK-wrapped form.
  *
- * @param[in] initial_vector Initialization vector when generating encrypted_key
- * @param[in] encrypted_key  User key encryptedand MAC appended
- * @param[in] key_update_key Key update keyring
- * @param[in,out] wrapped_key   1024-bit RSA public wrapped key
+ * @param[in]     initial_vector Initialization vector when generating encrypted_key
+ * @param[in]     encrypted_key  User key encrypted and MAC appended
+ * @param[in]     key_update_key Key update keyring
+ * @param[in,out] wrapped_key    4096-bit RSA public wrapped key
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
@@ -1192,10 +1197,9 @@ fsp_err_t R_SCE_RSA4096_EncryptedPublicKeyWrap (uint8_t                         
 
 /*******************************************************************************************************************//**
  * This is an API for outputting a wrapped key pair for secp192r1 public key and private key pair. These keys are generated
- * from a random number value internally within the SCE.
- * There is therefore no need to input user keys. It is possible to prevent dead copying of data by using the
- * wrapped key output by this API to encrypt the data. The public key index is generated in wrapped_pair_key->pub_key,
- * and the private key index is generated in wrapped_pair_key->priv_key.
+ * from a random number value internally within the SCE. There is therefore no need to input user keys.
+ * A public wrapped key is generated by wrapped_pair_key->pub_key, and a private wrapped key is generated by
+ * wrapped_pair_key->priv_key.
  *
  * @param[in,out] wrapped_pair_key Wrapped pair key for secp192r1 public key and private key pair
  *
@@ -1241,10 +1245,9 @@ fsp_err_t R_SCE_ECC_secp192r1_WrappedKeyPairGenerate (sce_ecc_wrapped_pair_key_t
 
 /*******************************************************************************************************************//**
  * This is an API for outputting a wrapped key pair for secp224r1 public key and private key pair. These keys are generated
- * from a random number value internally within the SCE.
- * There is therefore no need to input user keys. It is possible to prevent dead copying of data by using the
- * wrapped key output by this API to encrypt the data. The public key index is generated in wrapped_pair_key->pub_key,
- * and the private key index is generated in wrapped_pair_key->priv_key.
+ * from a random number value internally within the SCE. There is therefore no need to input user keys.
+ * A public wrapped key is generated by wrapped_pair_key->pub_key, and a private wrapped key is generated by
+ * wrapped_pair_key->priv_key.
  *
  * @param[in,out] wrapped_pair_key Wrapped pair key for secp224r1 public key and private key pair
  *
@@ -1290,10 +1293,9 @@ fsp_err_t R_SCE_ECC_secp224r1_WrappedKeyPairGenerate (sce_ecc_wrapped_pair_key_t
 
 /*******************************************************************************************************************//**
  * This is an API for outputting a wrapped key pair for secp256r1 public key and private key pair. These keys are generated
- * from a random number value internally within the SCE.
- * There is therefore no need to input user keys. It is possible to prevent dead copying of data by using the
- * wrapped key output by this API to encrypt the data. The public key index is generated in wrapped_pair_key->pub_key,
- * and the private key index is generated in wrapped_pair_key->priv_key.
+ * from a random number value internally within the SCE. There is therefore no need to input user keys.
+ * A public wrapped key is generated by wrapped_pair_key->pub_key, and a private wrapped key is generated by
+ * wrapped_pair_key->priv_key.
  *
  * @param[in,out] wrapped_pair_key Wrapped pair key for secp256r1 public key and private key pair
  *
@@ -1339,10 +1341,9 @@ fsp_err_t R_SCE_ECC_secp256r1_WrappedKeyPairGenerate (sce_ecc_wrapped_pair_key_t
 
 /*******************************************************************************************************************//**
  * This is an API for outputting a wrapped key pair for secp384r1 public key and private key pair. These keys are generated
- * from a random number value internally within the SCE.
- * There is therefore no need to input user keys. It is possible to prevent dead copying of data by using the
- * wrapped key output by this API to encrypt the data. The public key index is generated in wrapped_pair_key->pub_key,
- * and the private key index is generated in wrapped_pair_key->priv_key.
+ * from a random number value internally within the SCE. There is therefore no need to input user keys.
+ * A public wrapped key is generated by wrapped_pair_key->pub_key, and a private wrapped key is generated by
+ * wrapped_pair_key->priv_key.
  *
  * @param[in,out] wrapped_pair_key Wrapped pair key for secp384r1 public key and private key pair
  *
@@ -1385,12 +1386,12 @@ fsp_err_t R_SCE_ECC_secp384r1_WrappedKeyPairGenerate (sce_ecc_wrapped_pair_key_t
 }
 
 /*******************************************************************************************************************//**
- * This API wraps secp192r1 public key within the user routine.
+ * This API takes an ECC secp192r1 public key that has been wrapped by a Key-Update Key and outputs that key in HUK-wrapped form.
  *
- * @param[in] initial_vector Initialization vector when generating encrypted_key
- * @param[in] encrypted_key  User key encryptedand MAC appended
- * @param[in] key_update_key Key update keyring
- * @param[in,out] wrapped_key   secp192r1 public wrapped key
+ * @param[in]     initial_vector Initialization vector when generating encrypted_key
+ * @param[in]     encrypted_key  User key encrypted and MAC appended
+ * @param[in]     key_update_key Key update keyring
+ * @param[in,out] wrapped_key    ECC secp192r1 public wrapped key
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
@@ -1436,12 +1437,12 @@ fsp_err_t R_SCE_ECC_secp192r1_EncryptedPublicKeyWrap (uint8_t                   
 }
 
 /*******************************************************************************************************************//**
- * This API wraps secp224r1 public key within the user routine.
+ * This API takes an ECC secp224r1 public key that has been wrapped by a Key-Update Key and outputs that key in HUK-wrapped form.
  *
- * @param[in] initial_vector Initialization vector when generating encrypted_key
- * @param[in] encrypted_key  User key encryptedand MAC appended
- * @param[in] key_update_key Key update keyring
- * @param[in,out] wrapped_key   secp224r1 public wrapped key
+ * @param[in]     initial_vector Initialization vector when generating encrypted_key
+ * @param[in]     encrypted_key  User key encrypted and MAC appended
+ * @param[in]     key_update_key Key update keyring
+ * @param[in,out] wrapped_key    ECC secp224r1 public wrapped key
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
@@ -1487,12 +1488,12 @@ fsp_err_t R_SCE_ECC_secp224r1_EncryptedPublicKeyWrap (uint8_t                   
 }
 
 /*******************************************************************************************************************//**
- * This API wraps secp256r1 public key within the user routine.
+ * This API takes an ECC secp256r1 public key that has been wrapped by a Key-Update Key and outputs that key in HUK-wrapped form.
  *
- * @param[in] initial_vector Initialization vector when generating encrypted_key
- * @param[in] encrypted_key  User key encryptedand MAC appended
- * @param[in] key_update_key Key update keyring
- * @param[in,out] wrapped_key   secp256r1 public wrapped key
+ * @param[in]     initial_vector Initialization vector when generating encrypted_key
+ * @param[in]     encrypted_key  User key encrypted and MAC appended
+ * @param[in]     key_update_key Key update keyring
+ * @param[in,out] wrapped_key    ECC secp256r1 public wrapped key
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
@@ -1538,12 +1539,12 @@ fsp_err_t R_SCE_ECC_secp256r1_EncryptedPublicKeyWrap (uint8_t                   
 }
 
 /*******************************************************************************************************************//**
- * This API wraps secp384r1 public key within the user routine.
+ * This API takes an ECC secp384r1 public key that has been wrapped by a Key-Update Key and outputs that key in HUK-wrapped form.
  *
- * @param[in] initial_vector Initialization vector when generating encrypted_key
- * @param[in] encrypted_key  User key encryptedand MAC appended
- * @param[in] key_update_key Key update keyring
- * @param[in,out] wrapped_key   secp384r1 public wrapped key
+ * @param[in]     initial_vector Initialization vector when generating encrypted_key
+ * @param[in]     encrypted_key  User key encrypted and MAC appended
+ * @param[in]     key_update_key Key update keyring
+ * @param[in,out] wrapped_key    ECC secp384r1 public wrapped key
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
@@ -1589,12 +1590,12 @@ fsp_err_t R_SCE_ECC_secp384r1_EncryptedPublicKeyWrap (uint8_t                   
 }
 
 /*******************************************************************************************************************//**
- * This API wraps secp192r1 private key within the user routine.
+ * This API takes an ECC secp192r1 private key that has been wrapped by a Key-Update Key and outputs that key in HUK-wrapped form.
  *
- * @param[in] initial_vector Initialization vector when generating encrypted_key
- * @param[in] encrypted_key  User key encryptedand MAC appended
- * @param[in] key_update_key Key update keyring
- * @param[in,out] wrapped_key   secp192r1 private wrapped key
+ * @param[in]     initial_vector Initialization vector when generating encrypted_key
+ * @param[in]     encrypted_key  User key encrypted and MAC appended
+ * @param[in]     key_update_key Key update keyring
+ * @param[in,out] wrapped_key    ECC secp192r1 private wrapped key
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
@@ -1640,12 +1641,12 @@ fsp_err_t R_SCE_ECC_secp192r1_EncryptedPrivateKeyWrap (uint8_t                  
 }
 
 /*******************************************************************************************************************//**
- * This API wraps secp224r1 private key within the user routine.
+ * This API takes an ECC secp224r1 private key that has been wrapped by a Key-Update Key and outputs that key in HUK-wrapped form.
  *
- * @param[in] initial_vector Initialization vector when generating encrypted_key
- * @param[in] encrypted_key  User key encryptedand MAC appended
- * @param[in] key_update_key Key update keyring
- * @param[in,out] wrapped_key   secp224r1 private wrapped key
+ * @param[in]     initial_vector Initialization vector when generating encrypted_key
+ * @param[in]     encrypted_key  User key encrypted and MAC appended
+ * @param[in]     key_update_key Key update keyring
+ * @param[in,out] wrapped_key    ECC secp224r1 private wrapped key
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
@@ -1691,12 +1692,12 @@ fsp_err_t R_SCE_ECC_secp224r1_EncryptedPrivateKeyWrap (uint8_t                  
 }
 
 /*******************************************************************************************************************//**
- * This API wraps secp256r1 private key within the user routine.
+ * This API takes an ECC secp256r1 private key that has been wrapped by a Key-Update Key and outputs that key in HUK-wrapped form.
  *
- * @param[in] initial_vector Initialization vector when generating encrypted_key
- * @param[in] encrypted_key  User key encryptedand MAC appended
- * @param[in] key_update_key Key update keyring
- * @param[in,out] wrapped_key   secp256r1 private wrapped key
+ * @param[in]     initial_vector Initialization vector when generating encrypted_key
+ * @param[in]     encrypted_key  User key encrypted and MAC appended
+ * @param[in]     key_update_key Key update keyring
+ * @param[in,out] wrapped_key    ECC secp256r1 private wrapped key
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
@@ -1742,12 +1743,12 @@ fsp_err_t R_SCE_ECC_secp256r1_EncryptedPrivateKeyWrap (uint8_t                  
 }
 
 /*******************************************************************************************************************//**
- * This API wraps secp384r1 private key within the user routine.
+ * This API takes an ECC secp384r1 private key that has been wrapped by a Key-Update Key and outputs that key in HUK-wrapped form.
  *
- * @param[in] initial_vector Initialization vector when generating encrypted_key
- * @param[in] encrypted_key  User key encryptedand MAC appended
- * @param[in] key_update_key Key update keyring
- * @param[in,out] wrapped_key   secp384r1 private wrapped key
+ * @param[in]     initial_vector Initialization vector when generating encrypted_key
+ * @param[in]     encrypted_key  User key encrypted and MAC appended
+ * @param[in]     key_update_key Key update keyring
+ * @param[in,out] wrapped_key    ECC secp384r1 private wrapped key
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
@@ -1793,12 +1794,12 @@ fsp_err_t R_SCE_ECC_secp384r1_EncryptedPrivateKeyWrap (uint8_t                  
 }
 
 /*******************************************************************************************************************//**
- * Generate TLS RSA Public key index data
+ * This API generates a 2048-bit RSA public key in HUK-wrapped form for use by the TLS cooperation function.
  *
- * @param[in]     encrypted_provisioning_key the provisioning key includes encrypted CBC/CBC-MAC key for user key
- * @param[in]     initial_vector             the initial_vector for user key CBC encrypt
- * @param[in]     encrypted_key              the user key encrypted with AES128-ECB mode
- * @param[out]    wrapped_key                the user Key Generation Information (141 words) of RSA2048 bit
+ * @param[in]     encrypted_provisioning_key W-UFPK
+ * @param[in]     initial_vector             Initialization vector when generating encrypted_key.
+ * @param[in]     encrypted_key              Encrypted key encrypted using UFPK.
+ * @param[out]    wrapped_key                2048-bit RSA public wrapped key for use by TLS cooperation function.
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
@@ -1844,10 +1845,11 @@ fsp_err_t R_SCE_TLS_RootCertificateRSA2048PublicKeyInstall (
 }
 
 /*******************************************************************************************************************//**
- * Generate TLS ECC key pair
+ * This API generates a 256-bit ECC key pair from a random number in HUK-wrapped form for use with the TLS cooperation function.
  *
- * @param[in] tls_p256_ecc_wrapped_key    P256 ECC key index for TLS
- * @param[in] ephemeral_ecdh_public_key ephemeral ECDH public key
+ * @param[in] tls_p256_ecc_wrapped_key  Ephemeral ECC secret wrapped key. Use this value as the tls_p256_ecc_wrapped_key
+ *                                                parameter input to R_SCE_TLS_PreMasterSecretGenerateForECC_secp256r1().
+ * @param[in] ephemeral_ecdh_public_key Ephemeral ECDH public key to be sent to the server. (Qx (256 bits) || Qy (256 bits))
  *
  * @retval FSP_SUCCESS                          Normal termination
  * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
@@ -1957,7 +1959,6 @@ fsp_err_t R_SCE_FwIntegrityCheckPrivate (void)
  * This API Updates OEM key index (wrapped key).
  *
  * @retval FSP_SUCCESS
- * @retval FSP_ERR_ASSERTION                    A required parameter is NULL.
  * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT
  * @retval FSP_ERR_CRYPTO_SCE_FAIL
  **********************************************************************************************************************/

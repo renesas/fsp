@@ -4,12 +4,15 @@
 * SPDX-License-Identifier: BSD-3-Clause
 */
 
-/** @} (end addtogroup BSP_MCU) */
+/*******************************************************************************************************************//**
+ * @addtogroup BSP_MCU
+ * @{
+ **********************************************************************************************************************/
 
 #ifndef BSP_IRQ_H
 #define BSP_IRQ_H
 
-/** Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
+/* Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
 FSP_HEADER
 
 /***********************************************************************************************************************
@@ -220,8 +223,10 @@ void R_BSP_IrqCfgEnable(IRQn_Type const irq, uint32_t priority, void * p_context
 
 #endif
 
+/** @} (end addtogroup BSP_MCU) */
+
 /*******************************************************************************************************************//**
- * @internal
+ * @cond INC_INTERNAL_DOC_SEC
  * @addtogroup BSP_MCU_PRV Internal BSP Documentation
  * @ingroup RENESAS_INTERNAL
  * @{
@@ -230,9 +235,11 @@ void R_BSP_IrqCfgEnable(IRQn_Type const irq, uint32_t priority, void * p_context
 /* Public functions defined in bsp.h */
 void bsp_irq_cfg(void);                // Used internally by BSP
 
-/** @} (end addtogroup BSP_MCU_PRV) */
+/** @} (end addtogroup BSP_MCU_PRV)
+ * @endcond (end cond INC_INTERNAL_DOC_SEC)
+ */
 
-/** Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
+/* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
 FSP_FOOTER
 
 #endif

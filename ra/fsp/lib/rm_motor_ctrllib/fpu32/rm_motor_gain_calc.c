@@ -13,10 +13,6 @@
 #include "rm_motor_gain_calc.h"
 
 /***********************************************************************************************************************
- * Prototype definitions
- ***********************************************************************************************************************/
-
-/***********************************************************************************************************************
  * @brief      Calculates PI control gains for motor speed control loop.
  * @details    Uses motor physical parameters and control design values to compute proportional (Kp) and integral (Ki)
  *             gains for the speed PI controller.

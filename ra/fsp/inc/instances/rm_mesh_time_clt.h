@@ -167,7 +167,7 @@ fsp_err_t RM_MESH_TIME_CLT_RoleGet(rm_ble_mesh_model_client_ctrl_t * const p_ctr
 fsp_err_t RM_MESH_TIME_CLT_RoleSet(rm_ble_mesh_model_client_ctrl_t * const p_ctrl, void const * const p_parameter);
 
 /*******************************************************************************************************************//**
- * @} (end addgroup RM_MESH_TIME_CLT)
+ * @} (end addtogroup RM_MESH_TIME_CLT)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

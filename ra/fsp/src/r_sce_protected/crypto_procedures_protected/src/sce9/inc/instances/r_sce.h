@@ -586,6 +586,19 @@ fsp_err_t R_SCE_TLS_ServerKeyExchangeVerify(uint32_t public_key_type, uint8_t *c
 fsp_err_t R_SCE_TLS_PreMasterSecretGenerateForECC_secp256r1(uint32_t *encrypted_public_key,
     sce_tls_p256_ecc_wrapped_key_t *tls_p256_ecc_wrapped_key, uint32_t *sce_pre_master_secret);
 
+fsp_err_t R_SCE_MLDSA_SignatureVerifyInit(sce_pqc_handle_t             * handle,
+                                          uint32_t                       algorithm,
+                                          uint32_t                       hash_algorithm,
+                                          uint8_t                      * signature,
+                                          uint32_t                       signature_length,
+                                          sce_mldsa_public_key_t const * public_key,
+                                          uint8_t const               * context,
+                                          uint32_t                       context_length);
+fsp_err_t R_SCE_MLDSA_SignatureVerifyUpdate(sce_pqc_handle_t * handle,
+                                            uint8_t          * message,
+                                            uint32_t           message_length);
+fsp_err_t R_SCE_MLDSA_SignatureVerifyFinal(sce_pqc_handle_t * handle);
+
 uint32_t SCE_USER_SHA_384_FUNCTION(uint8_t * message, uint8_t * digest, uint32_t message_length);
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

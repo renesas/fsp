@@ -62,6 +62,10 @@ const rai_data_shipper_api_t g_ds_on_rai_data_shipper =
  * @retval FSP_ERR_ASSERTION            One or more pointers point to NULL or callback is NULL.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::callbackSet
+ *         * @ref crc_api_t::open
+ *         * @ref rm_comms_api_t::open
  ***********************************************************************************************************************/
 fsp_err_t RM_RAI_DATA_SHIPPER_Open (rai_data_shipper_ctrl_t * const      p_api_ctrl,
                                     rai_data_shipper_cfg_t const * const p_cfg)
@@ -136,6 +140,9 @@ fsp_err_t RM_RAI_DATA_SHIPPER_Read (rai_data_shipper_ctrl_t * const p_api_ctrl,
  * @retval FSP_ERR_ASSERTION            An input parameter was invalid.
  * @retval FSP_ERR_NOT_OPEN             Module not open.
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::write
  **********************************************************************************************************************/
 fsp_err_t RM_RAI_DATA_SHIPPER_Write (rai_data_shipper_ctrl_t * const         p_api_ctrl,
                                      rai_data_shipper_write_params_t const * p_write_params)

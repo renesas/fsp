@@ -62,6 +62,7 @@
  #include <stdio.h>
  #include <string.h>
  #include "r_usb_basic_cfg.h"
+ #include "r_usb_basic_define.h"
 
  #ifdef __cplusplus
 extern "C" {

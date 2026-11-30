@@ -64,7 +64,7 @@ typedef struct st_rm_comms_semaphore
  *
  * @retval FSP_SUCCESS              Function call succeeds.
  * @retval FSP_ERR_INTERNAL         RTOS internal error.
- * @retval FSP_ERR_UNSUPPORTED      RTOS not supported.
+ * @retval FSP_ERR_UNSUPPORTED      Not supported by selected RTOS.
  *********************************************************************************************************************/
 fsp_err_t rm_comms_recursive_mutex_initialize(rm_comms_mutex_t * p_mutex);
 fsp_err_t rm_comms_recursive_mutex_destroy(rm_comms_mutex_t * p_mutex);

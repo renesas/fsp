@@ -71,12 +71,20 @@ static volatile uint32_t g_systick_ms;
  * Example:
  * @snippet rm_lvgl_port_example.c RM_LVGL_PORT_Open
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref R_GLCDC_BufferChange
+ *         * @ref R_GLCDC_Open
+ *         * @ref R_GLCDC_Start
  * @note This function should be called after the LVGL function lv_init() has been called.
  *
- * @retval FSP_SUCCESS LVGL port successfully opened.
- * @retval FSP_ERR_OUT_OF_MEMORY Internal call to lv_display_create() failed to allocate memory for a display.
+ * @retval FSP_SUCCESS                         LVGL port successfully opened.
+ * @retval FSP_ERR_ASSERTION                   Pointer to the control block or the configuration structure is NULL.
+ * @retval FSP_ERR_ALREADY_OPEN                Module is already open.
+ * @retval FSP_ERR_OUT_OF_MEMORY               Internal call to lv_display_create() failed to allocate memory for a display.
+ * @retval FSP_ERR_INVALID_UPDATE_TIMING       Function call is performed while the GLCDC is updating register values.
  *
- * See @ref Common_Error_Codes for other possible return codes. This function calls R_GLCDC_Open(), R_GLCDC_Start(), and
+ * See @ref RENESAS_ERROR_CODES for other possible return codes. This function calls R_GLCDC_Open(), R_GLCDC_Start(), and
  * R_GLCDC_BufferChange().
  **********************************************************************************************************************/
 fsp_err_t RM_LVGL_PORT_Open (rm_lvgl_port_instance_ctrl_t * const p_instance_ctrl,

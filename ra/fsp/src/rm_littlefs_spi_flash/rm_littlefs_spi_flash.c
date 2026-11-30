@@ -43,12 +43,12 @@ static fsp_err_t rm_littlefs_spi_flash_wait_write_erase_complete(rm_littlefs_spi
  * @retval     FSP_ERR_ASSERTION          An input parameter was invalid.
  * @retval     FSP_ERR_ALREADY_OPEN       Module is already open.
  * @retval     FSP_ERR_INVALID_SIZE       The provided block size is invalid.
- * @retval     FSP_ERR_INVALID_ARGUMENT   Flash BGO mode must be disabled.
  * @retval     FSP_ERR_INTERNAL           Failed to create the semaphore.
  *
- * @return     See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes. This
- *             function calls:
  *             * @ref spi_flash_api_t::open
+ * @return                                See @ref RENESAS_ERROR_CODES or functions called by this function for other possible
+ *                                        return codes. This function calls:
+ *                                            * @ref spi_flash_api_t::open
  **********************************************************************************************************************/
 fsp_err_t RM_LITTLEFS_SPI_FLASH_Open (rm_littlefs_ctrl_t * const p_ctrl, rm_littlefs_cfg_t const * const p_cfg)
 {
@@ -339,7 +339,7 @@ int rm_littlefs_spi_flash_sync (const struct lfs_config * c)
  * @param      p_ctrl                   The instance control block
  * @retval     FSP_SUCCESS              Successfully waited.
  * @retval     FSP_ERR_TIMEOUT          Wait timed out.
- * @return                              See @ref Common_Error_Codes or HAL driver for other possible return codes or
+ * @return                              See @ref RENESAS_ERROR_CODES or HAL driver for other possible return codes or
  *                                      causes.
  *                                      This function calls
  *                                          * spi_flash_api_t::statusGet

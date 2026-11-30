@@ -54,7 +54,7 @@ static StaticSemaphore_t g_d1_queryirq_sem_data;
 extern const uint8_t DRW_INT_IPL;
 
 /*******************************************************************************************************************//**
- * @internal
+ * @cond INC_INTERNAL_DOC_SEC
  * @addtogroup DRW_PRV Internal DRW Documentation
  * @ingroup RENESAS_INTERNAL
  * @{
@@ -194,7 +194,8 @@ d1_int_t d1_queryirq (d1_device * handle, d1_int_t irqmask, d1_int_t timeout)
 }
 
 /*******************************************************************************************************************//**
- * @}
+ * @} (end addtogroup DRW_PRV)
+ * @endcond (end cond INC_INTERNAL_DOC_SEC)
  **********************************************************************************************************************/
 
 /*******************************************************************************************************************//**

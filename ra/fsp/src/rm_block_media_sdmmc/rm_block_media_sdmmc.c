@@ -324,6 +324,9 @@ fsp_err_t RM_BLOCK_MEDIA_SDMMC_CallbackSet (rm_block_media_ctrl_t * const p_ctrl
  * @retval     FSP_SUCCESS                   Status stored in p_status.
  * @retval     FSP_ERR_ASSERTION             NULL pointer.
  * @retval     FSP_ERR_NOT_OPEN              Module is not open.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref sdmmc_api_t::statusGet
  **********************************************************************************************************************/
 fsp_err_t RM_BLOCK_MEDIA_SDMMC_StatusGet (rm_block_media_ctrl_t * const   p_api_ctrl,
                                           rm_block_media_status_t * const p_status)

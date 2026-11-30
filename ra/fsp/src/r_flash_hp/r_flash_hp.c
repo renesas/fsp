@@ -441,6 +441,7 @@ const flash_api_t g_flash_on_flash_hp =
  * @retval     FSP_ERR_ASSERTION         NULL provided for p_ctrl or p_cfg.
  * @retval     FSP_ERR_IRQ_BSP_DISABLED  Caller is requesting BGO but the Flash interrupts are not enabled.
  * @retval     FSP_ERR_FCLK              FCLK must be a minimum of 4 MHz for Flash operations.
+ * @retval     FSP_ERR_INVALID_STATE     HOCO is not operating or is not stable (MF4 devices only).
  **********************************************************************************************************************/
 fsp_err_t R_FLASH_HP_Open (flash_ctrl_t * const p_api_ctrl, flash_cfg_t const * const p_cfg)
 {
@@ -1079,12 +1080,7 @@ fsp_err_t R_FLASH_HP_StartUpAreaSelect (flash_ctrl_t * const      p_api_ctrl,
  * @retval     FSP_ERR_ASSERTION         NULL provided for p_ctrl.
  * @retval     FSP_ERR_NOT_OPEN          The control block is not open.
  * @retval     FSP_ERR_UNSUPPORTED       Code Flash Programming is not enabled.
- * @retval     FSP_ERR_PE_FAILURE        Failed to enter or exit Code Flash P/E mode.
- * @retval     FSP_ERR_TIMEOUT           Timed out waiting for the FCU to become ready.
  * @retval     FSP_ERR_INVALID_MODE      Cannot switch banks while flash is in Linear mode.
- * @retval     FSP_ERR_WRITE_FAILED      Flash write operation failed.
- * @retval     FSP_ERR_CMD_LOCKED        FCU is in locked state, typically as a result of having received an illegal
- *                                       command.
  **********************************************************************************************************************/
 fsp_err_t R_FLASH_HP_BankSwap (flash_ctrl_t * const p_api_ctrl)
 {
@@ -1295,6 +1291,7 @@ fsp_err_t R_FLASH_HP_CallbackSet (flash_ctrl_t * const          p_api_ctrl,
  * @retval     FSP_ERR_TIMEOUT      Timed out waiting for the FCU to become ready.
  * @retval     FSP_ERR_CMD_LOCKED   FCU is in locked state, typically as a result of having received an illegal command
  * @retval     FSP_ERR_UNSUPPORTED  Data flash programming is not enabled or selected anti-rollback counter is not supported on this MCU
+ * @retval     FSP_ERR_IN_USE       The Flash peripheral is busy with a prior on-going transaction.
  **********************************************************************************************************************/
 fsp_err_t R_FLASH_HP_AntiRollbackCounterIncrement (flash_ctrl_t * const p_api_ctrl, flash_arc_t counter)
 {
@@ -1370,6 +1367,7 @@ fsp_err_t R_FLASH_HP_AntiRollbackCounterIncrement (flash_ctrl_t * const p_api_ct
  * @retval     FSP_ERR_TIMEOUT      Timed out waiting for the FCU to become ready.
  * @retval     FSP_ERR_CMD_LOCKED   FCU is in locked state, typically as a result of having received an illegal command
  * @retval     FSP_ERR_UNSUPPORTED  Data flash programming is not enabled or Anti-Rollback counter is not supported on this MCU
+ * @retval     FSP_ERR_IN_USE       The Flash peripheral is busy with a prior on-going transaction.
  **********************************************************************************************************************/
 fsp_err_t R_FLASH_HP_AntiRollbackCounterRefresh (flash_ctrl_t * const p_api_ctrl, flash_arc_t counter)
 {
@@ -1412,6 +1410,7 @@ fsp_err_t R_FLASH_HP_AntiRollbackCounterRefresh (flash_ctrl_t * const p_api_ctrl
  * @retval     FSP_ERR_TIMEOUT      Timed out waiting for the FCU to become ready.
  * @retval     FSP_ERR_CMD_LOCKED   FCU is in locked state, typically as a result of having received an illegal command
  * @retval     FSP_ERR_UNSUPPORTED  Data flash programming is not enabled or Anti-Rollback counter is not supported on this MCU
+ * @retval     FSP_ERR_IN_USE       The Flash peripheral is busy with a prior on-going transaction.
  **********************************************************************************************************************/
 fsp_err_t R_FLASH_HP_AntiRollbackCounterRead (flash_ctrl_t * const p_api_ctrl,
                                               flash_arc_t          counter,
@@ -1462,6 +1461,7 @@ fsp_err_t R_FLASH_HP_AntiRollbackCounterRead (flash_ctrl_t * const p_api_ctrl,
  * @retval     FSP_ERR_INVALID_ADDRESS  Invalid address was input or address not on programming boundary.
  * @retval     FSP_ERR_ASSERTION        NULL provided for p_ctrl.
  * @retval     FSP_ERR_PE_FAILURE       Failed to enter or exit P/E mode.
+ * @retval     FSP_ERR_UNSUPPORTED      Data flash programming is not enabled or user lockable area is unsupported.
  **********************************************************************************************************************/
 fsp_err_t R_FLASH_HP_UserLockableAreaWrite (flash_ctrl_t * const p_api_ctrl,
                                             uint32_t const       src_address,
@@ -1938,6 +1938,20 @@ static fsp_err_t r_flash_hp_common_parameter_checking (flash_hp_instance_ctrl_t 
 }
 
  #if (FLASH_HP_CFG_DATA_FLASH_PROGRAMMING_ENABLE == 1) && (BSP_FEATURE_FLASH_SUPPORTS_ANTI_ROLLBACK == 1)
+
+/*******************************************************************************************************************//**
+ * Parameter checking common to the anti-rollback counter API functions.
+ * @param      p_ctrl                 Pointer to the control block
+ * @param      counter                Anti-rollback counter to check
+ * @param      fcntselr               Counter selection value of the anti-rollback counter
+ *
+ * @retval     FSP_SUCCESS            Parameter checking completed without error.
+ * @retval     FSP_ERR_ASSERTION      Null pointer
+ * @retval     FSP_ERR_NOT_OPEN       The flash driver is not open.
+ * @retval     FSP_ERR_IN_USE         The Flash peripheral is busy with a prior on-going transaction.
+ * @retval     FSP_ERR_UNSUPPORTED    The requested counter is not supported on this MCU.
+ * @retval     FSP_ERR_NOT_ENABLED    The requested counter has not been configured.
+ **********************************************************************************************************************/
 static fsp_err_t r_flash_hp_arc_common_parameter_checking (flash_hp_instance_ctrl_t * const p_ctrl,
                                                            flash_arc_t                      counter,
                                                            uint8_t                          fcntselr)
@@ -2100,6 +2114,12 @@ static uint8_t flash_hp_counter_to_fcntselr_convert (flash_arc_t counter)
  * @param p_count    The counter value
  *
  * @returns FCNTSELR value
+ *
+ * @retval  FSP_ERR_PE_FAILURE                Failed to enter or exit Code Flash P/E mode.
+ * @retval  FSP_ERR_TIMEOUT                   Timed out waiting for the FCU to become ready.
+ * @retval  FSP_ERR_CMD_LOCKED                FCU is in locked state, typically as a result of having received an illegal
+ * @retval  FSP_SUCCESS                       Start-up area successfully toggled.
+ * @retval  FSP_ERR_NOT_ENABLED               The specified counter has not been configured (configuration is only required for ARC_NSEC)
  **********************************************************************************************************************/
 static fsp_err_t flash_hp_arc_read (flash_hp_instance_ctrl_t * const p_ctrl, uint8_t fcntselr, uint32_t * const p_count)
 {
@@ -2178,6 +2198,11 @@ static fsp_err_t flash_hp_arc_read (flash_hp_instance_ctrl_t * const p_ctrl, uin
  * @param[in] wait_count                   The command timeout
  *
  * @returns FCNTSELR value
+ *
+ * @retval  FSP_ERR_PE_FAILURE                Failed to enter or exit Code Flash P/E mode.
+ * @retval  FSP_SUCCESS                       Start-up area successfully toggled.
+ * @retval  FSP_ERR_CMD_LOCKED                FCU is in locked state, typically as a result of having received an illegal
+ * @retval  FSP_ERR_TIMEOUT                   Timed out waiting for the FCU to become ready.
  **********************************************************************************************************************/
 static fsp_err_t flash_hp_arc_cmd_execute (flash_hp_instance_ctrl_t * const p_ctrl,
                                            uint8_t                          fcntselr,
@@ -3059,6 +3084,9 @@ static fsp_err_t flash_hp_configuration_area_write (flash_hp_instance_ctrl_t * p
  *
  * @retval     FSP_SUCCESS      Configuration Set successful
  * @retval     FSP_ERR_TIMEOUT  Timed out waiting for the FCU to become ready.
+ * @retval     FSP_ERR_PE_FAILURE Failed to enter or exit Code Flash P/E mode.
+ * @retval     FSP_ERR_CMD_LOCKED FCU is in locked state, typically as a result of having received an illegal
+ * @retval     FSP_ERR_WRITE_FAILED Status is indicating a Programming error for the requested operation.
  **********************************************************************************************************************/
 static fsp_err_t flash_hp_user_lockable_area_write (flash_hp_instance_ctrl_t * p_ctrl,
                                                     uint32_t const             src_address,

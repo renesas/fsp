@@ -20,7 +20,7 @@
 #include "lx_api.h"
 #include "rm_levelx_nor_spi_cfg.h"
 
-/** Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
+/* Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
 FSP_HEADER
 
 /**********************************************************************************************************************
@@ -90,7 +90,7 @@ fsp_err_t RM_LEVELX_NOR_SPI_BlockErasedVerify(rm_levelx_nor_spi_instance_ctrl_t 
 
 fsp_err_t RM_LEVELX_NOR_SPI_Close(rm_levelx_nor_spi_instance_ctrl_t * const p_ctrl);
 
-/** Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
+/* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
 FSP_FOOTER
 
 /*******************************************************************************************************************//**

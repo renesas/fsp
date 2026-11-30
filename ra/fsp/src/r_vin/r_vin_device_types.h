@@ -371,6 +371,7 @@ typedef struct st_vin_conversion_data
 /** VIN Module Status */
 typedef union e_vin_module_status
 {
+    /** VIN Module Status Bitfields */
     struct
     {
         uint32_t capture_active : 1;   ///< Capture Active Status
@@ -389,6 +390,7 @@ typedef union e_vin_module_status
 /** VIN Interrupt Status */
 typedef union e_vin_interrupt_status
 {
+    /** VIN Interrupt Status Bitfields */
     struct
     {
         uint32_t fifo_overfow    : 1;  ///< FIFO overflow has occurre   d
@@ -450,7 +452,7 @@ typedef struct st_vin_interrupt_cfg
     uint16_t scanline_compare_value;            ///< 12-bit value to be compared with the received line count and trigger interrupt (0: disabled)
 } vin_interrupt_cfg_t;
 
-/* @} (end addtogroup VIN) */
+/** @} (end addtogroup VIN) */
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
 FSP_FOOTER

@@ -19,7 +19,7 @@
  * Macro definitions
  ***********************************************************************************************************************/
 #define AIDF_PRV_TWOPI                    (2 * 3.14159265F) /* 2 * pi */
-#define TUNER_FUNCTION_DFT_RESULT_MULT    (2.0F)
+#define TUNER_FUNCTION_DFT_RESULT_MULT    (2.0F)            /* Multiplier applied to sample-averaged DFT sums */
 
 /***********************************************************************************************************************
  * Function Name: rm_motor_tuner_dft_init

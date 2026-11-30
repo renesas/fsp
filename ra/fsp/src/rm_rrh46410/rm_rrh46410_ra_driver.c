@@ -52,6 +52,11 @@ fsp_err_t rm_rrh46410_delay_ms (rm_zmod4xxx_ctrl_t * const p_ctrl, uint32_t cons
  * @brief Open IRQ driver and set callback function.
  *
  * @retval FSP_SUCCESS              Successfully configured.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref external_irq_api_t::callbackSet
+ *         * @ref external_irq_api_t::enable
+ *         * @ref external_irq_api_t::open
  **********************************************************************************************************************/
 fsp_err_t rm_rrh46410_irq_open (rm_zmod4xxx_ctrl_t * const p_api_ctrl)
 {

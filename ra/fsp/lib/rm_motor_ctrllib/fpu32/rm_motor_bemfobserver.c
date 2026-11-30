@@ -13,10 +13,6 @@
 #include "rm_motor_bemfobserver.h"
 
 /***********************************************************************************************************************
- * Macro definitions
- **********************************************************************************************************************/
-
-/***********************************************************************************************************************
  * Prototype definitions
  ***********************************************************************************************************************/
 
@@ -93,9 +89,7 @@ void rm_motor_bemf_obs_observer (motor_bemf_observer_t  * p_bemf_obs,
     float f4_r;
     motor_bemf_obs_axis_t * paxis;
 
-    /***************************************/
     /* Estimate d-axis voltage disturbance */
-    /***************************************/
     paxis = &(p_bemf_obs->st_d_axis);
     f4_l  = p_motor_params->f4_mtr_ld;
     f4_r  = p_motor_params->f4_mtr_r;
@@ -126,9 +120,7 @@ void rm_motor_bemf_obs_observer (motor_bemf_observer_t  * p_bemf_obs,
     /* Store current */
     paxis->f4_i_pre = f4_id;
 
-    /***************************************/
     /* Estimate q-axis voltage disturbance */
-    /***************************************/
     paxis = &(p_bemf_obs->st_q_axis);
     f4_l  = p_motor_params->f4_mtr_lq;
 
@@ -265,7 +257,7 @@ void rm_motor_bemf_obs_gain_calc (motor_parameter_ramp_t * p_motor,
     float f4_k_eq_obs_1;
     float f4_k_eq_obs_2;
 
-    /***** BEMF observer gain *****/
+    /* BEMF observer gain */
     f4_omega_rad        = MOTOR_FUNDLIB_TWOPI * f4_e_obs_omega;
     f4_omega_rad_square = f4_omega_rad * f4_omega_rad;
     f4_r_div_ld         = p_motor->f4_mtr_r / p_motor->f4_mtr_ld;
@@ -306,7 +298,7 @@ void rm_motor_bemf_obs_pll (motor_pll_est_t * p_pll_est, float f4_phase_err, flo
 
     f4_temp0 = -f4_phase_err;
 
-    /* Speed calculation*/
+    /* Speed calculation */
     f4_temp1 = f4_temp0 * p_pll_est->f4_kp_est_speed;
     p_pll_est->f4_i_est_speed += (f4_temp0 * p_pll_est->f4_ki_est_speed);
     *p_f4_speed                = f4_temp1 + p_pll_est->f4_i_est_speed;
@@ -334,7 +326,7 @@ void rm_motor_bemf_obs_pll_gain_calc (motor_pll_est_t * p_pll_est,
     float f4_kp_speed_estimation;
     float f4_ki_speed_estimation;
 
-    /***** PLL Speed estimate loop gain *****/
+    /* PLL Speed estimate loop gain */
     f4_temp0               = MOTOR_FUNDLIB_TWOPI * f4_pll_est_omega;
     f4_kp_speed_estimation = MOTOR_FUNDLIB_MULTIPLE_2 * (f4_temp0 * f4_pll_est_zeta);
     f4_ki_speed_estimation = (f4_temp0 * f4_temp0) * f4_ctrl_period;

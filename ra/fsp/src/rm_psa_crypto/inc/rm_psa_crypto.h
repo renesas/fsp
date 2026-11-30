@@ -72,6 +72,6 @@ void dummy_setbuf(void * stream, char * buf);
  #endif                                /* MBEDTLS_PLATFORM_SETBUF_MACRO */
 
 /*******************************************************************************************************************/ /**
- * @} (end addtogroup PSA_CRYPTO)
+ * @} (end addtogroup RM_PSA_CRYPTO)
  **********************************************************************************************************************/
 #endif                                 /* RM_PSA_CRYPTO_H */

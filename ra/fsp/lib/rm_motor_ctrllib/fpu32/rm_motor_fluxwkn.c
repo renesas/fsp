@@ -12,10 +12,6 @@
 #include "rm_motor_fluxwkn.h"
 
 /***********************************************************************************************************************
- * Macro definitions
- ***********************************************************************************************************************/
-
-/***********************************************************************************************************************
  * Prototype definitions
  ***********************************************************************************************************************/
 void rm_motor_fluxwkn_init(motor_flux_weakening_t       * p_fluxwkn,
@@ -351,7 +347,7 @@ void rm_motor_fluxwkn_set_motor (motor_flux_weakening_t * p_fluxwkn, const motor
  * @param[in,out] p_fluxwkn Pointer to the flux-weakening module structure.
  * @param[in]     f4_ia_max Maximum allowable magnitude of the current vector.
  *
- * @retval None
+ * @return None.
  ***********************************************************************************************************************/
 void rm_motor_fluxwkn_set_iamax (motor_flux_weakening_t * p_fluxwkn, float f4_ia_max)
 {
@@ -389,7 +385,7 @@ void rm_motor_fluxwkn_set_iamax (motor_flux_weakening_t * p_fluxwkn, float f4_ia
  * @param[in,out] p_fluxwkn Pointer to the flux-weakening module structure.
  * @param[in]     f4_va_max Maximum allowable magnitude of the voltage vector.
  *
- * @retval None
+ * @return None.
  ***********************************************************************************************************************/
 void rm_motor_fluxwkn_set_vamax (motor_flux_weakening_t * p_fluxwkn, float f4_va_max)
 {

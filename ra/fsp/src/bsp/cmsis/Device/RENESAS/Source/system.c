@@ -461,6 +461,23 @@ void SystemInit (void)
     }
 #endif
 
+#if BSP_FEATURE_ESWM_HAS_DOMAIN && !BSP_CFG_SKIP_INIT
+    if ((((0 == R_SYSTEM->PGCSAR_b.NONSEC6) && FSP_PRIV_TZ_USE_SECURE_REGS) ||
+         ((1 == R_SYSTEM->PGCSAR_b.NONSEC6) && BSP_TZ_NONSECURE_BUILD)) && (0 != R_SYSTEM->PDCTRESWM))
+    {
+        /* Turn on ESWM power domain */
+        R_BSP_RegisterProtectDisable(BSP_REG_PROTECT_OM_LPC_BATT);
+        FSP_HARDWARE_REGISTER_WAIT(
+            (R_SYSTEM->PDCTRESWM & (R_SYSTEM_PDCTRESWM_PDCSF_Msk | R_SYSTEM_PDCTRESWM_PDPGSF_Msk)),
+            R_SYSTEM_PDCTRESWM_PDPGSF_Msk);
+        R_SYSTEM->PDCTRESWM = 0;
+        FSP_HARDWARE_REGISTER_WAIT(
+            (R_SYSTEM->PDCTRESWM & (R_SYSTEM_PDCTRESWM_PDCSF_Msk | R_SYSTEM_PDCTRESWM_PDPGSF_Msk)),
+            0);
+        R_BSP_RegisterProtectEnable(BSP_REG_PROTECT_OM_LPC_BATT);
+    }
+#endif
+
     /* Call Post C runtime initialization hook. */
     R_BSP_WarmStart(BSP_WARM_START_POST_C);
 

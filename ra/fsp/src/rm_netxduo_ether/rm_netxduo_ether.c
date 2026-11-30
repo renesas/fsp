@@ -63,10 +63,24 @@
  **********************************************************************************************************************/
 
 static void rm_netxduo_ether_cleanup(rm_netxduo_ether_instance_t * p_netxduo_ether_instance);
-void        rm_netxduo_ether_receive_packet(rm_netxduo_ether_instance_t * p_netxduo_ether_instance);
-void        rm_netxduo_ether_receive_process_packet(rm_netxduo_ether_instance_t * p_netxduo_ether_instance,
-                                                    NX_PACKET                   * p_nx_packet,
-                                                    uint32_t                      length);
+
+#if RM_NETXDUO_ETHER_ZERO_COPY_SUPPORT
+static void     rm_netxduo_ether_release_rx_packet(NX_PACKET ** pp_nx_packet);
+static void     rm_netxduo_ether_refill_rx_packets(rm_netxduo_ether_instance_t * p_netxduo_ether_instance);
+static uint32_t rm_netxduo_ether_oldest_tx_slot(rm_netxduo_ether_instance_t * p_netxduo_ether_instance);
+
+#endif
+void rm_netxduo_ether_receive_packet(rm_netxduo_ether_instance_t * p_netxduo_ether_instance);
+void rm_netxduo_ether_receive_process_packet(rm_netxduo_ether_instance_t * p_netxduo_ether_instance,
+                                             NX_PACKET                   * p_nx_packet,
+                                             uint32_t                      length);
+
+#ifndef NX_DISABLE_PACKET_CHAIN
+static UINT rm_netxduo_ether_packet_flatten(NX_PACKET_POOL * p_packet_pool,
+                                            NX_PACKET      * p_packet,
+                                            NX_PACKET     ** pp_flattened_packet);
+
+#endif
 
 #if !RM_NETXDUO_ETHER_ZERO_COPY_SUPPORT
 static void rm_netxduo_receive_thread_entry(ULONG thread_input);
@@ -188,7 +202,7 @@ void rm_netxduo_ether (NX_IP_DRIVER * driver_req_ptr, rm_netxduo_ether_instance_
             }
 #endif
 
-            /* Open the r_ether driver. */
+            /* Open the ether_api driver. */
             else if (FSP_SUCCESS != p_ether_instance->p_api->open(p_ether_instance->p_ctrl, p_ether_instance->p_cfg))
             {
                 FSP_LOG_PRINT("Failed to open Ethernet driver.");
@@ -247,19 +261,40 @@ void rm_netxduo_ether (NX_IP_DRIVER * driver_req_ptr, rm_netxduo_ether_instance_
 
 #ifndef NX_DISABLE_PACKET_CHAIN
 
-            /* Do not support chained packets. Return error if packet chaining is present. */
+            /* The write APIs accept only one contiguous buffer, so a chained packet cannot be sent directly.
+             * Copy the chain into a single packet allocated from the IP default packet pool before
+             * adding the Ethernet header. */
             if (packet_ptr->nx_packet_next != NX_NULL)
             {
-                driver_req_ptr->nx_ip_driver_status = NX_INVALID_PACKET;
-                FSP_LOG_PRINT("Chained transmit packets not supported.");
+                NX_PACKET * p_flattened_packet = NX_NULL;
+                if (NX_SUCCESS !=
+                    rm_netxduo_ether_packet_flatten(p_netxduo_ether_instance->p_ctrl->p_ip->nx_ip_default_packet_pool,
+                                                    packet_ptr, &p_flattened_packet))
+                {
+                    driver_req_ptr->nx_ip_driver_status = NX_TX_QUEUE_DEPTH;
+                    FSP_LOG_PRINT("Failed to flatten chained transmit packet.");
 
-                /* Release the NetX packet because it cannot be sent. */
+                    /* Release the NetX packet because it cannot be sent. */
+                    if (NX_SUCCESS != nx_packet_transmit_release(driver_req_ptr->nx_ip_driver_packet))
+                    {
+                        FSP_LOG_PRINT("Failed to release transmit packet.");
+                    }
+
+                    return;
+                }
+
+                /* Copy the IP version, which selects the EtherType below. */
+                p_flattened_packet->nx_packet_ip_version = packet_ptr->nx_packet_ip_version;
+
+                /* Release only the original chained packet. */
                 if (NX_SUCCESS != nx_packet_transmit_release(driver_req_ptr->nx_ip_driver_packet))
                 {
                     FSP_LOG_PRINT("Failed to release transmit packet.");
                 }
 
-                return;
+                /* The flattened packet contains an independent copy of the complete payload and is retained
+                 * for transmission. */
+                packet_ptr = p_flattened_packet;
             }
 #endif
 
@@ -324,7 +359,7 @@ void rm_netxduo_ether (NX_IP_DRIVER * driver_req_ptr, rm_netxduo_ether_instance_
                 FSP_LOG_PRINT("No space in the Ethernet transmit queue.");
 
                 /* Release the NetX packet because it cannot be sent. */
-                if (NX_SUCCESS != nx_packet_transmit_release(driver_req_ptr->nx_ip_driver_packet))
+                if (NX_SUCCESS != nx_packet_transmit_release(packet_ptr))
                 {
                     FSP_LOG_PRINT("Failed to release transmit packet.");
                 }
@@ -345,7 +380,7 @@ void rm_netxduo_ether (NX_IP_DRIVER * driver_req_ptr, rm_netxduo_ether_instance_
 #if !RM_NETXDUO_ETHER_ZERO_COPY_SUPPORT
 
             /* Release the packet since the data was either copied into ether buffers or the send failed */
-            if (NX_SUCCESS != nx_packet_transmit_release(driver_req_ptr->nx_ip_driver_packet))
+            if (NX_SUCCESS != nx_packet_transmit_release(packet_ptr))
             {
                 FSP_LOG_PRINT("Failed to release transmit packet.");
             }
@@ -358,7 +393,16 @@ void rm_netxduo_ether (NX_IP_DRIVER * driver_req_ptr, rm_netxduo_ether_instance_
 
                 FSP_LOG_PRINT("Failed to transmit the Ethernet packet.");
 
-#if !RM_NETXDUO_ETHER_ZERO_COPY_SUPPORT
+#if RM_NETXDUO_ETHER_ZERO_COPY_SUPPORT
+
+                /* The write failed, so no TX-complete callback will release the queued packet. Release it here. */
+                p_netxduo_ether_instance->p_cfg->p_tx_packets[index] = NULL;
+
+                if (NX_SUCCESS != nx_packet_transmit_release(packet_ptr))
+                {
+                    FSP_LOG_PRINT("Failed to release transmit packet.");
+                }
+#endif
 
                 /* Return semaphore since interrupt won't happen */
                 if (TX_SUCCESS !=
@@ -367,7 +411,6 @@ void rm_netxduo_ether (NX_IP_DRIVER * driver_req_ptr, rm_netxduo_ether_instance_
                 {
                     FSP_LOG_PRINT("Failed to increment tx semaphore.");
                 }
-#endif
 
                 return;
             }
@@ -545,6 +588,7 @@ static void rm_netxduo_ether_cleanup (rm_netxduo_ether_instance_t * p_netxduo_et
     tx_semaphore_delete(&p_netxduo_ether_instance->p_ctrl->ether_tx_semaphore);
     tx_timer_deactivate(&p_netxduo_ether_instance->p_ctrl->event_timer);
     tx_timer_delete(&p_netxduo_ether_instance->p_ctrl->event_timer);
+
 #if !RM_NETXDUO_ETHER_ZERO_COPY_SUPPORT
     tx_thread_terminate(&p_netxduo_ether_instance->p_ctrl->receive_thread);
     tx_thread_delete(&p_netxduo_ether_instance->p_ctrl->receive_thread);
@@ -564,7 +608,8 @@ static void rm_netxduo_ether_cleanup (rm_netxduo_ether_instance_t * p_netxduo_et
     /* Release all receive packets. */
     for (uint32_t i = 0; i < p_ether_instance->p_cfg->num_rx_descriptors; i++)
     {
-        nx_packet_release(p_netxduo_ether_instance->p_cfg->p_rx_packets[i]);
+        /* A slot is empty when its buffer is not given to the driver. */
+        rm_netxduo_ether_release_rx_packet(&p_netxduo_ether_instance->p_cfg->p_rx_packets[i]);
     }
 #endif
 }
@@ -585,6 +630,127 @@ static void rm_netxduo_receive_thread_entry (ULONG thread_input)
 
 #endif
 
+#if RM_NETXDUO_ETHER_ZERO_COPY_SUPPORT
+
+/*
+ * Set the interface of a newly allocated NetX packet and align its receive buffer to the requirement of the RMAC driver.
+ */
+static void rm_netxduo_ether_prepare_rx_packet (rm_netxduo_ether_instance_t * p_netxduo_ether_instance,
+                                                NX_PACKET                   * p_nx_packet)
+{
+    /* nx_packet_allocate clears the interface of the packet. If it stays NULL, the IP stack treats the packet as received
+     * on interface 0, and a protocol that is bound to another interface (e.g. the DHCP client) drops it. */
+    p_nx_packet->nx_packet_address.nx_packet_interface_ptr = p_netxduo_ether_instance->p_ctrl->p_interface;
+
+ #if BSP_PERIPHERAL_ESWM_PRESENT
+
+    /*
+     * RMAC doesn't have specific alignment requirements but doesn't support inserting padding so instead
+     * align the ether packet to 4 bytes + 2 so that the IP header will always be 4-byte aligned.
+     */
+    p_nx_packet->nx_packet_prepend_ptr =
+        (UCHAR *) ((((uint32_t) p_nx_packet->nx_packet_prepend_ptr + 3U) & ~(3U)) + 2);
+ #else
+
+    /*
+     * Make sure that the buffer is 32 byte aligned (See "Receive descriptor"
+     * in the EDMAC section of the relevant hardware manual)
+     */
+    p_nx_packet->nx_packet_prepend_ptr = (UCHAR *) (((uint32_t) p_nx_packet->nx_packet_prepend_ptr + 31U) & ~(31U));
+ #endif
+}
+
+/*
+ * Release the NetX packet of an RX slot and leave the slot empty. The slot is set to NULL here because nx_packet_release
+ * clears the pointer only when the NetX error checking is enabled.
+ */
+static void rm_netxduo_ether_release_rx_packet (NX_PACKET ** pp_nx_packet)
+{
+    if (NULL != *pp_nx_packet)
+    {
+        if (NX_SUCCESS != nx_packet_release(*pp_nx_packet))
+        {
+            FSP_LOG_PRINT("Failed to release NetX Packet.");
+        }
+
+        *pp_nx_packet = NULL;
+    }
+}
+
+/*
+ * Allocate a NetX packet for each empty RX slot and give its buffer to the driver. A slot is empty when the allocation
+ * failed at link up or in receiving, or when its buffer could not be given to the driver. This is called when a
+ * transmission is completed, after the transmitted NetX packets are released, so that the packet pool has free packets.
+ * With r_ether, this is also called at the start of the reception when rx_slot_empty is set, to give buffers to the
+ * descriptors that have none (e.g. when no NetX packet could be allocated at link up). rx_slot_empty is updated here.
+ */
+static void rm_netxduo_ether_refill_rx_packets (rm_netxduo_ether_instance_t * p_netxduo_ether_instance)
+{
+    NX_PACKET             ** p_nx_buffers     = p_netxduo_ether_instance->p_cfg->p_rx_packets;
+    ether_instance_t const * p_ether_instance = p_netxduo_ether_instance->p_cfg->p_ether_instance;
+    bool empty_left = false;
+
+    for (uint32_t k = 0U; k < p_ether_instance->p_cfg->num_rx_descriptors; k++)
+    {
+        if (NULL == p_nx_buffers[k])
+        {
+            if (NX_SUCCESS !=
+                nx_packet_allocate(p_netxduo_ether_instance->p_ctrl->p_ip->nx_ip_default_packet_pool, &p_nx_buffers[k],
+                                   NX_RECEIVE_PACKET, NX_NO_WAIT))
+            {
+                /* The packet pool is empty. Try again at the next transmit complete. */
+                p_nx_buffers[k] = NULL;
+                empty_left      = true;
+                break;
+            }
+
+            rm_netxduo_ether_prepare_rx_packet(p_netxduo_ether_instance, p_nx_buffers[k]);
+
+            if (FSP_SUCCESS !=
+                p_ether_instance->p_api->rxBufferUpdate(p_ether_instance->p_ctrl,
+                                                        p_nx_buffers[k]->nx_packet_prepend_ptr))
+            {
+                /* The driver has no free buffer node. Try again at the next transmit complete. */
+                rm_netxduo_ether_release_rx_packet(&p_nx_buffers[k]);
+                empty_left = true;
+                break;
+            }
+        }
+    }
+
+    p_netxduo_ether_instance->p_ctrl->rx_slot_empty = empty_left;
+}
+
+/*
+ * Get the index of the oldest NetX packet that waits for the transmit complete.
+ *
+ * The transmission is FIFO: the NetX packets are stored in the slots in the order of the transmission and the frames are
+ * transmitted and completed in the same order. Therefore the used slots are contiguous, and the unused slots are between
+ * the newest used slot and the oldest used slot.
+ *
+ * tx_packet_transmitted_index normally points to the oldest used slot. If it points to an unused slot, the oldest used
+ * slot is the first used slot that follows it. If it points to a used slot, it is returned as it is (the unused slots are
+ * not between them). If no slot is used, tx_packet_transmitted_index is returned.
+ */
+static uint32_t rm_netxduo_ether_oldest_tx_slot (rm_netxduo_ether_instance_t * p_netxduo_ether_instance)
+{
+    uint32_t slot_num = p_netxduo_ether_instance->p_cfg->p_ether_instance->p_cfg->num_tx_descriptors;
+    uint32_t index    = p_netxduo_ether_instance->p_ctrl->tx_packet_transmitted_index;
+
+    for (uint32_t k = 0U; k < slot_num; k++)
+    {
+        uint32_t slot = (index + k) % slot_num;
+        if (NULL != p_netxduo_ether_instance->p_cfg->p_tx_packets[slot])
+        {
+            return slot;
+        }
+    }
+
+    return index;
+}
+
+#endif                                 /* RM_NETXDUO_ETHER_ZERO_COPY_SUPPORT */
+
 /*******************************************************************************************************************//**
  * Process all Ethernet packets that have been received.
  **********************************************************************************************************************/
@@ -596,6 +762,19 @@ void rm_netxduo_ether_receive_packet (rm_netxduo_ether_instance_t * p_netxduo_et
     ether_instance_t const * p_ether_instance = p_netxduo_ether_instance->p_cfg->p_ether_instance;
     fsp_err_t                err              = FSP_SUCCESS;
     NX_PACKET              * p_nx_packet      = NULL;
+
+#if RM_NETXDUO_ETHER_ZERO_COPY_SUPPORT && !BSP_PERIPHERAL_ESWM_PRESENT
+
+    /* r_ether does not advance the receive descriptor until a buffer is given by rxBufferUpdate, so read returns the same
+     * descriptor again while it has no buffer. Give buffers to the descriptors that have none before reading, so that the
+     * reception recovers by itself when the packet pool has free packets again, even if no transmission is completed.
+     * The slots are searched only when one of them might be empty. */
+    if (p_netxduo_ether_instance->p_ctrl->rx_slot_empty)
+    {
+        rm_netxduo_ether_refill_rx_packets(p_netxduo_ether_instance);
+    }
+#endif
+
     do
     {
 #if RM_NETXDUO_ETHER_ZERO_COPY_SUPPORT
@@ -608,31 +787,149 @@ void rm_netxduo_ether_receive_packet (rm_netxduo_ether_instance_t * p_netxduo_et
         {
             break;
         }
-#endif
 
+        /* Get the index of the NetX packet that was received. */
+        uint32_t index = p_netxduo_ether_instance->p_ctrl->rx_packet_index;
+
+        /*
+         * If invalid Ethernet frames were received or if the driver previously failed to allocate a NetX packet, the index will need to be
+         * incremented in order to get the NetX packet associated with the current buffer that has been received.
+         */
+        for (uint32_t i = 0;
+             ((NULL == p_nx_buffers[index]) || (p_nx_buffers[index]->nx_packet_prepend_ptr != p_buffer_out)) &&
+             i < p_ether_instance->p_cfg->num_rx_descriptors;
+             i++)
+        {
+            index = (index + 1) % p_ether_instance->p_cfg->num_rx_descriptors; // NOLINT(clang-analyzer-core.DivideZero)
+            FSP_LOG_PRINT("Skipping to the next NetX packet.");
+        }
+
+        /* Save the expected index of the next NetX packet index. */
+        p_netxduo_ether_instance->p_ctrl->rx_packet_index = (index + 1) % // NOLINT(clang-analyzer-core.DivideZero)
+                                                            p_ether_instance->p_cfg->num_rx_descriptors;
+
+ #if BSP_PERIPHERAL_ESWM_PRESENT
+
+        /* Verify that the NetX packet was found. */
+        if ((NULL == p_nx_buffers[index]) || (p_nx_buffers[index]->nx_packet_prepend_ptr != p_buffer_out))
+        {
+            FSP_LOG_PRINT("Could not find the NetX packet associated with the received buffer.");
+        }
+        else
+        {
+            /*
+             * p_rx_packets holds only the NetX packets whose buffers are given to the driver. Take the received packet out of
+             * it before it is passed to NetX. Otherwise the slot keeps pointing to a packet that NetX releases and reuses, and
+             * there is no empty slot left for the replacement packet.
+             */
+            NX_PACKET * p_nx_packet_received = p_nx_buffers[index];
+            p_nx_buffers[index] = NULL;
+
+            rm_netxduo_ether_receive_process_packet(p_netxduo_ether_instance, p_nx_packet_received, length);
+        }
+
+        /* Allocate a NetX packet whose buffer replaces the received buffer in the driver. */
+        if (NX_SUCCESS !=
+            nx_packet_allocate(p_netxduo_ether_instance->p_ctrl->p_ip->nx_ip_default_packet_pool, &p_nx_packet,
+                               NX_RECEIVE_PACKET, NX_NO_WAIT))
+        {
+            /*
+             * Even if a NetX packet could not be allocated, the received packet is processed below, because processing it
+             * can release NetX packets (e.g. an ACK frame releases the transmitted packets). If it were dropped, the packet
+             * pool might never recover. The slot stays empty and is filled again when a transmission is completed.
+             */
+            FSP_LOG_PRINT("Failed to allocate NetX Packet in receiving.");
+        }
+        else
+        {
+            rm_netxduo_ether_prepare_rx_packet(p_netxduo_ether_instance, p_nx_packet);
+
+            /* Update the buffer pointer in the buffer descriptor. */
+            if (FSP_SUCCESS !=
+                p_ether_instance->p_api->rxBufferUpdate(p_ether_instance->p_ctrl, p_nx_packet->nx_packet_prepend_ptr))
+            {
+                FSP_LOG_PRINT("Failed to update buffer in r_ether driver.");
+
+                /* The new buffer is not in the driver. Release the new packet, so that the slot stays empty and is
+                 * filled again when a transmission is completed. The received frame is still processed above. */
+                rm_netxduo_ether_release_rx_packet(&p_nx_packet);
+            }
+            else
+            {
+                /* Store pointer to the newly allocated NetX Packet in the slot of the received NetX Packet. */
+                p_nx_buffers[index] = p_nx_packet;
+            }
+        }
+
+ #else
+
+        /*
+         * r_ether returns the same descriptor on every read until a buffer is given to it by rxBufferUpdate. So every
+         * received frame must be answered by giving a buffer to the descriptor, otherwise the reception stops (or this loop
+         * never ends in the interrupt). The replacement NetX packet is allocated first. If that fails, the received buffer
+         * is given back to the descriptor and the frame is dropped, so that the reception continues.
+         */
+        if ((NULL == p_nx_buffers[index]) || (p_nx_buffers[index]->nx_packet_prepend_ptr != p_buffer_out))
+        {
+            FSP_LOG_PRINT("Could not find the NetX packet associated with the received buffer.");
+
+            /* The descriptor has no buffer that is owned by a NetX packet (a buffer could not be given to it before).
+             * Stop reading. A buffer is given at the next reception or transmit complete. */
+            p_netxduo_ether_instance->p_ctrl->rx_slot_empty = true;
+            break;
+        }
+
+        NX_PACKET * p_nx_packet_received = p_nx_buffers[index];
+
+        if (NX_SUCCESS !=
+            nx_packet_allocate(p_netxduo_ether_instance->p_ctrl->p_ip->nx_ip_default_packet_pool, &p_nx_packet,
+                               NX_RECEIVE_PACKET, NX_NO_WAIT))
+        {
+            FSP_LOG_PRINT("Failed to allocate NetX Packet in receiving.");
+
+            /* Drop the frame. Give the received buffer back to the descriptor. The NetX packet stays in the slot. */
+            if (FSP_SUCCESS != p_ether_instance->p_api->rxBufferUpdate(p_ether_instance->p_ctrl, p_buffer_out))
+            {
+                FSP_LOG_PRINT("Failed to update buffer in r_ether driver.");
+                break;
+            }
+        }
+        else
+        {
+            rm_netxduo_ether_prepare_rx_packet(p_netxduo_ether_instance, p_nx_packet);
+
+            /* Update the buffer pointer in the buffer descriptor. */
+            if (FSP_SUCCESS !=
+                p_ether_instance->p_api->rxBufferUpdate(p_ether_instance->p_ctrl, p_nx_packet->nx_packet_prepend_ptr))
+            {
+                FSP_LOG_PRINT("Failed to update buffer in r_ether driver.");
+
+                /* The new buffer is not in the driver, and the received frame is not processed. The same frame is read
+                 * again at the next reception. */
+                rm_netxduo_ether_release_rx_packet(&p_nx_packet);
+                break;
+            }
+
+            /* Store pointer to the newly allocated NetX Packet in the slot of the received NetX Packet, and pass the
+             * received NetX Packet to NetX. */
+            p_nx_buffers[index] = p_nx_packet;
+
+            rm_netxduo_ether_receive_process_packet(p_netxduo_ether_instance, p_nx_packet_received, length);
+        }
+ #endif
+#else                                  /* RM_NETXDUO_ETHER_ZERO_COPY_SUPPORT */
         /* Allocate NetX packet to copy data into. */
         if (NX_SUCCESS !=
             nx_packet_allocate(p_netxduo_ether_instance->p_ctrl->p_ip->nx_ip_default_packet_pool, &p_nx_packet,
                                NX_RECEIVE_PACKET, NX_NO_WAIT))
         {
             /* If a NetX packet could not be allocated, then the received packet must be dropped in order to receive the next packet. */
-            FSP_LOG_PRINT("Failed to allocate NetX Packet.");
-
-#if RM_NETXDUO_ETHER_ZERO_COPY_SUPPORT
-
-            /* Update the buffer pointer in the buffer descriptor. */
-            if (FSP_SUCCESS != p_ether_instance->p_api->rxBufferUpdate(p_ether_instance->p_ctrl, p_buffer_out))
-            {
-                FSP_LOG_PRINT("Failed to update buffer in r_ether driver.");
-            }
-
-#else
+            FSP_LOG_PRINT("Failed to allocate NetX Packet in receiving.");
             err = FSP_ERR_ASSERTION;
-#endif
         }
         else
         {
-#if BSP_PERIPHERAL_ESWM_PRESENT
+ #if BSP_PERIPHERAL_ESWM_PRESENT
 
             /*
              * RMAC doesn't have specific alignment requirements but doesn't support inserting padding so instead
@@ -640,7 +937,7 @@ void rm_netxduo_ether_receive_packet (rm_netxduo_ether_instance_t * p_netxduo_et
              */
             p_nx_packet->nx_packet_prepend_ptr =
                 (UCHAR *) ((((uint32_t) p_nx_packet->nx_packet_prepend_ptr + 3U) & ~(3U)) + 2);
-#else
+ #else
 
             /*
              * Make sure that the buffer is 32 byte aligned (See "Receive descriptor" in the EDMAC section
@@ -648,53 +945,10 @@ void rm_netxduo_ether_receive_packet (rm_netxduo_ether_instance_t * p_netxduo_et
              */
             p_nx_packet->nx_packet_prepend_ptr =
                 (UCHAR *) (((uint32_t) p_nx_packet->nx_packet_prepend_ptr + 31U) & ~(31U));
-#endif
+ #endif
 
             p_nx_packet->nx_packet_address.nx_packet_interface_ptr = p_netxduo_ether_instance->p_ctrl->p_interface;
 
-#if RM_NETXDUO_ETHER_ZERO_COPY_SUPPORT
-
-            /* Update the buffer pointer in the buffer descriptor. */
-            if (FSP_SUCCESS !=
-                p_ether_instance->p_api->rxBufferUpdate(p_ether_instance->p_ctrl, p_nx_packet->nx_packet_prepend_ptr))
-            {
-                FSP_LOG_PRINT("Failed to update buffer in r_ether driver.");
-                break;
-            }
-
-            /* Get the index of the NetX packet that was received. */
-            uint32_t index = p_netxduo_ether_instance->p_ctrl->rx_packet_index;
-
-            /*
-             * If invalid Ethernet frames were received or if the driver previously failed to allocate a NetX packet, the index will need to be
-             * incremented in order to get the NetX packet associated with the current buffer that has been received.
-             */
-            for (uint32_t i = 0;
-                 p_nx_buffers[index]->nx_packet_prepend_ptr != p_buffer_out &&
-                 i < p_ether_instance->p_cfg->num_rx_descriptors;
-                 i++)
-            {
-                index = (index + 1) % p_ether_instance->p_cfg->num_rx_descriptors; // NOLINT(clang-analyzer-core.DivideZero)
-                FSP_LOG_PRINT("Skipping to the next NetX packet.");
-            }
-
-            /* Save the expected index of the next NetX packet index. */
-            p_netxduo_ether_instance->p_ctrl->rx_packet_index = (index + 1) % // NOLINT(clang-analyzer-core.DivideZero)
-                                                                p_ether_instance->p_cfg->num_rx_descriptors;
-
-            /* Verify that the NetX packet was found. */
-            if (p_nx_buffers[index]->nx_packet_prepend_ptr != p_buffer_out)
-            {
-                FSP_LOG_PRINT("Could not find the NetX packet associated with the received buffer.");
-            }
-            else
-            {
-                rm_netxduo_ether_receive_process_packet(p_netxduo_ether_instance, p_nx_buffers[index], length);
-            }
-
-            /* Store pointer to the newly allocated NetX Packet at the index where it was written into the r_ether buffer descriptor. */
-            p_nx_buffers[index] = p_nx_packet;
-#else
             uint32_t length = p_ether_instance->p_cfg->ether_buffer_size;
             err = p_ether_instance->p_api->read(p_ether_instance->p_ctrl, p_nx_packet->nx_packet_prepend_ptr, &length);
             if (FSP_SUCCESS != err)
@@ -706,9 +960,10 @@ void rm_netxduo_ether_receive_packet (rm_netxduo_ether_instance_t * p_netxduo_et
 
                 break;
             }
+
             rm_netxduo_ether_receive_process_packet(p_netxduo_ether_instance, p_nx_packet, length);
-#endif
         }
+#endif                                 /* RM_NETXDUO_ETHER_ZERO_COPY_SUPPORT */
     } while (FSP_SUCCESS == err);
 }
 
@@ -721,23 +976,6 @@ void rm_netxduo_ether_receive_process_packet (rm_netxduo_ether_instance_t * p_ne
 {
     ether_instance_t const * p_ether_instance = p_netxduo_ether_instance->p_cfg->p_ether_instance;
     uint8_t                * p_mac_address    = p_ether_instance->p_cfg->p_mac_address;
-
-#ifndef NX_DISABLE_PACKET_CHAIN
-
-    /* Do not support chained packets. Return error if packet chaining is present. */
-    if (p_nx_packet->nx_packet_next != NX_NULL)
-    {
-        FSP_LOG_PRINT("Chained receive packets not supported.");
-
-        if (NX_SUCCESS != nx_packet_release(p_nx_packet))
-        {
-            FSP_LOG_PRINT("Failed to release NetX Packet.");
-        }
-
-        return;
-    }
-#endif
-
     ULONG mac_msw = (ULONG) ((p_mac_address[0] << 8) | (p_mac_address[1] << 0));
     ULONG mac_lsw =
         (ULONG) ((p_mac_address[2] << 24) | (p_mac_address[3] << 16) | (p_mac_address[4] << 8) |
@@ -848,6 +1086,9 @@ void rm_netxduo_ether_receive_process_packet (rm_netxduo_ether_instance_t * p_ne
             {
                 FSP_LOG_PRINT("Failed to release NetX Packet.");
             }
+
+            /* Explicitly set to NULL. */
+            p_nx_packet = NULL;
         }
     }
     else
@@ -856,6 +1097,9 @@ void rm_netxduo_ether_receive_process_packet (rm_netxduo_ether_instance_t * p_ne
         {
             FSP_LOG_PRINT("Failed to release NetX Packet.");
         }
+
+        /* Explicitly set to NULL. */
+        p_nx_packet = NULL;
     }
 }
 
@@ -871,9 +1115,10 @@ void rm_event_timer_callback (ULONG data)
 }
 
 /*******************************************************************************************************************//**
- * Callback from r_ether ISR.
+ * Callback from r_ether / r_rmac ISR.
  *
- * Notifies ether_thread when a packet is received using a semaphore.
+ * Releases the transmitted packets and refills the RX slots on a transmit complete. When a packet is received, it is
+ * processed in this callback (zero copy) or the receive thread is notified using a semaphore (copy).
  * Processes Link Up and Link Down events.
  **********************************************************************************************************************/
 void rm_netxduo_ether_callback (ether_callback_args_t * p_args)
@@ -889,38 +1134,87 @@ void rm_netxduo_ether_callback (ether_callback_args_t * p_args)
         case ETHER_EVENT_TX_COMPLETE:
         {
 #if RM_NETXDUO_ETHER_ZERO_COPY_SUPPORT
-            uint32_t tx_packet_transmitted_index = p_netxduo_ether_instance->p_ctrl->tx_packet_transmitted_index;
-            if (NULL != p_netxduo_ether_instance->p_cfg->p_tx_packets[tx_packet_transmitted_index])
+
+            /* The implementation depends on that the transmission is FIFO: the frames are transmitted and completed in the
+             * order of the transmission, and the NetX packets are stored in p_tx_packets in the same order. Start from the
+             * oldest NetX packet that is not released, even if tx_packet_transmitted_index points to a wrong slot. */
+            uint32_t checking_transmitted_index = rm_netxduo_ether_oldest_tx_slot(p_netxduo_ether_instance);
+            if (NULL != p_netxduo_ether_instance->p_cfg->p_tx_packets[checking_transmitted_index])
             {
                 uint8_t * p_buffer_current = NULL;
                 uint8_t * p_buffer_last    = NULL;
 
-                /* Get the pointer to the last buffer that was transmitted. */
-                if (FSP_SUCCESS != p_ether_instance->p_api->txStatusGet(p_ether_instance->p_ctrl, &p_buffer_last))
+                /* Retrieve all transmitted buffers for continuous transmissions during disabling interrupts.
+                 * The loop ends when no NetX packet waits for the transmit complete. */
+                fsp_err_t tx_get_err = p_ether_instance->p_api->txStatusGet(p_ether_instance->p_ctrl, &p_buffer_last);
+                while ((FSP_SUCCESS == tx_get_err) &&
+                       (NULL != p_netxduo_ether_instance->p_cfg->p_tx_packets[checking_transmitted_index]))
                 {
-                    FSP_LOG_PRINT("Failed to get the last buffer transmitted.");
-                }
-                else
-                {
+                    /* The returned buffer might be one that is already released (e.g. the transmit complete interrupt of
+                     * a frame that was released together with a previous one). Release the packets only when the buffer
+                     * is found, otherwise packets that are not transmitted yet would be released. */
+                    bool     buffer_found = false;
+                    uint32_t search_idx   = checking_transmitted_index;
+                    for (uint32_t k = 0U;
+                         k < p_ether_instance->p_cfg->num_tx_descriptors;
+                         k++)
+                    {
+                        NX_PACKET * p_search_packet = p_netxduo_ether_instance->p_cfg->p_tx_packets[search_idx];
+                        if ((NULL != p_search_packet) &&
+                            ((p_search_packet->nx_packet_prepend_ptr - NX_ETHERNET_SIZE) == p_buffer_last))
+                        {
+                            buffer_found = true;
+                            break;
+                        }
+
+                        search_idx = (search_idx + 1U) % p_ether_instance->p_cfg->num_tx_descriptors;
+                    }
+
+                    if (!buffer_found)
+                    {
+ #if BSP_PERIPHERAL_ESWM_PRESENT
+
+                        /* Discard the buffer and check the next one. */
+                        if (FSP_SUCCESS !=
+                            p_ether_instance->p_api->txStatusGet(p_ether_instance->p_ctrl, &p_buffer_last))
+                        {
+                            break;
+                        }
+
+                        continue;
+ #else
+
+                        /* txStatusGet of r_ether returns the same buffer every time. */
+                        break;
+ #endif
+                    }
+
+                    /* Reset the tx nx_packet tracker related to the retrieved buffer. */
+                    uint32_t released = 0;
                     do
                     {
                         /* Get the pointer to the next NX_PACKET to release. */
                         NX_PACKET * p_nx_packet_current =
-                            p_netxduo_ether_instance->p_cfg->p_tx_packets[tx_packet_transmitted_index];
+                            p_netxduo_ether_instance->p_cfg->p_tx_packets[checking_transmitted_index];
 
                         if (NULL != p_nx_packet_current)
                         {
                             /* Calculate the pointer to the start of the Ethernet packet that was transmitted. */
                             p_buffer_current = p_nx_packet_current->nx_packet_prepend_ptr - NX_ETHERNET_SIZE;
 
-                            /* Release the NX_PACKET. */
+                            bool is_last_buffer = (p_buffer_current == p_buffer_last);
+
+                            /* The transmission is FIFO, so the NetX packets stored before the one of the retrieved buffer
+                             * have been transmitted as well (e.g. r_ether returns only the last transmitted buffer, and
+                             * the completion of several frames can be notified at once). Release all of them up to the
+                             * retrieved buffer, otherwise they and their semaphore counts are lost. *//* Release the NX_PACKET. */
                             if (TX_SUCCESS != nx_packet_transmit_release(p_nx_packet_current))
                             {
                                 FSP_LOG_PRINT("Failed to release NetX transmit Packet.");
                             }
 
                             /* Remove the NX_PACKET from the transmit queue. */
-                            p_netxduo_ether_instance->p_cfg->p_tx_packets[tx_packet_transmitted_index] = NULL;
+                            p_netxduo_ether_instance->p_cfg->p_tx_packets[checking_transmitted_index] = NULL;
 
                             /* Synchronize the IP task with the transmit complete ISR. */
                             if (TX_SUCCESS !=
@@ -929,21 +1223,59 @@ void rm_netxduo_ether_callback (ether_callback_args_t * p_args)
                             {
                                 FSP_LOG_PRINT("Failed to increment tx semaphore.");
                             }
-                        }
-                        else
-                        {
-                            FSP_LOG_PRINT("Failed to get the last NX_PACKET transmitted.");
+
+                            if (is_last_buffer)
+                            {
+                                /* Set the next starting search index. */
+                                checking_transmitted_index = checking_transmitted_index + 1;
+                                if (checking_transmitted_index == p_ether_instance->p_cfg->num_tx_descriptors)
+                                {
+                                    checking_transmitted_index = 0;
+                                }
+
+                                break;
+                            }
                         }
 
                         /* Calculate the index of the next NX_PACKET. */
-                        tx_packet_transmitted_index = tx_packet_transmitted_index + 1;
-                        if (tx_packet_transmitted_index == p_ether_instance->p_cfg->num_tx_descriptors)
+                        checking_transmitted_index = checking_transmitted_index + 1;
+                        if (checking_transmitted_index == p_ether_instance->p_cfg->num_tx_descriptors)
                         {
-                            tx_packet_transmitted_index = 0;
+                            checking_transmitted_index = 0;
                         }
-                    } while (p_buffer_current != p_buffer_last);
+                    } while ((p_buffer_current != p_buffer_last) &&
+                             (++released < p_ether_instance->p_cfg->num_tx_descriptors));
 
-                    p_netxduo_ether_instance->p_ctrl->tx_packet_transmitted_index = tx_packet_transmitted_index;
+                    if (released >= p_ether_instance->p_cfg->num_tx_descriptors)
+                    {
+                        FSP_LOG_PRINT("Failed to get the last NX_PACKET transmitted.");
+                    }
+
+                    p_netxduo_ether_instance->p_ctrl->tx_packet_transmitted_index = checking_transmitted_index;
+
+ #if BSP_PERIPHERAL_ESWM_PRESENT
+
+                    /* Try to retrieve a next transmitted buffer. */
+                    if (FSP_SUCCESS != p_ether_instance->p_api->txStatusGet(p_ether_instance->p_ctrl, &p_buffer_last))
+                    {
+                        break;
+                    }
+
+ #else
+
+                    /* txStatusGet of r_ether does not consume the transmitted buffer and returns the last transmitted
+                     * buffer every time. Retrieve it only once. */
+                    break;
+ #endif
+                }
+
+                /* The frames are transmitted and their buffer nodes are returned to the driver. Fill the empty slots. */
+                rm_netxduo_ether_refill_rx_packets(p_netxduo_ether_instance);
+
+                /* Report the failure to get the first transmitted buffer. */
+                if (FSP_SUCCESS != tx_get_err)
+                {
+                    FSP_LOG_PRINT("Failed to get the last buffer transmitted.");
                 }
             }
 
@@ -980,47 +1312,39 @@ void rm_netxduo_ether_callback (ether_callback_args_t * p_args)
         {
 #if RM_NETXDUO_ETHER_ZERO_COPY_SUPPORT
 
-            /* Disable Ethernet IRQs so that the receive buffer descriptor can be initialized without being interrupted. */
-            R_BSP_IrqDisable(p_ether_instance->p_cfg->irq);
+            /* Don't call R_BSP_IrqDisable when irq is FSP_INVALID_VECTOR(-33) because this causes memory access violation.
+             * And, this is not necessary because rxBufferUpdate of r_rmac has the own critical section. */
 
             /* Allocate NetX Packets required for receiving data. */
             NX_PACKET ** p_rx_buffers = p_netxduo_ether_instance->p_cfg->p_rx_packets;
+            p_netxduo_ether_instance->p_ctrl->rx_slot_empty = false;
             for (uint32_t i = 0; i < p_ether_instance->p_cfg->num_rx_descriptors; i++)
             {
                 if (NX_SUCCESS !=
                     nx_packet_allocate(p_netxduo_ether_instance->p_ctrl->p_ip->nx_ip_default_packet_pool,
                                        &p_rx_buffers[i], NX_RECEIVE_PACKET, TX_NO_WAIT))
                 {
-                    FSP_LOG_PRINT("Failed to allocate NetX Packet.");
+                    FSP_LOG_PRINT("Failed to allocate NetX Packet in link_on.");
+                    p_netxduo_ether_instance->p_ctrl->rx_slot_empty = true;
                 }
-
- #if BSP_PERIPHERAL_ESWM_PRESENT
-
-                /*
-                 * RMAC doesn't have specific alignment requirements but doesn't support inserting padding so instead
-                 * align the ether packet to 4 bytes + 2 so that the IP header will always be 4-byte aligned.
-                 */
-                p_rx_buffers[i]->nx_packet_prepend_ptr =
-                    (UCHAR *) ((((uint32_t) p_rx_buffers[i]->nx_packet_prepend_ptr + 3U) & ~(3U)) + 2);
- #else
-
-                /*
-                 * Make sure that the buffer is 32 byte aligned (See "Receive descriptor"
-                 * in the EDMAC section of the relevant hardware manual)
-                 */
-                p_rx_buffers[i]->nx_packet_prepend_ptr =
-                    (UCHAR *) (((uint32_t) p_rx_buffers[i]->nx_packet_prepend_ptr + 31U) & ~(31U));
- #endif
-
-                /* Update the buffer pointer in the buffer descriptor. */
-                if (FSP_SUCCESS !=
-                    p_ether_instance->p_api->rxBufferUpdate(p_ether_instance->p_ctrl,
-                                                            p_rx_buffers[i]->nx_packet_prepend_ptr))
+                else
                 {
-                    FSP_LOG_PRINT("Failed to update buffer in r_ether driver.");
+                    rm_netxduo_ether_prepare_rx_packet(p_netxduo_ether_instance, p_rx_buffers[i]);
+
+                    /* Update the buffer pointer in the buffer descriptor. */
+                    if (FSP_SUCCESS !=
+                        p_ether_instance->p_api->rxBufferUpdate(p_ether_instance->p_ctrl,
+                                                                p_rx_buffers[i]->nx_packet_prepend_ptr))
+                    {
+                        FSP_LOG_PRINT("Failed to update buffer in r_ether driver.");
+
+                        /* The buffer is not in the driver. Release the packet and leave the slot empty. It is allocated
+                         * and given to the driver again when a transmission is completed. */
+                        rm_netxduo_ether_release_rx_packet(&p_rx_buffers[i]);
+                        p_netxduo_ether_instance->p_ctrl->rx_slot_empty = true;
+                    }
                 }
             }
-            R_BSP_IrqEnable(p_ether_instance->p_cfg->irq);
 #endif
 
             /* Notify NetX that the link is up. */
@@ -1065,10 +1389,9 @@ void rm_netxduo_ether_callback (ether_callback_args_t * p_args)
             NX_PACKET ** p_rx_buffers = p_netxduo_ether_instance->p_cfg->p_rx_packets;
             for (uint32_t i = 0; i < p_ether_instance->p_cfg->num_rx_descriptors; i++)
             {
-                if (NX_SUCCESS != nx_packet_release(p_rx_buffers[i]))
-                {
-                    FSP_LOG_PRINT("Failed to release NetX Packet.");
-                }
+                /* A slot is empty when its buffer is not given to the driver.
+                 * The slot is set to NULL even when failed to release the packet. */
+                rm_netxduo_ether_release_rx_packet(&p_rx_buffers[i]);
             }
 
 #else
@@ -1093,3 +1416,90 @@ void rm_netxduo_ether_callback (ether_callback_args_t * p_args)
         }
     }
 }
+
+#ifndef NX_DISABLE_PACKET_CHAIN
+
+/*******************************************************************************************************************//**
+ * Flatten a chained NetX packet into a single contiguous packet.
+ **********************************************************************************************************************/
+static UINT rm_netxduo_ether_packet_flatten (NX_PACKET_POOL * p_packet_pool,
+                                             NX_PACKET      * p_packet,
+                                             NX_PACKET     ** pp_flattened_packet)
+{
+    ULONG packet_length;
+    ULONG bytes_copied;
+    UINT  status;
+
+    /* nx_packet_length includes the data in every packet in the chain. Obtain the logical chain length first so
+     * the destination capacity can be checked before copying any data. */
+    status = nx_packet_length_get(p_packet, &packet_length);
+    if (NX_SUCCESS != status)
+    {
+        /* Failed to get the length of the packet. */
+        FSP_LOG_PRINT("Failed to get the length of the packet.");
+
+        return status;
+    }
+
+    /* The copied data already contains the IP header, so reserve only physical-layer headroom here. */
+    status = nx_packet_allocate(p_packet_pool, pp_flattened_packet, NX_PHYSICAL_HEADER, NX_NO_WAIT);
+    if (NX_SUCCESS != status)
+    {
+        /* Failed to allocate a new packet. */
+        FSP_LOG_PRINT("Failed to allocate NetX Packet.");
+
+        return status;
+    }
+
+    /* A packet allocated from a pool is not guaranteed to hold the complete chain. This check prevents the
+     * extraction API from writing past the destination packet when the packet pool is too small. */
+    if (packet_length > (ULONG) ((*pp_flattened_packet)->nx_packet_data_end -
+                                 (*pp_flattened_packet)->nx_packet_prepend_ptr))
+    {
+        if (NX_SUCCESS != nx_packet_release(*pp_flattened_packet))
+        {
+            FSP_LOG_PRINT("Failed to release NetX Packet.");
+        }
+
+        *pp_flattened_packet = NX_NULL;
+
+        /* Packet length exceeds allocated buffer size. */
+        FSP_LOG_PRINT("Packet length exceeds allocated buffer size.");
+
+        return NX_SIZE_ERROR;
+    }
+
+    /* Start at offset zero, the beginning of the IP packet data in the first packet, and copy the requested bytes
+     * across the chain in order into the contiguous replacement packet. */
+    status = nx_packet_data_extract_offset(p_packet,
+                                           0,
+                                           (*pp_flattened_packet)->nx_packet_prepend_ptr,
+                                           packet_length,
+                                           &bytes_copied);
+
+    /* The full chain length must be copied. Reject a short copy even if the API returned success, since sending
+     * only part of the IP packet would produce an invalid frame. */
+    if ((NX_SUCCESS != status) || (bytes_copied != packet_length))
+    {
+        if (NX_SUCCESS != nx_packet_release(*pp_flattened_packet))
+        {
+            FSP_LOG_PRINT("Failed to release NetX Packet.");
+        }
+
+        *pp_flattened_packet = NX_NULL;
+
+        /* Failed to extract packet data. */
+        FSP_LOG_PRINT("Failed to extract packet data.");
+
+        return (NX_SUCCESS == status) ? NX_SIZE_ERROR : status;
+    }
+
+    /* The copy writes bytes directly into the buffer without updating packet metadata. Mark the copied IP packet
+     * as valid data so later Ethernet-header insertion and transmission use the correct start and length. */
+    (*pp_flattened_packet)->nx_packet_length     = packet_length;
+    (*pp_flattened_packet)->nx_packet_append_ptr = (*pp_flattened_packet)->nx_packet_prepend_ptr + packet_length;
+
+    return NX_SUCCESS;
+}
+
+#endif

@@ -92,6 +92,7 @@ static void r_ipc_call_callback(ipc_instance_ctrl_t * p_ctrl, ipc_event_t event)
  * @retval  FSP_ERR_IP_CHANNEL_NOT_PRESENT  The requested channel does not exist on this MCU.
  * @retval  FSP_ERR_ALREADY_OPEN            Control block has already been opened or channel is being used by another
  *                                          instance. Call close() then open() to reconfigure.
+ * @retval  FSP_ERR_INVALID_ARGUMENT        Interrupt priority level is set to is disabled but an interrupt was configured.
  *
  * @return                                  See @ref RENESAS_ERROR_CODES or functions called by this function for
  *                                          other possible return codes.
@@ -150,7 +151,7 @@ fsp_err_t R_IPC_Open (ipc_ctrl_t * const p_api_ctrl, ipc_cfg_t const * const p_c
  * @retval  FSP_SUCCESS                  Message written to FIFO successfully.
  * @retval  FSP_ERR_ASSERTION            A required pointer is NULL.
  * @retval  FSP_ERR_NOT_OPEN             The control block has not been opened.
- * @retval  FSP_ERR_INSUFFICIENT_SPACE   IPC channel FIFO is full
+ * @retval  FSP_ERR_OVERFLOW             IPC channel FIFO is full
  *
  * @return                               See @ref RENESAS_ERROR_CODES or functions called by this function for
  *                                       other possible return codes.

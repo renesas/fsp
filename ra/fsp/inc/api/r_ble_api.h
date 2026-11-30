@@ -232,9 +232,7 @@ enum RBLE_STATUS_enum
     BLE_ERR_L2CAP_REFUSE_UNACCEPTABLE_PARAM = 0x400B,
 };
 
-/*******************************************************************************************************************//**
- * @} (end addtogroup BLE_API)
- **********************************************************************************************************************/
+/** @} */ /* end addtogroup BLE_API */
 
 /* =================================================== GAP Macro ==================================================== */
 
@@ -244,7 +242,6 @@ enum RBLE_STATUS_enum
  */
 
 /**
- * @ingroup GAP_API
  * @def BLE_BD_ADDR_LEN
  * Bluetooth Device Address Size
  */
@@ -1277,7 +1274,7 @@ enum RBLE_STATUS_enum
  */
 #define BLE_PAST_CTE_TYPE_ONLY_CTE                       (0x10)
 
-/**@} (end addtogroup GAP_API)*/
+/** @} (end addtogroup GAP_API)*/
 
 /* =================================================== ISO Macro =================================================== */
 
@@ -1388,7 +1385,6 @@ enum RBLE_STATUS_enum
 /* GATT Common Macro */
 
 /**
- * @ingroup GATT_SERVER_API
  * @def BLE_GATT_DEFAULT_MTU
  * @brief GATT Default MTU.
  */
@@ -1930,7 +1926,7 @@ typedef enum
     BLE_GATTS_EVENT_INVALID = 0x30FF                 //!< BLE_GATTS_EVENT_INVALID
 } e_r_ble_gatts_evt_t;
 
-/*@}*/
+/** @} (end addtogroup GATT_SERVER_API) */
 
 /** @addtogroup GATT_CLIENT_API
  *  @ingroup BLE_API
@@ -1938,7 +1934,6 @@ typedef enum
  */
 
 /**
- * @ingroup GATT_CLIENT_API
  * @def BLE_GATTC_EXECUTE_WRITE_CANCEL_FLAG
  * GATT Execute Write Cancel Flag.
  */
@@ -2846,7 +2841,7 @@ typedef enum
     BLE_GATTC_EVENT_INVALID = 0x40FF                    //!< BLE_GATTC_EVENT_INVALID
 } e_r_ble_gattc_evt_t;
 
-/*@}*/
+/** @} (end addtogroup GATT_CLIENT_API)*/
 
 /* ================================================== L2CAP Macro =================================================== */
 
@@ -2856,7 +2851,6 @@ typedef enum
  */
 
 /**
- * @ingroup l2cap_api
  * @def BLE_L2CAP_MAX_CBFC_PSM
  * @brief The maximum number of callbacks that host stack can register.
  */
@@ -2899,7 +2893,7 @@ typedef enum
  */
 #define BLE_L2CAP_CF_RSP_RFSD_UNAC_PARAM      (0x000B)
 
-/*@}*/
+/** @} (end addtogroup L2CAP_API)*/
 
 /* ============================================= Vendor Specific Macro ============================================== */
 
@@ -2909,7 +2903,7 @@ typedef enum
  */
 
 /**
- * @ingroup vs_api
+ * @ingroup VS_API
  * @def BLE_VS_TX_POWER_HIGH
  * @brief High power level.
  */
@@ -3125,7 +3119,7 @@ typedef enum
  */
 #define BLE_VS_RAM_POWER_OFF            (0x01)
 
-/*@}*/
+/** @} (end addtogroup VS_API) */
 
 /* ============================================== Event Notification Definitions ========================================== */
 
@@ -3143,21 +3137,19 @@ typedef enum
 /******************************************************************************************************************//**
  * @typedef ble_mcu_clock_change_cb_t
  * @brief   ble_mcu_clock_change_cb_t is the callback function type to use CLKOUT_RF as the MCU main clock source.
- * @param none
- * @return none
  **********************************************************************************************************************/
 typedef void (* ble_mcu_clock_change_cb_t)(void);
 
 /******************************************************************************************************************//**
  * @typedef ble_rf_notify_cb_t
  * @brief   ble_rf_notify_cb_t is the RF event notify callback function type.
- * @param[in] uint32_t     The information of RF event notification.
- * @return none
+ * @note    The input argument contains the information of RF event notification.
  **********************************************************************************************************************/
 typedef void (* ble_rf_notify_cb_t)(uint32_t);
 
 /******************************************************************************************************************//**
  *  @struct st_ble_rf_notify_t
+ *  @ingroup BLE_API
  *  @brief  This structure is RF event notify management.
  **********************************************************************************************************************/
 typedef struct BLE_PACKED_OPTION
@@ -3194,8 +3186,6 @@ typedef struct BLE_PACKED_OPTION
      */
     ble_rf_notify_cb_t dsleep_cb;
 } st_ble_rf_notify_t;
-
-/*@}*/
 
 /* ============================================== GAP Type Definitions ============================================== */
 
@@ -3251,7 +3241,6 @@ typedef struct BLE_PACKED_OPTION
  * @param[in] event_type    The type of GAP Event.
  * @param[in] event_result  The result of API call which generates the GAP Event.
  * @param[in] p_event_data  Data notified in the GAP Event.
- * @return none
  **********************************************************************************************************************/
 typedef void (* ble_gap_app_cb_t)(uint16_t event_type, ble_status_t event_result, st_ble_evt_data_t * p_event_data);
 
@@ -3262,7 +3251,6 @@ typedef void (* ble_gap_app_cb_t)(uint16_t event_type, ble_status_t event_result
  * @param[in] p_addr The parameter returns the address of the remote device whose keys are deleted
  *            by R_BLE_GAP_DeleteBondInfo(). \n
  *            If R_BLE_GAP_DeleteBondInfo() deletes the keys of all remote devices, the parameter returns NULL.
- * @return none
  **********************************************************************************************************************/
 typedef void (* ble_gap_del_bond_cb_t)(st_ble_dev_addr_t * p_addr);
 
@@ -6605,7 +6593,7 @@ typedef struct BLE_PACKED_OPTION
     int8_t max_tx_power_level;
 } st_ble_gap_enhanced_read_tx_power_level_evt_t;
 
-/*@}*/
+/** @} (end addtogroup GAP_API) */
 
 /* ============================================== ISO Type Definitions ============================================== */
 
@@ -7571,7 +7559,7 @@ typedef struct BLE_PACKED_OPTION
     uint8_t group_hdl;
 } st_ble_iso_group_hdl_evt_t;
 
-/*@}*/
+/** @} (end addtogroup ISO_API) */
 
 /* ================================================= GAP Event Code ================================================= */
 
@@ -9725,7 +9713,7 @@ typedef enum
     BLE_GAP_EVENT_SET_HOST_FEAT_COMP,
 } e_ble_gap_evt_t;
 
-/*@}*/
+/** @} (end addtogroup GAP_API) */
 
 /* ================================================= ISO Event Code ================================================= */
 
@@ -9939,7 +9927,7 @@ typedef enum
     BLE_GAP_EVENT_PER_ADV_RECV_OFF,
 } e_ble_iso_evt_t;
 
-/*@}*/
+/** @} (end addtogroup ISO_API)*/
 
 /* ========================================== GATT Server Type Definitions ========================================== */
 
@@ -10696,12 +10684,11 @@ typedef struct BLE_PACKED_OPTION
  * @param[in] event_type    The type of GATT Server Event.
  * @param[in] event_result  The result of GATT Server Event
  * @param[in] p_event_data    Data notified by GATT Server Event.
- * @return none
  **********************************************************************************************************************/
 typedef void (* ble_gatts_app_cb_t)(uint16_t event_type, ble_status_t event_result,
                                     st_ble_gatts_evt_data_t * p_event_data);
 
-/*@}*/
+/** @} (end addtogroup GATT_SERVER_API) */
 
 /* ========================================== GATT Client Type Definitions ========================================== */
 
@@ -11310,12 +11297,11 @@ typedef struct BLE_PACKED_OPTION
  * @param[in] event_type    The type of GATT Client Event.
  * @param[in] event_result  The result of GATT Client Event
  * @param[in] p_event_data  Data notified by GATT Client Event.
- * @return none
  **********************************************************************************************************************/
 typedef void (* ble_gattc_app_cb_t)(uint16_t event_type, ble_status_t event_result,
                                     st_ble_gattc_evt_data_t * p_event_data);
 
-/*@}*/
+/** @} (end addtogroup GATT_CLIENT_API) */
 
 /* ============================================= L2CAP Type Definitions ============================================= */
 
@@ -11568,12 +11554,11 @@ typedef struct BLE_PACKED_OPTION
  * @param[in] event_type    The type of L2CAP Event.
  * @param[in] event_result  The result of L2CAP Event
  * @param[in] p_event_data    Data notified by L2CAP Event.
- * @return none
  **********************************************************************************************************************/
 typedef void (* ble_l2cap_cf_app_cb_t)(uint16_t event_type, ble_status_t event_result,
                                        st_ble_l2cap_cf_evt_data_t * p_event_data);
 
-/*@}*/
+/** @} (end addtogroup L2CAP_API)*/
 
 /* ================================================ L2CAP Event Code ================================================ */
 
@@ -11583,7 +11568,6 @@ typedef void (* ble_l2cap_cf_app_cb_t)(uint16_t event_type, ble_status_t event_r
  */
 
 /******************************************************************************************************************//**
- * @ingroup L2CAP_API
  * @enum e_r_ble_l2cap_cf_evt_t
  * @brief  L2CAP Event Identifier
  **********************************************************************************************************************/
@@ -11831,7 +11815,7 @@ typedef enum
     BLE_L2CAP_EVENT_CMD_REJ = 0x5009
 } e_r_ble_l2cap_cf_evt_t;
 
-/*@}*/
+/** @} (end addtogroup L2CAP_API)*/
 
 /* ======================================== Vendor Specific Type Definitions ======================================== */
 
@@ -12128,11 +12112,10 @@ typedef struct BLE_PACKED_OPTION
  * @param[in] event_type    The type of Vendor Specific Event.
  * @param[in] event_result  The result of API call which generates the Vendor Specific Event.
  * @param[in] p_event_data  Data notified in the Vendor Specific Event.
- * @return none
  **********************************************************************************************************************/
 typedef void (* ble_vs_app_cb_t)(uint16_t event_type, ble_status_t event_result, st_ble_vs_evt_data_t * p_event_data);
 
-/*@}*/
+/** @} (end addtogroup VS_API) */
 
 /* =========================================== Vendor Specific Event Code =========================================== */
 
@@ -12142,7 +12125,6 @@ typedef void (* ble_vs_app_cb_t)(uint16_t event_type, ble_status_t event_result,
  */
 
 /******************************************************************************************************************//**
- * @ingroup VS_API
  * @enum e_r_ble_vs_evt_t
  * @brief  Vendor Specific Event Identifier
  **********************************************************************************************************************/
@@ -12680,7 +12662,7 @@ typedef enum
     BLE_VS_EVENT_INVALID = 0x80FF
 } e_r_ble_vs_evt_t;
 
-/*@}*/
+/** @} (end addtogroup VS_API) */
 
 /* ============================================= APP Callback Definition ============================================ */
 
@@ -12692,7 +12674,6 @@ typedef void (* ble_app_init_cb_t)(uint8_t param);
  * @ingroup BLE_API
  * @typedef ble_event_cb_t
  * @brief   ble_event_cb_t is the callback function type for R_BLE_SetEvent().
- * @return none
  **********************************************************************************************************************/
 typedef void (* ble_event_cb_t)(void);
 
@@ -12771,12 +12752,13 @@ uint32_t R_BLE_GetVersion(void);
  **********************************************************************************************************************/
 uint32_t R_BLE_GetLibType(void);
 
-/*@}*/
+/** @} (end addtogroup BLE_API) */
 
 /* ============================================== GAP API Declarations ============================================== */
 
 /** @defgroup GAP_API GAP
  *  @ingroup BLE_API
+ *  @details Interface for Bluetooth Low Energy Generic Access Profile (GAP).
  *  @{
  */
 
@@ -13247,8 +13229,10 @@ ble_status_t R_BLE_GAP_SetAdvParam(st_ble_gap_adv_param_t * p_adv_param);
  *              Please refer to Figure 1.1 and Figure 1.2 about examples of setting advertising data/scan response data.
  *            - it's possible to update advertising data/scan response data in advertising,
  *              if the data_length field in st_ble_gap_adv_data_t parameter is up to 251 bytes.
- *              @image html "adv_data_alloc_fail_en.svg" "Figure 1.1" width=700px
- *              @image html "adv_data_alloc_success_en.svg" "Figure 1.2" width=700px
+ *              @image html adv_data_alloc_fail_en.svg "Figure 1.1"
+ *              @image latex adv_data_alloc_fail_en.png "Figure 1.1" width=\textwidth
+ *              @image html adv_data_alloc_success_en.svg "Figure 1.2"
+ *              @image latex adv_data_alloc_success_en.png "Figure 1.2" width=\textwidth
  *          - When periodic advertising data is set,
  *            - At most 1650 bytes of data can be set to 1 advertising set.
  *            - The total buffer size in Controller for periodic advertising data is 4306 bytes.
@@ -13475,7 +13459,8 @@ ble_status_t R_BLE_GAP_SetChMap(uint8_t * p_channel_map);
  *          The result of this API call is notified in BLE_GAP_EVENT_SCAN_ON event.
  *          Advertising report is notified in BLE_GAP_EVENT_ADV_REPT_IND event.
  *          Figure 1.3 shows the relationship between scan period, scan duration, scan interval and scan window.
- *          @image html "scan_period_en.svg" "Figure 1.3"
+ *          @image html scan_period_en.svg "Figure 1.3"
+ *          @image latex scan_period_en.png "Figure 1.3"
  *
  *          When scan duration is non-zero, scan period is zero and scan duration expires,
  *          BLE_GAP_EVENT_SCAN_TO event is notified to the application layer.
@@ -13945,7 +13930,6 @@ ble_status_t R_BLE_GAP_SetBondInfo(st_ble_gap_bond_info_t * p_bond_info, uint8_t
  *                            in non-volatile area. \n After deleting the bonding information stored in Host Stack,
  *                            the callback function is called. If no bonding information is stored in
  *                            non-volatile area, specify the parameter as NULL.
- * @retval  none
  **********************************************************************************************************************/
 void R_BLE_GAP_DeleteBondInfo(int32_t               local,
                               int32_t               remote,
@@ -14149,7 +14133,6 @@ ble_status_t R_BLE_GAP_SetDefPerdAdvSyncTransferParam(st_ble_gap_past_param_t * 
  * @brief   This function read the switching rates, the sampling rates, the number of antennae, and the
  *          maximum length of a transmitted Constant Tone Extension
  *
- * @retval  BLE_SUCCESS(0x0000) Success
  * @retval  BLE_SUCCESS(0x0000) Success, otherwise "HCI Spec Error" in enum RBLE_STATUS_enum.
  * @retval  BLE_ERR_UNSPECIFIED(0x0013) Unspecified error.
  **************************************************************************************************************/
@@ -14284,12 +14267,13 @@ ble_status_t R_BLE_GAP_EnhancedReadTxPowerLevel(uint16_t conn_hdl, uint8_t phy);
  **********************************************************************************************************************/
 ble_status_t R_BLE_GAP_SetHostFeat(uint8_t bit_number, uint8_t bit_value);
 
-/*@}*/
+/** @} (end defgroup GAP_API) */
 
 /* ============================================== ISO API Declarations ============================================== */
 
 /** @defgroup ISO_API ISO
  *  @ingroup BLE_API
+ *  @details Interface for Bluetooth Low Energy isochronous (ISO) channels.
  *  @{
  */
 
@@ -14532,7 +14516,7 @@ ble_status_t R_BLE_ISO_ReadLinkQuality(uint16_t conn_hdl);
 ble_status_t R_BLE_ISO_RemoveDataPath(uint16_t conn_hdl, uint8_t dir);
 
 /******************************************************************************************************************//**
- *  @fn ble_status_t R_BLE_ISO_SetPerAdvRecvEnable(uint16_t sync_hdl, uint8_t enable)
+ *  @fn ble_status_t R_BLE_GAP_SetPerAdvRecvEnable(uint16_t sync_hdl, uint8_t enable)
  *  @brief Remove the input and/or output data path(s) associated with a CIS, CIS configuration, or BIS
  *         identified by the Connection_Handle parameter.
  *  @details
@@ -14545,12 +14529,13 @@ ble_status_t R_BLE_ISO_RemoveDataPath(uint16_t conn_hdl, uint8_t dir);
  **********************************************************************************************************************/
 ble_status_t R_BLE_GAP_SetPerAdvRecvEnable(uint16_t sync_hdl, uint8_t enable);
 
-/** @} */
+/** @} (end defgroup ISO_API) */
 
 /* ========================================== GATT Common API Declarations ========================================== */
 
 /** @defgroup GATT_COMMON_API GATT_COMMON
  *  @ingroup BLE_API
+ *  @details Interface for operations shared by Generic Attribute Profile (GATT) clients and servers.
  *  @{
  */
 
@@ -14569,12 +14554,13 @@ ble_status_t R_BLE_GAP_SetPerAdvRecvEnable(uint16_t sync_hdl, uint8_t enable);
  **********************************************************************************************************************/
 ble_status_t R_BLE_GATT_GetMtu(uint16_t conn_hdl, uint16_t * p_mtu);
 
-/*@}*/
+/** @} (end defgroup GATT_COMMON_API) */
 
 /* ========================================== GATT Server API Declarations ========================================== */
 
 /** @defgroup GATT_SERVER_API GATT_SERVER
  *  @ingroup BLE_API
+ *  @details Interface for Bluetooth Low Energy Generic Attribute Profile (GATT) server operations.
  *  @{
  */
 
@@ -14720,116 +14706,120 @@ ble_status_t R_BLE_GATTS_SetAttr(uint16_t conn_hdl, uint16_t attr_hdl, st_ble_ga
  * @details  The result is returned from the API.\n
  *           The error code specified in the callback is notified as Error Response to the remote device.\n
  *           The result of this API call is returned by a return value.
+ *
+ *           The error code notified to the client is a bitwise OR of GATT Error Group ID : 0x3000 and one of the
+ *           following error codes defined in Core Spec and Core Spec Supplement.
+ *           <table>
+ *               <tr>
+ *                   <th>Error Code</th>
+ *                   <th>description</th>
+ *               </tr>
+ *               <tr>
+ *                   <td>BLE_ERR_GATT_INVALID_HANDLE(0x3001)</td>
+ *                   <td>Invalid attribute handle</td>
+ *               </tr>
+ *               <tr>
+ *                   <td>BLE_ERR_GATT_READ_NOT_PERMITTED(0x3002)</td>
+ *                   <td>The attribute cannot be read.</td>
+ *               </tr>
+ *               <tr>
+ *                   <td>BLE_ERR_GATT_WRITE_NOT_PERMITTED(0x3003)</td>
+ *                   <td>The attribute cannot be written.</td>
+ *               </tr>
+ *               <tr>
+ *                   <td>BLE_ERR_GATT_INVALID_PDU(0x3004)</td>
+ *                   <td>Invalid PDU.</td>
+ *               </tr>
+ *               <tr>
+ *                   <td>BLE_ERR_GATT_INSUFFICIENT_AUTHENTICATION(0x3005)</td>
+ *                   <td>The authentication to access the attribute is insufficient.</td>
+ *               </tr>
+ *               <tr>
+ *                   <td>BLE_ERR_GATT_REQUEST_NOT_SUPPORTED(0x3006)</td>
+ *                   <td>The request is not supported.</td>
+ *               </tr>
+ *               <tr>
+ *                   <td>BLE_ERR_GATT_INVALID_OFFSET(0x3007)</td>
+ *                   <td>The specified offset is larger than the length of the attribute value.</td>
+ *               </tr>
+ *               <tr>
+ *                   <td>BLE_ERR_GATT_INSUFFICIENT_AUTHORIZATION(0x3008)</td>
+ *                   <td>Authorization is required to access the attribute.</td>
+ *               </tr>
+ *               <tr>
+ *                   <td>BLE_ERR_GATT_PREPARE_WRITE_QUEUE_FULL(0x3009)</td>
+ *                   <td>The Write Queue in the GATT Server is full.</td>
+ *               </tr>
+ *               <tr>
+ *                   <td>BLE_ERR_GATT_ATTRIBUTE_NOT_FOUND(0x300A)</td>
+ *                   <td>The specified attribute is not found.</td>
+ *               </tr>
+ *               <tr>
+ *                   <td>BLE_ERR_GATT_ATTRIBUTE_NOT_LONG(0x300B)</td>
+ *                   <td>The attribute cannot be read by Read Blob Request.</td>
+ *               </tr>
+ *               <tr>
+ *                   <td>BLE_ERR_GATT_INSUFFICIENT_ENC_KEY_SIZE(0x300C)</td>
+ *                   <td>The Encryption Key Size is insufficient.</td>
+ *               </tr>
+ *               <tr>
+ *                   <td>BLE_ERR_GATT_INVALID_ATTRIBUTE_LEN(0x300D)</td>
+ *                   <td>The length of the specified attribute is invalid.</td>
+ *               </tr>
+ *               <tr>
+ *                   <td>BLE_ERR_GATT_UNLIKELY_ERROR(0x300E)</td>
+ *                   <td>Because an error has occurred,  the process cannot be advanced.</td>
+ *               </tr>
+ *               <tr>
+ *                   <td>BLE_ERR_GATT_INSUFFICIENT_ENCRYPTION(0x300F)</td>
+ *                   <td>Encryption is required to access the attribute.
+ *                   </td>
+ *               </tr>
+ *               <tr>
+ *                   <td>BLE_ERR_GATT_UNSUPPORTED_GROUP_TYPE(0x3010)</td>
+ *                   <td>The type of the specified attribute is not supported.
+ *                   </td>
+ *               </tr>
+ *               <tr>
+ *                   <td>BLE_ERR_GATT_INSUFFICIENT_RESOURCES(0x3011)</td>
+ *                   <td>The resource to complete the request is insufficient.
+ *                   </td>
+ *               </tr>
+ *               <tr>
+ *                   <td>0x3080 - 0x309F</td>
+ *                   <td>Application Error.
+ *                   The upper layer defines the error codes.</td>
+ *               </tr>
+ *               <tr>
+ *                   <td>0x30E0 - 0x30FF</td>
+ *                   <td>
+ *                       The error code defined in Common Profile and Service Error
+ *                       Core Specification Supplement(CSS).<BR/>
+ *                       CSS ver.7 defines the error codes from 0x30FC to 0x30FF.
+ *                   </td>
+ *               </tr>
+ *               <tr>
+ *                   <td>BLE_ERR_GATT_WRITE_REQ_REJECTED(0x30FC)</td>
+ *                   <td>The Write Request has not been completed due to the reason other than Permission.
+ *                   </td>
+ *               </tr>
+ *               <tr>
+ *                   <td>BLE_ERR_GATT_CCCD_IMPROPERLY_CFG(0x30FD)</td>
+ *                   <td>The CCCD is set to be invalid.</td>
+ *               </tr>
+ *               <tr>
+ *                   <td>BLE_ERR_GATT_PROC_ALREADY_IN_PROGRESS(0x30FE)</td>
+ *                   <td>The request is now in progress.</td>
+ *               </tr>
+ *               <tr>
+ *                   <td>BLE_ERR_GATT_OUT_OF_RANGE(0x30FF)</td>
+ *                   <td>The attribute value is out of range.</td>
+ *               </tr>
+ *           </table>
+ *
  * @param[in] error_code The error codes to be notified the client.\n
- *                       It is a bitwise OR of GATT Error Group ID : 0x3000 and the following error codes defined
- *                       in Core Spec and Core Spec Supplement.
- *                      <table>
- *                          <tr>
- *                              <th>Error Code</th>
- *                              <th>description</th>
- *                          </tr>
- *                          <tr>
- *                              <td>BLE_ERR_GATT_INVALID_HANDLE(0x3001)</td>
- *                              <td>Invalid attribute handle</td>
- *                          </tr>
- *                          <tr>
- *                              <td>BLE_ERR_GATT_READ_NOT_PERMITTED(0x3002)</td>
- *                              <td>The attribute cannot be read.</td>
- *                          </tr>
- *                          <tr>
- *                              <td>BLE_ERR_GATT_WRITE_NOT_PERMITTED(0x3003)</td>
- *                              <td>The attribute cannot be written.</td>
- *                          </tr>
- *                          <tr>
- *                              <td>BLE_ERR_GATT_INVALID_PDU(0x3004)</td>
- *                              <td>Invalid PDU.</td>
- *                          </tr>
- *                          <tr>
- *                              <td>BLE_ERR_GATT_INSUFFICIENT_AUTHENTICATION(0x3005)</td>
- *                              <td>The authentication to access the attribute is insufficient.</td>
- *                          </tr>
- *                          <tr>
- *                              <td>BLE_ERR_GATT_REQUEST_NOT_SUPPORTED(0x3006)</td>
- *                              <td>The request is not supported.</td>
- *                          </tr>
- *                          <tr>
- *                              <td>BLE_ERR_GATT_INVALID_OFFSET(0x3007)</td>
- *                              <td>The specified offset is larger than the length of the attribute value.</td>
- *                          </tr>
- *                          <tr>
- *                              <td>BLE_ERR_GATT_INSUFFICIENT_AUTHORIZATION(0x3008)</td>
- *                              <td>Authorization is required to access the attribute.</td>
- *                          </tr>
- *                          <tr>
- *                              <td>BLE_ERR_GATT_PREPARE_WRITE_QUEUE_FULL(0x3009)</td>
- *                              <td>The Write Queue in the GATT Server is full.</td>
- *                          </tr>
- *                          <tr>
- *                              <td>BLE_ERR_GATT_ATTRIBUTE_NOT_FOUND(0x300A)</td>
- *                              <td>The specified attribute is not found.</td>
- *                          </tr>
- *                          <tr>
- *                              <td>BLE_ERR_GATT_ATTRIBUTE_NOT_LONG(0x300B)</td>
- *                              <td>The attribute cannot be read by Read Blob Request.</td>
- *                          </tr>
- *                          <tr>
- *                              <td>BLE_ERR_GATT_INSUFFICIENT_ENC_KEY_SIZE(0x300C)</td>
- *                              <td>The Encryption Key Size is insufficient.</td>
- *                          </tr>
- *                          <tr>
- *                              <td>BLE_ERR_GATT_INVALID_ATTRIBUTE_LEN(0x300D)</td>
- *                              <td>The length of the specified attribute is invalid.</td>
- *                          </tr>
- *                          <tr>
- *                              <td>BLE_ERR_GATT_UNLIKELY_ERROR(0x300E)</td>
- *                              <td>Because an error has occurred,  the process cannot be advanced.</td>
- *                          </tr>
- *                          <tr>
- *                              <td>BLE_ERR_GATT_INSUFFICIENT_ENCRYPTION(0x300F)</td>
- *                              <td>Encryption is required to access the attribute.
- *                              </td>
- *                          </tr>
- *                          <tr>
- *                              <td>BLE_ERR_GATT_UNSUPPORTED_GROUP_TYPE(0x3010)</td>
- *                              <td>The type of the specified attribute is not supported.
- *                              </td>
- *                          </tr>
- *                          <tr>
- *                              <td>BLE_ERR_GATT_INSUFFICIENT_RESOURCES(0x3011)</td>
- *                              <td>The resource to complete the request is insufficient.
- *                              </td>
- *                          </tr>
- *                          <tr>
- *                              <td>0x3080 - 0x309F</td>
- *                              <td>Application Error.
- *                              The upper layer defines the error codes.</td>
- *                          </tr>
- *                          <tr>
- *                              <td>0x30E0 - 0x30FF</td>
- *                              <td>
- *                                  The error code defined in Common Profile and Service Error
- *                                  Core Specification Supplement(CSS).<BR/>
- *                                  CSS ver.7 defines the error codes from 0x30FC to 0x30FF.
- *                              </td>
- *                          </tr>
- *                          <tr>
- *                              <td>BLE_ERR_GATT_WRITE_REQ_REJECTED(0x30FC)</td>
- *                              <td>The Write Request has not been completed due to the reason other than Permission.
- *                              </td>
- *                          </tr>
- *                          <tr>
- *                              <td>BLE_ERR_GATT_CCCD_IMPROPERLY_CFG(0x30FD)</td>
- *                              <td>The CCCD is set to be invalid.</td>
- *                          </tr>
- *                          <tr>
- *                              <td>BLE_ERR_GATT_PROC_ALREADY_IN_PROGRESS(0x30FE)</td>
- *                              <td>The request is now in progress.</td>
- *                          </tr>
- *                          <tr>
- *                              <td>BLE_ERR_GATT_OUT_OF_RANGE(0x30FF)</td>
- *                              <td>The attribute value is out of range.</td>
- *                          </tr>
- *                      </table>
+ *                       It is a bitwise OR of GATT Error Group ID : 0x3000 and an error code from the table in
+ *                       the detailed description above.
  *
  * @retval  BLE_SUCCESS(0x0000) Success
  * @retval  BLE_ERR_INVALID_ARG(0x0003) The Group ID of the error_code parameter is not 0x3000, or it is 0x3000.
@@ -14870,12 +14860,13 @@ ble_status_t R_BLE_GATTS_RspExMtu(uint16_t conn_hdl, uint16_t mtu);
  **********************************************************************************************************************/
 ble_status_t R_BLE_GATTS_SetPrepareQueue(st_ble_gatt_pre_queue_t * p_pre_queues, uint8_t queue_num);
 
-/*@}*/
+/** @} (end defgroup GATT_SERVER_API)*/
 
 /* ========================================== GATT Client API Declarations ========================================== */
 
 /** @defgroup GATT_CLIENT_API GATT_CLIENT
  *  @ingroup BLE_API
+ *  @details Interface for Bluetooth Low Energy Generic Attribute Profile (GATT) client operations.
  *  @{
  */
 
@@ -15323,12 +15314,13 @@ ble_status_t R_BLE_GATTC_ReliableWrites(uint16_t                                
  **********************************************************************************************************************/
 ble_status_t R_BLE_GATTC_ExecWrite(uint16_t conn_hdl, uint8_t exe_flag);
 
-/*@}*/
+/** @} (end defgroup GATT_CLIENT_API) */
 
 /* ============================================= L2CAP API Declarations ============================================= */
 
 /** @defgroup L2CAP_API L2CAP
  *  @ingroup BLE_API
+ *  @details Interface for Bluetooth Low Energy Logical Link Control and Adaptation Protocol (L2CAP).
  *  @{
  */
 
@@ -15471,12 +15463,13 @@ ble_status_t R_BLE_L2CAP_SendCfCredit(uint16_t lcid, uint16_t credit);
  **********************************************************************************************************************/
 ble_status_t R_BLE_L2CAP_SendCfData(uint16_t conn_hdl, uint16_t lcid, uint16_t data_len, uint8_t * p_sdu);
 
-/*@}*/
+/** @} (end defgroup L2CAP_API)*/
 
 /* ======================================== Vendor Specific API Declarations ======================================== */
 
 /** @defgroup VS_API VS
  *  @ingroup BLE_API
+ *  @details Interface for Bluetooth Low Energy vendor-specific functions.
  *  @{
  */
 
@@ -15925,11 +15918,7 @@ ble_status_t R_BLE_VS_SetSleepMode(uint8_t sleep_mode, uint8_t ram_retention, ui
  **********************************************************************************************************************/
 ble_status_t R_BLE_VS_SetPublicBdAddress(st_ble_dev_addr_t * p_addr);
 
-/*@}*/
-
-/*******************************************************************************************************************//**
- * @} (end addtogroup BLE_API)
- **********************************************************************************************************************/
+/** @} (end defgroup VS_API)*/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
 FSP_FOOTER

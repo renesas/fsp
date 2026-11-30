@@ -79,6 +79,9 @@ const motor_tuner_api_t g_motor_tuner_on_motor_tuner_pm =
  *
  * @retval FSP_SUCCESS              Motor Tuner successfully configured.
  * @retval FSP_ERR_ALREADY_OPEN     Module is already open.
+ * @retval FSP_ERR_ASSERTION        A required pointer is NULL.
+ * @retval FSP_ERR_INVALID_ARGUMENT motor_tuner_pm_extend_cfg_t::pwm_tick_per_irq or motor_tuner_pm_extend_cfg_t::speed_ctrl_period
+ *                                  settings were not set.
  *
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_TUNER_PM_Open (motor_tuner_ctrl_t * const p_ctrl, motor_tuner_cfg_t const * const p_cfg)
@@ -126,8 +129,9 @@ fsp_err_t RM_MOTOR_TUNER_PM_Open (motor_tuner_ctrl_t * const p_ctrl, motor_tuner
  * Example:
  * @snippet rm_motor_tuner_pm_example.c RM_MOTOR_TUNER_PM_Start
  *
- * @retval FSP_SUCCESS      Successfully started the tuner.
- * @retval FSP_ERR_NOT_OPEN Module is not open.
+ * @retval FSP_SUCCESS       Successfully started the tuner.
+ * @retval FSP_ERR_NOT_OPEN  Module is not open.
+ * @retval FSP_ERR_ASSERTION A required pointer is NULL.
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_TUNER_PM_Start (motor_tuner_ctrl_t * const p_ctrl)
 {
@@ -149,8 +153,9 @@ fsp_err_t RM_MOTOR_TUNER_PM_Start (motor_tuner_ctrl_t * const p_ctrl)
  * Example:
  * @snippet rm_motor_tuner_pm_example.c RM_MOTOR_TUNER_PM_Stop
  *
- * @retval FSP_SUCCESS      Successfully stopped the tuner.
- * @retval FSP_ERR_NOT_OPEN Module is not open.
+ * @retval FSP_SUCCESS       Successfully stopped the tuner.
+ * @retval FSP_ERR_NOT_OPEN  Module is not open.
+ * @retval FSP_ERR_ASSERTION A required pointer is NULL.
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_TUNER_PM_Stop (motor_tuner_ctrl_t * const p_ctrl)
 {
@@ -171,8 +176,9 @@ fsp_err_t RM_MOTOR_TUNER_PM_Stop (motor_tuner_ctrl_t * const p_ctrl)
  * Example:
  * @snippet rm_motor_tuner_pm_example.c RM_MOTOR_TUNER_PM_Reset
  *
- * @retval FSP_SUCCESS      Successfully reset the tuner.
- * @retval FSP_ERR_NOT_OPEN Module is not open.
+ * @retval FSP_SUCCESS       Successfully reset the tuner.
+ * @retval FSP_ERR_NOT_OPEN  Module is not open.
+ * @retval FSP_ERR_ASSERTION A required pointer is NULL.
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_TUNER_PM_Reset (motor_tuner_ctrl_t * const p_ctrl)
 {
@@ -196,8 +202,10 @@ fsp_err_t RM_MOTOR_TUNER_PM_Reset (motor_tuner_ctrl_t * const p_ctrl)
  * Example:
  * @snippet rm_motor_tuner_pm_example.c RM_MOTOR_TUNER_PM_StatusGet
  *
- * @retval FSP_SUCCESS      Successfully retrieved the status.
- * @retval FSP_ERR_NOT_OPEN Module is not open.
+ * @retval FSP_SUCCESS              Successfully retrieved the status.
+ * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @retval FSP_ERR_ASSERTION        p_ctrl is NULL.
+ * @retval FSP_ERR_INVALID_ARGUMENT p_status is NULL.
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_TUNER_PM_StatusGet (motor_tuner_ctrl_t * const p_ctrl, motor_tuner_status_t * p_status)
 {
@@ -222,8 +230,10 @@ fsp_err_t RM_MOTOR_TUNER_PM_StatusGet (motor_tuner_ctrl_t * const p_ctrl, motor_
  * Example:
  * @snippet rm_motor_tuner_pm_example.c RM_MOTOR_TUNER_PM_ErrorGet
  *
- * @retval FSP_SUCCESS      Successfully retrieved the error code.
- * @retval FSP_ERR_NOT_OPEN Module is not open.
+ * @retval FSP_SUCCESS              Successfully retrieved the error code.
+ * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @retval FSP_ERR_ASSERTION        p_ctrl is NULL.
+ * @retval FSP_ERR_INVALID_ARGUMENT p_error is NULL.
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_TUNER_PM_ErrorGet (motor_tuner_ctrl_t * const p_ctrl, uint16_t * p_error)
 {
@@ -249,8 +259,10 @@ fsp_err_t RM_MOTOR_TUNER_PM_ErrorGet (motor_tuner_ctrl_t * const p_ctrl, uint16_
  * Example:
  * @snippet rm_motor_tuner_pm_example.c RM_MOTOR_TUNER_PM_ProgressGet
  *
- * @retval FSP_SUCCESS      Successfully retrieved the progress.
- * @retval FSP_ERR_NOT_OPEN Module is not open.
+ * @retval FSP_SUCCESS              Successfully retrieved the progress.
+ * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @retval FSP_ERR_ASSERTION        p_ctrl is NULL.
+ * @retval FSP_ERR_INVALID_ARGUMENT p_progress is NULL.
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_TUNER_PM_ProgressGet (motor_tuner_ctrl_t * const p_ctrl, float * p_progress)
 {
@@ -354,8 +366,9 @@ fsp_err_t RM_MOTOR_TUNER_PM_ProgressGet (motor_tuner_ctrl_t * const p_ctrl, floa
  * Example:
  * @snippet rm_motor_tuner_pm_example.c RM_MOTOR_TUNER_PM_Abort
  *
- * @retval FSP_SUCCESS      Successfully aborted the tuner.
- * @retval FSP_ERR_NOT_OPEN Module is not open.
+ * @retval FSP_SUCCESS       Successfully aborted the tuner.
+ * @retval FSP_ERR_NOT_OPEN  Module is not open.
+ * @retval FSP_ERR_ASSERTION A required pointer is NULL.
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_TUNER_PM_Abort (motor_tuner_ctrl_t * const p_ctrl, uint8_t error_code)
 {
@@ -383,6 +396,7 @@ fsp_err_t RM_MOTOR_TUNER_PM_Abort (motor_tuner_ctrl_t * const p_ctrl, uint8_t er
  * @retval FSP_SUCCESS              Successfully retrieved the identified parameter.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_INVALID_ARGUMENT Invalid argument.
+ * @retval FSP_ERR_ASSERTION        A required pointer is NULL.
  *
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_TUNER_PM_IdentifiedParamGet (motor_tuner_ctrl_t * const p_ctrl,
@@ -463,8 +477,10 @@ fsp_err_t RM_MOTOR_TUNER_PM_IdentifiedParamGet (motor_tuner_ctrl_t * const p_ctr
  * @param[in]  p_in         Pointer to input structure.
  * @param[out] p_out        Pointer to output structure.
  *
- * @retval FSP_SUCCESS      Successfully processed inner loop.
- * @retval FSP_ERR_NOT_OPEN Module is not open.
+ * @retval FSP_SUCCESS              Successfully processed inner loop.
+ * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @retval FSP_ERR_ASSERTION        A required pointer is NULL.
+ * @retval FSP_ERR_INVALID_ARGUMENT Invalid argument.
  *
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_TUNER_PM_InnerLoopProcess (motor_tuner_ctrl_t * const p_ctrl,
@@ -506,8 +522,9 @@ fsp_err_t RM_MOTOR_TUNER_PM_InnerLoopProcess (motor_tuner_ctrl_t * const p_ctrl,
  *
  * @param[in]  p_ctrl       Pointer to control structure.
  *
- * @retval FSP_SUCCESS      Successfully processed outer loop.
- * @retval FSP_ERR_NOT_OPEN Module is not open.
+ * @retval FSP_SUCCESS       Successfully processed outer loop.
+ * @retval FSP_ERR_NOT_OPEN  Module is not open.
+ * @retval FSP_ERR_ASSERTION A required pointer is NULL.
  *
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_TUNER_PM_OuterLoopProcess (motor_tuner_ctrl_t * const p_ctrl)
@@ -538,6 +555,7 @@ fsp_err_t RM_MOTOR_TUNER_PM_OuterLoopProcess (motor_tuner_ctrl_t * const p_ctrl)
  * @retval FSP_SUCCESS              Successfully checked active status.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_INVALID_ARGUMENT Invalid argument.
+ * @retval FSP_ERR_ASSERTION        A required pointer is NULL.
  *
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_TUNER_PM_IsActive (motor_tuner_ctrl_t * const p_ctrl, bool * p_is_active)
@@ -567,6 +585,7 @@ fsp_err_t RM_MOTOR_TUNER_PM_IsActive (motor_tuner_ctrl_t * const p_ctrl, bool * 
  * @retval FSP_SUCCESS              Successfully retrieved the voltage error data.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_INVALID_ARGUMENT Invalid argument.
+ * @retval FSP_ERR_ASSERTION        A required pointer is NULL.
  *
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_TUNER_PM_IdentifiedVoltageErrorGet (motor_tuner_ctrl_t * const  p_ctrl,
@@ -613,6 +632,7 @@ fsp_err_t RM_MOTOR_TUNER_PM_IdentifiedVoltageErrorGet (motor_tuner_ctrl_t * cons
  * @retval FSP_SUCCESS              Successfully set the voltage error lookup table.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_INVALID_ARGUMENT Invalid argument.
+ * @retval FSP_ERR_ASSERTION        A required pointer is NULL.
  *
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_TUNER_PM_VoltageErrorSet (motor_tuner_ctrl_t * const p_ctrl, motor_tuner_volterr_lut_t * p_lut)
@@ -642,6 +662,7 @@ fsp_err_t RM_MOTOR_TUNER_PM_VoltageErrorSet (motor_tuner_ctrl_t * const p_ctrl, 
  * @retval FSP_SUCCESS              Successfully set the known parameter.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_INVALID_ARGUMENT Invalid argument.
+ * @retval FSP_ERR_ASSERTION        A required pointer is NULL.
  *
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_TUNER_PM_KnownParamSet (motor_tuner_ctrl_t * const p_ctrl,

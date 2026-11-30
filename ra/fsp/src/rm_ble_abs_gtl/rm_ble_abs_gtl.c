@@ -187,6 +187,7 @@ ble_abs_instance_ctrl_t * gp_instance_ctrl;
  * @retval FSP_ERR_ALREADY_OPEN                        Requested channel is already open in a different configuration.
  * @retval FSP_ERR_INVALID_ARGUMENT                    Invalid input parameter.
  * @retval FSP_ERR_INVALID_MODE                        Invalid mode during open call
+ * @retval FSP_ERR_NOT_OPEN                            Control block not open.
  **********************************************************************************************************************/
 fsp_err_t RM_BLE_ABS_Open (ble_abs_ctrl_t * const p_ctrl, ble_abs_cfg_t const * const p_cfg)
 {
@@ -571,10 +572,12 @@ fsp_err_t RM_BLE_ABS_StartPeriodicAdvertising (ble_abs_ctrl_t * const           
  * Example:
  * @snippet rm_ble_abs_gtl_example.c RM_BLE_ABS_StartScanning
  *
+ * @retval FSP_SUCCESS                                 Operation succeeded.
  * @retval FSP_ERR_ASSERTION                           p_instance_ctrl is specified as NULL.
  * @retval FSP_ERR_NOT_OPEN                            Control block not open.
  * @retval FSP_ERR_INVALID_POINTER                     p_scan_parameter is specified as NULL.
- * @retval FSP_ERR_UNSUPPORTED                         Function is not supported
+ * @retval FSP_ERR_INVALID_STATE                       Host stack hasn't been initialized.
+ * @retval FSP_ERR_OUT_OF_MEMORY                       Memory allocation failed.
  **********************************************************************************************************************/
 fsp_err_t RM_BLE_ABS_StartScanning (ble_abs_ctrl_t * const                 p_ctrl,
                                     ble_abs_scan_parameter_t const * const p_scan_parameter)
@@ -691,6 +694,8 @@ fsp_err_t RM_BLE_ABS_SetLocalPrivacy (ble_abs_ctrl_t * const p_ctrl,
  * @retval FSP_ERR_INVALID_POINTER                     p_connection_parameter is specified as NULL.
  * @retval FSP_ERR_INVALID_ARGUMENT                    The create connection parameter is out of range.
  * @retval FSP_ERR_UNSUPPORTED                         Function is not supported
+ * @retval FSP_SUCCESS                                 Operation succeeded.
+ * @retval FSP_ERR_ABORTED                             Operation is failed.
  **********************************************************************************************************************/
 fsp_err_t RM_BLE_ABS_CreateConnection (ble_abs_ctrl_t * const                       p_ctrl,
                                        ble_abs_connection_parameter_t const * const p_connection_parameter)
@@ -766,7 +771,7 @@ fsp_err_t RM_BLE_ABS_CreateConnection (ble_abs_ctrl_t * const                   
  *
  * @retval FSP_ERR_ASSERTION                           p_instance_ctrl or connection_handle are specified as NULL.
  * @retval FSP_ERR_NOT_OPEN                            Control block not open.
- * @retval FSP_ERR_UNSUPPORTED                         Function is not supported
+ * @retval FSP_SUCCESS                                 Operation succeeded.
  **********************************************************************************************************************/
 fsp_err_t RM_BLE_ABS_StartAuthentication (ble_abs_ctrl_t * const p_ctrl, uint16_t connection_handle)
 {

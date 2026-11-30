@@ -19,10 +19,6 @@ fsp_err_t HW_SCE_Ed25519ScalarMultiplicationSub (const uint32_t InData_KeyMode[]
     {
         return FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT;
     }
-    else
-    {
-        ;
-    }
 
     WR1_PROG(REG_1B00H, 0x001b0001U);
     WR1_PROG(REG_144CH, 0x00000000U);
@@ -284,16 +280,16 @@ fsp_err_t HW_SCE_Ed25519ScalarMultiplicationSub (const uint32_t InData_KeyMode[]
         {
             HW_SCE_p_func405();
 
-            HW_SCE_p_func403();
+            HW_SCE_p_func403_r1();
 
-            HW_SCE_p_func101(0x1ef00996U, 0x1349cd46U, 0x4ebd6365U, 0x9eb13ab9U);
+            HW_SCE_p_func101(0x5f96a5ebU, 0xce729b34U, 0xf136357eU, 0x3f29cc2eU);
             HW_SCE_p_func402_r1();
 
-            HW_SCE_p_func404();
+            HW_SCE_p_func404_r1();
 
             WR1_PROG(REG_1600H, 0x00002d00U);
 
-            HW_SCE_p_func101(0x7f31dcffU, 0x784d92e2U, 0x4b6e5d8dU, 0x29656a01U);
+            HW_SCE_p_func101(0x59f22845U, 0xe96228c7U, 0xbe08f4eaU, 0x36876d85U);
         }
 
         WR1_PROG(REG_1458H, 0x00000000U);

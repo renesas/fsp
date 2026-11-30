@@ -286,9 +286,13 @@ void rm_guix_port_frame_toggle (ULONG display_handle, GX_BYTE ** pp_visible_fram
  * @param[in]    p_ctrl       Pointer to a RM_GUIX_PORT control block
  * @retval  FSP_SUCCESS       Display device was opened successfully.
  *
- * See @ref Common_Error_Codes for other possible return codes. This function calls
+ * See @ref RENESAS_ERROR_CODES for other possible return codes. This function calls
  * display_api_t::open and display_api_t::start.
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref R_GLCDC_Open
+ *             * @ref R_GLCDC_Start
  * @note This function is only allowed to be called by rm_guix_port_driver_setup().
  * @note Parameter check is not required since it is done in rm_guix_port_hw_initialize().
  **********************************************************************************************************************/
@@ -318,9 +322,13 @@ static fsp_err_t rm_guix_port_display_open (rm_guix_port_instance_ctrl_t * const
  * @param[in]    p_ctrl        Pointer to a RM_GUIX_PORT control block
  * @retval  FSP_SUCCESS  The GUIX drivers are successfully configured.
  *
- * See @ref Common_Error_Codes for other possible return codes.
+ * See @ref RENESAS_ERROR_CODES for other possible return codes.
  * This function calls display_api_t::open and display_api_t::start.
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref R_GLCDC_Open
+ *             * @ref R_GLCDC_Start
  * @note Parameter checks are not required since they are done in rm_guix_port_hw_initialize().
  **********************************************************************************************************************/
 static fsp_err_t rm_guix_port_driver_setup (GX_DISPLAY * p_display, rm_guix_port_instance_ctrl_t * const p_ctrl)
@@ -355,7 +363,6 @@ static fsp_err_t rm_guix_port_driver_setup (GX_DISPLAY * p_display, rm_guix_port
  * This function is called by rm_guix_port_driver_setup().
  * @param[in]    p_display    Pointer to a GUIX display control block
  * @param[in]    p_ctrl       Pointer to a RM_GUIX_PORT control block
- * @retval  none.
  * @note This function is designed to be called by rm_guix_port_driver_setup().
  * @note Parameter checks are not required since they are done in rm_guix_port_hw_initialize().
  **********************************************************************************************************************/

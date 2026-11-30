@@ -59,7 +59,7 @@ void def_key_set_func (const uint8_t * userkey, const uint8_t * ivkey, AAES_MODE
     (void) mode;                       // only AES-128 supported
 }
 
-/***********************************************************************************************************************
+/***********************************************************************************************************************//**
  * @brief Encrypts input data using AES-128 CBC mode and prepends IV to output.
  * @param[out] out_buf   Output buffer for encrypted data (must have space for IV + ciphertext).
  * @param[in]  out_size  Size of the output buffer in bytes.
@@ -67,6 +67,9 @@ void def_key_set_func (const uint8_t * userkey, const uint8_t * ivkey, AAES_MODE
  * @param[in]  in_size   Size of the input buffer in bytes (must be multiple of AES block size).
  * @param[in]  usrkey    Pointer to the AES key (16 bytes).
  * @param[in]  iv        Pointer to the IV (16 bytes), or NULL to use environment IV.
+ *
+ * @retval FSP_SUCCESS               Data encrypted successfully.
+ * @retval FSP_ERR_INVALID_ARGUMENT  Key setup or encryption failed.
  **********************************************************************************************************************/
 fsp_err_t def_encrypt (uint8_t       * out_buf,
                        unsigned int    out_size,
@@ -100,13 +103,16 @@ fsp_err_t def_encrypt (uint8_t       * out_buf,
     return (fsp_err_t) result;
 }
 
-/***********************************************************************************************************************
+/***********************************************************************************************************************//**
  * @brief Decrypts input data using AES-128 CBC mode, reading IV from first 16 bytes of input.
  * @param[out] out_buf   Output buffer for decrypted data.
  * @param[in]  out_size  Size of the output buffer in bytes.
  * @param[in]  in_buf    Input buffer containing IV + ciphertext.
  * @param[in]  in_size   Size of the input buffer in bytes (must be at least one block).
  * @param[in]  usrkey    Pointer to the AES key (16 bytes).
+ *
+ * @retval FSP_SUCCESS               Data decrypted successfully.
+ * @retval FSP_ERR_INVALID_ARGUMENT  Key setup or decryption failed.
  **********************************************************************************************************************/
 fsp_err_t def_decrypt (uint8_t       * out_buf,
                        unsigned int    out_size,

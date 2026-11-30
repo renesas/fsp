@@ -348,6 +348,9 @@ fsp_err_t RM_MOTOR_120_DEGREE_ErrorSet (motor_ctrl_t * const p_ctrl, motor_error
  * @retval FSP_ERR_ASSERTION        p_ctrl is NULL.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref motor_120_control_api_t::speedSet
  * @note
  *
  **********************************************************************************************************************/
@@ -417,6 +420,9 @@ fsp_err_t RM_MOTOR_120_DEGREE_StatusGet (motor_ctrl_t * const p_ctrl, uint8_t * 
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_INVALID_POINTER  Data received pointer is invalid.
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref motor_120_control_api_t::speedGet
  * @note
  *
  **********************************************************************************************************************/
@@ -455,6 +461,9 @@ fsp_err_t RM_MOTOR_120_DEGREE_SpeedGet (motor_ctrl_t * const p_ctrl, float * con
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_INVALID_POINTER  Data received pointer is invalid.
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref motor_120_control_api_t::waitStopFlagGet
  * @note
  *
  **********************************************************************************************************************/

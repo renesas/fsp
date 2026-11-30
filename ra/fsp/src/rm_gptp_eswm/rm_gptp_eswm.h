@@ -4,6 +4,11 @@
 * SPDX-License-Identifier: BSD-3-Clause
 */
 
+/*******************************************************************************************************************//**
+ * @addtogroup RM_GPTP_ESWM
+ * @{
+ **********************************************************************************************************************/
+
 #ifndef RM_GPTP_ESWM_H
 #define RM_GPTP_ESWM_H
 
@@ -28,6 +33,9 @@ typedef struct st_gptp_eswm_cfg
     const ether_instance_t         * p_ether_instances[BSP_FEATURE_ETHER_NUM_CHANNELS]; /// List of pointer to Ethernet instance.
     const gptp_sys_port_instance_t * p_gptp_sys_port_instance;                          /// Pointer to gPTP porting layer instance.
 
+    /* TX settings */
+    const uint8_t ipv;                                                                  ///< IPV setting for selecting TX queue.
+
     /* Pointer to context to be passed into callback function */
     void       * p_context;                                                             ///< Placeholder for user data.
     void const * p_extend;                                                              ///< Placeholder for user extension.
@@ -38,6 +46,7 @@ typedef struct st_gptp_eswm_instance_ctrl
 {
     const gptp_eswm_cfg_t * p_cfg;         ///< Pointer to configuration.
     uint8_t               * p_mac_address; ///< Mac address for clock identify.
+    uint8_t                 ipv;           ///< IPV setting for selecting TX queue.
     void * p_context;                      ///< Placeholder for user data.
 } gptp_eswm_instance_ctrl_t;
 
@@ -55,6 +64,10 @@ typedef struct st_gptp_eswm_instance
  * Public Function Prototypes
  **********************************************************************************************************************/
 fsp_err_t rm_gptp_eswm_init(gptp_eswm_ctrl_t * p_ctrl, gptp_eswm_cfg_t const * const p_cfg);
+
+/*******************************************************************************************************************//**
+ * @} (end addtogroup RM_GPTP_ESWM)
+ **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
 FSP_FOOTER

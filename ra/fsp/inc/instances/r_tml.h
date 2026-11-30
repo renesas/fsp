@@ -105,7 +105,7 @@ fsp_err_t R_TML_CallbackSet(timer_ctrl_t * const          p_api_ctrl,
 fsp_err_t R_TML_Close(timer_ctrl_t * const p_ctrl);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup TML)
+ * @} (end addtogroup TML)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

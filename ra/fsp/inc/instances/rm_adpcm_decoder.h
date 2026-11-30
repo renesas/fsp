@@ -69,7 +69,7 @@ fsp_err_t RM_ADPCM_DECODER_Reset(adpcm_decoder_ctrl_t * p_ctrl);
 fsp_err_t RM_ADPCM_DECODER_Close(adpcm_decoder_ctrl_t * p_ctrl);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup RM_ADPCM_DECODER)
+ * @} (end addtogroup RM_ADPCM_DECODER)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

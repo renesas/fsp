@@ -285,6 +285,17 @@ const spi_flash_api_t g_ospi_b_on_spi_flash =
  * @retval FSP_ERR_ASSERTION        The parameter p_ctrl or p_cfg is NULL.
  * @retval FSP_ERR_ALREADY_OPEN     Driver has already been opened with the same p_ctrl.
  * @retval FSP_ERR_CALIBRATE_FAILED Failed to perform auto-calibrate.
+ * @retval FSP_ERR_INVALID_MODE     No command set exists for the selected SPI protocol.
+ * @retval FSP_ERR_DEVICE_BUSY      Auto-Calibration is already running.
+ * @retval FSP_ERR_INVALID_ARGUMENT Invalid key type argument.
+ * @return                                      See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *                                              This function calls:
+ *                                                  * HW_SCE_Aes128OutputKeyForDotfSubAdaptor
+ *                                                  * HW_SCE_Aes192OutputKeyForDotfSubAdaptor
+ *                                                  * HW_SCE_Aes256OutputKeyForDotfSubAdaptor
+ *                                                  * HW_SCE_GenerateOemKeyIndexPrivate
+ *                                                  * HW_SCE_RNG_Read
+ *                                                  * @ref rsip_api_t::randomNumberGenerate
  **********************************************************************************************************************/
 fsp_err_t R_OSPI_B_Open (spi_flash_ctrl_t * const p_ctrl, spi_flash_cfg_t const * const p_cfg)
 {
@@ -574,8 +585,13 @@ fsp_err_t R_OSPI_B_XipExit (spi_flash_ctrl_t * p_ctrl)
  * @retval FSP_ERR_NOT_OPEN            Driver is not opened.
  * @retval FSP_ERR_INVALID_SIZE        Insufficient space remaining in page or write length is not a multiple of CPU access size when not using the DMAC.
  * @retval FSP_ERR_DEVICE_BUSY         Another Write/Erase transaction is in progress.
- * @retval FSP_ERR_WRITE_FAILED        Write operation failed.
  * @retval FSP_ERR_INVALID_ADDRESS     Destination or source is not aligned to CPU access alignment when not using the DMAC.
+ * @retval FSP_ERR_NOT_ENABLED         Write enable failed.
+ * @return                                      See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *                                              This function calls:
+ *                                                  * @ref transfer_api_t::infoGet
+ *                                                  * @ref transfer_api_t::reconfigure
+ *                                                  * @ref transfer_api_t::softwareStart
  **********************************************************************************************************************/
 fsp_err_t R_OSPI_B_Write (spi_flash_ctrl_t    * p_ctrl,
                           uint8_t const * const p_src,
@@ -701,7 +717,7 @@ fsp_err_t R_OSPI_B_Write (spi_flash_ctrl_t    * p_ctrl,
  *                                     size defined in spi_flash_cfg_t, or byte_count is set to 0.
  * @retval FSP_ERR_NOT_OPEN            Driver is not opened.
  * @retval FSP_ERR_DEVICE_BUSY         The device is busy.
- * @retval FSP_ERR_WRITE_FAILED        Write operation failed.
+ * @retval FSP_ERR_NOT_ENABLED         Write enable failed.
  **********************************************************************************************************************/
 fsp_err_t R_OSPI_B_Erase (spi_flash_ctrl_t * p_ctrl, uint8_t * const p_device_address, uint32_t byte_count)
 {
@@ -826,6 +842,8 @@ fsp_err_t R_OSPI_B_BankSet (spi_flash_ctrl_t * p_ctrl, uint32_t bank)
  * @retval FSP_ERR_ASSERTION          A required pointer is NULL.
  * @retval FSP_ERR_NOT_OPEN           Driver is not opened.
  * @retval FSP_ERR_CALIBRATE_FAILED   Failed to perform auto-calibrate.
+ * @retval FSP_ERR_INVALID_MODE       No command set exists for the selected SPI protocol.
+ * @retval FSP_ERR_DEVICE_BUSY        Auto-Calibration is already running.
  **********************************************************************************************************************/
 fsp_err_t R_OSPI_B_SpiProtocolSet (spi_flash_ctrl_t * p_ctrl, spi_flash_protocol_t spi_protocol)
 {
@@ -904,6 +922,7 @@ fsp_err_t R_OSPI_B_Close (spi_flash_ctrl_t * p_ctrl)
  * @retval FSP_ERR_NOT_OPEN            Driver is not opened.
  * @retval FSP_ERR_UNSUPPORTED         Autocalibration support is not enabled.
  * @retval FSP_ERR_CALIBRATE_FAILED    Failed to perform auto-calibrate.
+ * @retval FSP_ERR_DEVICE_BUSY         Auto-Calibration is already running.
  **********************************************************************************************************************/
 fsp_err_t R_OSPI_B_AutoCalibrate (spi_flash_ctrl_t * const p_ctrl)
 {
@@ -939,7 +958,7 @@ fsp_err_t R_OSPI_B_AutoCalibrate (spi_flash_ctrl_t * const p_ctrl)
  * @retval FSP_ERR_INVALID_ARGUMENT Invalid argument.
  * @retval FSP_ERR_NOT_OPEN         Driver has not been opened.
  * @retval FSP_ERR_UNSUPPORTED      Row addressing support is not enabled
- * @retval FSP_ERR_DEVICE_BUSY      On going asynchronous operation or the device in in XiP mode.
+ * @retval FSP_ERR_ASSERTION        A required pointer is NULL.
  **********************************************************************************************************************/
 fsp_err_t R_OSPI_B_RowLoad (spi_flash_ctrl_t * const p_ctrl, uint32_t row_index)
 {
@@ -974,7 +993,7 @@ fsp_err_t R_OSPI_B_RowLoad (spi_flash_ctrl_t * const p_ctrl, uint32_t row_index)
  * @retval FSP_ERR_INVALID_ARGUMENT Invalid argument.
  * @retval FSP_ERR_NOT_OPEN         Driver has not been opened.
  * @retval FSP_ERR_UNSUPPORTED      Row addressing support is not enabled
- * @retval FSP_ERR_DEVICE_BUSY      On going asynchronous operation or the device in in XiP mode.
+ * @retval FSP_ERR_ASSERTION        A required pointer is NULL.
  **********************************************************************************************************************/
 fsp_err_t R_OSPI_B_RowStore (spi_flash_ctrl_t * const p_ctrl, uint32_t row_index)
 {
@@ -1065,10 +1084,21 @@ fsp_err_t R_OSPI_B_TargetReset (spi_flash_ctrl_t const * const p_ctrl, ospi_b_re
  * @param[in]   p_dotf_cfg                      Pointer to DOTF configuration structure
  *
  * @retval      FSP_SUCCESS                     DOTF enabled successfully
- * @retval      FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL Key initialization failed.
- * @retval      FSP_ERR_CRYPTO_SCE_FAIL         Key wrapping failed.
  * @retval      FSP_ERR_INVALID_ARGUMENT        Invalid key type argument.
  * @retval      FSP_ERR_UNSUPPORTED             DOTF support is not enabled
+ * @retval      FSP_ERR_ASSERTION               A required pointer is NULL.
+ * @retval      FSP_ERR_NOT_OPEN                Driver has not been opened.
+ * @return                                      See @ref RENESAS_ERROR_CODES or functions called by this function for other possible
+ *                                              return codes.
+ *                                              This function calls:
+ *                                                  * HW_SCE_Aes128OutputKeyForDotfSubAdaptor
+ *                                                  * HW_SCE_Aes192OutputKeyForDotfSubAdaptor
+ *                                                  * HW_SCE_Aes256OutputKeyForDotfSubAdaptor
+ *                                                  * HW_SCE_GenerateOemKeyIndexPrivate
+ *                                                  * HW_SCE_RNG_Read
+ *                                                  * @ref rsip_api_t::close
+ *                                                  * @ref rsip_api_t::open
+ *                                                  * @ref rsip_api_t::randomNumberGenerate
  **********************************************************************************************************************/
 fsp_err_t R_OSPI_B_DOTF_Configure (spi_flash_ctrl_t * const p_ctrl, ospi_b_dotf_cfg_t * const p_dotf_cfg)
 {
@@ -1106,7 +1136,7 @@ fsp_err_t R_OSPI_B_DOTF_Configure (spi_flash_ctrl_t * const p_ctrl, ospi_b_dotf_
 }
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup OSPI)
+ * @} (end addtogroup OSPI_B)
  **********************************************************************************************************************/
 
 /*******************************************************************************************************************//**
@@ -1116,6 +1146,8 @@ fsp_err_t R_OSPI_B_DOTF_Configure (spi_flash_ctrl_t * const p_ctrl, ospi_b_dotf_
  *
  * @retval      FSP_SUCCESS                Protocol based settings completed successfully.
  * @retval      FSP_ERR_CALIBRATE_FAILED   Auto-Calibration failed.
+ * @retval      FSP_ERR_INVALID_MODE       No command set exists for the selected SPI protocol.
+ * @retval      FSP_ERR_DEVICE_BUSY        Auto-Calibration is already running.
  **********************************************************************************************************************/
 static fsp_err_t r_ospi_b_protocol_specific_settings (ospi_b_instance_ctrl_t * p_instance_ctrl)
 {
@@ -1460,6 +1492,7 @@ static void r_ospi_b_direct_transfer (ospi_b_instance_ctrl_t            * p_inst
  * @retval FSP_SUCCESS              Reset sequence completed.
  * @retval FSP_ERR_INVALID_ARGUMENT Method value is not one of the supported enum entries.
  * @retval FSP_ERR_UNSUPPORTED      Selected method is disabled by configuration.
+ * @retval FSP_ERR_ABORTED          Reset sequence could not be completed due to hardware state or status checks.
  **********************************************************************************************************************/
 static fsp_err_t r_ospi_b_target_reset (ospi_b_instance_ctrl_t * p_instance_ctrl, ospi_b_reset_method_t method)
 {
@@ -1687,7 +1720,7 @@ static fsp_err_t r_ospi_b_target_reset_pin (ospi_b_instance_ctrl_t * p_instance_
  * @param[in] p_instance_ctrl Pointer to the instance control block.
  *
  * @retval FSP_SUCCESS              Reset pattern completed.
- * @retval FSP_ERR_INVALID_ARGUMENT In-band reset settings are invalid.
+ * @retval FSP_ERR_ABORTED          Reset sequence could not be completed due to hardware state or status checks.
  **********************************************************************************************************************/
 static fsp_err_t r_ospi_b_target_reset_in_band (ospi_b_instance_ctrl_t * p_instance_ctrl)
 {
@@ -1926,7 +1959,10 @@ static void r_ospi_b_row_load_store (ospi_b_instance_ctrl_t * const p_ctrl, uint
  *
  * @param[out]  p_seed                            Pointer to seed array.
  * @retval      FSP_SUCCESS                       DOTF seed initialization completed successfully.
- * @retval      FSP_ERR_CRYPTO_SCE_FAIL           TRNG generation failed.
+ * @return                                        See @ref RENESAS_ERROR_CODES or functions called by this function for other possible
+ *                                                return codes. This function calls:
+ *                                                    * @ref rsip_api_t::randomNumberGenerate
+ *                                                    * HW_SCE_RNG_Read
  **********************************************************************************************************************/
 static fsp_err_t r_ospi_b_dotf_side_channal_seed_init (uint32_t p_seed[])
 {
@@ -1955,9 +1991,13 @@ static fsp_err_t r_ospi_b_dotf_side_channal_seed_init (uint32_t p_seed[])
  * @param[in]   ospi_b_unit                       Which OSPI unit
  * @param[in]   p_dotf_cfg                        Pointer to the DOTF configuration struct.
  * @retval      FSP_SUCCESS                       DOTF configuration completed successfully.
- * @retval      FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL   Key initialization failed.
- * @retval      FSP_ERR_CRYPTO_SCE_FAIL           Key wrapping failed.
  * @retval      FSP_ERR_INVALID_ARGUMENT          Invalid key type argument.
+ * @return                                        See @ref RENESAS_ERROR_CODES or functions called by this function for other possible
+ *                                                return codes. This function calls:
+ *                                                    * @ref rsip_api_t::close
+ *                                                    * @ref rsip_api_t::open
+ *                                                    * @ref rsip_api_t::randomNumberGenerate
+ *                                                    * HW_SCE_RNG_Read
  **********************************************************************************************************************/
 static fsp_err_t r_ospi_b_dotf_setup (uint8_t ospi_b_unit, ospi_b_dotf_cfg_t * p_dotf_cfg)
 {
@@ -2047,9 +2087,16 @@ static fsp_err_t r_ospi_b_dotf_setup (uint8_t ospi_b_unit, ospi_b_dotf_cfg_t * p
  * @param[in]   ospi_b_unit                       Which OSPI unit
  * @param[in]   p_dotf_cfg          Pointer to the DOTF configuration struct.
  * @retval      FSP_SUCCESS                       DOTF configuration completed successfully.
- * @retval      FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL   Key initialization failed.
- * @retval      FSP_ERR_CRYPTO_SCE_FAIL           Key wrapping failed.
  * @retval      FSP_ERR_INVALID_ARGUMENT          Invalid key type argument.
+ * @return                                        See @ref RENESAS_ERROR_CODES or functions called by this function for other possible
+ *                                                return codes.
+ *                                                This function calls:
+ *                                                    * HW_SCE_Aes128OutputKeyForDotfSubAdaptor
+ *                                                    * HW_SCE_Aes192OutputKeyForDotfSubAdaptor
+ *                                                    * HW_SCE_Aes256OutputKeyForDotfSubAdaptor
+ *                                                    * HW_SCE_GenerateOemKeyIndexPrivate
+ *                                                    * HW_SCE_RNG_Read
+ *                                                    * @ref rsip_api_t::randomNumberGenerate
  **********************************************************************************************************************/
 static fsp_err_t r_ospi_b_dotf_setup (uint8_t ospi_b_unit, ospi_b_dotf_cfg_t * p_dotf_cfg)
 {

@@ -737,7 +737,10 @@ fsp_err_t R_UARTA_Abort (uart_ctrl_t * const p_api_ctrl, uart_dir_t communicatio
  * @retval  FSP_ERR_UNSUPPORTED          The requested Abort direction is unsupported.
  *
  * @return                       See @ref RENESAS_ERROR_CODES or functions called by this function for other possible
- *                               return codes. This function calls: @ref transfer_api_t::disable
+ *                               return codes.
+ *                               This function calls:
+ *                                   * @ref transfer_api_t::disable
+ *                                   * @ref transfer_api_t::infoGet
  **********************************************************************************************************************/
 fsp_err_t R_UARTA_ReadStop (uart_ctrl_t * const p_api_ctrl, uint32_t * p_remaining_bytes)
 {
@@ -1208,6 +1211,8 @@ void uarta_txi_isr (void)
         /* A nested interrupt may delay clearing ISSMA to 0, causing the transfer-complete callback not to be invoked.
          * Therefore, resetting ISSMA should be skipped when TXSFA is 0. */
         p_ctrl->p_reg->ASIMAn0_b.ISSMA = 0U;
+
+        r_uarta_call_callback(p_ctrl, 0U, UART_EVENT_TX_DATA_EMPTY);
     }
     else if (0 == p_ctrl->tx_src_bytes)
     {

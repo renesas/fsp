@@ -157,6 +157,7 @@
 #define BSP_FEATURE_CGC_HOCOWTCR_VALUE                                  (3UL)           // HOCO stabilization wait time register value for 64 MHz.
 #define BSP_FEATURE_CGC_ICLK_DIV_RESET                                  (BSP_CLOCKS_SYS_CLOCK_DIV_16)   // Reset value of the ICLK divider.
 #define BSP_FEATURE_CGC_LOCO_STABILIZATION_MAX_US                       (100UL)         // LOCO stabilization time in microseconds.
+#define BSP_FEATURE_CGC_LOW_SPEED_ICLK_MATCHES_PCLKB                    (0UL)           // Low-speed mode requires SCKDIVCR.ICK to match SCKDIVCR.PCKB (ICLK must equal PCLKB).
 #define BSP_FEATURE_CGC_LOW_SPEED_MAX_FREQ_HZ                           (2000000UL)     // Maximum frequency during low-speed operation.
 #define BSP_FEATURE_CGC_LOW_SPEED_SUPPORT_MAIN_OSC                      (1UL)           // The main clock oscillator is available in low-speed mode.
 #define BSP_FEATURE_CGC_LOW_VOLTAGE_MAX_FREQ_HZ                         (0UL)           // Maximum frequency during low-voltage mode.
@@ -234,6 +235,7 @@
 #define BSP_FEATURE_DMAC_HAS_DELSR                                      (0UL)           // Feature not available on this device.
 #define BSP_FEATURE_DMAC_HAS_DMCTL                                      (0UL)           // Feature not available on this device.
 #define BSP_FEATURE_DMAC_HAS_REPEAT_BLOCK_MODE                          (0UL)           // Feature not available on this device.
+#define BSP_FEATURE_DMAC_HAS_TRANSFER_KEEP                              (0UL)           // Feature not available on this device.
 #define BSP_FEATURE_DMAC_NUM_CHANNELS                                   (0UL)           // Feature not available on this device.
 #define BSP_FEATURE_DMAC_SUPPORT_TRANSFER_8_BYTE                        (0UL)           // Feature not available on this device.
 
@@ -346,6 +348,7 @@
 #define BSP_FEATURE_I3C_IS_AVAILABLE                                    (1UL)
 #define BSP_FEATURE_I3C_HAS_CLOCK                                       (0UL)           // Indicates there is a separate clock for the I3C.
 #define BSP_FEATURE_I3C_HAS_HDR_MODE                                    (0UL)           // I3C support high data rate mode.
+#define BSP_FEATURE_I3C_HAS_OUTCTL_SDHDCYC                              (0UL)           // I3C supports SDA hold cycle.
 #define BSP_FEATURE_I3C_MAX_DEV_COUNT                                   (4UL)           // Maximum number of bus devices.
 #define BSP_FEATURE_I3C_MSTP_OFFSET                                     (9UL)           // Offset of the MSTP bit for the I3C peripherals.
 #define BSP_FEATURE_I3C_NTDTBP0_DEPTH                                   (2UL)           // Depth of the normal transmit data buffer.

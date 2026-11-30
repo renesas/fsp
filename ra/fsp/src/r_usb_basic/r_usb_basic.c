@@ -396,6 +396,14 @@ fsp_err_t R_USB_Callback (usb_callback_t * p_callback)
  * @note Do not call this API in the following function.
  * @note (1). Interrupt function.
  * @note (2). Callback function ( for RTOS ).
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * r_usb_pmsc_media_initialize
+ *             * @ref rm_block_media_api_t::infoGet
+ *             * @ref rm_block_media_api_t::mediaInit
+ *             * @ref rm_block_media_api_t::open
+ *             * @ref rm_block_media_api_t::statusGet
+ *             * usb_peri_usbx_pmsc_media_initialize
  ******************************************************************************/
 fsp_err_t R_USB_Open (usb_ctrl_t * const p_api_ctrl, usb_cfg_t const * const p_cfg)
 {
@@ -1024,6 +1032,11 @@ fsp_err_t R_USB_Open (usb_ctrl_t * const p_api_ctrl, usb_cfg_t const * const p_c
  * @note Do not call this API in the following function.
  * @note (1). Interrupt function.
  * @note (2). Callback function ( for RTOS ).
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * r_usb_pmsc_media_close
+ *             * @ref rm_block_media_api_t::close
+ *             * usb_peri_usbx_media_close
  ******************************************************************************/
 fsp_err_t R_USB_Close (usb_ctrl_t * const p_api_ctrl)
 {
@@ -3719,7 +3732,6 @@ fsp_err_t R_USB_PeriControlDataSet (usb_ctrl_t * const p_api_ctrl, uint8_t * p_b
  * @retval FSP_SUCCESS              Successful completion.
  * @retval FSP_ERR_USB_FAILED       The function could not be completed successfully.
  * @retval FSP_ERR_ASSERTION        Parameter is NULL error.
- * @retval FSP_ERR_USB_PARAMETER    Parameter error.
  * @note Do not call this API in the following function.
  * @note (1). Interrupt function.
  * @note (2). Callback function ( for RTOS ).

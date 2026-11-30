@@ -406,6 +406,7 @@ typedef __PACKED_STRUCT st_mipi_dsi_result
 typedef struct st_mipi_dsi_callback_args
 {
     mipi_dsi_event_t event;                      ///< Event code
+    /** Event-specific status information */
     union
     {
         mipi_dsi_sequence_status_t tx_status;    ///< Sequence status
@@ -543,7 +544,7 @@ typedef struct st_mipi_dsi_instance
     mipi_dsi_api_t const * p_api;      ///< Pointer to the API structure for this instance
 } mipi_dsi_instance_t;
 
-/* @} (end defgroup MIPI_DSI_API) */
+/** @} (end defgroup MIPI_DSI_API) */
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
 FSP_FOOTER

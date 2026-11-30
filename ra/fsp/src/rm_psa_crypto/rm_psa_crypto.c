@@ -13,6 +13,11 @@
  #define RM_PSA_CRYPTO_TRNG_REGISTER_SIZE_WORDS    (4U)
  #define RM_PSA_CRYPTO_TRNG_REGISTER_SIZE_BYTES    ((RM_PSA_CRYPTO_TRNG_REGISTER_SIZE_WORDS) * 4U)
 
+/*******************************************************************************************************************//**
+ * @addtogroup RM_PSA_CRYPTO
+ * @{
+ **********************************************************************************************************************/
+
 /***********************************************************************************************************************
  * Private function prototypes
  **********************************************************************************************************************/
@@ -27,14 +32,13 @@ static fsp_err_t rm_generate_16byte_random_data(uint8_t * const prevbuff, uint8_
  * @retval FSP_ERR_CRYPTO_UNKNOWN               An unknown error occurred.
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
  *         This function calls:
- *         * s_generate_16byte_random_data
- *
+ *         * HW_SCE_RNG_Read
  **********************************************************************************************************************/
 fsp_err_t RM_PSA_CRYPTO_TRNG_Read (uint8_t * const p_rngbuf, uint32_t num_req_bytes, uint32_t * p_num_gen_bytes)
 {
     fsp_err_t iret = FSP_ERR_CRYPTO_UNKNOWN;
-    uint8_t   prevbuff[RM_PSA_CRYPTO_TRNG_REGISTER_SIZE_BYTES] = {0}; // local buffer for random data
-    uint8_t   currbuff[RM_PSA_CRYPTO_TRNG_REGISTER_SIZE_BYTES] = {0}; // local buffer for random data
+    uint8_t   prevbuff[RM_PSA_CRYPTO_TRNG_REGISTER_SIZE_BYTES] BSP_ALIGN_VARIABLE(4) = {0}; // local buffer for random data
+    uint8_t   currbuff[RM_PSA_CRYPTO_TRNG_REGISTER_SIZE_BYTES] BSP_ALIGN_VARIABLE(4) = {0}; // local buffer for random data
     uint8_t * p_local_rngbuf = p_rngbuf;
 
  #if SCE_CFG_PARAM_CHECKING_ENABLE
@@ -153,5 +157,9 @@ void exit (int x) {
 }
 
  #endif
+
+/*******************************************************************************************************************//**
+ * @} (end addtogroup RM_PSA_CRYPTO)
+ **********************************************************************************************************************/
 
 #endif                                 /* MBEDTLS_PLATFORM_SETUP_TEARDOWN_ALT */

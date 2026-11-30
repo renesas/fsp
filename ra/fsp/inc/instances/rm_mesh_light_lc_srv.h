@@ -200,7 +200,7 @@ fsp_err_t RM_MESH_LIGHT_LC_SRV_ReportLightOnOff(rm_ble_mesh_model_server_ctrl_t 
                                                 rm_mesh_light_lc_srv_light_state_t      state);
 
 /*******************************************************************************************************************//**
- * @} (end addgroup RM_MESH_LIGHT_LC_SRV)
+ * @} (end addtogroup RM_MESH_LIGHT_LC_SRV)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

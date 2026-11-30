@@ -195,11 +195,13 @@ typedef enum e_rm_ble_mesh_provision_event_type
      * with the following values as parameters in the
      * @ref rm_ble_mesh_provision_callback_args_t callback.
      *
-     * @param [in] phandle        Pointer to the Provisioning context handle
-     * @param [in] event_type     @ref RM_BLE_MESH_PROVISION_EVENT_TYPE_UNPROVISIONED_BEACON.
-     * @param [in] event_result
-     * @param [in] event_data     Pointer to the array with the UUID of the device.
-     * @param [in] event_datalen  RM_BLE_MESH_DEVICE_UUID_SIZE
+     * | Parameter | Description |
+     * | --- | --- |
+     * | phandle | Pointer to the Provisioning context handle |
+     * | event_type | @ref RM_BLE_MESH_PROVISION_EVENT_TYPE_UNPROVISIONED_BEACON. |
+     * | event_result |  |
+     * | event_data | Pointer to the array with the UUID of the device. |
+     * | event_datalen | RM_BLE_MESH_DEVICE_UUID_SIZE |
      *
      * \note This event is received by the Provisioner application. On reception of
      * this event, the application shall make use of the RM_BLE_MESH_PROVISION_Bind() to initiate
@@ -213,15 +215,13 @@ typedef enum e_rm_ble_mesh_provision_event_type
      * complete, with the following values as parameters in the
      * @ref rm_ble_mesh_provision_callback_args_t callback.
      *
-     * @param [in] phandle        Pointer to the Provisioning context handle
-     * @param [in] event_type     @ref RM_BLE_MESH_PROVISION_EVENT_TYPE_PROVISIONING_SETUP.
-     * @param [in] event_result   FSP_SUCCESS on successful procedure completion, else an Error Code.
-     * @param [in] event_data     When local provisioner, this contains peer device
-     *                            capabilities and when local device,
-     *                            this contains the attention timeout value.
-     * @param [in] event_datalen  When local provisioner,
-     *                            sizeof(@ref rm_ble_mesh_provision_capabilities_t)
-     *                            and when local device, sizeof(uint32_t).
+     * | Parameter | Description |
+     * | --- | --- |
+     * | phandle | Pointer to the Provisioning context handle |
+     * | event_type | @ref RM_BLE_MESH_PROVISION_EVENT_TYPE_PROVISIONING_SETUP. |
+     * | event_result | FSP_SUCCESS on successful procedure completion, else an Error Code. |
+     * | event_data | When local provisioner, this contains peer device capabilities and when local device, this contains the attention timeout value. |
+     * | event_datalen | When local provisioner, sizeof(@ref rm_ble_mesh_provision_capabilities_t) and when local device, sizeof(uint32_t). |
      *
      * \note When local provisioner, the appliation shall select the required
      * capability from the received capabilities and choose to start the procedure
@@ -234,11 +234,13 @@ typedef enum e_rm_ble_mesh_provision_event_type
      * This event indicates to the application the OOB random data that is to be
      * displayed on the UI via the @ref rm_ble_mesh_provision_callback_args_t callback.
      *
-     * @param [in] phandle        Pointer to the Provisioning context handle
-     * @param [in] event_type     @ref RM_BLE_MESH_PROVISION_EVENT_TYPE_OOB_DISPLAY.
-     * @param [in] event_result   FSP_SUCCESS on successful procedure completion, else an Error Code.
-     * @param [in] event_data     Pointer to OOB information as in @ref rm_ble_mesh_provision_oob_info_t.
-     * @param [in] event_datalen  sizeof (@ref rm_ble_mesh_provision_oob_info_t).
+     * | Parameter | Description |
+     * | --- | --- |
+     * | phandle | Pointer to the Provisioning context handle |
+     * | event_type | @ref RM_BLE_MESH_PROVISION_EVENT_TYPE_OOB_DISPLAY. |
+     * | event_result | FSP_SUCCESS on successful procedure completion, else an Error Code. |
+     * | event_data | Pointer to OOB information as in @ref rm_ble_mesh_provision_oob_info_t. |
+     * | event_datalen | sizeof (@ref rm_ble_mesh_provision_oob_info_t). |
      *
      */
     RM_BLE_MESH_PROVISION_EVENT_TYPE_OOB_DISPLAY = 0x03,
@@ -247,11 +249,13 @@ typedef enum e_rm_ble_mesh_provision_event_type
      * This event indicates to the application requesting for OOB random data that
      * is to be used in the procedure via the @ref rm_ble_mesh_provision_callback_args_t callback.
      *
-     * @param [in] phandle        Pointer to the Provisioning context handle
-     * @param [in] event_type     @ref RM_BLE_MESH_PROVISION_EVENT_TYPE_OOB_ENTRY.
-     * @param [in] event_result   FSP_SUCCESS on successful procedure completion, else an Error Code.
-     * @param [in] event_data     Pointer to OOB information as in @ref rm_ble_mesh_provision_oob_info_t.
-     * @param [in] event_datalen  sizeof (@ref rm_ble_mesh_provision_oob_info_t).
+     * | Parameter | Description |
+     * | --- | --- |
+     * | phandle | Pointer to the Provisioning context handle |
+     * | event_type | @ref RM_BLE_MESH_PROVISION_EVENT_TYPE_OOB_ENTRY. |
+     * | event_result | FSP_SUCCESS on successful procedure completion, else an Error Code. |
+     * | event_data | Pointer to OOB information as in @ref rm_ble_mesh_provision_oob_info_t. |
+     * | event_datalen | sizeof (@ref rm_ble_mesh_provision_oob_info_t). |
      *
      */
     RM_BLE_MESH_PROVISION_EVENT_TYPE_OOB_ENTRY = 0x04,
@@ -261,11 +265,13 @@ typedef enum e_rm_ble_mesh_provision_event_type
      * Input of OOB when this capability is negotiated via the
      * @ref rm_ble_mesh_provision_callback_args_t callback.
      *
-     * @param [in] phandle        Pointer to the Provisioning context handle
-     * @param [in] event_type     @ref RM_BLE_MESH_PROVISION_EVENT_TYPE_DEVINPUT_COMPLETE.
-     * @param [in] event_result   FSP_SUCCESS on successful procedure completion, else an Error Code.
-     * @param [in] event_data     NULL.
-     * @param [in] event_datalen  0.
+     * | Parameter | Description |
+     * | --- | --- |
+     * | phandle | Pointer to the Provisioning context handle |
+     * | event_type | @ref RM_BLE_MESH_PROVISION_EVENT_TYPE_DEVINPUT_COMPLETE. |
+     * | event_result | FSP_SUCCESS on successful procedure completion, else an Error Code. |
+     * | event_data | NULL. |
+     * | event_datalen | 0. |
      *
      * \note This event is generated only for the provisioner application.
      *
@@ -276,11 +282,13 @@ typedef enum e_rm_ble_mesh_provision_event_type
      * This event indicates to the application requesting for Provisional data to be
      * sent to the peer device via the @ref rm_ble_mesh_provision_callback_args_t callback.
      *
-     * @param [in] phandle        Pointer to the Provisioning context handle
-     * @param [in] event_type     @ref RM_BLE_MESH_PROVISION_EVENT_TYPE_PROVDATA_INFO_REQ.
-     * @param [in] event_result   FSP_SUCCESS on successful procedure completion, else an Error Code.
-     * @param [in] event_data     NULL.
-     * @param [in] event_datalen  0.
+     * | Parameter | Description |
+     * | --- | --- |
+     * | phandle | Pointer to the Provisioning context handle |
+     * | event_type | @ref RM_BLE_MESH_PROVISION_EVENT_TYPE_PROVDATA_INFO_REQ. |
+     * | event_result | FSP_SUCCESS on successful procedure completion, else an Error Code. |
+     * | event_data | NULL. |
+     * | event_datalen | 0. |
      *
      * \note This event is generated only for the provisioner application.
      *
@@ -291,11 +299,13 @@ typedef enum e_rm_ble_mesh_provision_event_type
      * This event indicates to the application the Provisional data received
      * from the Provisioner via the @ref rm_ble_mesh_provision_callback_args_t callback.
      *
-     * @param [in] phandle        Pointer to the Provisioning context handle
-     * @param [in] event_type     @ref RM_BLE_MESH_PROVISION_EVENT_TYPE_PROVDATA_INFO.
-     * @param [in] event_result   FSP_SUCCESS on successful procedure completion, else an Error Code.
-     * @param [in] event_data     Pointer to the provisioning data @ref rm_ble_mesh_provision_data_t.
-     * @param [in] event_datalen  sizeof(@ref rm_ble_mesh_provision_data_t).
+     * | Parameter | Description |
+     * | --- | --- |
+     * | phandle | Pointer to the Provisioning context handle |
+     * | event_type | @ref RM_BLE_MESH_PROVISION_EVENT_TYPE_PROVDATA_INFO. |
+     * | event_result | FSP_SUCCESS on successful procedure completion, else an Error Code. |
+     * | event_data | Pointer to the provisioning data @ref rm_ble_mesh_provision_data_t. |
+     * | event_datalen | sizeof(@ref rm_ble_mesh_provision_data_t). |
      *
      * \note This event is generated only for the device application.
      *
@@ -306,11 +316,13 @@ typedef enum e_rm_ble_mesh_provision_event_type
      * This event indicates to the application that the provisioning procedure
      * is complete via the @ref rm_ble_mesh_provision_callback_args_t callback.
      *
-     * @param [in] phandle        Pointer to the Provisioning context handle
-     * @param [in] event_type     @ref RM_BLE_MESH_PROVISION_EVENT_TYPE_PROVISIONING_COMPLETE.
-     * @param [in] event_result   FSP_SUCCESS on successful procedure completion, else an Error Code.
-     * @param [in] event_data     NULL.
-     * @param [in] event_datalen  0.
+     * | Parameter | Description |
+     * | --- | --- |
+     * | phandle | Pointer to the Provisioning context handle |
+     * | event_type | @ref RM_BLE_MESH_PROVISION_EVENT_TYPE_PROVISIONING_COMPLETE. |
+     * | event_result | FSP_SUCCESS on successful procedure completion, else an Error Code. |
+     * | event_data | NULL. |
+     * | event_datalen | 0. |
      *
      */
     RM_BLE_MESH_PROVISION_EVENT_TYPE_PROVISIONING_COMPLETE = 0x08,

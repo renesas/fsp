@@ -190,7 +190,6 @@ const ether_phy_api_t g_ether_phy_on_ether_phy =
  * @retval  FSP_ERR_INVALID_POINTER                 Pointer to p_cfg is NULL.
  * @retval  FSP_ERR_TIMEOUT                         PHY-LSI Reset wait timeout.
  * @retval  FSP_ERR_INVALID_ARGUMENT                Register address is incorrect
- * @retval  FSP_ERR_NOT_INITIALIZED                 The control block has not been initialized.
  ***********************************************************************************************************************/
 fsp_err_t R_ETHER_PHY_Open (ether_phy_ctrl_t * const p_ctrl, ether_phy_cfg_t const * const p_cfg)
 {
@@ -294,8 +293,6 @@ fsp_err_t R_ETHER_PHY_Close (ether_phy_ctrl_t * const p_ctrl)
  * @retval  FSP_SUCCESS                                 ETHER_PHY successfully starts auto-negotiate.
  * @retval  FSP_ERR_ASSERTION                           Pointer to ETHER_PHY control block is NULL.
  * @retval  FSP_ERR_NOT_OPEN                            The control block has not been opened
- * @retval  FSP_ERR_INVALID_ARGUMENT                    Register address is incorrect
- * @retval  FSP_ERR_INVALID_POINTER                     Pointer to read buffer is NULL.
  * @retval  FSP_ERR_NOT_INITIALIZED                     The control block has not been initialized
  ***********************************************************************************************************************/
 fsp_err_t R_ETHER_PHY_StartAutoNegotiate (ether_phy_ctrl_t * const p_ctrl)
@@ -353,7 +350,6 @@ fsp_err_t R_ETHER_PHY_StartAutoNegotiate (ether_phy_ctrl_t * const p_ctrl)
  * @retval  FSP_ERR_NOT_OPEN                            The control block has not been opened
  * @retval  FSP_ERR_ETHER_PHY_ERROR_LINK                PHY-LSI is not link up.
  * @retval  FSP_ERR_ETHER_PHY_NOT_READY                 The auto-negotiation isn't completed
- * @retval  FSP_ERR_INVALID_ARGUMENT                    Status register address is incorrect
  * @retval  FSP_ERR_NOT_INITIALIZED                     The control block has not been initialized
  ***********************************************************************************************************************/
 fsp_err_t R_ETHER_PHY_LinkPartnerAbilityGet (ether_phy_ctrl_t * const p_ctrl,
@@ -492,8 +488,6 @@ fsp_err_t R_ETHER_PHY_LinkPartnerAbilityGet (ether_phy_ctrl_t * const p_ctrl,
  * @retval  FSP_ERR_ASSERTION                           Pointer to ETHER_PHY control block is NULL.
  * @retval  FSP_ERR_NOT_OPEN                            The control block has not been opened
  * @retval  FSP_ERR_ETHER_PHY_ERROR_LINK                PHY-LSI is not link up.
- * @retval  FSP_ERR_INVALID_ARGUMENT                    Status register address is incorrect
- * @retval  FSP_ERR_INVALID_POINTER                     Pointer to read buffer is NULL.
  * @retval  FSP_ERR_NOT_INITIALIZED                     The control block has not been initialized
  ***********************************************************************************************************************/
 fsp_err_t R_ETHER_PHY_LinkStatusGet (ether_phy_ctrl_t * const p_ctrl)
@@ -533,9 +527,7 @@ fsp_err_t R_ETHER_PHY_LinkStatusGet (ether_phy_ctrl_t * const p_ctrl)
  *
  * @retval  FSP_SUCCESS                             PHY device initialized successfully.
  * @retval  FSP_ERR_ASSERTION                       Pointer to ETHER_PHY control block or configuration structure is NULL.
- * @retval  FSP_ERR_INVALID_ARGUMENT                Address or data is not a valid size.
  * @retval  FSP_ERR_INVALID_POINTER                 Pointer to p_cfg is NULL.
- * @retval  FSP_ERR_NOT_INITIALIZED                 The control block has not been initialized.
  * @retval  FSP_ERR_NOT_OPEN                        The control block has not been opened.
  * @retval  FSP_ERR_TIMEOUT                         PHY-LSI Reset wait timeout.
  ***********************************************************************************************************************/

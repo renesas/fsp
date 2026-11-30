@@ -29,10 +29,6 @@ float rm_motor_spdobserver(motor_spdobserver_t    * p_sob,
                            float                    f4_speed_rad);
 
 /***********************************************************************************************************************
- * Prototype definition of static functions
- ***********************************************************************************************************************/
-
-/***********************************************************************************************************************
  * @brief Initializes the internal variables of the speed observer.
  *
  * This function sets all internal state variables of the speed observer structure to their default values,

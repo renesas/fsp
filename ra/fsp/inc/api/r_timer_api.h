@@ -17,7 +17,7 @@
  * and free-running timer mode.  After each timer cycle (overflow or underflow), an interrupt can be triggered.
  *
  * If an instance supports output compare mode, it is provided in the extension configuration
- * timer_on_<instance>_cfg_t defined in r_<instance>.h.
+ * `timer_on_<instance>_cfg_t` defined in `r_<instance>.h`.
  *
  *
  * @{

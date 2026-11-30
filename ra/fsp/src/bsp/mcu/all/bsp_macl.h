@@ -49,7 +49,7 @@
    #pragma GCC diagnostic pop
   #endif
 
-/** Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
+/* Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
 FSP_HEADER
 
 /*******************************************************************************************************************//**
@@ -156,7 +156,7 @@ void R_BSP_MaclFirQ31(const arm_fir_instance_q31 * p_fir_inst, const q31_t * p_s
  * @} (end addtogroup BSP_MACL)
  **********************************************************************************************************************/
 
-/** Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
+/* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
 FSP_FOOTER
 
  #endif

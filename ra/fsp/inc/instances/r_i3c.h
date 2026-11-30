@@ -219,6 +219,7 @@ typedef struct st_i3c_instance_ctrl
 typedef struct s_i3c_extended_cfg
 {
     i3c_bitrate_settings_t bitrate_settings; ///< Bitrate settings configuring the frequency and duty cycle for SCL.
+    uint8_t                sda_hold_cycle;   ///< SDA hold cycle in master mode.
     i3c_ibi_control_t      ibi_control;      ///< Configure the driver's behavior in response to IBIs.
 
     /**
@@ -290,7 +291,7 @@ fsp_err_t R_I3C_IbiRead(i3c_ctrl_t * const p_api_ctrl, uint8_t * const p_data, u
 fsp_err_t R_I3C_Close(i3c_ctrl_t * const p_api_ctrl);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup I3C)
+ * @} (end addtogroup I3C)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

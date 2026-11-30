@@ -27,30 +27,27 @@ FSP_HEADER
  **********************************************************************************************************************/
 
 #if (BSP_FEATURE_CTSU_VERSION == 2)
- #define CTSU_CORRECTION_POINT_NUM        (12) ///< number of correction table
- #define CTSU_CORRCFC_POINT_NUM           (5)  ///< number of CFC correction table
-
- #define CTSU_DIAG_HIGH_CURRENT_SOURCE    (16) ///< number of high current source table at Diagnosis
- #define CTSU_DIAG_LOW_CURRENT_SOURCE     (10) ///< number of low current source table at Diagnosis
+ #define CTSU_CORRECTION_POINT_NUM       (12) ///< number of correction table
+ #define CTSU_CORRCFC_POINT_NUM          (5)  ///< number of CFC correction table
 #endif
 
-#define CTSU_VALUE_MAJORITY_MODE          (0x01)
-#define CTSU_JUDGEMENT_MAJORITY_MODE      (0x02)
+#define CTSU_VALUE_MAJORITY_MODE         (0x01)
+#define CTSU_JUDGEMENT_MAJORITY_MODE     (0x02)
 
 #ifndef CTSU_CFG_MAJORITY_MODE
- #define CTSU_CFG_MAJORITY_MODE           (CTSU_VALUE_MAJORITY_MODE)
+ #define CTSU_CFG_MAJORITY_MODE          (CTSU_VALUE_MAJORITY_MODE)
 #endif
 #if (BSP_FEATURE_CTSU_VERSION == 2)
  #if (CTSU_CFG_MAJORITY_MODE & CTSU_JUDGEMENT_MAJORITY_MODE)
 
-  #define CTSU_MAJORITY_MODE_ELEMENTS     (CTSU_CFG_NUM_SUMULTI)
+  #define CTSU_MAJORITY_MODE_ELEMENTS    (CTSU_CFG_NUM_SUMULTI)
  #else
-  #define CTSU_MAJORITY_MODE_ELEMENTS     (1)
+  #define CTSU_MAJORITY_MODE_ELEMENTS    (1)
  #endif
 #endif
 
 #if (BSP_FEATURE_CTSU_VERSION == 1)
- #define CTSU_MAJORITY_MODE_ELEMENTS      (1)
+ #define CTSU_MAJORITY_MODE_ELEMENTS     (1)
 #endif
 
 #ifdef QE_TOUCH_CONFIGURATION
@@ -64,46 +61,50 @@ FSP_HEADER
  #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
 
 /* LDO output voltage diagnosis macro */
-  #define CTSU_DIAG_INTERNAL_VOLT_TOL_PCT                        (6)  // Internal reference voltage tolerance [%]
-  #define CTSU_DIAG_TSCAP_VOLT_TOL_MAX_PCT                       (5)  // Maximum voltage tolerance for TSCAP [%]
-  #define CTSU_DIAG_TSCAP_VOLT_TOL_MIN_PCT                       (6)  // Minimum voltage tolerance for TSCAP [%]
+  #define CTSU_DIAG_INTERNAL_VOLT_TOL_PCT                   (6)  // Internal reference voltage tolerance [%]
+  #define CTSU_DIAG_TSCAP_VOLT_TOL_MAX_PCT                  (5)  // Maximum voltage tolerance for TSCAP [%]
+  #define CTSU_DIAG_TSCAP_VOLT_TOL_MIN_PCT                  (6)  // Minimum voltage tolerance for TSCAP [%]
 
   #if (CTSU_CFG_LOW_VOLTAGE_MODE == 0)
-   #define CTSU_DIAG_ADC_OFFSET_ERR_12B                          (8)  // ADC offset error (ADC 12-bit) (NM mode)
+   #define CTSU_DIAG_ADC_OFFSET_ERR_12B                     (8)  // ADC offset error (ADC 12-bit) (NM mode)
   #else
-   #define CTSU_DIAG_ADC_OFFSET_ERR_12B                          (11) // ADC offset error (ADC 12-bit) (LV mode)
+   #define CTSU_DIAG_ADC_OFFSET_ERR_12B                     (11) // ADC offset error (ADC 12-bit) (LV mode)
   #endif
 
-  #define CTSU_DIAG_ADC_ABS_ACC_ERR_12B                          (13) // ADC absolute accuracy error (ADC 12-bit) (NM/LV mode)
+  #define CTSU_DIAG_ADC_ABS_ACC_ERR_12B                     (13) // ADC absolute accuracy error (ADC 12-bit) (NM/LV mode)
 
-  #define CTSU_DIAG_OUTPUT_VOLTAGE_SELF_TEST_MARGIN_PCT          (5)  // Self test margin for output voltage diagnosis [%]
+  #define CTSU_DIAG_OUTPUT_VOLTAGE_SELF_TEST_MARGIN_PCT     (5)  // Self test margin for output voltage diagnosis [%]
 
 /* Load resistance diagnosis macro */
-  #define CTSU_DIAG_LOAD_RESISTANCE_SPEC_MARGIN_PCT              (23) // Margin to specification for load resistance diagnosis [%]
-  #define CTSU_DIAG_LOAD_RESISTANCE_SELF_TEST_MARGIN_PCT         (5)  // Self test margin for load resistance diagnosis [%]
-  #define CTSU_DIAG_IDLE_CURRENT_SPEC_MARGIN_PCT                 (23) // Margin to specification for idle current diagnosis [%]
-  #define CTSU_DIAG_IDLE_CURRENT_SELF_TEST_MARGIN_PCT            (25) // Self test margin for idle current diagnosis [%]
+  #define CTSU_DIAG_LOAD_RESISTANCE_SPEC_MARGIN_PCT         (23) // Margin to specification for load resistance diagnosis [%]
+  #define CTSU_DIAG_LOAD_RESISTANCE_SELF_TEST_MARGIN_PCT    (5)  // Self test margin for load resistance diagnosis [%]
+  #define CTSU_DIAG_IDLE_CURRENT_SPEC_MARGIN_PCT            (23) // Margin to specification for idle current diagnosis [%]
+  #define CTSU_DIAG_IDLE_CURRENT_SELF_TEST_MARGIN_PCT       (25) // Self test margin for idle current diagnosis [%]
 
 /* Current source diagnosis macro */
-  #define CTSU_DIAG_UPPER_CURRENT_SOURCE_SPEC_MARGIN_PCT         (12) // Margin to specification for upper current source diagnosis [%]
-
-  #if (CTSU_CFG_LOW_VOLTAGE_MODE == 0)
-   #define CTSU_DIAG_LOWER_CURRENT_SOURCE_SPEC_MARGIN_PCT        (37) // Margin to specification for lower current source diagnosis [%]
-  #else
-   #define CTSU_DIAG_LOWER_CURRENT_SOURCE_SPEC_MARGIN_PCT        (40) // Margin to specification for lower current source diagnosis [%]
-  #endif
-
-  #define CTSU_DIAG_UPPER_CURRENT_SOURCE_SELF_TEST_MARGIN_PCT    (5)  // Self test margin for upper current source diagnosis [%]
-  #define CTSU_DIAG_LOWER_CURRENT_SOURCE_SELF_TEST_MARGIN_PCT    (5)  // Self test margin for lower current source diagnosis [%]
+  #define CTSU_DIAG_MEASUREMENT_ERROR_RATE                  (2U) // Error rate (%) for difference judgment
 
 /* SENSCLK gain macro */
-  #define CTSU_DIAG_SENSCLK_GAIN_SELF_TEST_MARGIN_PCT            (5)  // Self test margin for sensclk gain diagnosis [%]
+  #define CTSU_DIAG_SENSCLK_GAIN_SELF_TEST_MARGIN_PCT       (5)  // Self test margin for sensclk gain diagnosis [%]
 
 /* SUCLK gain macro */
-  #define CTSU_DIAG_SUCLK_GAIN_SELF_TEST_MARGIN_PCT              (5)  // Self test margin for suclk gain diagnosis [%]
+  #define CTSU_DIAG_SUCLK_GAIN_SELF_TEST_MARGIN_PCT         (5)  // Self test margin for suclk gain diagnosis [%]
 
 /* SUCLK clock recovery macro */
-  #define CTSU_DIAG_CLOCK_RECOVERY_SELF_TEST_MARGIN_PCT          (5)  // Self test margin for clock recovery diagnosis [%]
+  #define CTSU_DIAG_CLOCK_RECOVERY_SELF_TEST_MARGIN_PCT     (5)  // Self test margin for clock recovery diagnosis [%]
+
+ #endif
+#endif
+
+#if (BSP_FEATURE_CTSU_VERSION == 1)
+ #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
+
+  #define CTSU_DIAG_SSCG_SELF_TEST_MARGIN_PCT             (5)   // Self-test margin for SSCG diagnosis [%]
+  #define CTSU_DIAG_CCO_LOW_SELF_TEST_MARGIN_PCT          (5)   // Margin to specification for CCO MIN diagnosis [%]
+  #define CTSU_DIAG_CCO_HIGH_MARGIN_PCT                   (2)   // CCO high threshold adjustment
+  #define CTSU_DIAG_CCO_HIGH_SELF_TEST_MARGIN_PCT         (5)   // Self-test margin for SSCG diagnosis[%]
+  #define CTSU_DIAG_DAC_MEASUREMENT_MINIMUM_ERROR_RATE    (20)  // Difference judgment minimum error rate for DAC diagnosis [%]
+  #define CTSU_DIAG_DAC_MEASUREMENT_MAXIMUM_ERROR_RATE    (150) // Difference judgment maximum error rate for DAC diagnosis [%]
 
  #endif
 #endif
@@ -237,15 +238,8 @@ typedef struct st_ctsu_correction_info
     volatile ctsu_self_buf_t scanbuf;                              ///< Correction scan buffer
     uint8_t calculation_error;                                     ///< Overflow or underflow in correction calclation
 #if (BSP_FEATURE_CTSU_VERSION == 2)
- #if (CTSU_CFG_TEMP_CORRECTION_SUPPORT == 1)
-    uint16_t scan_index;                                           ///< Scan point index
-    uint16_t update_counter;                                       ///< Coefficient update counter
-    uint16_t ex_base_value;                                        ///< Value of external registance measurement
-    uint8_t  suadj0;                                               ///< Stored SUADJ0 value
- #endif
     uint16_t base_value[CTSU_RANGE_NUM];                           ///< Value of internal registance measurement
     uint16_t error_rate[CTSU_RANGE_NUM];                           ///< Error rate of base vs DAC
-    uint16_t range_ratio[CTSU_RANGE_NUM - 1];                      ///< Ratio between 160uA range and other ranges
     uint16_t dac_value[CTSU_RANGE_NUM][CTSU_CORRECTION_POINT_NUM]; ///< Value of internal DAC measurement with VDC path correction
     uint16_t coef[CTSU_RANGE_NUM][CTSU_CORRECTION_POINT_NUM];      ///< Correction coefficients
 #else
@@ -281,23 +275,16 @@ typedef struct st_ctsu_corrcfc_info
 #if (BSP_FEATURE_CTSU_VERSION == 1)
  #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
 
-/** Correction information */
+/** Diagnosis information */
 typedef struct st_ctsu_diag_info
 {
     volatile ctsu_diagnosis_status_t state; ///< Diagnosis state
-    ctsu_ctsuwr_t            ctsuwr;        ///< Correction scan parameter
-    uint8_t                  loop_count;    ///< Diagnosis loop counter
-    volatile ctsu_self_buf_t scanbuf;       ///< Diagnosis scan buffer
-    uint16_t                 correct_data;  ///< Diagnosis correct value
-    volatile uint8_t         icomp;         ///< Diagnosis icomp flag
-    uint16_t                 cco_high;      ///< Diagnosis cco high count
-    uint16_t                 cco_low;       ///< Diagnosis cco low count
-    uint16_t                 sscg;          ///< Diagnosis sscg count
-    uint16_t                 dac_cnt[6];    ///< Diagnosis dac count
-    uint16_t                 so0_4uc_val;   ///< Diagnosis dac value
-    uint16_t                 dac_init;      ///< Diagnosis dac
-    ctsu_tuning_t            tuning;        ///< Diagnosis dac initial tuning flag
-    int32_t                  tuning_diff;   ///< Diagnosis
+    fsp_err_t test_result;                  ///< Diagnosis test result
+    uint8_t   test_count;                   ///< Diagnosis test counter
+    uint8_t   measurement_count;            ///< Diagnosis measurement counter
+    uint32_t  measurement_sum;              ///< Diagnosis measurement sum
+    uint16_t  average_data_pre;             ///< Diagnosis previous average data
+    uint8_t   onetime_exec_flag;            ///< Diagnosis one-time flag
 } ctsu_diag_info_t;
  #endif
 #endif
@@ -305,7 +292,7 @@ typedef struct st_ctsu_diag_info
 #if (BSP_FEATURE_CTSU_VERSION == 2)
  #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
 
-/** Correction information */
+/** Diagnosis information */
 typedef struct st_ctsu_diag_info
 {
     volatile ctsu_diagnosis_state_t state; ///< Diagnosis state
@@ -314,7 +301,7 @@ typedef struct st_ctsu_diag_info
     uint8_t   measurement_count;           ///< Diagnosis measurement counter
     uint32_t  measurement_sum;             ///< Diagnosis measurement sum
     uint16_t  load_resistance;             ///< Diagnosis load resistance count value
-    uint16_t  average_data_pre;            ///< Diagnosis previous avrage data
+    uint16_t  average_data_pre;            ///< Diagnosis previous average data
     uint8_t   onetime_exec_flag;           ///< Diagnosis one-time flag
 } ctsu_diag_info_t;
  #endif
@@ -364,9 +351,7 @@ typedef struct st_ctsu_instance_ctrl
     uint8_t                  ctsuchtrc2;           ///< TS16-TS23 mutual-tx mask
     uint8_t                  ctsuchtrc3;           ///< TS24-TS31 mutual-tx mask
     uint8_t                  ctsuchtrc4;           ///< TS32-TS39 mutual-tx mask
-    uint16_t                 self_elem_index;      ///< self element index number for Current instance.
-    uint16_t                 mutual_elem_index;    ///< mutual element index number for Current instance.
-    uint16_t                 ctsu_elem_index;      ///< CTSU element index number for Current instance.
+    uint16_t                 ctsu_elem_index;      ///< CTSU element index number for serial tuning feature.
 #if (BSP_FEATURE_CTSU_VERSION == 2)
     uint8_t * p_selected_freq_self;                ///< Frequency selected by self-capacity
     uint8_t * p_selected_freq_mutual;              ///< Frequency selected by mutual-capacity

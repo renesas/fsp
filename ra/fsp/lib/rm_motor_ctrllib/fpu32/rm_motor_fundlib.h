@@ -11,40 +11,11 @@
  * Includes
  **********************************************************************************************************************/
  #include <stdint.h>
+ #include "rm_motor_shared_constants.h"
 
  #ifdef __cplusplus
 extern "C" {
  #endif
-
-/***********************************************************************************************************************
- * Macro definitions
- ***********************************************************************************************************************/
-
- #define     MOTOR_FUNDLIB_FLAG_CLEAR    (0) /* For flag clear */
- #define     MOTOR_FUNDLIB_FLAG_SET      (1) /* For flag set */
- #define     MOTOR_FUNDLIB_MULTIPLE_2    (2.0F)
- #define     MOTOR_FUNDLIB_MULTIPLE_3    (3.0F)
- #define     MOTOR_FUNDLIB_MULTIPLE_4    (4.0F)
- #define     MOTOR_FUNDLIB_MULTIPLE_8    (8.0F)
- #define     MOTOR_FUNDLIB_TWOPI         (3.14159265358979F * 2.0F)
- #define     MOTOR_FUNDLIB_TWOPI_60      (MOTOR_FUNDLIB_TWOPI / 60.0F)  /* To translate rpm => rad/s */
- #define     MOTOR_FUNDLIB_DIV_8BIT      (1.0F / 256.0F)
- #define     MOTOR_FUNDLIB_RAD_TRANS     (3.14159265359F / 180.0F)
- #define     MOTOR_FUNDLIB_RPM2RAD       (MOTOR_FUNDLIB_TWOPI / 60.0F)  /* for rpm -> rad/s transration ((2 * pi) / 60) */
- #define     MOTOR_FUNDLIB_RAD2RPM       (60.0F / MOTOR_FUNDLIB_TWOPI)  /* for rad/s -> rpm transration (60 / (2 * pi)) */
- #define     MOTOR_FUNDLIB_DEG2RAD       (MOTOR_FUNDLIB_TWOPI / 360.0F) /* for degree -> rad transration ((2 * pi) / 360) */
- #define     MOTOR_FUNDLIB_RAD2DEG       (360.0F / MOTOR_FUNDLIB_TWOPI) /* for rad -> degree transration (360 / (2 * pi)) */
- #define     MOTOR_FUNDLIB_SQRT_2        (1.41421356F)                  /* Sqrt(2) */
- #define     MOTOR_FUNDLIB_SQRT_3        (1.7320508F)                   /* Sqrt(3) */
- #define     MOTOR_FUNDLIB_DIV_KHZ       (0.001F)
-
-/* Control mode for Vector Control & MCSensor */
- #define     MOTOR_CTRLMODE_DEFAULT      0                              /* PI */
- #define     MOTOR_CTRLMODE_ID_UP_REF    1                              /* Openloop Id rising for initial positioning*/
- #define     MOTOR_CTRLMODE_IDIQ_REF     2                              /* Openloop */
- #define     MOTOR_CTRLMODE_VDVQ_INJ     3                              /* HFI */
- #define     MOTOR_CTRLMODE_VDVQ_REF     4                              /*  */
- #define     MOTOR_CTRLMODE_VUVW_REF     5                              /* IPD */
 
 /***********************************************************************************************************************
  * Typedef definitions

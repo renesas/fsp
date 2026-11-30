@@ -118,7 +118,7 @@ fsp_err_t RM_MESH_GENERIC_BATTERY_CLT_SendReliablePdu(rm_ble_mesh_model_client_c
 fsp_err_t RM_MESH_GENERIC_BATTERY_CLT_Get(rm_ble_mesh_model_client_ctrl_t * const p_ctrl);
 
 /*******************************************************************************************************************//**
- * @} (end addgroup RM_MESH_GENERIC_BATTERY_CLT)
+ * @} (end addtogroup RM_MESH_GENERIC_BATTERY_CLT)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

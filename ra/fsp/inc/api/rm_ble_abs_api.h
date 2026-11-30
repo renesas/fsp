@@ -904,7 +904,7 @@ typedef struct st_ble_abs_instance
 } ble_abs_instance_t;
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup BLE_ABS_API)
+ * @} (end defgroup BLE_ABS_API)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

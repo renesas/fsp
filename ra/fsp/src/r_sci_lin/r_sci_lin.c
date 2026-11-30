@@ -242,6 +242,7 @@ const lin_api_t g_lin_on_sci =
  * @retval  FSP_ERR_ALREADY_OPEN           Control block has already been opened or channel is being used by another
  *                                         instance. Call close() then open() to reconfigure.
  * @retval  FSP_ERR_INVALID_MODE           Setting not supported for selected mode
+ * @retval  FSP_ERR_INVALID_ARGUMENT       Break duration is too long for the configured clock.
  *
  * @return                                 See @ref RENESAS_ERROR_CODES or functions called by this function for other
  *                                         possible return codes.
@@ -351,6 +352,7 @@ fsp_err_t R_SCI_LIN_Open (lin_ctrl_t * const p_api_ctrl, lin_cfg_t const * const
  * @retval  FSP_ERR_IN_USE           A transmission or reception is currently in progress. Call
  *                                   R_SCI_LIN_CommunicationAbort to cancel it if desired, or wait for the current
  *                                   transfer operation to complete before starting a new one.
+ * @retval  FSP_ERR_INVALID_ARGUMENT The ID is larger than 6 bits.
  *
  * @return                           See @ref RENESAS_ERROR_CODES or functions called by this function for other
  *                                   possible return codes.
@@ -387,7 +389,7 @@ fsp_err_t R_SCI_LIN_Write (lin_ctrl_t * const p_api_ctrl, const lin_transfer_par
  * The checksum type specifies the checksum type used for validation. If a non-standard algorithm is used,
  * or the application prefers to validate the checksum outside the driver, or the application prefers
  * to skip checksum validation, specify @ref lin_checksum_type_t::LIN_CHECKSUM_TYPE_NONE. If checksum
- * validation is skipped, the @ref lin_checksum_type_t::LIN_EVENT_ERR_INVALID_CHECKSUM event is not possible.
+ * validation is skipped, the @ref lin_event_t::LIN_EVENT_ERR_INVALID_CHECKSUM event is not possible.
  * When  @ref lin_checksum_type_t::LIN_CHECKSUM_TYPE_NONE is used, the number of bytes specified in the receive
  * buffer length will be received  (the driver will not expect to receive an additional 1 checksum byte), so
  * if a non-standard checksum is used,  sufficient space must be allocated in the write buffer and accounted for

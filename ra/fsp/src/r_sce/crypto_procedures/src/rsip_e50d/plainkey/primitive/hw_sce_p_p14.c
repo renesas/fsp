@@ -6,7 +6,9 @@
 
 #include "hw_sce_ra_private.h"
 
-fsp_err_t HW_SCE_Ecc521ScalarMultiplicationSub (const uint32_t InData_KeyIndex[],
+fsp_err_t HW_SCE_Ecc521ScalarMultiplicationSub (const uint32_t InData_KeyMode[],
+                                                const uint32_t InData_KeyIndex[],
+                                                const uint32_t InData_Key[],
                                                 const uint32_t InData_PubKey[],
                                                 const uint32_t InData_DomainParam[],
                                                 uint32_t       OutData_R[])
@@ -91,67 +93,107 @@ fsp_err_t HW_SCE_Ecc521ScalarMultiplicationSub (const uint32_t InData_KeyIndex[]
     else
     {
         WR1_PROG(REG_1444H, 0x000000c7U);
-        WR1_PROG(REG_1608H, 0x800100e0U);
+        WR1_PROG(REG_1608H, 0x80010000U);
         WAIT_STS(REG_1444H, 31, 1);
-        WR1_PROG(REG_1420H, InData_KeyIndex[0]);
+        WR1_PROG(REG_1420H, InData_KeyMode[0]);
         WR1_PROG(REG_1458H, 0x00000000U);
 
-        WR1_PROG(REG_1444H, 0x000000a7U);
-        WR1_PROG(REG_1608H, 0x800103a0U);
-        WAIT_STS(REG_1444H, 31, 1);
-        WR1_PROG(REG_1420H, change_endian_long(0x00000014U));
-        WR1_PROG(REG_1458H, 0x00000000U);
+        WR1_PROG(REG_1600H, 0x38000c00U);
+        WR1_PROG(REG_1608H, 0x00000080U);
+        WR1_PROG(REG_143CH, 0x00260000U);
 
-        HW_SCE_p_func101(0x0ba227e1U, 0x37c6c9bfU, 0x658f228cU, 0x338075d9U);
-        HW_SCE_p_func043_r1();
-
-        WR1_PROG(REG_1600H, 0x0000b4e0U);
-        WR1_PROG(REG_1600H, 0x00000025U);
-
-        WR1_PROG(REG_1444H, 0x000000a7U);
-        WR1_PROG(REG_1608H, 0x800103a0U);
-        WAIT_STS(REG_1444H, 31, 1);
-        WR1_PROG(REG_1420H, change_endian_long(0x00000014U));
-        WR1_PROG(REG_1458H, 0x00000000U);
-
-        HW_SCE_p_func101(0xc3e21d59U, 0x165236baU, 0x594aa1b8U, 0x4dc9241bU);
-        HW_SCE_p_func044_r1();
-
-        WR1_PROG(REG_1444H, 0x000013c2U);
-        WR1_PROG(REG_1A2CH, 0x40000400U);
-        WR1_PROG(REG_1A24H, 0xf7009d07U);
-
-        WR1_PROG(REG_1404H, 0x12f00000U);
-
-        for (iLoop = 0U; iLoop < 20U; )
-        {
-            WAIT_STS(REG_1444H, 31, 1);
-            WR4_ADDR(REG_1420H, &InData_KeyIndex[iLoop + 1]);
-            WR1_PROG(REG_1400H, 0x00c20011U);
-            WAIT_STS(REG_1404H, 30, 0);
-            WR1_PROG(REG_143CH, 0x00001800U);
-            iLoop = iLoop + 4U;
-        }
-
-        WR1_PROG(REG_1458H, 0x00000000U);
-
-        WR1_PROG(REG_1444H, 0x000003c2U);
-        WR1_PROG(REG_1A2CH, 0x40000000U);
-        WR1_PROG(REG_1A24H, 0x07008d05U);
-        WAIT_STS(REG_1444H, 31, 1);
-        WR4_ADDR(REG_1420H, &InData_KeyIndex[iLoop + 1]);
-
-        WR1_PROG(REG_1A24H, 0x9c100005U);
-        WR1_PROG(REG_1400H, 0x00820011U);
-        WAIT_STS(REG_1404H, 30, 0);
-        WR1_PROG(REG_143CH, 0x00001800U);
-
-        HW_SCE_p_func100(0xbc16a18fU, 0xed740d1cU, 0xe634b260U, 0x634cae27U);
+        HW_SCE_p_func100(0x04679cd4U, 0x278855a5U, 0x95579130U, 0xf711e9ffU);
         WR1_PROG(REG_143CH, 0x00400000U);
 
         if (CHCK_STS(REG_143CH, 22, 1))
         {
-            HW_SCE_p_func102(0xc0127652U, 0xf59961e7U, 0x2366dba4U, 0x8a00ee7aU);
+            WR1_PROG(REG_1444H, 0x000000c7U);
+            WR1_PROG(REG_1608H, 0x800100e0U);
+            WAIT_STS(REG_1444H, 31, 1);
+            WR1_PROG(REG_1420H, InData_KeyIndex[0]);
+            WR1_PROG(REG_1458H, 0x00000000U);
+
+            WR1_PROG(REG_1444H, 0x000000a7U);
+            WR1_PROG(REG_1608H, 0x800103a0U);
+            WAIT_STS(REG_1444H, 31, 1);
+            WR1_PROG(REG_1420H, change_endian_long(0x00000014U));
+            WR1_PROG(REG_1458H, 0x00000000U);
+
+            HW_SCE_p_func101(0xbb8c8b44U, 0x254203adU, 0x1e8727a2U, 0x9159d003U);
+            HW_SCE_p_func043_r1();
+
+            WR1_PROG(REG_1600H, 0x0000b4e0U);
+            WR1_PROG(REG_1600H, 0x00000025U);
+
+            WR1_PROG(REG_1444H, 0x000000a7U);
+            WR1_PROG(REG_1608H, 0x800103a0U);
+            WAIT_STS(REG_1444H, 31, 1);
+            WR1_PROG(REG_1420H, change_endian_long(0x00000014U));
+            WR1_PROG(REG_1458H, 0x00000000U);
+
+            HW_SCE_p_func101(0xc3e21d59U, 0x165236baU, 0x594aa1b8U, 0x4dc9241bU);
+            HW_SCE_p_func044_r1();
+
+            WR1_PROG(REG_1444H, 0x000013c2U);
+            WR1_PROG(REG_1A2CH, 0x40000400U);
+            WR1_PROG(REG_1A24H, 0xf7009d07U);
+
+            WR1_PROG(REG_1404H, 0x12f00000U);
+
+            for (iLoop = 0U; iLoop < 20U; )
+            {
+                WAIT_STS(REG_1444H, 31, 1);
+                WR4_ADDR(REG_1420H, &InData_KeyIndex[iLoop + 1]);
+                WR1_PROG(REG_1400H, 0x00c20011U);
+                WAIT_STS(REG_1404H, 30, 0);
+                WR1_PROG(REG_143CH, 0x00001800U);
+                iLoop = iLoop + 4U;
+            }
+
+            WR1_PROG(REG_1458H, 0x00000000U);
+
+            WR1_PROG(REG_1444H, 0x000003c2U);
+            WR1_PROG(REG_1A2CH, 0x40000000U);
+            WR1_PROG(REG_1A24H, 0x07008d05U);
+            WAIT_STS(REG_1444H, 31, 1);
+            WR4_ADDR(REG_1420H, &InData_KeyIndex[iLoop + 1]);
+
+            WR1_PROG(REG_1A24H, 0x9c100005U);
+            WR1_PROG(REG_1400H, 0x00820011U);
+            WAIT_STS(REG_1404H, 30, 0);
+            WR1_PROG(REG_143CH, 0x00001800U);
+
+            HW_SCE_p_func101(0xda5fbc37U, 0x88b09e1dU, 0xeaaa5424U, 0xda5d62c1U);
+        }
+        else
+        {
+            WR1_PROG(REG_1444H, 0x000013c2U);
+            WR1_PROG(REG_1A2CH, 0x40000400U);
+            WR1_PROG(REG_1A24H, 0x08008107U);
+
+            WR1_PROG(REG_1404H, 0x12f00000U);
+
+            for (iLoop = 0U; iLoop < 20U; )
+            {
+                WAIT_STS(REG_1444H, 31, 1);
+                WR4_ADDR(REG_1420H, &InData_Key[iLoop]);
+                WR1_PROG(REG_1400H, 0x00c20011U);
+                WAIT_STS(REG_1404H, 30, 0);
+                WR1_PROG(REG_143CH, 0x00001800U);
+                iLoop = iLoop + 4U;
+            }
+
+            WR1_PROG(REG_1458H, 0x00000000U);
+
+            HW_SCE_p_func101(0xd1caff14U, 0xeab8bdafU, 0x9b6c2d51U, 0xe2ba97faU);
+        }
+
+        HW_SCE_p_func100(0x6bb0bea4U, 0xa56d15f8U, 0x9948f52fU, 0xffc627f2U);
+        WR1_PROG(REG_143CH, 0x00400000U);
+
+        if (CHCK_STS(REG_143CH, 22, 1))
+        {
+            HW_SCE_p_func102(0x003cb3c4U, 0x74150416U, 0xcafa80c3U, 0x1a15e9a6U);
             WR1_PROG(REG_14B8H, 0x00000040U);
             WAIT_STS(REG_142CH, 12, 0);
 
@@ -159,7 +201,7 @@ fsp_err_t HW_SCE_Ecc521ScalarMultiplicationSub (const uint32_t InData_KeyIndex[]
         }
         else
         {
-            HW_SCE_p_func100(0x44a420cdU, 0x68b61dc9U, 0xbd37bdffU, 0xa3580ff6U);
+            HW_SCE_p_func100(0x3a2e7743U, 0x1e60a40cU, 0x47746e8bU, 0x7bf8edefU);
             HW_SCE_p_func086_r2(InData_DomainParam);
 
             WR1_PROG(REG_1010H, 0x00000020U);
@@ -270,12 +312,12 @@ fsp_err_t HW_SCE_Ecc521ScalarMultiplicationSub (const uint32_t InData_KeyIndex[]
 
             WR1_PROG(REG_143CH, 0x00210000U);
 
-            HW_SCE_p_func100(0x11892adcU, 0xd9824c81U, 0xf65905c2U, 0x62d9bed4U);
+            HW_SCE_p_func100(0x56240708U, 0xd049ee61U, 0x40664a54U, 0xe9a6f4c9U);
             WR1_PROG(REG_143CH, 0x00400000U);
 
             if (CHCK_STS(REG_143CH, 22, 1))
             {
-                HW_SCE_p_func102(0xfb1f8a42U, 0xf72713e6U, 0x04ff9eb2U, 0x14e95452U);
+                HW_SCE_p_func102(0x055fa2fbU, 0x2643a257U, 0xddfd3268U, 0x52caf167U);
                 WR1_PROG(REG_14B8H, 0x00000040U);
                 WAIT_STS(REG_142CH, 12, 0);
 
@@ -310,7 +352,7 @@ fsp_err_t HW_SCE_Ecc521ScalarMultiplicationSub (const uint32_t InData_KeyIndex[]
                 WR1_PROG(REG_1420H, change_endian_long(0x00000014U));
                 WR1_PROG(REG_1458H, 0x00000000U);
 
-                HW_SCE_p_func101(0xc9097dccU, 0x469e9df9U, 0x99c93142U, 0xa157c2c6U);
+                HW_SCE_p_func101(0xc0ca6c7aU, 0x19089821U, 0x5bc5f66aU, 0x88025fcbU);
                 HW_SCE_p_func091_r1();
 
                 HW_SCE_p_func100(0x0e2edb98U, 0xe815f177U, 0x4d827278U, 0xc3c25f58U);

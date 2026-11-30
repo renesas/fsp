@@ -48,7 +48,8 @@
  * @retval  FSP_SUCCESS     SCE initialized successfully
  * @return                  See @ref RENESAS_ERROR_CODES or functions called by this function for other possible
  *                          return codes.
- *
+ *                          This function calls:
+ *                          * HW_SCE_McuSpecificInit
  **********************************************************************************************************************/
 fsp_err_t RM_OCRYPTO_PORT_Init ()
 {
@@ -66,6 +67,9 @@ fsp_err_t RM_OCRYPTO_PORT_Init ()
  * @retval      FSP_ERR_ASSERTION       NULL input parameter(s).
  * @retval      FSP_ERR_CRYPTO_UNKNOWN  An unknown error occurred.
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_RNG_Read
  **********************************************************************************************************************/
 fsp_err_t RM_OCRYPTO_PORT_TRNG_Read (uint8_t * const p_rngbuf, uint32_t num_req_bytes)
 {

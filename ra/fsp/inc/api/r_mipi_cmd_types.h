@@ -87,7 +87,7 @@ typedef enum e_mipi_cmd_id
     MIPI_CMD_ID_PACKED_PIXEL_STREAM_24         = 0x3E,      ///< (Long) Packed Pixel Stream, 24-bit RGB, 8-8-8 Format
 } mipi_cmd_id_t;
 
-/* @} (end defgroup MIPI_CMD_TYPES) */
+/** @} (end defgroup MIPI_CMD_TYPES) */
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
 FSP_FOOTER

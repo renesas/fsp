@@ -4,8 +4,8 @@
 * SPDX-License-Identifier: BSD-3-Clause
 */
 
-#ifndef RM_MOTOR_BEMF_OBSERVER_H
-#define RM_MOTOR_BEMF_OBSERVER_H
+#ifndef RM_MOTOR_BEMFOBSERVER_H
+#define RM_MOTOR_BEMFOBSERVER_H
 
 /*********************************************************************************************************************
  * Typedef definitions
@@ -77,4 +77,4 @@ void rm_motor_bemf_obs_pll_gain_calc(motor_pll_est_t * p_pll_est,
 
 void rm_motor_bemf_obs_pll_reset(motor_pll_est_t * p_pll_est);
 
-#endif                                 /* RM_MOTOR_BEMF_OBSERVER_H */
+#endif                                 /* RM_MOTOR_BEMFOBSERVER_H */

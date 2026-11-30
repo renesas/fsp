@@ -1620,6 +1620,10 @@ fsp_err_t RM_BLE_ABS_ImportKeyInformation (ble_abs_ctrl_t * const p_ctrl,
  * @retval FSP_ERR_OUT_OF_MEMORY   Failure to access internal storage.
  * @retval FSP_ERR_NOT_INITIALIZED Not initialized internal storage.
  * @retval FSP_ERR_UNSUPPORTED     Not supported in this configuration.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref flash_api_t::infoGet
+ *             * @ref flash_api_t::open
  **********************************************************************************************************************/
 fsp_err_t RM_BLE_ABS_ExportKeyInformation (ble_abs_ctrl_t * const p_ctrl,
                                            ble_device_address_t * p_local_identity_address,
@@ -4305,6 +4309,10 @@ static fsp_err_t ble_abs_secure_data_get_identityinfo (flash_instance_t const   
  * Read the value of the specified data flash
  * @retval FSP_SUCCESS                                 Operation succeeded.
  * @retval FSP_ERR_OUT_OF_MEMORY                       Parameter is invalid.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref flash_api_t::infoGet
+ *             * @ref flash_api_t::open
  *****************************************************************************************/
 static fsp_err_t ble_abs_secure_data_flash_read (flash_instance_t const * p_instance,
                                                  uint32_t                 addr,
@@ -4346,6 +4354,11 @@ static fsp_err_t ble_abs_secure_data_flash_read (flash_instance_t const * p_inst
  * Write data flash and Read data that has already been written and overwrite the value.
  * @retval FSP_SUCCESS                                 Operation succeeded.
  * @retval FSP_ERR_INVALID_ARGUMENT                    parameter is invalid.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref flash_api_t::erase
+ *             * @ref flash_api_t::open
+ *             * @ref flash_api_t::write
  *****************************************************************************************/
 static fsp_err_t ble_abs_secure_data_flash_write (flash_instance_t const * p_instance,
                                                   uint32_t                 addr,

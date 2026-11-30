@@ -112,13 +112,13 @@ uint32_t rm_netx_secure_crypto_ecc_key_pair_generate (uint32_t   curve_id,
                                                            (uint32_t *) wrapped_key,
                                                            (uint32_t *) &public_key.plain_value);
  #if (0 == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) && (0 == BSP_FEATURE_RSIP_RSIP_E11A_SUPPORTED) && \
-        (0 == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED)
+        (0 == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) && (0 == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED)
         NX_CRYPTO_MEMCPY(output, wrapped_key, wrapped_key_length);
         NX_CRYPTO_MEMCPY(&output[wrapped_key_length + 1], public_key.value.key_q, curve_size);
         NX_CRYPTO_MEMCPY(&output[wrapped_key_length + 1 + curve_size], &public_key.value.key_q[curve_size], curve_size);
  #else
 
-        /* RSIP-E11A, RSIP-E31A, RSIP-E51A use plain public key */
+        /* RSIP-E11A, RSIP-E31A, RSIP-E51A ,RSIP-E50D use plain public key */
         NX_CRYPTO_MEMCPY(output, wrapped_key, wrapped_key_length);
         NX_CRYPTO_MEMCPY(&output[wrapped_key_length + 1], &public_key.plain_value, curve_size << 1);
  #endif
@@ -137,13 +137,13 @@ uint32_t rm_netx_secure_crypto_ecc_key_pair_generate (uint32_t   curve_id,
                                                        (uint32_t *) wrapped_key,
                                                        (uint32_t *) &public_key.plain_value);
  #if (0 == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) && (0 == BSP_FEATURE_RSIP_RSIP_E11A_SUPPORTED) && \
-        (0 == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED)
+        (0 == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) && (0 == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED)
         NX_CRYPTO_MEMCPY(output, wrapped_key, wrapped_key_length);
         NX_CRYPTO_MEMCPY(&output[wrapped_key_length + 1], public_key.value.key_q, curve_size);
         NX_CRYPTO_MEMCPY(&output[wrapped_key_length + 1 + curve_size], &public_key.value.key_q[curve_size], curve_size);
  #else
 
-        /* RSIP-E11A, RSIP-E31A, RSIP-E51A use plain public key */
+        /* RSIP-E11A, RSIP-E31A, RSIP-E51A, RSIP-E50D use plain public key */
         NX_CRYPTO_MEMCPY(output, wrapped_key, wrapped_key_length);
         NX_CRYPTO_MEMCPY(&output[wrapped_key_length + 1], &public_key.plain_value, curve_size << 1);
  #endif

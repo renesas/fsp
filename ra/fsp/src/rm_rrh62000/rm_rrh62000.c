@@ -142,10 +142,17 @@ static void      rm_rrh62000_process_in_callback(rm_air_sensor_ctrl_t * const   
  * If ZMOD cleaning is not complete, this function will take at least 1 minute.
  * Implements @ref rm_air_sensor_api_t::open.
  *
- * @retval FSP_SUCCESS              RRH62000 successfully configured.
- * @retval FSP_ERR_ASSERTION        Null pointer, or one or more configuration options is invalid.
- * @retval FSP_ERR_ALREADY_OPEN     Module is already open.  This module can only be opened once.
- * @retval FSP_ERR_NOT_INITIALIZED  ZMOD cleaning is not complete.
+ * @retval FSP_SUCCESS             RRH62000 successfully configured.
+ * @retval FSP_ERR_ASSERTION       Null pointer, or one or more configuration options is invalid.
+ * @retval FSP_ERR_ALREADY_OPEN    Module is already open.  This module can only be opened once.
+ * @retval FSP_ERR_NOT_INITIALIZED ZMOD cleaning is not complete.
+ * @retval FSP_ERR_TIMEOUT         Communication is timeout.
+ * @retval FSP_ERR_ABORTED         Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::open
+ *         * @ref rm_comms_api_t::write
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 fsp_err_t RM_RRH62000_Open (rm_air_sensor_ctrl_t * const p_api_ctrl, rm_air_sensor_cfg_t const * const p_cfg)
 {
@@ -250,6 +257,9 @@ fsp_err_t RM_RRH62000_Close (rm_air_sensor_ctrl_t * const p_api_ctrl)
  * @retval FSP_ERR_NOT_OPEN         Module is not opened configured.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 fsp_err_t RM_RRH62000_StatusCheck (rm_air_sensor_ctrl_t * const p_api_ctrl)
 {
@@ -279,11 +289,15 @@ fsp_err_t RM_RRH62000_StatusCheck (rm_air_sensor_ctrl_t * const p_api_ctrl)
  * To check measurement status either polling or busy/interrupt pin can be used.
  * Implements @ref rm_air_sensor_api_t::read
  *
- * @retval FSP_SUCCESS              Successfully results are read.
- * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
- * @retval FSP_ERR_NOT_OPEN         Module is not opened configured.
- * @retval FSP_ERR_TIMEOUT          Communication is timeout.
- * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @retval FSP_SUCCESS                             Successfully results are read.
+ * @retval FSP_ERR_ASSERTION                       Null pointer passed as a parameter.
+ * @retval FSP_ERR_NOT_OPEN                        Module is not opened configured.
+ * @retval FSP_ERR_TIMEOUT                         Communication is timeout.
+ * @retval FSP_ERR_ABORTED                         Communication is aborted.
+ * @retval FSP_ERR_SENSOR_MEASUREMENT_NOT_FINISHED Measurement is not finished.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 fsp_err_t RM_RRH62000_Read (rm_air_sensor_ctrl_t * const p_api_ctrl, rm_air_sensor_raw_data_t * const p_raw_data)
 {
@@ -314,9 +328,10 @@ fsp_err_t RM_RRH62000_Read (rm_air_sensor_ctrl_t * const p_api_ctrl, rm_air_sens
  * @brief  This function should be called when calculating gas data from measurement results.
  * Implements @ref rm_air_sensor_api_t::dataCalculate
  *
- * @retval FSP_SUCCESS                             Successfully gas data is calculated.
- * @retval FSP_ERR_ASSERTION                       Null pointer passed as a parameter.
- * @retval FSP_ERR_NOT_OPEN                        Module is not opened configured.
+ * @retval FSP_SUCCESS                 Successfully gas data is calculated.
+ * @retval FSP_ERR_ASSERTION           Null pointer passed as a parameter.
+ * @retval FSP_ERR_NOT_OPEN            Module is not opened configured.
+ * @retval FSP_ERR_SENSOR_INVALID_DATA Checksum of the measurement data is invalid.
  **********************************************************************************************************************/
 fsp_err_t RM_RRH62000_DataCalculate (rm_air_sensor_ctrl_t * const           p_api_ctrl,
                                      const rm_air_sensor_raw_data_t * const p_raw_data,
@@ -406,6 +421,9 @@ fsp_err_t RM_RRH62000_DataCalculate (rm_air_sensor_ctrl_t * const           p_ap
  * @retval FSP_ERR_NOT_OPEN         Module is not opened configured.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 fsp_err_t RM_RRH62000_FirmwareVersionGet (rm_air_sensor_ctrl_t * const    p_api_ctrl,
                                           rm_air_sensor_version_t * const p_version)
@@ -435,6 +453,9 @@ fsp_err_t RM_RRH62000_FirmwareVersionGet (rm_air_sensor_ctrl_t * const    p_api_
  * @retval FSP_ERR_NOT_OPEN         Module is not opened configured.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 fsp_err_t RM_RRH62000_AlgorithmVersionGet (rm_air_sensor_ctrl_t * const    p_api_ctrl,
                                            rm_air_sensor_version_t * const p_version)
@@ -583,6 +604,9 @@ static void rm_rrh62000_process_in_callback (rm_air_sensor_ctrl_t * const       
  * @retval FSP_SUCCESS              Successfully read.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 static fsp_err_t rm_rrh62000_i2c_read (rm_rrh62000_instance_ctrl_t * const p_ctrl,
                                        rm_comms_write_read_params_t const  params)
@@ -631,6 +655,9 @@ static fsp_err_t rm_rrh62000_i2c_read (rm_rrh62000_instance_ctrl_t * const p_ctr
  * @retval FSP_SUCCESS              successfully configured.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::write
  **********************************************************************************************************************/
 static fsp_err_t rm_rrh62000_i2c_write (rm_rrh62000_instance_ctrl_t * const p_ctrl,
                                         uint8_t * const                     p_src,
@@ -680,6 +707,9 @@ static fsp_err_t rm_rrh62000_i2c_write (rm_rrh62000_instance_ctrl_t * const p_ct
  * @retval FSP_SUCCESS              Successfully read.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 static fsp_err_t rm_rrh62000_zmod_cleaning_check (rm_rrh62000_instance_ctrl_t * const p_ctrl,
                                                   uint8_t * const                     p_cleaning_status)
@@ -711,6 +741,9 @@ static fsp_err_t rm_rrh62000_zmod_cleaning_check (rm_rrh62000_instance_ctrl_t * 
  * @retval FSP_SUCCESS              Successfully read.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::write
  **********************************************************************************************************************/
 static fsp_err_t rm_rrh62000_reset (rm_rrh62000_instance_ctrl_t * const p_ctrl)
 {
@@ -733,6 +766,9 @@ static fsp_err_t rm_rrh62000_reset (rm_rrh62000_instance_ctrl_t * const p_ctrl)
  * @retval FSP_SUCCESS              Successfully read.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 static fsp_err_t rm_rrh62000_read_measurement_results (rm_rrh62000_instance_ctrl_t * const p_ctrl,
                                                        uint8_t * const                     p_raw_data)
@@ -764,6 +800,9 @@ static fsp_err_t rm_rrh62000_read_measurement_results (rm_rrh62000_instance_ctrl
  * @retval FSP_SUCCESS              Successfully read.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 static fsp_err_t rm_rrh62000_read_status (rm_rrh62000_instance_ctrl_t * const p_ctrl, uint8_t * const p_status)
 {
@@ -794,6 +833,9 @@ static fsp_err_t rm_rrh62000_read_status (rm_rrh62000_instance_ctrl_t * const p_
  * @retval FSP_SUCCESS              Successfully read.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::write
  **********************************************************************************************************************/
 static fsp_err_t rm_rrh62000_set_moving_average (rm_rrh62000_instance_ctrl_t * const p_ctrl)
 {
@@ -817,6 +859,9 @@ static fsp_err_t rm_rrh62000_set_moving_average (rm_rrh62000_instance_ctrl_t * c
  * @retval FSP_SUCCESS              Successfully read.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::write
  **********************************************************************************************************************/
 static fsp_err_t rm_rrh62000_set_fan_speed_control (rm_rrh62000_instance_ctrl_t * const p_ctrl)
 {
@@ -840,6 +885,9 @@ static fsp_err_t rm_rrh62000_set_fan_speed_control (rm_rrh62000_instance_ctrl_t 
  * @retval FSP_SUCCESS              Successfully read.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 static fsp_err_t rm_rrh62000_read_firmware_version (rm_rrh62000_instance_ctrl_t * const p_ctrl,
                                                     uint8_t * const                     p_version)
@@ -871,6 +919,9 @@ static fsp_err_t rm_rrh62000_read_firmware_version (rm_rrh62000_instance_ctrl_t 
  * @retval FSP_SUCCESS              Successfully read.
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 static fsp_err_t rm_rrh62000_read_algorithm_version (rm_rrh62000_instance_ctrl_t * const p_ctrl,
                                                      uint8_t * const                     p_version)
@@ -898,6 +949,9 @@ static fsp_err_t rm_rrh62000_read_algorithm_version (rm_rrh62000_instance_ctrl_t
 
 /*******************************************************************************************************************//**
  * @brief Calculate checksum.
+ *
+ * @retval FSP_SUCCESS                 Checksum is valid.
+ * @retval FSP_ERR_SENSOR_INVALID_DATA Checksum is not valid.
  **********************************************************************************************************************/
 static fsp_err_t rm_rrh62000_crc_execute (const uint8_t * const p_raw_data)
 {

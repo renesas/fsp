@@ -150,6 +150,12 @@ fsp_err_t RM_COMMS_I2C_Close (rm_comms_ctrl_t * const p_api_ctrl)
  * @retval FSP_SUCCESS              Successfully data decoded.
  * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @retval FSP_ERR_INTERNAL         RTOS mutex/semaphore failure
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref i2c_master_api_t::callbackSet
+ *             * @ref i2c_master_api_t::read
+ *             * @ref i2c_master_api_t::slaveAddressSet
  **********************************************************************************************************************/
 fsp_err_t RM_COMMS_I2C_Read (rm_comms_ctrl_t * const p_api_ctrl, uint8_t * const p_dest, uint32_t const bytes)
 {
@@ -176,6 +182,12 @@ fsp_err_t RM_COMMS_I2C_Read (rm_comms_ctrl_t * const p_api_ctrl, uint8_t * const
  * @retval FSP_SUCCESS              Successfully writing data .
  * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @retval FSP_ERR_INTERNAL         RTOS mutex/semaphore failure error.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref i2c_master_api_t::callbackSet
+ *             * @ref i2c_master_api_t::slaveAddressSet
+ *             * @ref i2c_master_api_t::write
  **********************************************************************************************************************/
 fsp_err_t RM_COMMS_I2C_Write (rm_comms_ctrl_t * const p_api_ctrl, uint8_t * const p_src, uint32_t const bytes)
 {
@@ -202,6 +214,12 @@ fsp_err_t RM_COMMS_I2C_Write (rm_comms_ctrl_t * const p_api_ctrl, uint8_t * cons
  * @retval FSP_SUCCESS              Successfully data decoded.
  * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @retval FSP_ERR_INTERNAL         RTOS mutex/semaphore failure error.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref i2c_master_api_t::callbackSet
+ *             * @ref i2c_master_api_t::slaveAddressSet
+ *             * @ref i2c_master_api_t::write
  **********************************************************************************************************************/
 fsp_err_t RM_COMMS_I2C_WriteRead (rm_comms_ctrl_t * const            p_api_ctrl,
                                   rm_comms_write_read_params_t const write_read_params)
@@ -224,7 +242,7 @@ fsp_err_t RM_COMMS_I2C_WriteRead (rm_comms_ctrl_t * const            p_api_ctrl,
 }
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup COMM_I2C_BUS)
+ * @} (end addtogroup RM_COMMS_I2C)
  **********************************************************************************************************************/
 
 /***********************************************************************************************************************

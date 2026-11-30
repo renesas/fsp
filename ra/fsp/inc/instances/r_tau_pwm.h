@@ -163,7 +163,7 @@ fsp_err_t R_TAU_PWM_CallbackSet(timer_ctrl_t * const          p_api_ctrl,
 fsp_err_t R_TAU_PWM_Close(timer_ctrl_t * const p_ctrl);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup TAU_PWM)
+ * @} (end addtogroup TAU_PWM)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

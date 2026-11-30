@@ -293,7 +293,7 @@ int sce_gcm_crypt_and_tag (mbedtls_gcm_context * ctx,
     uint32_t              aad_bit_size[2]  = {0};
     uint32_t              data_bit_size[2] = {0};
     uint32_t              hashed_ivec[4]   = {0};
-    uint8_t               work_buffer[MBEDTLS_MAX_BLOCK_LENGTH] = {0};
+    uint8_t               work_buffer[MBEDTLS_MAX_BLOCK_LENGTH] BSP_ALIGN_VARIABLE(4) = {0};
     uint32_t              length_remaining = 0;
     uint32_t              input_length     = aad_len;
     uint32_t              key_type[1]      = {SCE9_AES_GCM_KEY_TYPE_GENERAL};
@@ -722,7 +722,7 @@ void sce_gcm_free_session (mbedtls_gcm_context * ctx)
     uint32_t data_bit_size[2] = {0};
     size_t   aad_len;
     size_t   length;
-    uint8_t  dummy_out[MBEDTLS_MAX_BLOCK_LENGTH] = {0};
+    uint8_t  dummy_out[MBEDTLS_MAX_BLOCK_LENGTH] BSP_ALIGN_VARIABLE(4) = {0};
     uint32_t dummy_tag[4] = {0};
 
     /* Drain a still-open HW GCM session (e.g. psa_aead_abort before finish) so the SCE is

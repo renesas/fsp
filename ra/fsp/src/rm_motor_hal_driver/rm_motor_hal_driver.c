@@ -9,9 +9,10 @@
  **********************************************************************************************************************/
 #include <math.h>
 #include <stdint.h>
-#include "rm_motor_mc_lib.h"
 #include "rm_motor_hal_driver.h"
 #include "rm_motor_hal_driver_modulation.h"
+#include "rm_motor_shared_constants.h"
+#include "rm_motor_shared_qformat.h"
 #include "r_gpt.h"
 
 #if (MOTOR_HAL_DRIVER_CFG_ADC_B_SUPPORTED == 1)
@@ -77,6 +78,7 @@ static void rm_motor_hal_driver_modulation(motor_hal_driver_instance_ctrl_t * p_
 static void rm_motor_hal_driver_1shunt_modulation(motor_hal_driver_instance_ctrl_t * p_ctrl);
 
 static void rm_motor_hal_driver_pin_cfg(bsp_io_port_pin_t pin, uint32_t cfg);
+static void rm_motor_hal_driver_output_start(motor_hal_driver_instance_ctrl_t * p_ctrl);
 static void rm_motor_hal_driver_output_enable(motor_hal_driver_instance_ctrl_t * p_ctrl);
 static void rm_motor_hal_driver_output_disable(motor_hal_driver_instance_ctrl_t * p_ctrl);
 
@@ -89,6 +91,7 @@ const motor_hal_driver_api_t g_motor_hal_driver_on_motor_hal_driver =
     .close                = RM_MOTOR_HAL_DRIVER_Close,
     .reset                = RM_MOTOR_HAL_DRIVER_Reset,
     .phaseVoltageSet      = RM_MOTOR_HAL_DRIVER_PhaseVoltageSet,
+    .phasePatternSet      = RM_MOTOR_HAL_DRIVER_PhasePatternSet,
     .activate             = RM_MOTOR_HAL_DRIVER_Activate,
     .deactivate           = RM_MOTOR_HAL_DRIVER_Deactivate,
     .currentGet           = RM_MOTOR_HAL_DRIVER_CurrentGet,
@@ -161,20 +164,24 @@ fsp_err_t RM_MOTOR_HAL_DRIVER_Open (motor_hal_driver_ctrl_t * const p_ctrl, moto
 
         if (p_u_phase_gpt_extend->gtioca.stop_level == GPT_PIN_LEVEL_LOW)
         {
-            p_instance_ctrl->gtioca_low_cfg = MOTOR_HAL_DRIVER_IO_PORT_CFG_LOW;
+            p_instance_ctrl->gtioca_low_cfg  = MOTOR_HAL_DRIVER_IO_PORT_CFG_LOW;  /* Inactive drive configuration */
+            p_instance_ctrl->gtioca_high_cfg = MOTOR_HAL_DRIVER_IO_PORT_CFG_HIGH; /* Active drive configuration */
         }
         else
         {
-            p_instance_ctrl->gtioca_low_cfg = MOTOR_HAL_DRIVER_IO_PORT_CFG_HIGH;
+            p_instance_ctrl->gtioca_low_cfg  = MOTOR_HAL_DRIVER_IO_PORT_CFG_HIGH; /* Inactive drive configuration */
+            p_instance_ctrl->gtioca_high_cfg = MOTOR_HAL_DRIVER_IO_PORT_CFG_LOW;  /* Active drive configuration */
         }
 
         if (p_u_phase_gpt_extend->gtiocb.stop_level == GPT_PIN_LEVEL_LOW)
         {
-            p_instance_ctrl->gtiocb_low_cfg = MOTOR_HAL_DRIVER_IO_PORT_CFG_LOW;
+            p_instance_ctrl->gtiocb_low_cfg  = MOTOR_HAL_DRIVER_IO_PORT_CFG_LOW;  /* Inactive drive configuration */
+            p_instance_ctrl->gtiocb_high_cfg = MOTOR_HAL_DRIVER_IO_PORT_CFG_HIGH; /* Active drive configuration */
         }
         else
         {
-            p_instance_ctrl->gtiocb_low_cfg = MOTOR_HAL_DRIVER_IO_PORT_CFG_HIGH;
+            p_instance_ctrl->gtiocb_low_cfg  = MOTOR_HAL_DRIVER_IO_PORT_CFG_HIGH; /* Inactive drive configuration */
+            p_instance_ctrl->gtiocb_high_cfg = MOTOR_HAL_DRIVER_IO_PORT_CFG_LOW;  /* Active drive configuration */
         }
 
         p_cfg->p_three_phase_instance->p_api->open(p_cfg->p_three_phase_instance->p_ctrl,
@@ -325,6 +332,819 @@ fsp_err_t RM_MOTOR_HAL_DRIVER_PhaseVoltageSet (motor_hal_driver_ctrl_t * const p
 }
 
 /*******************************************************************************************************************//**
+ * @brief Set phase voltage pattern. Implements @ref motor_hal_driver_api_t::phasePatternSet
+ *
+ * Example:
+ * @snippet rm_motor_hal_driver_example.c RM_MOTOR_HAL_DRIVER_PhasePatternSet
+ *
+ * @retval FSP_SUCCESS              Successfully data is set.
+ * @retval FSP_ERR_ASSERTION        Null pointer.
+ * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @retval FSP_ERR_INVALID_ARGUMENT Input parameter error.
+ * @return                         See @ref three_phase_api_t::start for other possible return codes.
+ **********************************************************************************************************************/
+fsp_err_t RM_MOTOR_HAL_DRIVER_PhasePatternSet (motor_hal_driver_ctrl_t * const        p_ctrl,
+                                               motor_hal_driver_phase_pattern_t const pattern)
+{
+    motor_hal_driver_instance_ctrl_t * p_instance_ctrl = (motor_hal_driver_instance_ctrl_t *) p_ctrl;
+
+#if MOTOR_HAL_DRIVER_CFG_PARAM_CHECKING_ENABLE
+    FSP_ASSERT(NULL != p_instance_ctrl);
+    MOTOR_HAL_DRIVER_ERROR_RETURN(MOTOR_HAL_DRIVER_OPEN == p_instance_ctrl->open, FSP_ERR_NOT_OPEN);
+    MOTOR_HAL_DRIVER_ERROR_RETURN((uint32_t) pattern <= (uint32_t) MOTOR_HAL_DRIVER_PHASE_PATTERN_WP_ON_V_PWM,
+                                  FSP_ERR_INVALID_ARGUMENT);
+#endif
+
+    motor_hal_driver_extended_cfg_t * p_extended_cfg =
+        (motor_hal_driver_extended_cfg_t *) p_instance_ctrl->p_cfg->p_extend;
+    motor_hal_driver_cfg_t * p_cfg = (motor_hal_driver_cfg_t *) p_instance_ctrl->p_cfg;
+
+    three_phase_instance_t const * p_three_phase      = p_cfg->p_three_phase_instance;
+    timer_instance_t const       * p_u_phase_gpt      = p_three_phase->p_cfg->p_timer_instance[0];
+    timer_instance_t const       * p_v_phase_gpt      = p_three_phase->p_cfg->p_timer_instance[1];
+    timer_instance_t const       * p_w_phase_gpt      = p_three_phase->p_cfg->p_timer_instance[2];
+    gpt_instance_ctrl_t          * p_u_phase_gpt_ctrl = p_u_phase_gpt->p_ctrl;
+    gpt_instance_ctrl_t          * p_v_phase_gpt_ctrl = p_v_phase_gpt->p_ctrl;
+    gpt_instance_ctrl_t          * p_w_phase_gpt_ctrl = p_w_phase_gpt->p_ctrl;
+    three_phase_duty_cycle_t       temp_duty;
+    uint32_t temp_carrier_set;
+
+    uint32_t gtioca_general_active_cfg     = p_instance_ctrl->gtioca_high_cfg & MOTOR_HAL_DRIVER_IO_PORT_GPIO_MASK;
+    uint32_t gtioca_general_inactive_cfg   = p_instance_ctrl->gtioca_low_cfg & MOTOR_HAL_DRIVER_IO_PORT_GPIO_MASK;
+    uint32_t gtiocb_general_active_cfg     = p_instance_ctrl->gtiocb_high_cfg & MOTOR_HAL_DRIVER_IO_PORT_GPIO_MASK;
+    uint32_t gtiocb_general_inactive_cfg   = p_instance_ctrl->gtiocb_low_cfg & MOTOR_HAL_DRIVER_IO_PORT_GPIO_MASK;
+    uint32_t gtioca_periheral_inactive_cfg = p_instance_ctrl->gtioca_low_cfg | MOTOR_HAL_DRIVER_IO_PORT_PERIPHERAL_MASK;
+    uint32_t gtiocb_periheral_inactive_cfg = p_instance_ctrl->gtiocb_low_cfg | MOTOR_HAL_DRIVER_IO_PORT_PERIPHERAL_MASK;
+
+    if ((p_three_phase != NULL) &&
+        (p_u_phase_gpt != NULL) &&
+        (p_v_phase_gpt != NULL) &&
+        (p_w_phase_gpt != NULL))
+    {
+        if (p_extended_cfg->control_type == MOTOR_HAL_DRIVER_120_HALL)
+        {
+            p_three_phase->p_api->stop(p_three_phase->p_ctrl);
+
+            R_GPT_OutputDisable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+            R_GPT_OutputDisable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+            R_GPT_OutputDisable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+
+            rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_general_inactive_cfg);
+            rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_general_inactive_cfg);
+            rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_general_inactive_cfg);
+            rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_general_inactive_cfg);
+            rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_general_inactive_cfg);
+            rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_general_inactive_cfg);
+        }
+
+        /* set pwm duty */
+#ifdef CCAL_FLOAT
+
+        /* Avoid zero divide */
+        if (p_instance_ctrl->v_dc_ad > CCAL_ZERO)
+        {
+            temp_duty.duty[0] = (uint32_t) (((p_instance_ctrl->ref_u * (float) (p_instance_ctrl->carrier_base)) /
+                                             p_instance_ctrl->v_dc_ad) + p_instance_ctrl->deadtime_count);
+        }
+        else
+        {
+            temp_duty.duty[0] = 0U;
+        }
+
+#else
+
+        /* CCAL_QINT */
+        /* Avoid zero divide (the divisor is v_dc_ad truncated to integer volts) */
+        if ((p_instance_ctrl->v_dc_ad >> 15) > CCAL_ZERO)
+        {
+            temp_duty.duty[0] = ((((uint32_t) (p_instance_ctrl->ref_u >> 15) * p_instance_ctrl->carrier_base) /
+                                  (uint32_t) (p_instance_ctrl->v_dc_ad >> 15)) + p_instance_ctrl->deadtime_count);
+        }
+        else
+        {
+            temp_duty.duty[0] = 0U;
+        }
+#endif
+        temp_duty.duty[1] = temp_duty.duty[0];
+        temp_duty.duty[2] = temp_duty.duty[0];
+
+        /* set register */
+        /* PWM output arm setting */
+        if (((pattern >= MOTOR_HAL_DRIVER_PHASE_PATTERN_UP_PWM_VN_ON) &&
+             (pattern <= MOTOR_HAL_DRIVER_PHASE_PATTERN_WP_PWM_VN_ON)) ||
+            ((pattern >= MOTOR_HAL_DRIVER_PHASE_PATTERN_U_PWM_VN_ON) &&
+             (pattern <= MOTOR_HAL_DRIVER_PHASE_PATTERN_W_PWM_VN_ON)))
+        {
+            temp_carrier_set = p_instance_ctrl->carrier_base + p_instance_ctrl->deadtime_count;
+
+            temp_duty.duty[0] = temp_carrier_set - temp_duty.duty[0];
+            temp_duty.duty[1] = temp_carrier_set - temp_duty.duty[1];
+            temp_duty.duty[2] = temp_carrier_set - temp_duty.duty[2];
+
+            p_three_phase->p_api->dutyCycleSet(p_three_phase->p_ctrl, &temp_duty);
+        }
+        else if (((pattern >= MOTOR_HAL_DRIVER_PHASE_PATTERN_UP_ON_VN_PWM) &&
+                  (pattern <= MOTOR_HAL_DRIVER_PHASE_PATTERN_WP_ON_VN_PWM)) ||
+                 ((pattern >= MOTOR_HAL_DRIVER_PHASE_PATTERN_UP_ON_V_PWM) &&
+                  (pattern <= MOTOR_HAL_DRIVER_PHASE_PATTERN_WP_ON_V_PWM)))
+        {
+            p_three_phase->p_api->dutyCycleSet(p_three_phase->p_ctrl, &temp_duty);
+        }
+        else
+        {
+            /* Do nothing */
+        }
+
+        /* set pattern */
+        switch (pattern)
+        {
+            /* Non-complementary synchronous pattern */
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_VP_ON_WN_PWM:
+            {
+                /* PWM output enable Wn*/
+                R_GPT_OutputDisable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA);
+                R_GPT_OutputEnable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCB);
+
+                /* Up = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_general_inactive_cfg);
+
+                /* Un = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_general_inactive_cfg);
+
+                /* Vp = "H" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_general_active_cfg);
+
+                /* Vn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_general_inactive_cfg);
+
+                /* Wp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_general_inactive_cfg);
+
+                /* Wn = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_periheral_inactive_cfg);
+                break;
+            }
+
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_WP_PWM_VN_ON:
+            {
+                /* PWM output enable Wp */
+                R_GPT_OutputDisable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputEnable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA);
+                R_GPT_OutputDisable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCB);
+
+                /* Up = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_general_inactive_cfg);
+
+                /* Un = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_general_inactive_cfg);
+
+                /* Vp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_general_inactive_cfg);
+
+                /* Vn = "H" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_general_active_cfg);
+
+                /* Wp = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_periheral_inactive_cfg);
+
+                /* Wn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_general_inactive_cfg);
+                break;
+            }
+
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_WP_ON_UN_PWM:
+            {
+                /* PWM output enable Un */
+                R_GPT_OutputDisable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA);
+                R_GPT_OutputEnable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCB);
+                R_GPT_OutputDisable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+
+                /* Up = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_general_inactive_cfg);
+
+                /* Un = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_periheral_inactive_cfg);
+
+                /* Vp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_general_inactive_cfg);
+
+                /* Vn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_general_inactive_cfg);
+
+                /* Wp = "H" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_general_active_cfg);
+
+                /* Wn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_general_inactive_cfg);
+                break;
+            }
+
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_UP_PWM_WN_ON:
+            {
+                /* PWM output enable Up */
+                R_GPT_OutputEnable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA);
+                R_GPT_OutputDisable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCB);
+                R_GPT_OutputDisable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+
+                /* Up = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_periheral_inactive_cfg);
+
+                /* Un = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_general_inactive_cfg);
+
+                /* Vp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_general_inactive_cfg);
+
+                /* Vn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_general_inactive_cfg);
+
+                /* Wp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_general_inactive_cfg);
+
+                /* Wn = "H" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_general_active_cfg);
+                break;
+            }
+
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_UP_ON_VN_PWM:
+            {
+                /* PWM output enable Vn */
+                R_GPT_OutputDisable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA);
+                R_GPT_OutputEnable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCB);
+                R_GPT_OutputDisable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+
+                /* Up = "H" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_general_active_cfg);
+
+                /* Un = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_general_inactive_cfg);
+
+                /* Vp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_general_inactive_cfg);
+
+                /* Vn = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_periheral_inactive_cfg);
+
+                /* Wp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_general_inactive_cfg);
+
+                /* Wn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_general_inactive_cfg);
+                break;
+            }
+
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_VP_PWM_UN_ON:
+            {
+                /* PWM output enable Vp */
+                R_GPT_OutputDisable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputEnable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA);
+                R_GPT_OutputDisable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCB);
+                R_GPT_OutputDisable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+
+                /* Up = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_general_inactive_cfg);
+
+                /* Un = "H" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_general_active_cfg);
+
+                /* Vp = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_periheral_inactive_cfg);
+
+                /* Vn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_general_inactive_cfg);
+
+                /* Wp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_general_inactive_cfg);
+
+                /* Wn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_general_inactive_cfg);
+                break;
+            }
+
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_UP_PWM_VN_ON:
+            {
+                /* PWM output enable Up */
+                R_GPT_OutputEnable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA);
+                R_GPT_OutputDisable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCB);
+                R_GPT_OutputDisable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+
+                /* Up = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_periheral_inactive_cfg);
+
+                /* Un = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_general_inactive_cfg);
+
+                /* Vp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_general_inactive_cfg);
+
+                /* Vn = "H" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_general_active_cfg);
+
+                /* Wp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_general_inactive_cfg);
+
+                /* Wn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_general_inactive_cfg);
+                break;
+            }
+
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_VP_ON_UN_PWM:
+            {
+                /* PWM output enable Un */
+                R_GPT_OutputDisable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA);
+                R_GPT_OutputEnable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCB);
+                R_GPT_OutputDisable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+
+                /* Up = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_general_inactive_cfg);
+
+                /* Un = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_periheral_inactive_cfg);
+
+                /* Vp = "H" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_general_active_cfg);
+
+                /* Vn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_general_inactive_cfg);
+
+                /* Wp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_general_inactive_cfg);
+
+                /* Wn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_general_inactive_cfg);
+                break;
+            }
+
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_VP_PWM_WN_ON:
+            {
+                /* PWM output enable Vp */
+                R_GPT_OutputDisable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputEnable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA);
+                R_GPT_OutputDisable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCB);
+                R_GPT_OutputDisable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+
+                /* Up = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_general_inactive_cfg);
+
+                /* Un = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_general_inactive_cfg);
+
+                /* Vp = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_periheral_inactive_cfg);
+
+                /* Vn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_general_inactive_cfg);
+
+                /* Wp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_general_inactive_cfg);
+
+                /* Wn = "H" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_general_active_cfg);
+                break;
+            }
+
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_WP_ON_VN_PWM:
+            {
+                /* PWM output enable Vn */
+                R_GPT_OutputDisable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA);
+                R_GPT_OutputEnable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCB);
+                R_GPT_OutputDisable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+
+                /* Up = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_general_inactive_cfg);
+
+                /* Un = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_general_inactive_cfg);
+
+                /* Vp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_general_inactive_cfg);
+
+                /* Vn = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_periheral_inactive_cfg);
+
+                /* Wp = "H" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_general_active_cfg);
+
+                /* Wn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_general_inactive_cfg);
+                break;
+            }
+
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_WP_PWM_UN_ON:
+            {
+                /* PWM output enable Wp */
+                R_GPT_OutputDisable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputEnable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA);
+                R_GPT_OutputDisable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCB);
+
+                /* Up = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_general_inactive_cfg);
+
+                /* Un = "H" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_general_active_cfg);
+
+                /* Vp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_general_inactive_cfg);
+
+                /* Vn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_general_inactive_cfg);
+
+                /* Wp = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_periheral_inactive_cfg);
+
+                /* Wn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_general_inactive_cfg);
+                break;
+            }
+
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_UP_ON_WN_PWM:
+            {
+                /* PWM output enable Wn */
+                R_GPT_OutputDisable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA);
+                R_GPT_OutputEnable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCB);
+
+                /* Up = "H" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_general_active_cfg);
+
+                /* Un = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_general_inactive_cfg);
+
+                /* Vp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_general_inactive_cfg);
+
+                /* Vn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_general_inactive_cfg);
+
+                /* Wp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_general_inactive_cfg);
+
+                /* Wn = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_periheral_inactive_cfg);
+                break;
+            }
+
+            /* Complementary synchronous pattern */
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_VP_ON_W_PWM:
+            {
+                /* PWM output enable W */
+                R_GPT_OutputDisable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputEnable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+
+                /* Up = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_general_inactive_cfg);
+
+                /* Un = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_general_inactive_cfg);
+
+                /* Vp = "H" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_general_active_cfg);
+
+                /* Vn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_general_inactive_cfg);
+
+                /* Wp = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_periheral_inactive_cfg);
+
+                /* Wn = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_periheral_inactive_cfg);
+                break;
+            }
+
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_W_PWM_VN_ON:
+            {
+                /* PWM output enable W */
+                R_GPT_OutputDisable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputEnable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+
+                /* Up = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_general_inactive_cfg);
+
+                /* Un = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_general_inactive_cfg);
+
+                /* Vp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_general_inactive_cfg);
+
+                /* Vn = "H" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_general_active_cfg);
+
+                /* Wp = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_periheral_inactive_cfg);
+
+                /* Wn = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_periheral_inactive_cfg);
+                break;
+            }
+
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_WP_ON_U_PWM:
+            {
+                /* PWM output enable U */
+                R_GPT_OutputEnable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+
+                /* Up = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_periheral_inactive_cfg);
+
+                /* Un = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_periheral_inactive_cfg);
+
+                /* Vp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_general_inactive_cfg);
+
+                /* Vn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_general_inactive_cfg);
+
+                /* Wp = "H" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_general_active_cfg);
+
+                /* Wn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_general_inactive_cfg);
+                break;
+            }
+
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_U_PWM_WN_ON:
+            {
+                /* PWM output enable U */
+                R_GPT_OutputEnable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+
+                /* Up = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_periheral_inactive_cfg);
+
+                /* Un = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_periheral_inactive_cfg);
+
+                /* Vp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_general_inactive_cfg);
+
+                /* Vn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_general_inactive_cfg);
+
+                /* Wp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_general_inactive_cfg);
+
+                /* Wn = "H" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_general_active_cfg);
+                break;
+            }
+
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_UP_ON_V_PWM:
+            {
+                /* PWM output enable V */
+                R_GPT_OutputDisable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputEnable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+
+                /* Up = "H" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_general_active_cfg);
+
+                /* Un = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_general_inactive_cfg);
+
+                /* Vp = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_periheral_inactive_cfg);
+
+                /* Vn = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_periheral_inactive_cfg);
+
+                /* Wp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_general_inactive_cfg);
+
+                /* Wn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_general_inactive_cfg);
+                break;
+            }
+
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_V_PWM_UN_ON:
+            {
+                /* PWM output enable V */
+                R_GPT_OutputDisable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputEnable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+
+                /* Up = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_general_inactive_cfg);
+
+                /* Un = "H" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_general_active_cfg);
+
+                /* Vp = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_periheral_inactive_cfg);
+
+                /* Vn = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_periheral_inactive_cfg);
+
+                /* Wp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_general_inactive_cfg);
+
+                /* Wn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_general_inactive_cfg);
+                break;
+            }
+
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_U_PWM_VN_ON:
+            {
+                /* PWM output enable U */
+                R_GPT_OutputEnable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+
+                /* Up = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_periheral_inactive_cfg);
+
+                /* Un = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_periheral_inactive_cfg);
+
+                /* Vp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_general_inactive_cfg);
+
+                /* Vn = "H" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_general_active_cfg);
+
+                /* Wp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_general_inactive_cfg);
+
+                /* Wn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_general_inactive_cfg);
+                break;
+            }
+
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_VP_ON_U_PWM:
+            {
+                /* PWM output enable U */
+                R_GPT_OutputEnable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+
+                /* Up = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_periheral_inactive_cfg);
+
+                /* Un = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_periheral_inactive_cfg);
+
+                /* Vp = "H" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_general_active_cfg);
+
+                /* Vn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_general_inactive_cfg);
+
+                /* Wp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_general_inactive_cfg);
+
+                /* Wn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_general_inactive_cfg);
+                break;
+            }
+
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_V_PWM_WN_ON:
+            {
+                /* PWM output enable V */
+                R_GPT_OutputDisable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputEnable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+
+                /* Up = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_general_inactive_cfg);
+
+                /* Un = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_general_inactive_cfg);
+
+                /* Vp = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_periheral_inactive_cfg);
+
+                /* Vn = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_periheral_inactive_cfg);
+
+                /* Wp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_general_inactive_cfg);
+
+                /* Wn = "H" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_general_active_cfg);
+                break;
+            }
+
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_WP_ON_V_PWM:
+            {
+                /* PWM output enable V */
+                R_GPT_OutputDisable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputEnable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+
+                /* Up = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_general_inactive_cfg);
+
+                /* Un = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_general_inactive_cfg);
+
+                /* Vp = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_periheral_inactive_cfg);
+
+                /* Vn = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_periheral_inactive_cfg);
+
+                /* Wp = "H" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_general_active_cfg);
+
+                /* Wn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_general_inactive_cfg);
+                break;
+            }
+
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_W_PWM_UN_ON:
+            {
+                /* PWM output enable W */
+                R_GPT_OutputDisable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputEnable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+
+                /* Up = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_general_inactive_cfg);
+
+                /* Un = "H" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_general_active_cfg);
+
+                /* Vp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_general_inactive_cfg);
+
+                /* Vn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_general_inactive_cfg);
+
+                /* Wp = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_periheral_inactive_cfg);
+
+                /* Wn = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_periheral_inactive_cfg);
+                break;
+            }
+
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_UP_ON_W_PWM:
+            {
+                /* PWM output enable W */
+                R_GPT_OutputDisable(p_u_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputDisable(p_v_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+                R_GPT_OutputEnable(p_w_phase_gpt_ctrl, GPT_IO_PIN_GTIOCA_AND_GTIOCB);
+
+                /* Up = "H" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_up, gtioca_general_active_cfg);
+
+                /* Un = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_un, gtiocb_general_inactive_cfg);
+
+                /* Vp = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vp, gtioca_general_inactive_cfg);
+
+                /* Vn = "L" general I/O port */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_vn, gtiocb_general_inactive_cfg);
+
+                /* Wp = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wp, gtioca_periheral_inactive_cfg);
+
+                /* Wn = "L" I/O port for peripheral functions */
+                rm_motor_hal_driver_pin_cfg(p_extended_cfg->port_wn, gtiocb_periheral_inactive_cfg);
+                break;
+            }
+
+            /* Default case is intentionally combined */
+            case MOTOR_HAL_DRIVER_PHASE_PATTERN_ERROR:
+            default:
+            {
+                /* Do nothing */
+                break;
+            }
+        }
+
+        /* Reset PWM counter */
+        R_GPT_CounterSet(p_u_phase_gpt_ctrl, 0U);
+        R_GPT_CounterSet(p_v_phase_gpt_ctrl, 0U);
+        R_GPT_CounterSet(p_w_phase_gpt_ctrl, 0U);
+
+        if (p_extended_cfg->control_type == MOTOR_HAL_DRIVER_120_HALL)
+        {
+            fsp_err_t err = p_three_phase->p_api->start(p_three_phase->p_ctrl);
+            MOTOR_HAL_DRIVER_ERROR_RETURN(FSP_SUCCESS == err, err);
+        }
+    }
+
+    return FSP_SUCCESS;
+}
+
+/*******************************************************************************************************************//**
  * @brief Set Active flag. Implements @ref motor_hal_driver_api_t::activate
  *
  * @retval FSP_SUCCESS              Successfully data is set.
@@ -367,6 +1187,8 @@ fsp_err_t RM_MOTOR_HAL_DRIVER_Deactivate (motor_hal_driver_ctrl_t * const p_ctrl
 #endif
 
     p_instance_ctrl->active = MOTOR_FUNDLIB_FLAG_CLEAR;
+
+    rm_motor_hal_driver_output_disable(p_instance_ctrl);
 
     return FSP_SUCCESS;
 }
@@ -472,6 +1294,9 @@ fsp_err_t RM_MOTOR_HAL_DRIVER_CurrentOffsetRestart (motor_hal_driver_ctrl_t * co
     p_instance_ctrl->sum_i_u_ad        = 0;
     p_instance_ctrl->sum_i_v_ad        = 0;
     p_instance_ctrl->sum_i_w_ad        = 0;
+    p_instance_ctrl->sum_v_u_ad        = 0;
+    p_instance_ctrl->sum_v_v_ad        = 0;
+    p_instance_ctrl->sum_v_w_ad        = 0;
 
     return FSP_SUCCESS;
 }
@@ -567,7 +1392,7 @@ fsp_err_t RM_MOTOR_HAL_DRIVER_ChargeBootstrap (motor_hal_driver_ctrl_t * const p
     }
     else
     {
-        duty_out = CCAL_DIV_BY_2(1);
+        duty_out = CCAL_DIV_BY_2(CCAL_1(MTR_Q_DUTY));
         rm_motor_hal_driver_set_uvw_duty(p_ctrl, duty_out, duty_out, duty_out);
     }
 
@@ -613,6 +1438,15 @@ static void rm_motor_hal_driver_reset (motor_hal_driver_instance_ctrl_t * p_ctrl
     p_ctrl->sum_i_u_ad        = 0;
     p_ctrl->sum_i_v_ad        = 0;
     p_ctrl->sum_i_w_ad        = 0;
+    p_ctrl->offset_v_u        = 0;
+    p_ctrl->offset_v_v        = 0;
+    p_ctrl->offset_v_w        = 0;
+    p_ctrl->offset_off_v_u    = 0;
+    p_ctrl->offset_off_v_v    = 0;
+    p_ctrl->offset_off_v_w    = 0;
+    p_ctrl->sum_v_u_ad        = 0;
+    p_ctrl->sum_v_v_ad        = 0;
+    p_ctrl->sum_v_w_ad        = 0;
 
     p_ctrl->modulation_method = (uint8_t) p_extend_cfg->modulation_method;
     p_ctrl->maxvoltage_flag   = 0U;
@@ -652,9 +1486,22 @@ static void rm_motor_hal_driver_set_uvw_duty (motor_hal_driver_instance_ctrl_t *
     uint32_t                 u4_temp_base   = p_ctrl->carrier_base;
     uint16_t                 u2_temp_deadt2 = p_ctrl->deadtime_count >> 1;
 
-    u4_count_u = u4_temp_base - (uint32_t) CCAL_MUL((ccal_num_t) u4_temp_base, duty_u, MTR_Q_DUTY) + u2_temp_deadt2;
-    u4_count_v = u4_temp_base - (uint32_t) CCAL_MUL((ccal_num_t) u4_temp_base, duty_v, MTR_Q_DUTY) + u2_temp_deadt2;
-    u4_count_w = u4_temp_base - (uint32_t) CCAL_MUL((ccal_num_t) u4_temp_base, duty_w, MTR_Q_DUTY) + u2_temp_deadt2;
+#if MOTOR_HAL_DRIVER_CFG_PARAM_CHECKING_ENABLE
+
+    /* Duty must be within [0, 1.0] so that base * duty <= base (no unsigned underflow below). */
+    if (!((duty_u >= CCAL_ZERO) && (duty_u <= CCAL_1(MTR_Q_DUTY)) &&
+          (duty_v >= CCAL_ZERO) && (duty_v <= CCAL_1(MTR_Q_DUTY)) &&
+          (duty_w >= CCAL_ZERO) && (duty_w <= CCAL_1(MTR_Q_DUTY))))
+    {
+        rm_motor_hal_driver_output_disable(p_ctrl);
+
+        return;
+    }
+#endif
+
+    u4_count_u = u4_temp_base - (uint32_t) CCAL_MUL_32((ccal_num_t) u4_temp_base, duty_u, MTR_Q_DUTY) + u2_temp_deadt2;
+    u4_count_v = u4_temp_base - (uint32_t) CCAL_MUL_32((ccal_num_t) u4_temp_base, duty_v, MTR_Q_DUTY) + u2_temp_deadt2;
+    u4_count_w = u4_temp_base - (uint32_t) CCAL_MUL_32((ccal_num_t) u4_temp_base, duty_w, MTR_Q_DUTY) + u2_temp_deadt2;
 
     temp_duty.duty[0] = u4_count_u;
     temp_duty.duty[1] = u4_count_v;
@@ -678,12 +1525,20 @@ static void rm_motor_hal_driver_set_uvw_duty (motor_hal_driver_instance_ctrl_t *
  * Description   : Get Iu/Iw & Vdc process
  * Arguments     : p_ctrl - The pointer to the motor driver module instance
  * Return Value  : None
+ * Warning       : MOTOR_HAL_DRIVER_PHASE_VOLTAGE_DISABLE is mandatory for low-end MCUs that do not have an FPU.
+ * Without these optimizations, the execution time increases by approximately 5 µs.
+ * This would leave insufficient time for the sensorless control processing, so please do not remove them.
  **********************************************************************************************************************/
 static void rm_motor_hal_driver_current_get (motor_hal_driver_instance_ctrl_t * p_ctrl)
 {
-    uint16_t u2_temp_offset_count                  = 0U;
-    uint16_t u2_addata[7]                          = {0U};
-    int32_t  s4_addata[7]                          = {0};
+    uint16_t u2_temp_offset_count = 0U;
+#if !defined(MOTOR_HAL_DRIVER_PHASE_VOLTAGE_DISABLE)
+    uint16_t u2_addata[7] = {0U};
+    int32_t  s4_addata[7] = {0};
+#else
+    uint16_t u2_addata[4];
+    int32_t  s4_addata[4];
+#endif
     motor_hal_driver_cfg_t const    * p_cfg        = p_ctrl->p_cfg;
     motor_hal_driver_extended_cfg_t * p_extend_cfg = (motor_hal_driver_extended_cfg_t *) p_cfg->p_extend;
 
@@ -700,24 +1555,48 @@ static void rm_motor_hal_driver_current_get (motor_hal_driver_instance_ctrl_t * 
     if (p_adc_instance != NULL)
     {
         p_adc_instance->p_api->read(p_adc_instance->p_ctrl, p_extend_cfg->i_u_ad_ch, &u2_addata[0]);
-        p_adc_instance->p_api->read(p_adc_instance->p_ctrl, p_extend_cfg->i_v_ad_ch, &u2_addata[1]);
+        if (MOTOR_HAL_DRIVER_SHUNT_TYPE_3_SHUNT == p_extend_cfg->shunt)
+        {
+            p_adc_instance->p_api->read(p_adc_instance->p_ctrl, p_extend_cfg->i_v_ad_ch, &u2_addata[1]);
+        }
+
         p_adc_instance->p_api->read(p_adc_instance->p_ctrl, p_extend_cfg->i_w_ad_ch, &u2_addata[2]);
         p_adc_instance->p_api->read(p_adc_instance->p_ctrl, p_extend_cfg->v_dc_ad_ch, &u2_addata[3]);
+ #if !defined(MOTOR_HAL_DRIVER_PHASE_VOLTAGE_DISABLE)
         p_adc_instance->p_api->read(p_adc_instance->p_ctrl, p_extend_cfg->v_u_ad_ch, &u2_addata[4]);
         p_adc_instance->p_api->read(p_adc_instance->p_ctrl, p_extend_cfg->v_v_ad_ch, &u2_addata[5]);
         p_adc_instance->p_api->read(p_adc_instance->p_ctrl, p_extend_cfg->v_w_ad_ch, &u2_addata[6]);
+ #endif
+    }
+    else
+    {
+        u2_addata[0] = 0U;
+        u2_addata[1] = 0U;
+        u2_addata[2] = 0U;
+        u2_addata[3] = 0U;
+ #if !defined(MOTOR_HAL_DRIVER_PHASE_VOLTAGE_DISABLE)
+        u2_addata[4] = 0U;
+        u2_addata[5] = 0U;
+        u2_addata[6] = 0U;
+ #endif
     }
 
 #else                                               /* MOTOR_HAL_DRIVER_CFG_ADC_B_SUPPORTED == 0 */
  #if (MOTOR_HAL_DRIVER_CFG_SUPPORT_SHARED_ADC == 0) /* Original ADC module support */
     p_adc_instance = p_cfg->p_adc_instance;
     p_adc_instance->p_api->read(p_adc_instance->p_ctrl, p_extend_cfg->i_u_ad_ch, &u2_addata[0]);
-    p_adc_instance->p_api->read(p_adc_instance->p_ctrl, p_extend_cfg->i_v_ad_ch, &u2_addata[1]);
+    if (MOTOR_HAL_DRIVER_SHUNT_TYPE_3_SHUNT == p_extend_cfg->shunt)
+    {
+        p_adc_instance->p_api->read(p_adc_instance->p_ctrl, p_extend_cfg->i_v_ad_ch, &u2_addata[1]);
+    }
+
     p_adc_instance->p_api->read(p_adc_instance->p_ctrl, p_extend_cfg->i_w_ad_ch, &u2_addata[2]);
     p_adc_instance->p_api->read(p_adc_instance->p_ctrl, p_extend_cfg->v_dc_ad_ch, &u2_addata[3]);
+  #if !defined(MOTOR_HAL_DRIVER_PHASE_VOLTAGE_DISABLE)
     p_adc_instance->p_api->read(p_adc_instance->p_ctrl, p_extend_cfg->v_u_ad_ch, &u2_addata[4]);
     p_adc_instance->p_api->read(p_adc_instance->p_ctrl, p_extend_cfg->v_v_ad_ch, &u2_addata[5]);
     p_adc_instance->p_api->read(p_adc_instance->p_ctrl, p_extend_cfg->v_w_ad_ch, &u2_addata[6]);
+  #endif
  #else                                 /* SUPPORT_SHARED_ADC == 1 */
     /* Read A/D converted data */
     adc_instance_t const * pp_adc_instance[2] =
@@ -729,8 +1608,11 @@ static void rm_motor_hal_driver_current_get (motor_hal_driver_instance_ctrl_t * 
     p_adc_instance = pp_adc_instance[p_extend_cfg->i_u_ad_unit];
     p_adc_instance->p_api->read(p_adc_instance->p_ctrl, p_extend_cfg->i_u_ad_ch, &u2_addata[0]);
 
-    p_adc_instance = pp_adc_instance[p_extend_cfg->i_v_ad_unit];
-    p_adc_instance->p_api->read(p_adc_instance->p_ctrl, p_extend_cfg->i_v_ad_ch, &u2_addata[1]);
+    if (MOTOR_HAL_DRIVER_SHUNT_TYPE_3_SHUNT == p_extend_cfg->shunt)
+    {
+        p_adc_instance = pp_adc_instance[p_extend_cfg->i_v_ad_unit];
+        p_adc_instance->p_api->read(p_adc_instance->p_ctrl, p_extend_cfg->i_v_ad_ch, &u2_addata[1]);
+    }
 
     p_adc_instance = pp_adc_instance[p_extend_cfg->i_w_ad_unit];
     p_adc_instance->p_api->read(p_adc_instance->p_ctrl, p_extend_cfg->i_w_ad_ch, &u2_addata[2]);
@@ -738,6 +1620,7 @@ static void rm_motor_hal_driver_current_get (motor_hal_driver_instance_ctrl_t * 
     p_adc_instance = pp_adc_instance[p_extend_cfg->v_dc_ad_unit];
     p_adc_instance->p_api->read(p_adc_instance->p_ctrl, p_extend_cfg->v_dc_ad_ch, &u2_addata[3]);
 
+  #if !defined(MOTOR_HAL_DRIVER_PHASE_VOLTAGE_DISABLE)
     p_adc_instance = pp_adc_instance[p_extend_cfg->v_u_ad_unit];
     p_adc_instance->p_api->read(p_adc_instance->p_ctrl, p_extend_cfg->v_u_ad_ch, &u2_addata[4]);
 
@@ -746,6 +1629,7 @@ static void rm_motor_hal_driver_current_get (motor_hal_driver_instance_ctrl_t * 
 
     p_adc_instance = pp_adc_instance[p_extend_cfg->v_w_ad_unit];
     p_adc_instance->p_api->read(p_adc_instance->p_ctrl, p_extend_cfg->v_w_ad_ch, &u2_addata[6]);
+  #endif
  #endif                                /* SUPPORT_SHARED_ADC == 1 */
 #endif                                 /* ADC_B_SUPPORTED == 0 */
 
@@ -768,6 +1652,7 @@ static void rm_motor_hal_driver_current_get (motor_hal_driver_instance_ctrl_t * 
     s4_addata[3] = (int32_t) u2_addata[3];
     s4_addata[3] = s4_addata[3] - (int32_t) (p_extend_cfg->ad_vdc_offset);
 
+#if !defined(MOTOR_HAL_DRIVER_PHASE_VOLTAGE_DISABLE)
     s4_addata[4] = (int32_t) u2_addata[4];
     s4_addata[4] = s4_addata[4] - (int32_t) (p_extend_cfg->ad_voltage_offset);
 
@@ -776,6 +1661,7 @@ static void rm_motor_hal_driver_current_get (motor_hal_driver_instance_ctrl_t * 
 
     s4_addata[6] = (int32_t) u2_addata[6];
     s4_addata[6] = s4_addata[6] - (int32_t) (p_extend_cfg->ad_voltage_offset);
+#endif
 
     /* Measure current A/D offset error */
     if (MOTOR_FUNDLIB_FLAG_SET == p_ctrl->active)
@@ -789,6 +1675,14 @@ static void rm_motor_hal_driver_current_get (motor_hal_driver_instance_ctrl_t * 
                 p_ctrl->sum_i_u_ad += s4_addata[0];
                 p_ctrl->sum_i_v_ad += s4_addata[1];
                 p_ctrl->sum_i_w_ad += s4_addata[2];
+#if !defined(MOTOR_HAL_DRIVER_PHASE_VOLTAGE_DISABLE)
+                if (MOTOR_HAL_DRIVER_120_SENSORLESS == p_extend_cfg->control_type)
+                {
+                    p_ctrl->sum_v_u_ad += s4_addata[4];
+                    p_ctrl->sum_v_v_ad += s4_addata[5];
+                    p_ctrl->sum_v_w_ad += s4_addata[6];
+                }
+#endif
                 p_ctrl->offset_calc_times++;
             }
             else
@@ -799,11 +1693,60 @@ static void rm_motor_hal_driver_current_get (motor_hal_driver_instance_ctrl_t * 
                                      (p_ctrl->offset_calc_digit & MOTOR_HAL_DRIVER_SHIFT_MASK);
                 p_ctrl->offset_i_w = p_ctrl->sum_i_w_ad >>
                                      (p_ctrl->offset_calc_digit & MOTOR_HAL_DRIVER_SHIFT_MASK);
+
+                p_ctrl->offset_calc_times = 0;
+
+                if (MOTOR_HAL_DRIVER_120_SENSORLESS == p_extend_cfg->control_type)
+                {
+                    p_ctrl->offset_off_v_u = p_ctrl->sum_v_u_ad >>
+                                             (p_ctrl->offset_calc_digit & MOTOR_HAL_DRIVER_SHIFT_MASK);
+                    p_ctrl->offset_off_v_v = p_ctrl->sum_v_v_ad >>
+                                             (p_ctrl->offset_calc_digit & MOTOR_HAL_DRIVER_SHIFT_MASK);
+                    p_ctrl->offset_off_v_w = p_ctrl->sum_v_w_ad >>
+                                             (p_ctrl->offset_calc_digit & MOTOR_HAL_DRIVER_SHIFT_MASK);
+
+                    p_ctrl->offset_calc_flag = MOTOR_FUNDLIB_FLAG_SET;
+
+                    /* IO output low-side active */
+                    rm_motor_hal_driver_output_start(p_ctrl);
+                }
+                else                   /* Except 120deg_sensorless */
+                {
+                    p_ctrl->offset_calc_flag = MOTOR_FUNDLIB_FLAG_SET;
+
+                    /* Enable PWM output */
+                    rm_motor_hal_driver_output_enable(p_ctrl);
+                }
+            }
+        }
+        else if (MOTOR_FUNDLIB_FLAG_SET == p_ctrl->offset_calc_flag)
+        {
+            if (p_ctrl->offset_calc_times < u2_temp_offset_count)
+            {
+#if !defined(MOTOR_HAL_DRIVER_PHASE_VOLTAGE_DISABLE)
+                p_ctrl->sum_v_u_ad += s4_addata[4];
+                p_ctrl->sum_v_v_ad += s4_addata[5];
+                p_ctrl->sum_v_w_ad += s4_addata[6];
+#endif
+                p_ctrl->offset_calc_times++;
+            }
+            else
+            {
+                p_ctrl->offset_v_u = p_ctrl->sum_v_u_ad >>
+                                     (p_ctrl->offset_calc_digit & MOTOR_HAL_DRIVER_SHIFT_MASK);
+                p_ctrl->offset_v_v = p_ctrl->sum_v_v_ad >>
+                                     (p_ctrl->offset_calc_digit & MOTOR_HAL_DRIVER_SHIFT_MASK);
+                p_ctrl->offset_v_w = p_ctrl->sum_v_w_ad >>
+                                     (p_ctrl->offset_calc_digit & MOTOR_HAL_DRIVER_SHIFT_MASK);
+
                 p_ctrl->offset_calc_flag = MOTOR_FUNDLIB_FLAG_SET;
 
                 /* Enable PWM output */
                 rm_motor_hal_driver_output_enable(p_ctrl);
             }
+        }
+        else
+        {
         }
     }
     else
@@ -824,15 +1767,37 @@ static void rm_motor_hal_driver_current_get (motor_hal_driver_instance_ctrl_t * 
         {
             s4_addata[1] = -(s4_addata[0] + s4_addata[2]);
         }
+
+#if !defined(MOTOR_HAL_DRIVER_PHASE_VOLTAGE_DISABLE)
+        if (MOTOR_HAL_DRIVER_120_SENSORLESS == p_extend_cfg->control_type)
+        {
+            if (MOTOR_FUNDLIB_FLAG_SET == p_ctrl->active)
+            {
+                s4_addata[4] = s4_addata[4] - p_ctrl->offset_v_u;
+                s4_addata[5] = s4_addata[5] - p_ctrl->offset_v_v;
+                s4_addata[6] = s4_addata[6] - p_ctrl->offset_v_w;
+            }
+            else
+            {
+                s4_addata[4] = s4_addata[4] - p_ctrl->offset_off_v_u;
+                s4_addata[5] = s4_addata[5] - p_ctrl->offset_off_v_v;
+                s4_addata[6] = s4_addata[6] - p_ctrl->offset_off_v_w;
+            }
+        }
+#endif
     }
 
-    p_ctrl->i_u_ad  = -CCAL_MUL((ccal_num_t) s4_addata[0], p_extend_cfg->sf_ad_current, 0);
-    p_ctrl->i_v_ad  = -CCAL_MUL((ccal_num_t) s4_addata[1], p_extend_cfg->sf_ad_current, 0);
-    p_ctrl->i_w_ad  = -CCAL_MUL((ccal_num_t) s4_addata[2], p_extend_cfg->sf_ad_current, 0);
-    p_ctrl->v_dc_ad = CCAL_MUL((ccal_num_t) s4_addata[3], p_extend_cfg->sf_ad_vdc, 0);
-    p_ctrl->v_u_ad  = CCAL_MUL((ccal_num_t) s4_addata[4], p_extend_cfg->sf_ad_voltage, 0);
-    p_ctrl->v_v_ad  = CCAL_MUL((ccal_num_t) s4_addata[5], p_extend_cfg->sf_ad_voltage, 0);
-    p_ctrl->v_w_ad  = CCAL_MUL((ccal_num_t) s4_addata[6], p_extend_cfg->sf_ad_voltage, 0);
+    /* tempolally If p_ctrl becomes ccal, it will be deleted. */
+    p_ctrl->i_u_ad  = -CCAL_MUL_32((ccal_num_t) s4_addata[0], p_extend_cfg->sf_ad_current, 0);
+    p_ctrl->i_v_ad  = -CCAL_MUL_32((ccal_num_t) s4_addata[1], p_extend_cfg->sf_ad_current, 0);
+    p_ctrl->i_w_ad  = -CCAL_MUL_32((ccal_num_t) s4_addata[2], p_extend_cfg->sf_ad_current, 0);
+    p_ctrl->v_dc_ad = CCAL_MUL_32((ccal_num_t) s4_addata[3], p_extend_cfg->sf_ad_vdc, 0);
+
+#if !defined(MOTOR_HAL_DRIVER_PHASE_VOLTAGE_DISABLE)
+    p_ctrl->v_u_ad = CCAL_MUL_32((ccal_num_t) s4_addata[4], p_extend_cfg->sf_ad_voltage, 0);
+    p_ctrl->v_v_ad = CCAL_MUL_32((ccal_num_t) s4_addata[5], p_extend_cfg->sf_ad_voltage, 0);
+    p_ctrl->v_w_ad = CCAL_MUL_32((ccal_num_t) s4_addata[6], p_extend_cfg->sf_ad_voltage, 0);
+#endif
 }                                      /* End of function rm_motor_hal_driver_current_get */
 
 /***********************************************************************************************************************
@@ -951,10 +1916,11 @@ static void rm_motor_hal_driver_1shunt_current_get (motor_hal_driver_instance_ct
     s4_addata[6] = (int32_t) u2_addata[3];
     s4_addata[6] = s4_addata[6] - (int32_t) (p_extend_cfg->ad_voltage_offset);
 
-    p_ctrl->v_dc_ad = CCAL_MUL((ccal_num_t) s4_addata[3], p_extend_cfg->sf_ad_vdc, 0);
-    p_ctrl->v_u_ad  = CCAL_MUL((ccal_num_t) s4_addata[4], p_extend_cfg->sf_ad_voltage, 0);
-    p_ctrl->v_v_ad  = CCAL_MUL((ccal_num_t) s4_addata[5], p_extend_cfg->sf_ad_voltage, 0);
-    p_ctrl->v_w_ad  = CCAL_MUL((ccal_num_t) s4_addata[6], p_extend_cfg->sf_ad_voltage, 0);
+    /* tempolally If p_ctrl becomes ccal, it will be deleted. */
+    p_ctrl->v_dc_ad = CCAL_MUL_32((ccal_num_t) s4_addata[3], p_extend_cfg->sf_ad_vdc, 0);
+    p_ctrl->v_u_ad  = CCAL_MUL_32((ccal_num_t) s4_addata[4], p_extend_cfg->sf_ad_voltage, 0);
+    p_ctrl->v_v_ad  = CCAL_MUL_32((ccal_num_t) s4_addata[5], p_extend_cfg->sf_ad_voltage, 0);
+    p_ctrl->v_w_ad  = CCAL_MUL_32((ccal_num_t) s4_addata[6], p_extend_cfg->sf_ad_voltage, 0);
 
     /* Translate double buffer A/D data to 3 phase currents */
     s4_Iac_ad[0] = (int32_t) u2_Iac_raw0;
@@ -1060,9 +2026,10 @@ static void rm_motor_hal_driver_1shunt_current_get (motor_hal_driver_instance_ct
         }
     }
 
-    p_ctrl->i_u_ad = CCAL_MUL((ccal_num_t) s4_addata[0], p_extend_cfg->sf_ad_current, 0);
-    p_ctrl->i_v_ad = CCAL_MUL((ccal_num_t) s4_addata[1], p_extend_cfg->sf_ad_current, 0);
-    p_ctrl->i_w_ad = CCAL_MUL((ccal_num_t) s4_addata[2], p_extend_cfg->sf_ad_current, 0);
+    /* tempolally If p_ctrl becomes ccal, it will be deleted. */
+    p_ctrl->i_u_ad = CCAL_MUL_32((ccal_num_t) s4_addata[0], p_extend_cfg->sf_ad_current, 0);
+    p_ctrl->i_v_ad = CCAL_MUL_32((ccal_num_t) s4_addata[1], p_extend_cfg->sf_ad_current, 0);
+    p_ctrl->i_w_ad = CCAL_MUL_32((ccal_num_t) s4_addata[2], p_extend_cfg->sf_ad_current, 0);
 }                                      /* End of function rm_motor_hal_driver_1shunt_current_get */
 
 /***********************************************************************************************************************
@@ -1148,9 +2115,15 @@ static void rm_motor_hal_driver_1shunt_modulation (motor_hal_driver_instance_ctr
                                            &(mod_out[0]), &p_ctrl->maxvoltage_flag, p_ctrl->modulation_method);
 
 /* Duty shift and trigger timing for 1shunt */
-        s4_ref_max = (int32_t) (u4_temp_base - (uint32_t) ((ccal_num_t) u4_temp_base * mod_out[0]) + u2_temp_deadt2);
-        s4_ref_mid = (int32_t) (u4_temp_base - (uint32_t) ((ccal_num_t) u4_temp_base * mod_out[1]) + u2_temp_deadt2);
-        s4_ref_min = (int32_t) (u4_temp_base - (uint32_t) ((ccal_num_t) u4_temp_base * mod_out[2]) + u2_temp_deadt2);
+        s4_ref_max = (int32_t) (u4_temp_base -
+                                (uint32_t) CCAL_MUL_32((ccal_num_t) u4_temp_base, mod_out[0], MTR_Q_DUTY) +
+                                u2_temp_deadt2);
+        s4_ref_mid = (int32_t) (u4_temp_base -
+                                (uint32_t) CCAL_MUL_32((ccal_num_t) u4_temp_base, mod_out[1], MTR_Q_DUTY) +
+                                u2_temp_deadt2);
+        s4_ref_min = (int32_t) (u4_temp_base -
+                                (uint32_t) CCAL_MUL_32((ccal_num_t) u4_temp_base, mod_out[2], MTR_Q_DUTY) +
+                                u2_temp_deadt2);
 
         max_phase         = MOTOR_HAL_DRIVER_PHASE_U_PHASE;
         p_ctrl->mid_phase = MOTOR_HAL_DRIVER_PHASE_V_PHASE;
@@ -1354,6 +2327,30 @@ static void rm_motor_hal_driver_pin_cfg (bsp_io_port_pin_t pin, uint32_t cfg)
 }                                      /* End of function rm_motor_hal_driver_pin_cfg() */
 
 /***********************************************************************************************************************
+ * Function Name : rm_motor_hal_driver_output_start
+ * Description   : Enable port output without PWM
+ * Arguments     : p_ctrl - The pointer to the motor driver module instance
+ * Return Value  : None
+ **********************************************************************************************************************/
+static void rm_motor_hal_driver_output_start (motor_hal_driver_instance_ctrl_t * p_ctrl)
+{
+    motor_hal_driver_cfg_t          * p_cfg      = (motor_hal_driver_cfg_t *) p_ctrl->p_cfg;
+    motor_hal_driver_extended_cfg_t * p_extended = (motor_hal_driver_extended_cfg_t *) p_cfg->p_extend;
+
+    /* IO Port Settings for GPT Output */
+    p_ctrl->gtioca_low_cfg  &= MOTOR_HAL_DRIVER_IO_PORT_GPIO_MASK;
+    p_ctrl->gtiocb_high_cfg &= MOTOR_HAL_DRIVER_IO_PORT_GPIO_MASK;
+
+    /* Set pin function */
+    rm_motor_hal_driver_pin_cfg(p_extended->port_up, p_ctrl->gtioca_low_cfg);
+    rm_motor_hal_driver_pin_cfg(p_extended->port_un, p_ctrl->gtiocb_high_cfg);
+    rm_motor_hal_driver_pin_cfg(p_extended->port_vp, p_ctrl->gtioca_low_cfg);
+    rm_motor_hal_driver_pin_cfg(p_extended->port_vn, p_ctrl->gtiocb_high_cfg);
+    rm_motor_hal_driver_pin_cfg(p_extended->port_wp, p_ctrl->gtioca_low_cfg);
+    rm_motor_hal_driver_pin_cfg(p_extended->port_wn, p_ctrl->gtiocb_high_cfg);
+}                                      /* End of function rm_motor_hal_driver_output_start */
+
+/***********************************************************************************************************************
  * Function Name : rm_motor_hal_driver_output_enable
  * Description   : Enable PWM output
  * Arguments     : p_ctrl - The pointer to the motor driver module instance
@@ -1431,8 +2428,19 @@ static void rm_motor_hal_driver_output_disable (motor_hal_driver_instance_ctrl_t
  **********************************************************************************************************************/
 static void rm_motor_hal_driver_cyclic (adc_callback_args_t * p_args)
 {
-    motor_hal_driver_instance_ctrl_t * p_instance = (motor_hal_driver_instance_ctrl_t *) p_args->p_context;
+    motor_hal_driver_instance_ctrl_t * p_instance;
     motor_hal_driver_callback_args_t   temp_args_t;
+    motor_hal_driver_extended_cfg_t  * p_extended_cfg;
+
+#if MOTOR_HAL_DRIVER_CFG_PARAM_CHECKING_ENABLE
+    if ((NULL == p_args) || (NULL == p_args->p_context))
+    {
+        return;
+    }
+#endif
+
+    p_instance     = (motor_hal_driver_instance_ctrl_t *) p_args->p_context;
+    p_extended_cfg = (motor_hal_driver_extended_cfg_t *) p_instance->p_cfg->p_extend;
 
     /* Get A/D converted data (Phase current & main line voltage) */
     rm_motor_hal_driver_current_get(p_instance);
@@ -1447,10 +2455,13 @@ static void rm_motor_hal_driver_cyclic (adc_callback_args_t * p_args)
             (p_instance->p_cfg->p_callback)(&temp_args_t);
         }
 
-        /* PWM modulation */
-        if (MOTOR_FUNDLIB_FLAG_SET == p_instance->offset_calc_flag)
+        if (MOTOR_HAL_DRIVER_180_SINE == p_extended_cfg->control_type)
         {
-            rm_motor_hal_driver_modulation(p_instance);
+            /* PWM modulation */
+            if (MOTOR_FUNDLIB_FLAG_SET == p_instance->offset_calc_flag)
+            {
+                rm_motor_hal_driver_modulation(p_instance);
+            }
         }
     }
 }                                      /* End of function rm_motor_hal_driver_cyclic */

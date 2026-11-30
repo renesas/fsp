@@ -12,7 +12,7 @@
  **********************************************************************************************************************/
 #include "bsp_api.h"
 
-/** Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
+/* Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
 FSP_HEADER
 
 /**********************************************************************************************************************
@@ -254,7 +254,7 @@ typedef struct st_sdmmc_priv_csd_reg
     };
 } sdmmc_priv_csd_reg_t;
 
-/** Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
+/* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
 FSP_FOOTER
 
 #endif

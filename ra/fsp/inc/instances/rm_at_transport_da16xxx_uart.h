@@ -82,5 +82,5 @@ fsp_err_t rm_at_transport_da16xxx_uartClose(at_transport_da16xxx_ctrl_t * const 
 #endif                                 // RM_AT_TRANSPORT_DA16XXX_H
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup AT_TRANSPORT_DA16XXX)
+ * @} (end addtogroup AT_TRANSPORT_DA16XXX_UART)
  **********************************************************************************************************************/

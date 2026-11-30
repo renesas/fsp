@@ -8,12 +8,12 @@
 
 #if BSP_CFG_RTOS
 
-/**********************************************************************************************************************
+/*******************************************************************************************************************//**
  * @brief Initialize a recursive mutex.
  *
  * @retval FSP_SUCCESS              successfully initialized.
  * @retval FSP_ERR_INTERNAL         RTOS internal error.
- * @retval FSP_ERR_UNSUPPORTED      RTOS not supported.
+ * @retval FSP_ERR_UNSUPPORTED      Not supported by selected RTOS.
  *********************************************************************************************************************/
 fsp_err_t rm_comms_recursive_mutex_initialize (rm_comms_mutex_t * p_mutex)
 {
@@ -32,12 +32,12 @@ fsp_err_t rm_comms_recursive_mutex_initialize (rm_comms_mutex_t * p_mutex)
     return ret;
 }
 
-/**********************************************************************************************************************
+/*******************************************************************************************************************//**
  * @brief Desctroy a recursive mutex.
  *
  * @retval FSP_SUCCESS              successfully configured.
  * @retval FSP_ERR_INTERNAL         RTOS internal error.
- * @retval FSP_ERR_UNSUPPORTED      RTOS not supported.
+ * @retval FSP_ERR_UNSUPPORTED      Not supported by selected RTOS.
  *********************************************************************************************************************/
 fsp_err_t rm_comms_recursive_mutex_destroy (rm_comms_mutex_t * p_mutex)
 {
@@ -55,12 +55,12 @@ fsp_err_t rm_comms_recursive_mutex_destroy (rm_comms_mutex_t * p_mutex)
     return ret;
 }
 
-/**********************************************************************************************************************
+/*******************************************************************************************************************//**
  * @brief Acquire a recursive mutex.
  *
  * @retval FSP_SUCCESS              successfully configured.
  * @retval FSP_ERR_INTERNAL         RTOS internal error.
- * @retval FSP_ERR_UNSUPPORTED      RTOS not supported.
+ * @retval FSP_ERR_UNSUPPORTED      Not supported by selected RTOS.
  *********************************************************************************************************************/
 fsp_err_t rm_comms_recursive_mutex_acquire (rm_comms_mutex_t * p_mutex, uint32_t const timeout)
 {
@@ -79,12 +79,12 @@ fsp_err_t rm_comms_recursive_mutex_acquire (rm_comms_mutex_t * p_mutex, uint32_t
     return ret;
 }
 
-/**********************************************************************************************************************
+/*******************************************************************************************************************//**
  * @brief Release a recursive mutex.
  *
  * @retval FSP_SUCCESS              successfully configured.
  * @retval FSP_ERR_INTERNAL         RTOS internal error.
- * @retval FSP_ERR_UNSUPPORTED      RTOS not supported.
+ * @retval FSP_ERR_UNSUPPORTED      Not supported by selected RTOS.
  *********************************************************************************************************************/
 fsp_err_t rm_comms_recursive_mutex_release (rm_comms_mutex_t * p_mutex)
 {
@@ -103,12 +103,12 @@ fsp_err_t rm_comms_recursive_mutex_release (rm_comms_mutex_t * p_mutex)
     return ret;
 }
 
-/**********************************************************************************************************************
+/*******************************************************************************************************************//**
  * @brief Initialize a semaphore.
  *
  * @retval FSP_SUCCESS              successfully initialized.
  * @retval FSP_ERR_INTERNAL         RTOS internal error.
- * @retval FSP_ERR_UNSUPPORTED      RTOS not supported.
+ * @retval FSP_ERR_UNSUPPORTED      Not supported by selected RTOS.
  *********************************************************************************************************************/
 fsp_err_t rm_comms_semaphore_initialize (rm_comms_semaphore_t * p_semaphore)
 {
@@ -127,12 +127,12 @@ fsp_err_t rm_comms_semaphore_initialize (rm_comms_semaphore_t * p_semaphore)
     return ret;
 }
 
-/**********************************************************************************************************************
+/*******************************************************************************************************************//**
  * @brief Desctroy a semaphore.
  *
  * @retval FSP_SUCCESS              successfully configured.
  * @retval FSP_ERR_INTERNAL         RTOS internal error.
- * @retval FSP_ERR_UNSUPPORTED      RTOS not supported.
+ * @retval FSP_ERR_UNSUPPORTED      Not supported by selected RTOS.
  *********************************************************************************************************************/
 fsp_err_t rm_comms_semaphore_destroy (rm_comms_semaphore_t * p_semaphore)
 {
@@ -150,12 +150,12 @@ fsp_err_t rm_comms_semaphore_destroy (rm_comms_semaphore_t * p_semaphore)
     return ret;
 }
 
-/**********************************************************************************************************************
+/*******************************************************************************************************************//**
  * @brief Acquire a semaphore.
  *
  * @retval FSP_SUCCESS              successfully configured.
  * @retval FSP_ERR_INTERNAL         RTOS internal error.
- * @retval FSP_ERR_UNSUPPORTED      RTOS not supported.
+ * @retval FSP_ERR_UNSUPPORTED      Not supported by selected RTOS.
  *********************************************************************************************************************/
 fsp_err_t rm_comms_semaphore_acquire (rm_comms_semaphore_t * p_semaphore, uint32_t const timeout)
 {
@@ -174,12 +174,12 @@ fsp_err_t rm_comms_semaphore_acquire (rm_comms_semaphore_t * p_semaphore, uint32
     return ret;
 }
 
-/**********************************************************************************************************************
+/*******************************************************************************************************************//**
  * @brief Release a semaphore.
  *
  * @retval FSP_SUCCESS              successfully configured.
  * @retval FSP_ERR_INTERNAL         RTOS internal error.
- * @retval FSP_ERR_UNSUPPORTED      RTOS not supported.
+ * @retval FSP_ERR_UNSUPPORTED      Not supported by selected RTOS.
  *********************************************************************************************************************/
 fsp_err_t rm_comms_semaphore_release (rm_comms_semaphore_t * p_semaphore)
 {

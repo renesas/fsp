@@ -64,7 +64,7 @@ UINT sce_nx_crypto_ecdsa_sign (NX_CRYPTO_EC * curve,
                                       RM_NETX_SECURE_CRYPTO_P384_CURVE_SIZE_BYTES)) / 4U] = {0};
 
     /* May need to 0 pad the private key. This is also used to 0 pad the digest. */
-    uint8_t work_buffer[RM_NETX_SECURE_CRYPTO_P384_CURVE_SIZE_BYTES * 2] = {0};
+    uint8_t work_buffer[RM_NETX_SECURE_CRYPTO_P384_CURVE_SIZE_BYTES * 2] __attribute__((aligned(4)))= {0};
 
     /* Due to the padding logic in the NX stack the signature buffers will not be word aligned.
      * Create local buffers to store the generated signature and copy those to the byte aligned signature buffers.
@@ -261,7 +261,7 @@ UINT sce_nx_crypto_ecdsa_verify (NX_CRYPTO_EC * curve,
      * *-Any larger hash data will be truncated.
      * *-Any smaller data will be 0-padded to the LEFT.
      *//* Allocate largest buffer size we support */
-    uint8_t  digest[RM_NETX_SECURE_CRYPTO_LARGEST_SUPPORTED_SIGNATURE_SIZE_WORDS * 4U] = {0};
+    uint8_t  digest[RM_NETX_SECURE_CRYPTO_LARGEST_SUPPORTED_SIGNATURE_SIZE_WORDS * 4U] __attribute__((aligned(4)))= {0};
     uint32_t idx = (curve_size > hash_length) ? (curve_size - hash_length) : 0;
 
     /* Start after 8 bytes to prevent another memory adjustment for 224 and 192 bit curves. This will serve as 0 padding offset.
@@ -328,7 +328,7 @@ UINT sce_nx_crypto_ecdsa_verify (NX_CRYPTO_EC * curve,
                      signature_s,
                      s_size);
  #if (0 == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) && (0 == BSP_FEATURE_RSIP_RSIP_E11A_SUPPORTED) && \
-    (0 == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) /*RSIP-E11A, RSIP-E31A, RSIP-E51A use plain public key*/
+    (0 == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) && (0 == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) /*RSIP-E11A, RSIP-E31A, RSIP-E51A, RSIP-E50D use plain public key*/
     /* Install the plaintext public key to get the formatted public key */
     err = HW_SCE_GenerateOemKeyIndexPrivate(SCE_OEM_KEY_TYPE_PLAIN,
                                             key_command,

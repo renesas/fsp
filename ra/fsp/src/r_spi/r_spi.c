@@ -240,6 +240,10 @@ fsp_err_t R_SPI_Open (spi_ctrl_t * p_api_ctrl, spi_cfg_t const * const p_cfg)
  * @retval  FSP_ERR_ASSERTION             NULL pointer to control or destination parameters or transfer length is zero.
  * @retval  FSP_ERR_NOT_OPEN              The channel has not been opened. Open channel first.
  * @retval  FSP_ERR_IN_USE                A transfer is already in progress.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref transfer_api_t::infoGet
+ *         * @ref transfer_api_t::reconfigure
  **********************************************************************************************************************/
 fsp_err_t R_SPI_Read (spi_ctrl_t * const    p_api_ctrl,
                       void                * p_dest,
@@ -261,6 +265,10 @@ fsp_err_t R_SPI_Read (spi_ctrl_t * const    p_api_ctrl,
  * @retval  FSP_ERR_ASSERTION               NULL pointer to control or source parameters or transfer length is zero.
  * @retval  FSP_ERR_NOT_OPEN                The channel has not been opened. Open the channel first.
  * @retval  FSP_ERR_IN_USE                  A transfer is already in progress.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref transfer_api_t::infoGet
+ *         * @ref transfer_api_t::reconfigure
  **********************************************************************************************************************/
 fsp_err_t R_SPI_Write (spi_ctrl_t * const    p_api_ctrl,
                        void const          * p_src,
@@ -282,6 +290,10 @@ fsp_err_t R_SPI_Write (spi_ctrl_t * const    p_api_ctrl,
  *                                        transfer length is zero.
  * @retval  FSP_ERR_NOT_OPEN              The channel has not been opened. Open the channel first.
  * @retval  FSP_ERR_IN_USE                A transfer is already in progress.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref transfer_api_t::infoGet
+ *         * @ref transfer_api_t::reconfigure
  *********************************************************************************************************************/
 fsp_err_t R_SPI_WriteRead (spi_ctrl_t * const    p_api_ctrl,
                            void const          * p_src,
@@ -553,13 +565,6 @@ static void r_spi_hw_config (spi_instance_ctrl_t * p_ctrl)
     /* Enable Receive Buffer Full interrupt. */
     spcr |= R_SPI0_SPCR_SPRIE_Msk;
 
-    /* The TXI interrupt is not needed when TRANSMIT_FROM_RXI_ISR optimization is enabled. */
-#if SPI_TRANSMIT_FROM_RXI_ISR == 0
-
-    /* Enable Transmit Buffer Empty interrupt. */
-    spcr |= R_SPI0_SPCR_SPTIE_Msk;
-#endif
-
     /* Enable Error interrupt. */
     spcr |= R_SPI0_SPCR_SPEIE_Msk;
 
@@ -577,12 +582,6 @@ static void r_spi_hw_config (spi_instance_ctrl_t * p_ctrl)
 
     /* Configure Bit Order (MSB,LSB) */
     spcmd0 |= (uint32_t) p_ctrl->p_cfg->bit_order << R_SPI0_SPCMD0_LSBF_Pos;
-
-    if (p_ctrl->p_cfg->p_transfer_tx)
-    {
-        /* Transmit Buffer Empty IRQ must be enabled for DTC even if TRANSMIT_FROM_RXI is enabled. */
-        spcr |= R_SPI0_SPCR_SPTIE_Msk;
-    }
 
     spi_extended_cfg_t * p_extend = ((spi_extended_cfg_t *) p_ctrl->p_cfg->p_extend);
 
@@ -843,8 +842,10 @@ static void r_spi_start_transfer (spi_instance_ctrl_t * p_ctrl)
  * @retval     FSP_ERR_ASSERTION An argument is invalid.
  * @retval     FSP_ERR_NOT_OPEN  The instance has not been initialized.
  * @retval     FSP_ERR_IN_USE    A transfer is already in progress.
- * @return                       See @ref RENESAS_ERROR_CODES for other possible return codes. This function internally
- *                               calls @ref transfer_api_t::reconfigure.
+ * @return                       See @ref RENESAS_ERROR_CODES for other possible return codes.
+ *                               This function calls:
+ *                               * @ref transfer_api_t::infoGet
+ *                               * @ref transfer_api_t::reconfigure
  **********************************************************************************************************************/
 static fsp_err_t r_spi_write_read_common (spi_ctrl_t * const    p_api_ctrl,
                                           void const          * p_src,

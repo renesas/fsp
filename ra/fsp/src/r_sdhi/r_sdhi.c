@@ -307,6 +307,9 @@ const sdmmc_api_t g_sdmmc_on_sdhi =
  *                                             structure.
  * @retval     FSP_ERR_IRQ_BSP_DISABLED        Access interrupt is not enabled.
  * @retval     FSP_ERR_IP_CHANNEL_NOT_PRESENT  Requested channel does not exist on this MCU.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref transfer_api_t::open
  **********************************************************************************************************************/
 fsp_err_t R_SDHI_Open (sdmmc_ctrl_t * const p_api_ctrl, sdmmc_cfg_t const * const p_cfg)
 {
@@ -388,7 +391,9 @@ fsp_err_t R_SDHI_Open (sdmmc_ctrl_t * const p_api_ctrl, sdmmc_cfg_t const * cons
  * @retval     FSP_ERR_CARD_INIT_FAILED  Device was not identified as an SD card or eMMC device.
  * @retval     FSP_ERR_RESPONSE          Device responded with an error.
  * @retval     FSP_ERR_TIMEOUT           Device did not respond.
- * @retval     FSP_ERR_DEVICE_BUSY       Device is holding DAT0 low (device is busy) or another operation is ongoing.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref transfer_api_t::reconfigure
  **********************************************************************************************************************/
 fsp_err_t R_SDHI_MediaInit (sdmmc_ctrl_t * const p_api_ctrl, sdmmc_device_t * const p_device)
 {
@@ -446,6 +451,9 @@ fsp_err_t R_SDHI_MediaInit (sdmmc_ctrl_t * const p_api_ctrl, sdmmc_device_t * co
  * @retval     FSP_ERR_NOT_OPEN              Driver has not been initialized.
  * @retval     FSP_ERR_CARD_NOT_INITIALIZED  Card was unplugged.
  * @retval     FSP_ERR_DEVICE_BUSY           Driver is busy with a previous operation.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref transfer_api_t::reconfigure
  **********************************************************************************************************************/
 fsp_err_t R_SDHI_Read (sdmmc_ctrl_t * const p_api_ctrl,
                        uint8_t * const      p_dest,
@@ -505,6 +513,9 @@ fsp_err_t R_SDHI_Read (sdmmc_ctrl_t * const p_api_ctrl,
  * @retval     FSP_ERR_DEVICE_BUSY           Driver is busy with a previous operation.
  * @retval     FSP_ERR_CARD_WRITE_PROTECTED  SD card is Write Protected.
  * @retval     FSP_ERR_WRITE_FAILED          Write operation failed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref transfer_api_t::reconfigure
  **********************************************************************************************************************/
 fsp_err_t R_SDHI_Write (sdmmc_ctrl_t * const  p_api_ctrl,
                         uint8_t const * const p_source,
@@ -859,7 +870,7 @@ fsp_err_t R_SDHI_Close (sdmmc_ctrl_t * const p_api_ctrl)
 }
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup SDMMC)
+ * @} (end addtogroup SDHI)
  **********************************************************************************************************************/
 
 /***********************************************************************************************************************
@@ -1158,7 +1169,6 @@ static void r_sdhi_command_send_no_wait (sdhi_instance_ctrl_t * p_ctrl, uint32_t
  * @retval     FSP_SUCCESS          Command sent and response received, no errors in response.
  * @retval     FSP_ERR_RESPONSE     Device responded with an error.
  * @retval     FSP_ERR_TIMEOUT      Device did not respond.
- * @retval     FSP_ERR_DEVICE_BUSY  Device is holding DAT0 low (device is busy) or another operation is ongoing.
  **********************************************************************************************************************/
 static fsp_err_t r_sdhi_command_send (sdhi_instance_ctrl_t * p_ctrl, uint32_t command, uint32_t argument)
 {
@@ -1279,10 +1289,8 @@ static fsp_err_t r_sdhi_hw_cfg (sdhi_instance_ctrl_t * const p_ctrl)
  *
  * @retval     FSP_SUCCESS               Operation completed successfully.
  * @retval     FSP_ERR_CARD_INIT_FAILED  Device could not be identified.
- * @retval     FSP_ERR_ASSERTION         Card detection configured but not supported.
  * @retval     FSP_ERR_RESPONSE          Device responded with an error.
  * @retval     FSP_ERR_TIMEOUT           Device did not respond.
- * @retval     FSP_ERR_DEVICE_BUSY       Device is holding DAT0 low (device is busy) or another operation is ongoing.
  **********************************************************************************************************************/
 static fsp_err_t r_sdhi_card_identify (sdhi_instance_ctrl_t * const p_ctrl)
 {
@@ -1335,7 +1343,9 @@ static fsp_err_t r_sdhi_card_identify (sdhi_instance_ctrl_t * const p_ctrl)
  * @retval     FSP_ERR_CARD_INIT_FAILED  Operation failed.
  * @retval     FSP_ERR_RESPONSE     Device responded with an error.
  * @retval     FSP_ERR_TIMEOUT      Device did not respond.
- * @retval     FSP_ERR_DEVICE_BUSY       Device is holding DAT0 low (device is busy) or another operation is ongoing.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref transfer_api_t::reconfigure
  **********************************************************************************************************************/
 static fsp_err_t r_sdhi_bus_cfg (sdhi_instance_ctrl_t * const p_ctrl)
 {
@@ -1414,7 +1424,6 @@ static void r_sdhi_read_write_common (sdhi_instance_ctrl_t * const p_ctrl,
  * @retval     FSP_SUCCESS          Card type is set if the device is an SD card.
  * @retval     FSP_ERR_RESPONSE     Device responded with an error.
  * @retval     FSP_ERR_TIMEOUT      Device did not respond.
- * @retval     FSP_ERR_DEVICE_BUSY  Device is holding DAT0 low (device is busy) or another operation is ongoing.
  **********************************************************************************************************************/
 static fsp_err_t r_sdhi_sd_card_check (sdhi_instance_ctrl_t * const p_ctrl)
 {
@@ -1485,7 +1494,6 @@ static fsp_err_t r_sdhi_sd_card_check (sdhi_instance_ctrl_t * const p_ctrl)
  * @retval     FSP_SUCCESS          Card type is set if the device is an eMMC card.
  * @retval     FSP_ERR_RESPONSE     Device responded with an error.
  * @retval     FSP_ERR_TIMEOUT      Device did not respond.
- * @retval     FSP_ERR_DEVICE_BUSY  Device is holding DAT0 low (device is busy) or another operation is ongoing.
  **********************************************************************************************************************/
 static fsp_err_t r_sdhi_emmc_check (sdhi_instance_ctrl_t * const p_ctrl)
 {
@@ -1584,7 +1592,9 @@ static fsp_err_t r_sdhi_wait_for_device (sdhi_instance_ctrl_t * const p_ctrl)
  * @retval     FSP_ERR_TIMEOUT           Device did not respond.
  * @retval     FSP_ERR_CARD_INIT_FAILED  Timeout setting divider or operation is still too fast at maximum divider
  *                                       (unlikely).
- * @retval     FSP_ERR_DEVICE_BUSY       Device is holding DAT0 low (device is busy) or another operation is ongoing.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref transfer_api_t::reconfigure
  **********************************************************************************************************************/
 static fsp_err_t r_sdhi_clock_optimize (sdhi_instance_ctrl_t * const p_ctrl,
                                         uint32_t                     rca,
@@ -1699,6 +1709,9 @@ static fsp_err_t r_sdhi_wait_for_event (sdhi_instance_ctrl_t * const p_ctrl, uin
  * @retval     FSP_ERR_RESPONSE     Device responded with an error.
  * @retval     FSP_ERR_TIMEOUT      Device did not respond.
  * @retval     FSP_ERR_INTERNAL     Error in response from card during switch to high speed mode.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref transfer_api_t::reconfigure
  **********************************************************************************************************************/
 static fsp_err_t r_sdhi_sd_high_speed (sdhi_instance_ctrl_t * const p_ctrl)
 {
@@ -1746,7 +1759,6 @@ static fsp_err_t r_sdhi_sd_high_speed (sdhi_instance_ctrl_t * const p_ctrl)
  * @retval     FSP_SUCCESS          Card specific data stored in provided pointer.
  * @retval     FSP_ERR_RESPONSE     Device responded with an error.
  * @retval     FSP_ERR_TIMEOUT      Device did not respond.
- * @retval     FSP_ERR_DEVICE_BUSY  Device is holding DAT0 low (device is busy) or another operation is ongoing.
  **********************************************************************************************************************/
 static fsp_err_t r_sdhi_csd_save (sdhi_instance_ctrl_t * const p_ctrl,
                                   uint32_t                     rca,
@@ -1830,6 +1842,9 @@ static fsp_err_t r_sdhi_csd_save (sdhi_instance_ctrl_t * const p_ctrl,
  *                                  if it was not determined previously.
  * @retval     FSP_ERR_RESPONSE     Device responded with an error.
  * @retval     FSP_ERR_TIMEOUT      Device did not respond.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref transfer_api_t::reconfigure
  **********************************************************************************************************************/
 static fsp_err_t r_sdhi_csd_extended_get (sdhi_instance_ctrl_t * const p_ctrl, uint32_t rca, uint8_t * p_device_type)
 {
@@ -1865,6 +1880,9 @@ static fsp_err_t r_sdhi_csd_extended_get (sdhi_instance_ctrl_t * const p_ctrl, u
  * @retval     FSP_SUCCESS          Requested data read into internal buffer.
  * @retval     FSP_ERR_RESPONSE     Device responded with an error.
  * @retval     FSP_ERR_TIMEOUT      Device did not respond.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref transfer_api_t::reconfigure
  **********************************************************************************************************************/
 static fsp_err_t r_sdhi_read_and_block (sdhi_instance_ctrl_t * const p_ctrl,
                                         uint32_t                     command,
@@ -1893,7 +1911,6 @@ static fsp_err_t r_sdhi_read_and_block (sdhi_instance_ctrl_t * const p_ctrl,
  * @retval     FSP_SUCCESS          Relative card address is assigned and device is in standby state.
  * @retval     FSP_ERR_RESPONSE     Device responded with an error.
  * @retval     FSP_ERR_TIMEOUT      Device did not respond.
- * @retval     FSP_ERR_DEVICE_BUSY  Device is holding DAT0 low (device is busy) or another operation is ongoing.
  **********************************************************************************************************************/
 static fsp_err_t r_sdhi_rca_get (sdhi_instance_ctrl_t * const p_ctrl, uint32_t * p_rca)
 {
@@ -1929,7 +1946,6 @@ static fsp_err_t r_sdhi_rca_get (sdhi_instance_ctrl_t * const p_ctrl, uint32_t *
  * @retval     FSP_SUCCESS          Bus width updated on device.
  * @retval     FSP_ERR_RESPONSE     Device responded with an error.
  * @retval     FSP_ERR_TIMEOUT      Device did not respond.
- * @retval     FSP_ERR_DEVICE_BUSY  Device is holding DAT0 low (device is busy) or another operation is ongoing.
  **********************************************************************************************************************/
 static fsp_err_t r_sdhi_bus_width_set (sdhi_instance_ctrl_t * const p_ctrl, uint32_t rca)
 {

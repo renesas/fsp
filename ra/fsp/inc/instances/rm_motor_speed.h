@@ -33,9 +33,7 @@ FSP_HEADER
 #define MOTOR_SPEED_FLUXWKN_DEF_VFWRATIO              (0.95F)  /* Defines default flux-weakening voltage ratio */
 #define MOTOR_SPEED_FLUXWKN_DEF_VFWRATIO_MIN          (0.5F)   /* Defines default minimum flux-weakening voltage ratio */
 
-/*
- * Flux-weakening-states
- */
+/* Flux-weakening-states */
 #define MOTOR_SPEED_FLUXWKN_STATE_BYPASSED            (0x0000) /* Flux-weakening control is not necessary, module is bypassed */
 #define MOTOR_SPEED_FLUXWKN_STATE_FLUXWKN             (0x0001) /* Normal flux-weakening state */
 #define MOTOR_SPEED_FLUXWKN_STATE_IDSAT               (0x0002) /* D-axis current has already saturated */

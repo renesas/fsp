@@ -48,7 +48,7 @@ int mbedtls_internal_chacha20_setkey(mbedtls_chacha20_context *ctx,
     const unsigned char * p_internal_key = key;
 
     /* Create storage to hold the generated OEM key index. Size = Largest key size possible. */
-    uint8_t encrypted_chacha20_key[SIZE_CHACHA20_256BIT_KEYLEN_BITS_WRAPPED] = {0};
+    uint8_t encrypted_chacha20_key[SIZE_CHACHA20_256BIT_KEYLEN_BITS_WRAPPED] BSP_ALIGN_VARIABLE(4) = {0};
 
     p_internal_key = encrypted_chacha20_key;
     ret            = (int) HW_SCE_GenerateOemKeyIndexPrivate(SCE_OEM_KEY_TYPE_PLAIN,

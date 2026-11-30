@@ -13,10 +13,6 @@
 #include "rm_motor_transform.h"
 
 /***********************************************************************************************************************
- * Prototype definitions
- ***********************************************************************************************************************/
-
-/***********************************************************************************************************************
  * DEPRECATED Perform absolute coordinate transformation from UVW 3-phase system to dq-axis.
  *
  * This function transforms the UVW-phase quantities to the dq-axis values using the provided rotor angle.
@@ -173,3 +169,22 @@ void rm_motor_transform_sincos (const float f_angle, float * p_sin, float * p_co
     *p_cos = cosf(f_angle);
 #endif
 }
+
+/***********************************************************************************************************************
+ * @brief Perform absolute coordinate transformation from dq-axis to AB 2-phase system.
+ *
+ * This function transforms the dq-axis quantities to the two-phase AB values using the provided sine and cosine of the rotor angle.
+ *
+ * @param[in]  f_sin    Sine of the rotor angle.
+ * @param[in]  f_cos    Cosine of the rotor angle.
+ * @param[in]  f_dq     Pointer to input array containing [D, Q] axis values.
+ * @param[out] f_ab    Pointer to output array where [A, B] phase quantities will be stored.
+ **********************************************************************************************************************/
+void rm_motor_transform_dq_ab (const float f_sin, const float f_cos, const float * f_dq, float * f_ab)
+{
+    float f4_input_d = f_dq[0];
+    float f4_input_q = f_dq[1];
+
+    f_ab[0] = (f_cos * f4_input_d) - (f_sin * f4_input_q);
+    f_ab[1] = (f_sin * f4_input_d) + (f_cos * f4_input_q);
+}                                      /* End of function rm_motor_transform_dq_ab */

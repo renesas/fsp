@@ -116,6 +116,7 @@ typedef struct st_cec_status
 /** CEC message */
 typedef union
 {
+    /** CEC message fields */
     struct
     {
         cec_addr_t destination : 8;                                 ///< Destination Address
@@ -238,7 +239,7 @@ typedef struct st_cec_instance
 } cec_instance_t;
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup CEC_API)
+ * @} (end defgroup CEC_API)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

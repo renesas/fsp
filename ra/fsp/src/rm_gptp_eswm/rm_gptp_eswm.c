@@ -18,6 +18,16 @@
 
 /********************************************************************************************************************//**
  * Initialize gPTP and ethernet hardware.
+ *
+ * @retval FSP_SUCCESS               gPTP and Ethernet hardware initialized successfully.
+ * @retval FSP_ERR_ASSERTION         A required pointer is NULL.
+ * @retval FSP_ERR_UNSUPPORTED       Requested RTOS is not supported.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref R_RMAC_Open
+ *         * gptp_initialize
+ *         * gptp_link_process
+ *         * rm_gptp_sys_port_setup
  ***********************************************************************************************************************/
 fsp_err_t rm_gptp_eswm_init (gptp_eswm_ctrl_t * p_ctrl, gptp_eswm_cfg_t const * const p_cfg)
 {
@@ -31,6 +41,7 @@ fsp_err_t rm_gptp_eswm_init (gptp_eswm_ctrl_t * p_ctrl, gptp_eswm_cfg_t const * 
 
     p_instance_ctrl->p_cfg     = p_cfg;
     p_instance_ctrl->p_context = NULL;
+    p_instance_ctrl->ipv       = p_cfg->ipv;
 
     /* Open Ethernet driver. */
     for (uint8_t i = 0; i < BSP_FEATURE_ETHER_NUM_CHANNELS; i++)

@@ -53,6 +53,8 @@
 #define R_MFWD_FWRFVC0_RFSV0_Msk                                  (0xffUL)
 #define R_MFWD_FWRFVC0_RFSV1_Pos                                  (8UL)
 #define R_MFWD_FWRFVC0_RFSV1_Msk                                  (0xff00UL)
+#define R_MFWD_FWPBFC0_PBDV_P0P1_Msk                              (0x3UL)
+#define R_MFWD_FWPBFC0_PBDV_P2_Msk                                (0x4UL)
 
 /* Bitmask for the CPU port (GWCA). */
 #define LAYER3_SWITCH_PORT_CPU_BITMASK                            (1 << BSP_FEATURE_ESWM_GWCA_PORT)
@@ -64,6 +66,7 @@
                                                                    R_ETHA0_EATASIGSC_TASIGS5_Msk | \
                                                                    R_ETHA0_EATASIGSC_TASIGS6_Msk | \
                                                                    R_ETHA0_EATASIGSC_TASIGS7_Msk)
+#define R_GWCA_GWDCC0_DQT_Pos                                     (11UL)
 
 /* Bitmask for unique number of timestamp. */
 #define LAYER3_SWITCH_TS_UNIQUE_NUMBER_BITMASK                    (0xFF)
@@ -138,7 +141,7 @@ static void r_layer3_switch_initialize_linkfix_table(
 static layer3_switch_descriptor_t * r_layer3_switch_get_descriptor(layer3_switch_instance_ctrl_t * p_instance_ctrl,
                                                                    uint32_t                        queue_index,
                                                                    uint32_t                        descriptor_index);
-static layer3_switch_descriptor_t * r_layer3_switch_get_current_descriptor(
+static void * r_layer3_switch_get_current_descriptor(
     layer3_switch_instance_ctrl_t * p_instance_ctrl,
     uint32_t                        queue_index);
 static bool r_layer3_switch_is_descriptor_queue_active(
@@ -148,7 +151,8 @@ static void r_layer3_switch_configure_mac_address(uint8_t * p_mac_address, uint8
 static void r_layer3_switch_configure_port(
     layer3_switch_instance_ctrl_t * const  p_instance_ctrl,
     uint8_t                                port,
-    layer3_switch_port_cfg_t const * const p_port_cfg);
+    layer3_switch_port_cfg_t const * const p_port_cfg,
+    bool                                   apply_cpu_forwarding);
 
 /* Forwarding features. */
 static void r_layer3_switch_configure_forwarding_port(layer3_switch_forwarding_port_cfg_t const * const port_cfg,
@@ -215,6 +219,10 @@ static fsp_err_t r_layer3_switch_psfp_msdu_filter_init(layer3_switch_instance_ct
 static fsp_err_t r_layer3_switch_psfp_meter_filter_init(layer3_switch_instance_ctrl_t               * p_instance_ctrl,
                                                         uint32_t                                      meter_filter_id,
                                                         layer3_switch_table_entry_cfg_t const * const p_table_entry_cfg);
+static bool r_layer3_switch_psfp_is_msdu_filter_hw_id_used(layer3_switch_instance_ctrl_t const * p_instance_ctrl,
+                                                           uint32_t                              msdu_filter_hw_id);
+static bool r_layer3_switch_psfp_is_meter_filter_hw_id_used(layer3_switch_instance_ctrl_t const * p_instance_ctrl,
+                                                            uint32_t                              meter_filter_hw_id);
 
 /* FRER feature. */
 static fsp_err_t r_layer3_switch_frer_init(layer3_switch_instance_ctrl_t  * p_instance_ctrl,
@@ -316,6 +324,27 @@ fsp_err_t R_LAYER3_SWITCH_Open (ether_switch_ctrl_t * const p_ctrl, ether_switch
     p_instance_ctrl->frame_preemption_available[0] = false;
     p_instance_ctrl->frame_preemption_available[1] = false;
 
+    /* Initialize the settings of each port. The callback, MAC address and CBS are set by r_layer3_switch_configure_port(). */
+    memset(p_instance_ctrl->p_port_cfg_list, 0, sizeof(p_instance_ctrl->p_port_cfg_list));
+
+    /*
+     * Reception on CPU(Port2) is enabled in R_LAYER3_SWITCH_StartDescriptorQueue() after the RX descriptor queue is
+     * initialized. Store whether it should be enabled for each port. forwarding_to_cpu_enable of the port configuration
+     * has priority over forwarding_target_port_masks.
+     */
+    for (uint8_t i = 0; i < BSP_FEATURE_ETHER_NUM_CHANNELS; i++)
+    {
+        if (NULL != p_extend->p_port_cfg_list[i])
+        {
+            p_instance_ctrl->cpu_forwarding_enable[i] = p_extend->p_port_cfg_list[i]->forwarding_to_cpu_enable;
+        }
+        else
+        {
+            p_instance_ctrl->cpu_forwarding_enable[i] =
+                (0U != (p_extend->forwarding_target_port_masks[i] & R_MFWD_FWPBFC0_PBDV_P2_Msk));
+        }
+    }
+
     for (uint8_t i = 0; i < BSP_FEATURE_ESWM_TS_DESCRIPTOR_QUEUE_MAX_NUM; i++)
     {
         p_instance_ctrl->ts_descriptor_queue_status_list[i] = LAYER3_SWITCH_TS_DESCRIPTOR_QUEUE_STATUS_UNUSED;
@@ -359,7 +388,14 @@ fsp_err_t R_LAYER3_SWITCH_Open (ether_switch_ctrl_t * const p_ctrl, ether_switch
     {
         p_mfwd_fwpbfc_reg =
             (uint32_t *) ((uintptr_t) &(R_MFWD->FWPBFC0) + (i * LAYER3_SWITCH_FWPBFC_REGISTER_OFFSET));
-        *p_mfwd_fwpbfc_reg |= (R_MFWD_FWPBFC0_PBDV_Msk & p_extend->fowarding_target_port_masks[i]);
+
+        /* Forwarding from CPU(Port2) should be enabled after TX descriptor queue is initialized. */
+        if (i != BSP_FEATURE_ETHER_NUM_CHANNELS)
+        {
+            /* Forwarding to CPU(Port2) should be enabled after RX descriptor queue is initialized. */
+            *p_mfwd_fwpbfc_reg |=
+                (R_MFWD_FWPBFC0_PBDV_Msk & p_extend->forwarding_target_port_masks[i] & R_MFWD_FWPBFC0_PBDV_P0P1_Msk);
+        }
     }
 
     /* Enable extended descriptor for each agents. */
@@ -391,10 +427,14 @@ fsp_err_t R_LAYER3_SWITCH_Open (ether_switch_ctrl_t * const p_ctrl, ether_switch
             r_layer3_switch_update_etha_operation_mode(channel, LAYER3_SWITCH_AGENT_MODE_DISABLE);
             r_layer3_switch_update_etha_operation_mode(channel, LAYER3_SWITCH_AGENT_MODE_CONFIG);
 
-            /* Configure the port specific feature. */
+            /*
+             * Configure the port specific feature (callback, MAC address and CBS).
+             * Reception on CPU(Port2) is not enabled here because it should be enabled after the RX descriptor queue is
+             * initialized. It is enabled in R_LAYER3_SWITCH_StartDescriptorQueue().
+             */
             if (NULL != p_extend->p_port_cfg_list[channel])
             {
-                r_layer3_switch_configure_port(p_instance_ctrl, channel, p_extend->p_port_cfg_list[channel]);
+                r_layer3_switch_configure_port(p_instance_ctrl, channel, p_extend->p_port_cfg_list[channel], false);
             }
 
             /* Configure queue depth for each transmission IPV queue. */
@@ -422,14 +462,20 @@ fsp_err_t R_LAYER3_SWITCH_Open (ether_switch_ctrl_t * const p_ctrl, ether_switch
     }
 
     /* Open all ETHER_PHY instances. */
-    for (uint8_t channel = 0;
-         (channel < BSP_FEATURE_ETHER_NUM_CHANNELS) && ((FSP_SUCCESS == phy_err) | (FSP_ERR_ALREADY_OPEN == phy_err));
-         channel++)
+    for (uint8_t channel = 0; (channel < BSP_FEATURE_ETHER_NUM_CHANNELS) && (FSP_SUCCESS == phy_err); channel++)
     {
         p_ether_phy = p_extend->p_ether_phy_instances[channel];
         if (NULL != p_ether_phy)
         {
-            p_ether_phy->p_api->open(p_ether_phy->p_ctrl, p_ether_phy->p_cfg);
+            fsp_err_t phy_open_err = p_ether_phy->p_api->open(p_ether_phy->p_ctrl, p_ether_phy->p_cfg);
+
+            /* An instance that has already been opened is acceptable. For the other errors, keep the error code of the
+             * cause and stop opening the PHY instances. Then all the configurations are reverted below. */
+            if ((FSP_SUCCESS != phy_open_err) && (FSP_ERR_ALREADY_OPEN != phy_open_err))
+            {
+                phy_err = phy_open_err;
+                break;
+            }
 
             /* Add callback for PHY interrupts. */
             R_RMAC_PHY_CallbackSet(p_ether_phy->p_ctrl,
@@ -575,7 +621,6 @@ fsp_err_t R_LAYER3_SWITCH_Close (ether_switch_ctrl_t * const p_ctrl)
  * @retval  FSP_ERR_NOT_OPEN                            Control block is not open.
  * @retval  FSP_ERR_INVALID_POINTER                     Pointer to a argument is NULL.
  * @retval  FSP_ERR_OUT_OF_MEMORY                       Descriptor queue list is depleted.
- * @retval  FSP_ERR_OVERFLOW                            TS descriptor queue is used.
  ***********************************************************************************************************************/
 fsp_err_t R_LAYER3_SWITCH_CreateDescriptorQueue (ether_switch_ctrl_t * const                        p_ctrl,
                                                  uint32_t * const                                   p_queue_index,
@@ -586,7 +631,6 @@ fsp_err_t R_LAYER3_SWITCH_CreateDescriptorQueue (ether_switch_ctrl_t * const    
     fsp_err_t err = FSP_SUCCESS;
 
     volatile uint32_t * p_gwca_gwdcc_reg;
-    volatile uint32_t * p_gwca_gwdie_reg;
 
 #if LAYER3_SWITCH_CFG_PARAM_CHECKING_ENABLE
     FSP_ASSERT(NULL != p_instance_ctrl);
@@ -615,7 +659,18 @@ fsp_err_t R_LAYER3_SWITCH_CreateDescriptorQueue (ether_switch_ctrl_t * const    
         /* Set all descriptors of new queue as disable. */
         for (uint32_t i = 0; i < p_queue_cfg->array_length; i++)
         {
-            p_queue_cfg->p_descriptor_array[i].basic.dt = LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY;
+            if (p_queue_cfg->type == LAYER3_SWITCH_QUEUE_TYPE_RX)
+            {
+                layer3_switch_rx_descriptor_t * p_target_rx_descriptor_queue =
+                    (layer3_switch_rx_descriptor_t *) p_queue_cfg->p_descriptor_array;
+                p_target_rx_descriptor_queue[i].basic.dt = LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY;
+            }
+            else
+            {
+                layer3_switch_tx_descriptor_t * p_target_tx_descriptor_queue =
+                    (layer3_switch_tx_descriptor_t *) p_queue_cfg->p_descriptor_array;
+                p_target_tx_descriptor_queue[i].basic.dt = LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY;
+            }
         }
 
         /* Set the new queue to LINKFIX table. */
@@ -634,20 +689,7 @@ fsp_err_t R_LAYER3_SWITCH_CreateDescriptorQueue (ether_switch_ctrl_t * const    
                         (p_queue_cfg->rx_timestamp_storage << R_GWCA0_GWDCC0_ETS_Pos) |
                         (p_queue_cfg->type << R_GWCA0_GWDCC0_DQT_Pos));
 
-        /* Enable GWCA Data Interrupt of this queue. */
-        /* Get register address. Use GWDIE0 for queue 0-31, GWDIE1 for queue 32-63. */
-        p_gwca_gwdie_reg = (uint32_t *) ((uintptr_t) &(p_instance_ctrl->p_gwca_reg->GWDIE0) +
-                                         ((queue_index / LAYER3_SWITCH_REGISTER_SIZE) *
-                                          LAYER3_SWITCH_INTERRUPT_REGISTER_OFFSET));
-
-        /* Set bit field of this queue. */
-        *p_gwca_gwdie_reg = (*p_gwca_gwdie_reg) | (1 << (queue_index % LAYER3_SWITCH_REGISTER_SIZE));
-
-        /* Enable also Descriptor Full Error Interrupt. */
-        p_gwca_gwdie_reg = (uint32_t *) ((uintptr_t) &(p_instance_ctrl->p_gwca_reg->GWEIE20) +
-                                         ((queue_index / LAYER3_SWITCH_REGISTER_SIZE) *
-                                          LAYER3_SWITCH_INTERRUPT_REGISTER_OFFSET));
-        *p_gwca_gwdie_reg = (*p_gwca_gwdie_reg) | (1 << (queue_index % LAYER3_SWITCH_REGISTER_SIZE));
+        /* Enabling Data Interrupt should be after Descriptor queue and Buffer are initialized. */
 
         /* Initialize software queue status. */
         p_instance_ctrl->p_queues_status[queue_index].created     = true;
@@ -680,7 +722,8 @@ fsp_err_t R_LAYER3_SWITCH_SetDescriptor (ether_switch_ctrl_t * const            
                                          layer3_switch_descriptor_t const * const p_descriptor)
 {
     layer3_switch_instance_ctrl_t * p_instance_ctrl = (layer3_switch_instance_ctrl_t *) p_ctrl;
-    layer3_switch_descriptor_t    * p_target_descriptor;
+    layer3_switch_rx_descriptor_t * p_rx_target_descriptor;
+    layer3_switch_tx_descriptor_t * p_tx_target_descriptor;
     layer3_switch_descriptor_type_t active_descriptor_type;
     fsp_err_t err = FSP_SUCCESS;
 
@@ -697,38 +740,58 @@ fsp_err_t R_LAYER3_SWITCH_SetDescriptor (ether_switch_ctrl_t * const            
                      p_instance_ctrl->p_queues_status[queue_index].p_queue_cfg->array_length - 1,
                      FSP_ERR_OVERFLOW);
 
-    /* Get pointer to the target descriptor. */
-    p_target_descriptor =
-        r_layer3_switch_get_descriptor(p_instance_ctrl, queue_index,
-                                       p_instance_ctrl->p_queues_status[queue_index].tail);
-
-    /* Check the descriptor queue is in TX queue or RX queue. */
     if (LAYER3_SWITCH_QUEUE_TYPE_TX == p_instance_ctrl->p_queues_status[queue_index].p_queue_cfg->type)
     {
+        layer3_switch_tx_descriptor_t * p_tx_set_descriptor = (layer3_switch_tx_descriptor_t *) p_descriptor;
+
+        /* Get pointer to the target descriptor. */
+        p_tx_target_descriptor = (layer3_switch_tx_descriptor_t *)
+                                 r_layer3_switch_get_descriptor(p_instance_ctrl,
+                                                                queue_index,
+                                                                p_instance_ctrl->p_queues_status[queue_index].tail);
+
         /* In TX queue, FSINGLE descriptor is active. */
         active_descriptor_type = LAYER3_SWITCH_DESCRIPTOR_TYPE_FSINGLE;
-    }
-    else                               /* When RX descriptor queue. */
-    {
-        /* In RX queue, FEMPTY descriptor is active. */
-        active_descriptor_type = LAYER3_SWITCH_DESCRIPTOR_TYPE_FEMPTY;
-    }
 
-    /* Check if the target descriptor is active. Set is only permitted to a stopped descriptor. */
-    if ((active_descriptor_type == p_target_descriptor->basic.dt) &&
-        (LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY != p_descriptor->basic.dt))
-    {
-        err = FSP_ERR_IN_USE;
+        /* Check if the target descriptor is active. Set is only permitted to a stopped descriptor. */
+        if ((active_descriptor_type == p_tx_target_descriptor->basic.dt) &&
+            (LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY != p_tx_set_descriptor->basic.dt))
+        {
+            err = FSP_ERR_IN_USE;
+        }
+        else
+        {
+            /* Copy all fields in the descriptor. */
+            memcpy(p_tx_target_descriptor, p_tx_set_descriptor, sizeof(layer3_switch_tx_descriptor_t));
+            p_instance_ctrl->p_queues_status[queue_index].tail += 1;
+        }
     }
     else
     {
-        /* Copy all fields in the descriptor. */
-        memcpy(p_target_descriptor, p_descriptor, sizeof(layer3_switch_descriptor_t));
-        p_instance_ctrl->p_queues_status[queue_index].tail += 1;
+        layer3_switch_rx_descriptor_t * p_rx_set_descriptor = (layer3_switch_rx_descriptor_t *) p_descriptor;
 
-        /* RX queue become available. */
-        if (LAYER3_SWITCH_QUEUE_TYPE_RX == p_instance_ctrl->p_queues_status[queue_index].p_queue_cfg->type)
+        /* Get pointer to the target descriptor. */
+        p_rx_target_descriptor = (layer3_switch_rx_descriptor_t *)
+                                 r_layer3_switch_get_descriptor(p_instance_ctrl,
+                                                                queue_index,
+                                                                p_instance_ctrl->p_queues_status[queue_index].tail);
+
+        /* In RX queue, FEMPTY descriptor is active. */
+        active_descriptor_type = LAYER3_SWITCH_DESCRIPTOR_TYPE_FEMPTY;
+
+        /* Check if the target descriptor is active. Set is only permitted to a stopped descriptor. */
+        if ((active_descriptor_type == p_rx_target_descriptor->basic.dt) &&
+            (LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY != p_rx_set_descriptor->basic.dt))
         {
+            err = FSP_ERR_IN_USE;
+        }
+        else
+        {
+            /* Copy all fields in the descriptor. */
+            memcpy(p_rx_target_descriptor, p_rx_set_descriptor, sizeof(layer3_switch_rx_descriptor_t));
+            p_instance_ctrl->p_queues_status[queue_index].tail += 1;
+
+            /* RX queue become available. */
             p_instance_ctrl->p_queues_status[queue_index].rx_available = true;
         }
     }
@@ -752,7 +815,8 @@ fsp_err_t R_LAYER3_SWITCH_GetDescriptor (ether_switch_ctrl_t * const        p_ct
                                          layer3_switch_descriptor_t * const p_descriptor)
 {
     layer3_switch_instance_ctrl_t * p_instance_ctrl = (layer3_switch_instance_ctrl_t *) p_ctrl;
-    layer3_switch_descriptor_t    * p_target_descriptor;
+    layer3_switch_rx_descriptor_t * p_rx_target_descriptor;
+    layer3_switch_tx_descriptor_t * p_tx_target_descriptor;
     layer3_switch_descriptor_type_t active_descriptor_type;
     fsp_err_t err = FSP_SUCCESS;
 
@@ -764,38 +828,61 @@ fsp_err_t R_LAYER3_SWITCH_GetDescriptor (ether_switch_ctrl_t * const        p_ct
     FSP_ERROR_RETURN(p_instance_ctrl->p_queues_status[queue_index].created, FSP_ERR_NOT_INITIALIZED);
 #endif
 
-    /* Get pointer to the target descriptor. */
-    p_target_descriptor =
-        r_layer3_switch_get_descriptor(p_instance_ctrl, queue_index,
-                                       p_instance_ctrl->p_queues_status[queue_index].head);
-
     /* Check the descriptor queue is in TX queue or RX queue. */
     if (LAYER3_SWITCH_QUEUE_TYPE_TX == p_instance_ctrl->p_queues_status[queue_index].p_queue_cfg->type)
     {
+        /* Get pointer to the tx target descriptor. */
+        p_tx_target_descriptor = (layer3_switch_tx_descriptor_t *)
+                                 r_layer3_switch_get_descriptor(p_instance_ctrl,
+                                                                queue_index,
+                                                                p_instance_ctrl->p_queues_status[queue_index].head);
+
         /* In TX queue, FSINGLE descriptor is active. */
         active_descriptor_type = LAYER3_SWITCH_DESCRIPTOR_TYPE_FSINGLE;
+
+        if (active_descriptor_type == p_tx_target_descriptor->basic.dt)
+        {
+            err = FSP_ERR_IN_USE;
+        }
+        else if (LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY == p_tx_target_descriptor->basic.dt)
+        {
+            err = FSP_ERR_NOT_INITIALIZED;
+        }
+        else
+        {
+            /* Copy the all descriptor fields to a argument.*/
+            memcpy(p_descriptor, p_tx_target_descriptor, sizeof(layer3_switch_tx_descriptor_t));
+
+            p_instance_ctrl->p_queues_status[queue_index].head += 1;
+        }
     }
     else                               /* When RX descriptor queue. */
     {
+        /* Get pointer to the target descriptor. */
+        p_rx_target_descriptor = (layer3_switch_rx_descriptor_t *)
+                                 r_layer3_switch_get_descriptor(p_instance_ctrl,
+                                                                queue_index,
+                                                                p_instance_ctrl->p_queues_status[queue_index].head);
+
         /* In RX queue, FEMPTY descriptor is active. */
         active_descriptor_type = LAYER3_SWITCH_DESCRIPTOR_TYPE_FEMPTY;
-    }
 
-    /* Check if the target descriptor is active. Get is only permitted to a stopped descriptor. */
-    if (active_descriptor_type == p_target_descriptor->basic.dt)
-    {
-        err = FSP_ERR_IN_USE;
-    }
-    else if (LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY == p_target_descriptor->basic.dt)
-    {
-        err = FSP_ERR_NOT_INITIALIZED;
-    }
-    else
-    {
-        /* Copy the all descriptor fields to a argument.*/
-        memcpy(p_descriptor, p_target_descriptor, sizeof(layer3_switch_descriptor_t));
+        /* Check if the target descriptor is active. Get is only permitted to a stopped descriptor. */
+        if (active_descriptor_type == p_rx_target_descriptor->basic.dt)
+        {
+            err = FSP_ERR_IN_USE;
+        }
+        else if (LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY == p_rx_target_descriptor->basic.dt)
+        {
+            err = FSP_ERR_NOT_INITIALIZED;
+        }
+        else
+        {
+            /* Copy the all descriptor fields to a argument.*/
+            memcpy(p_descriptor, p_rx_target_descriptor, sizeof(layer3_switch_rx_descriptor_t));
 
-        p_instance_ctrl->p_queues_status[queue_index].head += 1;
+            p_instance_ctrl->p_queues_status[queue_index].head += 1;
+        }
     }
 
     return err;
@@ -804,6 +891,12 @@ fsp_err_t R_LAYER3_SWITCH_GetDescriptor (ether_switch_ctrl_t * const        p_ct
 /********************************************************************************************************************//**
  * @brief Reload and enable a descriptor queue.
  * In a TX descriptor queue, the queue start transmission. In a RX descriptor queue, the queue start reception.
+ *
+ * @note    When an RX descriptor queue is started, the frames received on the ports in
+ *          layer3_switch_descriptor_queue_cfg_t::ports are forwarded to the queue by port-based forwarding, and
+ *          reception on CPU(Port2) of each of these ports is enabled if it is enabled for the port in the configuration
+ *          given to R_LAYER3_SWITCH_Open. The ports that are not in layer3_switch_descriptor_queue_cfg_t::ports are not
+ *          changed. A port should be given to the ports of only one RX descriptor queue.
  *
  * @retval  FSP_SUCCESS                                 Descriptor queue started successfully.
  * @retval  FSP_ERR_ASSERTION                           Pointer to control block is NULL.
@@ -817,11 +910,12 @@ fsp_err_t R_LAYER3_SWITCH_StartDescriptorQueue (ether_switch_ctrl_t * const p_ct
 {
     layer3_switch_instance_ctrl_t * p_instance_ctrl = (layer3_switch_instance_ctrl_t *) p_ctrl;
 
-    volatile uint32_t          * p_gwca_gwdcc_reg;
-    volatile uint32_t          * p_gwca_gwtrc_reg;
-    volatile uint32_t          * p_mfwd_fwpbfcsdc0_reg;
-    layer3_switch_descriptor_t * p_descriptor;
-    fsp_err_t err = FSP_SUCCESS;
+    volatile uint32_t * p_gwca_gwdcc_reg;
+    volatile uint32_t * p_gwca_gwtrc_reg;
+    volatile uint32_t * p_gwca_gwdie_reg;
+    volatile uint32_t * p_mfwd_fwpbfcsdc0_reg;
+    volatile uint32_t * p_mfwd_fwpbfc_reg;
+    fsp_err_t           err = FSP_SUCCESS;
 
 #if LAYER3_SWITCH_CFG_PARAM_CHECKING_ENABLE
     FSP_ASSERT(NULL != p_instance_ctrl);
@@ -829,6 +923,8 @@ fsp_err_t R_LAYER3_SWITCH_StartDescriptorQueue (ether_switch_ctrl_t * const p_ct
     FSP_ERROR_RETURN(LAYER3_SWITCH_CFG_AVAILABLE_QUEUE_NUM > queue_index, FSP_ERR_INVALID_ARGUMENT);
     FSP_ERROR_RETURN(p_instance_ctrl->p_queues_status[queue_index].created, FSP_ERR_NOT_INITIALIZED);
 #endif
+
+    layer3_switch_extended_cfg_t * p_extend = (layer3_switch_extended_cfg_t *) p_instance_ctrl->p_cfg->p_extend;
 
     /* The target descriptor queue should be stopped. */
     if (LAYER3_SWITCH_QUEUE_TYPE_RX == p_instance_ctrl->p_queues_status[queue_index].p_queue_cfg->type)
@@ -846,9 +942,7 @@ fsp_err_t R_LAYER3_SWITCH_StartDescriptorQueue (ether_switch_ctrl_t * const p_ct
         p_instance_ctrl->p_queues_status[queue_index].head = 0;
         p_instance_ctrl->p_queues_status[queue_index].tail = 0;
 
-        /* When the head of the queue has no data, do not start transmission. */
-        p_descriptor = r_layer3_switch_get_descriptor(p_instance_ctrl, queue_index, 0);
-        FSP_ERROR_RETURN(LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY != p_descriptor->basic.dt, FSP_ERR_INVALID_DATA);
+        /* Interim Measures */
     }
 
     /* Reload the queue. */
@@ -856,9 +950,25 @@ fsp_err_t R_LAYER3_SWITCH_StartDescriptorQueue (ether_switch_ctrl_t * const p_ct
     *p_gwca_gwdcc_reg |= R_GWCA0_GWDCC0_BALR_Msk;
     FSP_HARDWARE_REGISTER_WAIT((*p_gwca_gwdcc_reg & R_GWCA0_GWDCC0_BALR_Msk), 0);
 
+    /* Enable GWCA data interrupts for the TX/RX queues used by this port before enabling forwarding */
+    p_gwca_gwdie_reg = (uint32_t *) ((uintptr_t) &(p_instance_ctrl->p_gwca_reg->GWDIE0) +
+                                     ((queue_index / LAYER3_SWITCH_REGISTER_SIZE) *
+                                      LAYER3_SWITCH_INTERRUPT_REGISTER_OFFSET));
+
+    /* Set bit field of this queue. */
+    *p_gwca_gwdie_reg = (*p_gwca_gwdie_reg) |
+                        (1 << (queue_index % LAYER3_SWITCH_REGISTER_SIZE));
+
     /* Check if target descriptor queue type is TX or RX. */
     if (LAYER3_SWITCH_QUEUE_TYPE_TX == p_instance_ctrl->p_queues_status[queue_index].p_queue_cfg->type)
     {
+        /* Configure port-based forwarding from CPU(Port2) after starting descriptor queue. */
+        p_mfwd_fwpbfc_reg =
+            (uint32_t *) ((uintptr_t) &(R_MFWD->FWPBFC0) +
+                          (BSP_FEATURE_ESWM_GWCA_PORT * LAYER3_SWITCH_FWPBFC_REGISTER_OFFSET));
+        *p_mfwd_fwpbfc_reg |=
+            (R_MFWD_FWPBFC0_PBDV_Msk & p_extend->forwarding_target_port_masks[BSP_FEATURE_ESWM_GWCA_PORT]);
+
         /* Get a pointer to GWTRCi register. Use GWTRC0 register for queue 0-31, GWTRC1 register for queue 32-63. */
         p_gwca_gwtrc_reg = &(p_instance_ctrl->p_gwca_reg->GWTRC0) + (queue_index / LAYER3_SWITCH_REGISTER_SIZE);
 
@@ -867,10 +977,20 @@ fsp_err_t R_LAYER3_SWITCH_StartDescriptorQueue (ether_switch_ctrl_t * const p_ct
     }
     else
     {
-        /* When RX queue. */
+        /* Enable also Descriptor Full Error Interrupt. */
+        p_gwca_gwdie_reg = (uint32_t *) ((uintptr_t) &(p_instance_ctrl->p_gwca_reg->GWEIE20) +
+                                         ((queue_index / LAYER3_SWITCH_REGISTER_SIZE) *
+                                          LAYER3_SWITCH_INTERRUPT_REGISTER_OFFSET));
+        *p_gwca_gwdie_reg = (*p_gwca_gwdie_reg) | (1 << (queue_index % LAYER3_SWITCH_REGISTER_SIZE));
+
+        /*
+         * When RX queue. The ports in layer3_switch_descriptor_queue_cfg_t::ports are the ports whose incoming
+         * frames are forwarded to this queue by port-based forwarding. Only these ports are configured here.
+         * The other ports are left as they are, because their destination queue belongs to another RX queue and
+         * is not decided yet.
+         */
         for (uint32_t i = 0; i < BSP_FEATURE_ETHER_NUM_CHANNELS; i++)
         {
-            /* Get register address that depend on port number. */
             if (1 & (p_instance_ctrl->p_queues_status[queue_index].p_queue_cfg->ports >> i))
             {
                 p_mfwd_fwpbfcsdc0_reg = (uint32_t *) ((uintptr_t) &(R_MFWD->FWPBFCSDC00) +
@@ -878,6 +998,17 @@ fsp_err_t R_LAYER3_SWITCH_StartDescriptorQueue (ether_switch_ctrl_t * const p_ct
 
                 /* Configure reception frame forwarding to the queue. */
                 *p_mfwd_fwpbfcsdc0_reg = R_MFWD_FWPBFCSDC00_PBCSD_Msk & queue_index;
+
+                /*
+                 * Enable port-based forwarding to CPU(Port2) of the port after the destination queue of the
+                 * port is set, if it is enabled for the port.
+                 */
+                if (p_instance_ctrl->cpu_forwarding_enable[i])
+                {
+                    p_mfwd_fwpbfc_reg =
+                        (uint32_t *) ((uintptr_t) &(R_MFWD->FWPBFC0) + (i * LAYER3_SWITCH_FWPBFC_REGISTER_OFFSET));
+                    *p_mfwd_fwpbfc_reg |= (R_MFWD_FWPBFC0_PBDV_Msk & R_MFWD_FWPBFC0_PBDV_P2_Msk);
+                }
             }
         }
     }
@@ -941,6 +1072,10 @@ fsp_err_t R_LAYER3_SWITCH_CallbackSet (ether_switch_ctrl_t * const          p_ct
 /*******************************************************************************************************************//**
  * Configure Ethernet port features, including callback function for each port.
  *
+ * @note    forwarding_to_cpu_enable is applied immediately. When an RX descriptor queue is started by
+ *          R_LAYER3_SWITCH_StartDescriptorQueue, reception on CPU(Port2) is enabled again according to the
+ *          configuration given to R_LAYER3_SWITCH_Open.
+ *
  * @retval  FSP_SUCCESS                  Port configured successfully.
  * @retval  FSP_ERR_ASSERTION            Pointer to control block is NULL.
  * @retval  FSP_ERR_NOT_OPEN             The control block has not been opened.
@@ -964,7 +1099,7 @@ fsp_err_t R_LAYER3_SWITCH_ConfigurePort (ether_switch_ctrl_t * const p_ctrl,
     r_layer3_switch_update_etha_operation_mode(port, LAYER3_SWITCH_AGENT_MODE_DISABLE);
     r_layer3_switch_update_etha_operation_mode(port, LAYER3_SWITCH_AGENT_MODE_CONFIG);
 
-    r_layer3_switch_configure_port(p_instance_ctrl, port, p_port_cfg);
+    r_layer3_switch_configure_port(p_instance_ctrl, port, p_port_cfg, true);
 
     /* Change ETHA to OPERATION mode. */
     r_layer3_switch_update_etha_operation_mode(port, LAYER3_SWITCH_AGENT_MODE_DISABLE);
@@ -979,6 +1114,7 @@ fsp_err_t R_LAYER3_SWITCH_ConfigurePort (ether_switch_ctrl_t * const p_ctrl,
  * @retval  FSP_SUCCESS                  Successfully add/updated an entry into the table.
  * @retval  FSP_ERR_ASSERTION            Pointer to control block is NULL.
  * @retval  FSP_ERR_NOT_OPEN             The control block has not been opened.
+ * @retval  FSP_ERR_NOT_INITIALIZED      The table is not configured.
  * @retval  FSP_ERR_INVALID_POINTER      Pointer to a argument is NULL.
  * @retval  FSP_ERR_OVERFLOW             The number of unsecure entries exceeded the configured value.
  * @retval  FSP_ERR_WRITE_FAILED         A hardware error occurred while learning the entry.
@@ -1037,6 +1173,7 @@ fsp_err_t R_LAYER3_SWITCH_AddTableEntry (ether_switch_ctrl_t * const            
  * @retval  FSP_SUCCESS                  The entry is found successfully.
  * @retval  FSP_ERR_ASSERTION            Pointer to control block is NULL.
  * @retval  FSP_ERR_NOT_OPEN             The control block has not been opened.
+ * @retval  FSP_ERR_NOT_INITIALIZED      The table is not configured.
  * @retval  FSP_ERR_INVALID_POINTER      Pointer to a argument is NULL.
  * @retval  FSP_ERR_NOT_FOUND            The entry is not found in the table.
  * @retval  FSP_ERR_INVALID_ARGUMENT     Target frame or entry type is invalid.
@@ -1096,6 +1233,11 @@ fsp_err_t R_LAYER3_SWITCH_SearchTableEntry (ether_switch_ctrl_t * const         
  * @retval  FSP_ERR_ASSERTION            Pointer to control block is NULL.
  * @retval  FSP_ERR_NOT_OPEN             The control block has not been opened.
  * @retval  FSP_ERR_INVALID_POINTER      Pointer to a argument is NULL.
+ * @retval  FSP_ERR_NOT_INITIALIZED      The table is not configured.
+ * @retval  FSP_ERR_OVERFLOW             The number of unsecure entries exceeded the configured value.
+ * @retval  FSP_ERR_INVALID_MODE         VLAN feature is disabled and a VLAN entry is passed.
+ * @retval  FSP_ERR_BUFFER_EMPTY         PSFP MSDU or Meter filter ID is invalid.
+ * @retval  FSP_ERR_INVALID_ARGUMENT     Target frame or entry type is invalid.
  * @retval  FSP_ERR_WRITE_FAILED         Failed to add entries.
  **********************************************************************************************************************/
 fsp_err_t R_LAYER3_SWITCH_ConfigureTable (ether_switch_ctrl_t * const             p_ctrl,
@@ -1195,6 +1337,9 @@ fsp_err_t R_LAYER3_SWITCH_ConfigureTable (ether_switch_ctrl_t * const           
  * @retval  FSP_ERR_ASSERTION            Pointer to control block is NULL.
  * @retval  FSP_ERR_NOT_OPEN             The control block has not been opened.
  * @retval  FSP_ERR_INVALID_POINTER      Pointer to a argument is NULL.
+ * @retval  FSP_ERR_NOT_INITIALIZED      The table is not configured.
+ * @retval  FSP_ERR_NOT_FOUND            The entry is not found in the table.
+ * @retval  FSP_ERR_INVALID_ARGUMENT     Target frame or entry type is invalid.
  * @retval  FSP_ERR_INVALID_MODE         VLAN feature is disabled and a VLAN entry list is passed.
  **********************************************************************************************************************/
 fsp_err_t R_LAYER3_SWITCH_GetTable (ether_switch_ctrl_t * const p_ctrl, layer3_switch_table_t * const p_table)
@@ -1277,6 +1422,7 @@ fsp_err_t R_LAYER3_SWITCH_GetTable (ether_switch_ctrl_t * const p_ctrl, layer3_s
  * Configure Time Aware Shaper feature.
  *
  * @retval  FSP_SUCCESS                  TAS configure successfully.
+ * @retval  FSP_ERR_ASSERTION            Pointer to control block is NULL.
  * @retval  FSP_ERR_NOT_OPEN             The control block has not been opened.
  * @retval  FSP_ERR_INVALID_POINTER      Pointer to a argument is NULL.
  * @retval  FSP_ERR_INVALID_ARGUMENT     Port number is invalid.
@@ -1380,6 +1526,7 @@ fsp_err_t R_LAYER3_SWITCH_ConfigureTAS (ether_switch_ctrl_t * const p_ctrl,
  * Enable Time Aware Shaper feature.
  *
  * @retval  FSP_SUCCESS                  TAS enabled successfully.
+ * @retval  FSP_ERR_ASSERTION            Pointer to control block is NULL.
  * @retval  FSP_ERR_NOT_OPEN             The control block has not been opened.
  * @retval  FSP_ERR_INVALID_ARGUMENT     Port number is invalid.
  * @retval  FSP_ERR_UNSUPPORTED          TAS feature is not enabled in the configuration.
@@ -1577,7 +1724,7 @@ fsp_err_t R_LAYER3_SWITCH_GetTxTimestamp (ether_switch_ctrl_t * const p_ctrl,
 
     for (uint32_t i = 0; i < (p_extend->p_ts_descriptor_arrays[descriptor_index]->array_length); i++)
     {
-        if ((LAYER3_SWITCH_DESCRIPTOR_TYPE_FEMPTY_ND != p_ts_descriptor_arrays[i].ts_reception_descriptor_result.dt) &&
+        if ((LAYER3_SWITCH_DESCRIPTOR_TYPE_FSINGLE == p_ts_descriptor_arrays[i].ts_reception_descriptor_result.dt) &&
             ((tx_timestamp_seq_num & LAYER3_SWITCH_TS_SEQUENCE_NUMBER_MASK) ==
              p_ts_descriptor_arrays[i].ts_reception_descriptor_result.tsun))
         {
@@ -1609,19 +1756,6 @@ fsp_err_t R_LAYER3_SWITCH_GetTxTimestamp (ether_switch_ctrl_t * const p_ctrl,
  ***********************************************************************************************************************/
 static void r_layer3_switch_module_start (void)
 {
-    /* Disable protect of the power domain control. */
-    R_BSP_RegisterProtectDisable(BSP_REG_PROTECT_OM_LPC_BATT);
-
-    /* Turn on the domain power. */
-    if ((0 == R_SYSTEM->PDCTRESWM_b.PDCSF) && (1 == R_SYSTEM->PDCTRESWM_b.PDPGSF))
-    {
-        R_SYSTEM->PDCTRESWM_b.PDDE = 0;
-        FSP_HARDWARE_REGISTER_WAIT(R_SYSTEM->PDCTRESWM_b.PDCSF, 0);
-        FSP_HARDWARE_REGISTER_WAIT(R_SYSTEM->PDCTRESWM_b.PDPGSF, 0);
-    }
-
-    R_BSP_RegisterProtectEnable(BSP_REG_PROTECT_OM_LPC_BATT);
-
     /* Clear Ether-PHY clock Module Stop. */
     R_MSTP->MSTPCRC_b.MSTPC28 = 0;
 
@@ -1725,13 +1859,33 @@ static layer3_switch_descriptor_t * r_layer3_switch_get_descriptor (layer3_switc
                                                                     uint32_t                        queue_index,
                                                                     uint32_t                        descriptor_index)
 {
+    volatile uint32_t                * p_gwca_gwdcc_reg;
     layer3_switch_basic_descriptor_t * p_linkfix_descriptor;
-    layer3_switch_descriptor_t       * p_queue_head_descriptor;
-
+    layer3_switch_tx_descriptor_t    * p_tx_target_descriptor_queue;
+    layer3_switch_rx_descriptor_t    * p_rx_target_descriptor_queue;
+    void * p_queue_head_descriptor;
     p_linkfix_descriptor    = &p_instance_ctrl->p_descriptor_queue_list[queue_index];
-    p_queue_head_descriptor = (layer3_switch_descriptor_t *) p_linkfix_descriptor->ptr_l;
+    p_queue_head_descriptor = (void *) p_linkfix_descriptor->ptr_l;
 
-    return &p_queue_head_descriptor[descriptor_index];
+    p_gwca_gwdcc_reg = (&(p_instance_ctrl->p_gwca_reg->GWDCC0) + queue_index);
+
+    /* when TX descriptor queue */
+    if (((*p_gwca_gwdcc_reg >> R_GWCA_GWDCC0_DQT_Pos) & 1U))
+    {
+        p_tx_target_descriptor_queue = (layer3_switch_tx_descriptor_t *) p_queue_head_descriptor;
+
+        return (void *) (&p_tx_target_descriptor_queue[descriptor_index]);
+    }
+
+    /* when RX descriptor queue */
+    if (!((*p_gwca_gwdcc_reg >> R_GWCA_GWDCC0_DQT_Pos) & 1U))
+    {
+        p_rx_target_descriptor_queue = (layer3_switch_rx_descriptor_t *) p_queue_head_descriptor;
+
+        return (void *) (&p_rx_target_descriptor_queue[descriptor_index]);
+    }
+
+    return NULL;
 }                                      /* End of function r_layer3_switch_get_descriptor() */
 
 /***********************************************************************************************************************
@@ -1740,9 +1894,8 @@ static layer3_switch_descriptor_t * r_layer3_switch_get_descriptor (layer3_switc
  * @param[in] p_instance_ctrl Pointer to a instance control
  * @param[in] queue_index Index of the queue
  ***********************************************************************************************************************/
-static layer3_switch_descriptor_t * r_layer3_switch_get_current_descriptor (
-    layer3_switch_instance_ctrl_t * p_instance_ctrl,
-    uint32_t                        queue_index)
+static void * r_layer3_switch_get_current_descriptor (layer3_switch_instance_ctrl_t * p_instance_ctrl,
+                                                      uint32_t                        queue_index)
 {
     /* Set dummy value to clear AXI searching address. */
     p_instance_ctrl->p_gwca_reg->GWAARSS_b.AARA = R_GWCA0_GWAARSS_AARA_Msk & (queue_index + 1);
@@ -1752,7 +1905,7 @@ static layer3_switch_descriptor_t * r_layer3_switch_get_current_descriptor (
     p_instance_ctrl->p_gwca_reg->GWAARSS_b.AARA = R_GWCA0_GWAARSS_AARA_Msk & queue_index;
     FSP_HARDWARE_REGISTER_WAIT(p_instance_ctrl->p_gwca_reg->GWAARSR0_b.AARS, 0);
 
-    return (layer3_switch_descriptor_t *) p_instance_ctrl->p_gwca_reg->GWAARSR1;
+    return (void *) p_instance_ctrl->p_gwca_reg->GWAARSR1;
 }                                      /* End of function r_layer3_switch_get_current_descriptor() */
 
 /***********************************************************************************************************************
@@ -1764,7 +1917,7 @@ static layer3_switch_descriptor_t * r_layer3_switch_get_current_descriptor (
 static bool r_layer3_switch_is_descriptor_queue_active (layer3_switch_instance_ctrl_t * p_instance_ctrl,
                                                         uint32_t                        queue_index)
 {
-    volatile layer3_switch_descriptor_t * p_current_descriptor;
+    volatile layer3_switch_rx_descriptor_t * p_current_rx_descriptor;
     bool active = false;
 
     /* Check the target descriptor queue type is TX or RX.*/
@@ -1779,27 +1932,29 @@ static bool r_layer3_switch_is_descriptor_queue_active (layer3_switch_instance_c
     }
     else                               /* When RX descriptor queue. */
     {
-        p_current_descriptor = r_layer3_switch_get_current_descriptor(p_instance_ctrl, queue_index);
+        p_current_rx_descriptor = (layer3_switch_rx_descriptor_t *) r_layer3_switch_get_current_descriptor(
+            p_instance_ctrl,
+            queue_index);
 
-        if (NULL == p_current_descriptor)
+        if (NULL == p_current_rx_descriptor)
         {
             /* When the pointer is NULL, this queue is not started. */
             active = false;
         }
-        else if (&p_instance_ctrl->p_descriptor_queue_list[queue_index] == (void *) p_current_descriptor)
+        else if (&p_instance_ctrl->p_descriptor_queue_list[queue_index] == (void *) p_current_rx_descriptor)
         {
             active = false;
         }
         else
         {
             /* When the current descriptor is LINKFIX, checking the next descriptor. */
-            while (LAYER3_SWITCH_DESCRIPTOR_TYPE_LINKFIX == p_current_descriptor->basic.dt)
+            while (LAYER3_SWITCH_DESCRIPTOR_TYPE_LINKFIX == p_current_rx_descriptor->basic.dt)
             {
-                p_current_descriptor = (layer3_switch_descriptor_t *) p_current_descriptor->basic.ptr_l;
+                p_current_rx_descriptor = (layer3_switch_rx_descriptor_t *) p_current_rx_descriptor->basic.ptr_l;
             }
 
-            if ((LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY == p_current_descriptor->basic.dt) ||
-                (LAYER3_SWITCH_DESCRIPTOR_TYPE_FSINGLE == p_current_descriptor->basic.dt))
+            if ((LAYER3_SWITCH_DESCRIPTOR_TYPE_LEMPTY == p_current_rx_descriptor->basic.dt) ||
+                (LAYER3_SWITCH_DESCRIPTOR_TYPE_FSINGLE == p_current_rx_descriptor->basic.dt))
             {
                 /* When the current descriptor is LEMPTY or FSINGLE, this queue has reached its end. */
                 active = false;
@@ -1872,10 +2027,18 @@ static void r_layer3_switch_configure_mac_address (uint8_t * p_mac_address, uint
 
 /*******************************************************************************************************************
  * Configure the port specific features.
+ *
+ * @param[in] p_instance_ctrl      Pointer to the control block
+ * @param[in] port                 The target port
+ * @param[in] p_port_cfg           Pointer to a port dependent configuration
+ * @param[in] apply_cpu_forwarding Apply forwarding_to_cpu_enable to the register or not. It is false in
+ *                                 R_LAYER3_SWITCH_Open because reception on CPU(Port2) should be enabled after the RX
+ *                                 descriptor queue is initialized.
  **********************************************************************************************************************/
 static void r_layer3_switch_configure_port (layer3_switch_instance_ctrl_t * const  p_instance_ctrl,
                                             uint8_t                                port,
-                                            layer3_switch_port_cfg_t const * const p_port_cfg)
+                                            layer3_switch_port_cfg_t const * const p_port_cfg,
+                                            bool                                   apply_cpu_forwarding)
 {
     volatile uint32_t * p_mfwd_fwpbfc_reg;
 
@@ -1887,16 +2050,22 @@ static void r_layer3_switch_configure_port (layer3_switch_instance_ctrl_t * cons
     /* Configure MAC address. */
     r_layer3_switch_configure_mac_address(p_port_cfg->p_mac_address, port);
 
-    p_mfwd_fwpbfc_reg =
-        (uint32_t *) ((uintptr_t) &(R_MFWD->FWPBFC0) + (port * LAYER3_SWITCH_FWPBFC_REGISTER_OFFSET));
-    if (p_port_cfg->forwarding_to_cpu_enable)
+    if (apply_cpu_forwarding)
     {
-        *p_mfwd_fwpbfc_reg |= (R_MFWD_FWPBFC0_PBDV_Msk & (uint32_t) (LAYER3_SWITCH_PORT_CPU_BITMASK));
-    }
-    else
-    {
-        /* Disable forwarding to CPU. But forwarding from the LAN port to the LAN port is still enabled. */
-        *p_mfwd_fwpbfc_reg &= (R_MFWD_FWPBFC0_PBDV_Msk & (uint32_t) (~LAYER3_SWITCH_PORT_CPU_BITMASK));
+        p_mfwd_fwpbfc_reg =
+            (uint32_t *) ((uintptr_t) &(R_MFWD->FWPBFC0) + (port * LAYER3_SWITCH_FWPBFC_REGISTER_OFFSET));
+        if (p_port_cfg->forwarding_to_cpu_enable)
+        {
+            *p_mfwd_fwpbfc_reg |= (R_MFWD_FWPBFC0_PBDV_Msk & (uint32_t) (LAYER3_SWITCH_PORT_CPU_BITMASK));
+        }
+        else
+        {
+            /*
+             * Disable forwarding to CPU. But forwarding from the LAN port to the LAN port is still enabled.
+             * Clear only the CPU bit so that the other fields of FWPBFC (priority, mirroring, etc.) are kept.
+             */
+            *p_mfwd_fwpbfc_reg &= (uint32_t) (~LAYER3_SWITCH_PORT_CPU_BITMASK);
+        }
     }
 
     if (NULL != p_port_cfg->p_cbs_cfg)
@@ -1950,8 +2119,8 @@ static void r_layer3_switch_configure_forwarding_port (layer3_switch_forwarding_
     if (p_port_cfg->mac_reject_unknown)
     {
         fwpc0_value |=
-            (R_MFWD_FWPC00_MACRUDA_Pos | R_MFWD_FWPC00_MACRUDSA_Pos | R_MFWD_FWPC00_MACRUSA_Pos |
-             R_MFWD_FWPC00_MACRUSSA_Pos);
+            (R_MFWD_FWPC00_MACRUDA_Msk | R_MFWD_FWPC00_MACRUDSA_Msk | R_MFWD_FWPC00_MACRUSA_Msk |
+             R_MFWD_FWPC00_MACRUSSA_Msk);
     }
 
     if (p_port_cfg->mac_hardware_learning_enable)
@@ -1982,7 +2151,7 @@ static void r_layer3_switch_configure_forwarding_port (layer3_switch_forwarding_
 
     if (p_port_cfg->layer3_reject_unknown)
     {
-        fwpc0_value |= (R_MFWD_FWPC00_VLANRU_Msk | R_MFWD_FWPC00_VLANRUS_Msk);
+        fwpc0_value |= (R_MFWD_FWPC00_LTHRUS_Msk | R_MFWD_FWPC00_LTHRUSS_Msk);
     }
 
     /* Write to port configuration register. */
@@ -2016,8 +2185,13 @@ static void r_layer3_switch_reset_table (layer3_switch_instance_ctrl_t * p_insta
     p_instance_ctrl->l3_remapping_number = 0;
 }                                      /* End of function r_layer3_switch_reset_table() */
 
-/*******************************************************************************************************************
+/*******************************************************************************************************************//**
  * Learning an entry of MAC table.
+ *
+ * @retval  FSP_SUCCESS                   Operation completed successfully.
+ * @retval  FSP_ERR_INVALID_ARGUMENT      Target frame or entry type is invalid.
+ * @retval  FSP_ERR_OVERFLOW              The number of entries exceeded the configured value.
+ * @retval  FSP_ERR_WRITE_FAILED          A hardware error occurred while learning the entry.
  **********************************************************************************************************************/
 static fsp_err_t r_layer3_switch_learn_mac_entry (layer3_switch_frame_filter_t const * const    p_target_frame,
                                                   layer3_switch_table_entry_cfg_t const * const p_entry_cfg)
@@ -2105,11 +2279,15 @@ static fsp_err_t r_layer3_switch_learn_mac_entry (layer3_switch_frame_filter_t c
     return err;
 }                                      /* End of function r_layer3_switch_learn_mac_entry() */
 
-/*******************************************************************************************************************
+/*******************************************************************************************************************//**
  * Search an entry of MAC table.
  *
- * @param[in] p_port_cfg Pointer to a target frame
- * @param[in] port       Pointer to an entry
+ * @param[in] p_target_frame Pointer to a target frame
+ * @param[in] p_entry_cfg    Pointer to an entry
+ *
+ * @retval  FSP_SUCCESS                   The entry is found successfully.
+ * @retval  FSP_ERR_INVALID_POINTER       Destination or source MAC address is not set.
+ * @retval  FSP_ERR_NOT_FOUND             The entry is not found in the table.
  **********************************************************************************************************************/
 static fsp_err_t r_layer3_switch_search_mac_entry (layer3_switch_frame_filter_t const * const p_target_frame,
                                                    layer3_switch_table_entry_cfg_t * const    p_entry_cfg)
@@ -2163,8 +2341,12 @@ static fsp_err_t r_layer3_switch_search_mac_entry (layer3_switch_frame_filter_t 
     return err;
 }                                      /* End of function r_layer3_switch_search_mac_entry() */
 
-/*******************************************************************************************************************
+/*******************************************************************************************************************//**
  * Read an entry of MAC table.
+ *
+ * @retval  FSP_SUCCESS                   The entry is read successfully.
+ * @retval  FSP_ERR_INVALID_ARGUMENT      Entry type is invalid.
+ * @retval  FSP_ERR_NOT_FOUND             The entry is not found in the table.
  **********************************************************************************************************************/
 static fsp_err_t r_layer3_switch_read_mac_entry (uint16_t offset, layer3_switch_table_entry_t * p_entry)
 {
@@ -2223,10 +2405,17 @@ static fsp_err_t r_layer3_switch_read_mac_entry (uint16_t offset, layer3_switch_
     return err;
 }                                      /* End of function r_layer3_switch_read_mac_entry() */
 
-/*******************************************************************************************************************
+/*******************************************************************************************************************//**
  * Learning an entry of VLAN table.
  *
- * @param[in] p_entry Pointer to an entry
+ * @param[in] p_target_frame Pointer to a target frame
+ * @param[in] p_entry_cfg    Pointer to an entry
+ *
+ * @retval  FSP_SUCCESS                   Operation completed successfully.
+ * @retval  FSP_ERR_INVALID_ARGUMENT      Target frame or entry type is invalid.
+ * @retval  FSP_ERR_INVALID_MODE          VLAN feature is disabled and a VLAN entry is passed.
+ * @retval  FSP_ERR_OVERFLOW              The number of entries exceeded the configured value.
+ * @retval  FSP_ERR_WRITE_FAILED          A hardware error occurred while learning the entry.
  **********************************************************************************************************************/
 static fsp_err_t r_layer3_switch_learn_vlan_entry (layer3_switch_frame_filter_t const * const    p_target_frame,
                                                    layer3_switch_table_entry_cfg_t const * const p_entry_cfg)
@@ -2286,11 +2475,16 @@ static fsp_err_t r_layer3_switch_learn_vlan_entry (layer3_switch_frame_filter_t 
     return err;
 }                                      /* End of function r_layer3_switch_learn_vlan_entry() */
 
-/*******************************************************************************************************************
+/*******************************************************************************************************************//**
  * Search an entry of VLAN table.
  *
- * @param[in] p_port_cfg Pointer to a target frame
- * @param[in] port       Pointer to an entry
+ * @param[in] p_target_frame Pointer to a target frame
+ * @param[in] p_entry_cfg    Pointer to an entry
+ *
+ * @retval  FSP_SUCCESS                   The entry is found successfully.
+ * @retval  FSP_ERR_INVALID_ARGUMENT      Target frame or entry type is invalid.
+ * @retval  FSP_ERR_INVALID_MODE          VLAN feature is disabled and a VLAN entry is passed.
+ * @retval  FSP_ERR_NOT_FOUND             The entry is not found in the table.
  **********************************************************************************************************************/
 static fsp_err_t r_layer3_switch_search_vlan_entry (layer3_switch_frame_filter_t const * const p_target_frame,
                                                     layer3_switch_table_entry_cfg_t * const    p_entry_cfg)
@@ -2325,8 +2519,13 @@ static fsp_err_t r_layer3_switch_search_vlan_entry (layer3_switch_frame_filter_t
     return err;
 }                                      /* End of function r_layer3_switch_search_vlan_entry() */
 
-/*******************************************************************************************************************
+/*******************************************************************************************************************//**
  * Read an entry of VLAN table.
+ *
+ * @retval  FSP_SUCCESS                   The entry is read successfully.
+ * @retval  FSP_ERR_INVALID_ARGUMENT      Target frame or entry type is invalid.
+ * @retval  FSP_ERR_INVALID_MODE          VLAN feature is disabled and a VLAN entry is passed.
+ * @retval  FSP_ERR_NOT_FOUND             The entry is not found in the table.
  **********************************************************************************************************************/
 static fsp_err_t r_layer3_switch_read_vlan_entry (uint16_t offset, layer3_switch_table_entry_t * p_entry)
 {
@@ -2342,10 +2541,18 @@ static fsp_err_t r_layer3_switch_read_vlan_entry (uint16_t offset, layer3_switch
     return err;
 }                                      /* End of function r_layer3_switch_read_vlan_entry() */
 
-/*******************************************************************************************************************
+/*******************************************************************************************************************//**
  * Learn an entry of layer3 forwarding table.
  *
- * @param[in] p_entry Pointer to an entry
+ * @param[in] p_instance_ctrl Pointer to instance control block.
+ * @param[in] p_target_frame  Pointer to a target frame
+ * @param[in] p_entry_cfg     Pointer to an entry
+ *
+ * @retval  FSP_SUCCESS                   Operation completed successfully.
+ * @retval  FSP_ERR_INVALID_ARGUMENT      Target frame or entry type is invalid.
+ * @retval  FSP_ERR_BUFFER_EMPTY          PSFP MSDU or Meter filter ID is invalid.
+ * @retval  FSP_ERR_OVERFLOW              The number of layer3 entries exceeded the configured value.
+ * @retval  FSP_ERR_WRITE_FAILED          A hardware error occurred while learning the entry.
  **********************************************************************************************************************/
 static fsp_err_t r_layer3_switch_learn_l3_entry (layer3_switch_instance_ctrl_t               * p_instance_ctrl,
                                                  layer3_switch_frame_filter_t const * const    p_target_frame,
@@ -2420,7 +2627,9 @@ static fsp_err_t r_layer3_switch_learn_l3_entry (layer3_switch_instance_ctrl_t  
             }
         }
 
-        if (NULL != p_entry_cfg->p_psfp_meter_filter_cfg)
+        /* When the setting of the PSFP MSDU filter has failed, the error is kept and the following settings are not
+         * executed. */
+        if ((FSP_SUCCESS == err) && (NULL != p_entry_cfg->p_psfp_meter_filter_cfg))
         {
             err = r_layer3_switch_psfp_select_meter_filter_id(p_instance_ctrl,
                                                               &filter_id,
@@ -2449,7 +2658,7 @@ static fsp_err_t r_layer3_switch_learn_l3_entry (layer3_switch_instance_ctrl_t  
                 }
             }
         }
-        else
+        else if (FSP_SUCCESS == err)
         {
             /* Configure FRER feature. */
             R_MFWD->FWLTHTL6 = ((R_MFWD_FWLTHTL6_LTHFRERVL_Msk &
@@ -2458,26 +2667,35 @@ static fsp_err_t r_layer3_switch_learn_l3_entry (layer3_switch_instance_ctrl_t  
                                 (R_MFWD_FWLTHTL6_LTHFRERNL_Msk &
                                  (frer_number << R_MFWD_FWLTHTL6_LTHFRERNL_Pos)));
         }
+        else
+        {
+            /* The setting of the PSFP filter has failed. Keep the error. */
+        }
 
-        /* Configure routing number and source ports. */
-        R_MFWD->FWLTHTL7 =
-            (uint32_t) ((uint32_t) ((NULL != p_entry_cfg->layer3.p_update_configs) << R_MFWD_FWLTHTL7_LTHRVL_Pos) |
-                        (R_MFWD_FWLTHTL7_LTHRNL_Msk &
-                         (uint32_t) (p_instance_ctrl->l3_routing_number <<
-                                     R_MFWD_FWLTHTL7_LTHRNL_Pos)) |
-                        (R_MFWD_FWLTHTL7_LTHSLVL_Msk &
-                         (p_entry_cfg->source_ports << R_MFWD_FWLTHTL7_LTHSLVL_Pos)));
+        /* Hardware starts learning when FWLTHTL9 is written, so write the registers only when the settings of the PSFP
+         * filters have succeeded. */
+        if (FSP_SUCCESS == err)
+        {
+            /* Configure routing number and source ports. */
+            R_MFWD->FWLTHTL7 =
+                (uint32_t) ((uint32_t) ((NULL != p_entry_cfg->layer3.p_update_configs) << R_MFWD_FWLTHTL7_LTHRVL_Pos) |
+                            (R_MFWD_FWLTHTL7_LTHRNL_Msk &
+                             (uint32_t) (p_instance_ctrl->l3_routing_number <<
+                                         R_MFWD_FWLTHTL7_LTHRNL_Pos)) |
+                            (R_MFWD_FWLTHTL7_LTHSLVL_Msk &
+                             (p_entry_cfg->source_ports << R_MFWD_FWLTHTL7_LTHSLVL_Pos)));
 
-        /* Configure queue index that frame forwarding to. */
-        R_MFWD->FWLTHTL80 =
-            (uint32_t) (R_MFWD_FWLTHTL80_LTHCSDL_Msk &
-                        (p_entry_cfg->destination_queue_index << R_MFWD_FWLTHTL80_LTHCSDL_Pos));
+            /* Configure queue index that frame forwarding to. */
+            R_MFWD->FWLTHTL80 =
+                (uint32_t) (R_MFWD_FWLTHTL80_LTHCSDL_Msk &
+                            (p_entry_cfg->destination_queue_index << R_MFWD_FWLTHTL80_LTHCSDL_Pos));
 
-        /* Configure destination ports, mirroring and internal priority. After writing this register, hardware start learning. */
-        R_MFWD->FWLTHTL9 = (p_entry_cfg->internal_priority_update_enable << R_MFWD_FWLTHTL9_LTHIPUL_Pos) |
-                           (R_MFWD_FWLTHTL9_LTHIPVL_Msk & p_entry_cfg->internal_priority_update_value <<
-                            R_MFWD_FWLTHTL9_LTHIPVL_Pos) |
-                           (R_MFWD_FWLTHTL9_LTHDVL_Msk & p_entry_cfg->destination_ports);
+            /* Configure destination ports, mirroring and internal priority. After writing this register, hardware start learning. */
+            R_MFWD->FWLTHTL9 = (p_entry_cfg->internal_priority_update_enable << R_MFWD_FWLTHTL9_LTHIPUL_Pos) |
+                               (R_MFWD_FWLTHTL9_LTHIPVL_Msk & p_entry_cfg->internal_priority_update_value <<
+                                R_MFWD_FWLTHTL9_LTHIPVL_Pos) |
+                               (R_MFWD_FWLTHTL9_LTHDVL_Msk & p_entry_cfg->destination_ports);
+        }
     }
     else
     {
@@ -2552,20 +2770,25 @@ static fsp_err_t r_layer3_switch_learn_l3_entry (layer3_switch_instance_ctrl_t  
     return err;
 }                                      /* End of function r_layer3_switch_learn_l3_entry() */
 
-/*******************************************************************************************************************
+/*******************************************************************************************************************//**
  * Search an entry of layer3 forwarding table.
  *
- * @param[in] p_port_cfg Pointer to a target frame
- * @param[in] port       Pointer to an entry
+ * @param[in] p_target_frame Pointer to a target frame
+ * @param[in] p_entry_cfg    Pointer to an entry
+ *
+ * @retval  FSP_SUCCESS                   The entry is found successfully.
+ * @retval  FSP_ERR_NOT_FOUND             The entry is not found in the table.
  **********************************************************************************************************************/
 static fsp_err_t r_layer3_switch_search_l3_entry (layer3_switch_frame_filter_t const * const p_target_frame,
                                                   layer3_switch_table_entry_cfg_t * const    p_entry_cfg)
 {
-    fsp_err_t                 err = FSP_SUCCESS;
-    layer3_switch_stream_id_t stream_id;
+    fsp_err_t                 err       = FSP_SUCCESS;
+    layer3_switch_stream_id_t stream_id = {0};
     uint8_t routing_number;
     bool    l3_update_enable;
 
+    /* The members that are not set by the calculation (for example, the MAC addresses that are NULL) must be 0 because
+     * the whole stream ID is used as the search key. */
     r_layer3_switch_calculate_l3_stream_id(p_target_frame, &stream_id);
 
     /* Set stream ID of a entry. */
@@ -2607,16 +2830,28 @@ static fsp_err_t r_layer3_switch_search_l3_entry (layer3_switch_frame_filter_t c
     return err;
 }                                      /* End of function r_layer3_switch_search_l3_entry() */
 
-/*******************************************************************************************************************
+/*******************************************************************************************************************//**
  * Learn an entry of layer3 update table.
  *
- * @param[in] routing_number Index of a target layer3 entry.
- * @param[in] p_config Pointer to an configuration of update entry.
+ * @param[in] p_instance_ctrl Pointer to instance control block.
+ * @param[in] p_config        Pointer to an configuration of update entry.
+ *
+ * @retval  FSP_SUCCESS                   Operation completed successfully.
+ * @retval  FSP_ERR_WRITE_FAILED          A hardware error occurred while learning the entry.
  **********************************************************************************************************************/
 static fsp_err_t r_layer3_switch_learn_l3_update (layer3_switch_instance_ctrl_t          * p_instance_ctrl,
                                                   layer3_switch_l3_update_config_t * const p_config)
 {
     fsp_err_t err = FSP_SUCCESS;
+    uint32_t  mac_destination_high = 0;
+    uint32_t  mac_destination_low  = 0;
+
+    /* The destination MAC address is used only when it is passed. Do not read the address when it is NULL. */
+    if (NULL != p_config->p_mac_destination_address)
+    {
+        mac_destination_high = r_layer3_switch_convert_array_to_int(&p_config->p_mac_destination_address[0], 2);
+        mac_destination_low  = r_layer3_switch_convert_array_to_int(&p_config->p_mac_destination_address[2], 4);
+    }
 
     /* Set the target routing number. */
     R_MFWD->FWL23URL0 =
@@ -2626,16 +2861,12 @@ static fsp_err_t r_layer3_switch_learn_l3_update (layer3_switch_instance_ctrl_t 
          (p_config->enable_destination_ports << R_MFWD_FWL23URL0_L23URPVL_Pos));
 
     R_MFWD->FWL23URL1 =
-        (R_MFWD_FWL23URL1_L23UMDALP0_Msk &
-         (r_layer3_switch_convert_array_to_int(&p_config->p_mac_destination_address[0],
-                                               2) << R_MFWD_FWL23URL1_L23UMDALP0_Pos)) |
+        (R_MFWD_FWL23URL1_L23UMDALP0_Msk & (mac_destination_high << R_MFWD_FWL23URL1_L23UMDALP0_Pos)) |
         (p_config->update_field_bitmask << R_MFWD_FWL23URL1_L23UTTLUL_Pos) |
         (R_MFWD_FWL23URL1_L23URTUL_Msk & ((uint32_t) (p_config->r_tag_update_mode << R_MFWD_FWL23URL1_L23URTUL_Pos)));
 
     R_MFWD->FWL23URL2 =
-        (R_MFWD_FWL23URL2_L23UMDALP1_Msk &
-         (r_layer3_switch_convert_array_to_int(&p_config->p_mac_destination_address[2],
-                                               4) << R_MFWD_FWL23URL2_L23UMDALP1_Pos));
+        (R_MFWD_FWL23URL2_L23UMDALP1_Msk & (mac_destination_low << R_MFWD_FWL23URL2_L23UMDALP1_Pos));
 
     R_MFWD->FWL23URL3 =
         (R_MFWD_FWL23URL3_L23UCVIDL_Msk & ((uint32_t) (p_config->vlan_c_tag.id << R_MFWD_FWL23URL3_L23UCVIDL_Pos))) |
@@ -2675,11 +2906,14 @@ static fsp_err_t r_layer3_switch_learn_l3_update (layer3_switch_instance_ctrl_t 
     return err;
 }                                      /* End of function r_layer3_switch_learn_l3_update() */
 
-/*******************************************************************************************************************
+/*******************************************************************************************************************//**
  * Search an entry of layer3 update table.
  *
  * @param[in] routing_number Index of a target layer3 entry.
  * @param[out] p_config Pointer to an configuration of update entry.
+ *
+ * @retval  FSP_SUCCESS                   The entry is found successfully.
+ * @retval  FSP_ERR_NOT_FOUND             The entry is not found in the table.
  **********************************************************************************************************************/
 static fsp_err_t r_layer3_switch_search_l3_update (uint8_t routing_number, layer3_switch_l3_update_config_t * p_config)
 {
@@ -2727,10 +2961,12 @@ static fsp_err_t r_layer3_switch_search_l3_update (uint8_t routing_number, layer
     return err;
 }                                      /* End of function r_layer3_switch_search_l3_update() */
 
-/*******************************************************************************************************************
+/*******************************************************************************************************************//**
  * Enable and configure MAC aging feature.
  *
  * @param[in] aging_time Aging cycle time
+ *
+ * @retval  FSP_SUCCESS                   Operation completed successfully.
  **********************************************************************************************************************/
 static fsp_err_t r_layer3_switch_enable_mac_table_aging (uint32_t aging_time)
 {
@@ -2743,11 +2979,15 @@ static fsp_err_t r_layer3_switch_enable_mac_table_aging (uint32_t aging_time)
     return FSP_SUCCESS;
 }                                      /* End of function r_layer3_switch_enable_mac_table_aging() */
 
-/*******************************************************************************************************************
+/*******************************************************************************************************************//**
  * Extract VLAN ID from a target frame based on hardware VLAN mode.
  *
  * @param[in] p_target_frame Pointer to a target frame
  * @param[out] p_vlan_id Extracted VLAN ID
+ *
+ * @retval  FSP_SUCCESS                   Operation completed successfully.
+ * @retval  FSP_ERR_INVALID_ARGUMENT      Target frame is invalid.
+ * @retval  FSP_ERR_INVALID_MODE          VLAN feature is disabled.
  **********************************************************************************************************************/
 static fsp_err_t r_layer3_switch_extract_vlan_id (layer3_switch_frame_filter_t const * const p_target_frame,
                                                   uint16_t                                 * p_vlan_id)
@@ -2839,10 +3079,13 @@ static void r_layer3_switch_initialize_vlan_port (layer3_switch_instance_ctrl_t 
     }
 }                                      /* End of function r_layer3_switch_initialize_vlan_port() */
 
-/*******************************************************************************************************************
+/*******************************************************************************************************************//**
  * Configure IPv4/IPv6/L2 stream filter to which frame fields used to stream ID creation.
  *
  * @param[in] p_filter_cfg Pointer to a stream filter configuration
+ *
+ * @retval  FSP_SUCCESS                   Operation completed successfully.
+ * @retval  FSP_ERR_INVALID_POINTER       Pointer to the stream filter configuration is NULL.
  **********************************************************************************************************************/
 static fsp_err_t r_layer3_switch_configure_stream_filter (layer3_switch_l3_stream_filter_cfg_t const * p_filter_cfg)
 {
@@ -3094,11 +3337,13 @@ uint8_t r_layer3_switch_calculate_l3_format_code (layer3_switch_frame_filter_t c
     return ip_version_offset + ip_protocol_offset;
 }                                      /* End of function r_layer3_switch_calculate_l3_format_code() */
 
-/*******************************************************************************************************************
+/*******************************************************************************************************************//**
  * Calculate a layer3 stream ID of the target frame.
  *
  * @param[in] p_frame Pointer to the target frame.
  * @param[out] p_stream_id Pointer to the stream ID.
+ *
+ * @retval  FSP_SUCCESS                   Operation completed successfully.
  **********************************************************************************************************************/
 static fsp_err_t r_layer3_switch_calculate_l3_stream_id (layer3_switch_frame_filter_t const * p_frame,
                                                          layer3_switch_stream_id_t          * p_stream_id)
@@ -3196,8 +3441,11 @@ static fsp_err_t r_layer3_switch_calculate_l3_stream_id (layer3_switch_frame_fil
     return FSP_SUCCESS;
 }                                      /* End of function r_layer3_switch_calculate_l3_stream_id() */
 
-/*******************************************************************************************************************
+/*******************************************************************************************************************//**
  * Configure remapping feature for L3 update.
+ *
+ * @retval  FSP_SUCCESS                   Operation completed successfully.
+ * @retval  FSP_ERR_WRITE_FAILED          The number of remapping entries exceeded the maximum or a hardware error occurred.
  **********************************************************************************************************************/
 static fsp_err_t r_layer3_switch_remapping_l3_update (layer3_switch_instance_ctrl_t    * p_instance_ctrl,
                                                       uint32_t                           routing_number,
@@ -3385,8 +3633,10 @@ static uint32_t r_layer3_switch_calculate_max_interference_size (uint8_t        
     return queue_interference_size_low + queue_interference_size + queue_interference_size_high;
 }                                      /* End of function r_layer3_switch_calculate_max_interference_size() */
 
-/***********************************************************************************************************************
+/***********************************************************************************************************************//**
  * Create queue of transmission timestamp.
+ *
+ * @retval  FSP_SUCCESS                   Operation completed successfully.
  ***********************************************************************************************************************/
 static fsp_err_t r_layer3_switch_create_tx_timestamp_queue (ether_switch_ctrl_t * const                        p_ctrl,
                                                             const layer3_switch_descriptor_queue_cfg_t * const p_queue_cfg,
@@ -3467,8 +3717,11 @@ static fsp_err_t r_layer3_switch_create_tx_timestamp_queue (ether_switch_ctrl_t 
     return FSP_SUCCESS;
 }                                      /* End of function r_layer3_switch_create_tx_timestamp_queue() */
 
-/*******************************************************************************************************************
+/*******************************************************************************************************************//**
  * FRER initialization.
+ *
+ * @retval  FSP_SUCCESS                   Operation completed successfully.
+ * @retval  FSP_ERR_INVALID_POINTER       Pointer to the FRER configuration is NULL.
  **********************************************************************************************************************/
 static fsp_err_t r_layer3_switch_frer_init (layer3_switch_instance_ctrl_t  * p_instance_ctrl,
                                             layer3_switch_frer_cfg_t const * p_frer_cfg)
@@ -3549,8 +3802,11 @@ static void r_layer3_switch_configure_sequence_number_generation (layer3_switch_
     *p_fwseqngc_reg = fwseqngc_reg_value;
 }                                      /* End of function r_layer3_switch_configure_sequence_number_generation() */
 
-/*******************************************************************************************************************
+/*******************************************************************************************************************//**
  * Learn an entry of FRER table.
+ *
+ * @retval  FSP_SUCCESS                   Operation completed successfully.
+ * @retval  FSP_ERR_WRITE_FAILED          A hardware error occurred while learning the entry.
  **********************************************************************************************************************/
 static fsp_err_t r_layer3_switch_learn_frer_entry (layer3_switch_instance_ctrl_t    * p_instance_ctrl,
                                                    layer3_switch_frer_entry_t * const p_frer_entry,
@@ -3609,8 +3865,11 @@ static fsp_err_t r_layer3_switch_learn_frer_entry (layer3_switch_instance_ctrl_t
     return err;
 }                                      /* End of function r_layer3_switch_learn_frer_entry() */
 
-/*******************************************************************************************************************
+/*******************************************************************************************************************//**
  * Learn a individual recovery entry of FRER entry.
+ *
+ * @retval  FSP_SUCCESS                   Operation completed successfully.
+ * @retval  FSP_ERR_WRITE_FAILED          A hardware error occurred while learning the entry.
  **********************************************************************************************************************/
 static fsp_err_t r_layer3_switch_learn_frer_individual_recovery (layer3_switch_instance_ctrl_t        * p_instance_ctrl,
                                                                  layer3_switch_frer_entry_cfg_t * const p_frer_entry_cfg)
@@ -3641,7 +3900,44 @@ static fsp_err_t r_layer3_switch_learn_frer_individual_recovery (layer3_switch_i
 }                                      /* End of function r_layer3_switch_learn_frer_individual_recovery() */
 
 /*******************************************************************************************************************//**
+ * Check whether a hardware MSDU filter is already assigned to one of the logical MSDU filter IDs.
+ *
+ * psfp_msdu_filter_info_list[] is indexed by the logical MSDU filter ID, so hardware occupancy
+ * lives in the msdu_filter_hw_id field and not in the subscript.
+ *
+ * @param[in] p_instance_ctrl          Pointer to the instance control structure
+ * @param[in] msdu_filter_hw_id        Hardware MSDU filter ID to check
+ *
+ * @return  true if the hardware MSDU filter ID is already assigned to a logical MSDU filter
+ **********************************************************************************************************************/
+static bool r_layer3_switch_psfp_is_msdu_filter_hw_id_used (layer3_switch_instance_ctrl_t const * p_instance_ctrl,
+                                                            uint32_t                              msdu_filter_hw_id)
+{
+    for (uint8_t logical_id = 0;
+         logical_id < BSP_FEATURE_ESWM_PSFP_MSDU_FILTER_MAX_NUM;
+         logical_id++)
+    {
+        if ((LAYER3_SWITCH_PSFP_FILTER_STATUS_USED ==
+             p_instance_ctrl->psfp_msdu_filter_info_list[logical_id].status) &&
+            (msdu_filter_hw_id == p_instance_ctrl->psfp_msdu_filter_info_list[logical_id].msdu_filter_hw_id))
+        {
+            return true;
+        }
+    }
+
+    return false;
+}                                      /* End of function r_layer3_switch_psfp_is_msdu_filter_hw_id_used() */
+
+/*******************************************************************************************************************//**
  * Select MSDU filter ID to use.
+ *
+ * @param[in] p_instance_ctrl          Pointer to the instance control structure
+ * @param[in] p_msdu_filter_id         Pointer to the MSDU filter ID
+ * @param[in] p_psfp_msdu_filter_cfg   Pointer to the PSFP MSDU filter configuration
+ *
+ * @retval  FSP_SUCCESS                If a hardware MSDU filter ID was found
+ * @retval  FSP_ERR_INVALID_ARGUMENT   If the logical ID is out of range
+ * @retval  FSP_ERR_BUFFER_EMPTY       If no hardware MSDU filter ID is available
  **********************************************************************************************************************/
 static fsp_err_t r_layer3_switch_psfp_select_msdu_filter_id (layer3_switch_instance_ctrl_t        * p_instance_ctrl,
                                                              uint32_t                             * p_msdu_filter_id,
@@ -3649,20 +3945,24 @@ static fsp_err_t r_layer3_switch_psfp_select_msdu_filter_id (layer3_switch_insta
 {
     fsp_err_t err = FSP_ERR_BUFFER_EMPTY;
 
+    /* The logical MSDU filter ID subscripts psfp_msdu_filter_info_list[], so it must be in range. */
+    FSP_ERROR_RETURN(BSP_FEATURE_ESWM_PSFP_MSDU_FILTER_MAX_NUM > p_psfp_msdu_filter_cfg->msdu_filter_id,
+                     FSP_ERR_INVALID_ARGUMENT);
+
     /* Set new PSFP MSDU filter. */
     if (LAYER3_SWITCH_PSFP_FILTER_STATUS_UNUSED ==
         p_instance_ctrl->psfp_msdu_filter_info_list[p_psfp_msdu_filter_cfg->msdu_filter_id].status)
     {
-        /* Decide which internal PSFP MSDU filter ID to use. */
-        for (uint8_t unused_id = 0;
-             unused_id < BSP_FEATURE_ESWM_PSFP_MSDU_FILTER_MAX_NUM;
-             unused_id++)
+        /* Decide which hardware MSDU filter to use. This loop walks hardware filter numbers, so it has to
+         * test hardware occupancy and not the status of the logical entry sharing the same subscript. */
+        for (uint32_t unused_hw_id = 0;
+             unused_hw_id < BSP_FEATURE_ESWM_PSFP_MSDU_FILTER_MAX_NUM;
+             unused_hw_id++)
         {
-            /* Use an unused PSFP MSDU filter ID. */
-            if (LAYER3_SWITCH_PSFP_FILTER_STATUS_UNUSED ==
-                p_instance_ctrl->psfp_msdu_filter_info_list[unused_id].status)
+            /* Use an unused hardware MSDU filter. */
+            if (!r_layer3_switch_psfp_is_msdu_filter_hw_id_used(p_instance_ctrl, unused_hw_id))
             {
-                *p_msdu_filter_id = unused_id;
+                *p_msdu_filter_id = unused_hw_id;
                 err               = FSP_SUCCESS;
                 break;
             }
@@ -3673,7 +3973,44 @@ static fsp_err_t r_layer3_switch_psfp_select_msdu_filter_id (layer3_switch_insta
 }                                      /* End of function r_layer3_switch_psfp_select_msdu_filter_id() */
 
 /*******************************************************************************************************************//**
+ * Check whether a hardware Meter filter is already assigned to one of the logical Meter filter IDs.
+ *
+ * psfp_meter_filter_info_list[] is indexed by the logical Meter filter ID, so hardware occupancy
+ * lives in the meter_filter_hw_id field and not in the subscript.
+ *
+ * @param[in] p_instance_ctrl          Pointer to the instance control structure
+ * @param[in] meter_filter_hw_id       Hardware Meter filter ID to check
+ *
+ * @return  true if the hardware Meter filter ID is already assigned to a logical Meter filter
+ **********************************************************************************************************************/
+static bool r_layer3_switch_psfp_is_meter_filter_hw_id_used (layer3_switch_instance_ctrl_t const * p_instance_ctrl,
+                                                             uint32_t                              meter_filter_hw_id)
+{
+    for (uint8_t logical_id = 0;
+         logical_id < BSP_FEATURE_ESWM_PSFP_METER_FILTER_SINGLE_BUCKET_METERS_MAX_NUM;
+         logical_id++)
+    {
+        if ((LAYER3_SWITCH_PSFP_FILTER_STATUS_USED ==
+             p_instance_ctrl->psfp_meter_filter_info_list[logical_id].status) &&
+            (meter_filter_hw_id == p_instance_ctrl->psfp_meter_filter_info_list[logical_id].meter_filter_hw_id))
+        {
+            return true;
+        }
+    }
+
+    return false;
+}                                      /* End of function r_layer3_switch_psfp_is_meter_filter_hw_id_used() */
+
+/*******************************************************************************************************************//**
  * Select Meter filter ID to use.
+ *
+ * @param[in] p_instance_ctrl          Pointer to the instance control structure
+ * @param[in] p_meter_filter_id        Pointer to the Meter filter ID
+ * @param[in] p_psfp_meter_filter_cfg  Pointer to the PSFP Meter filter configuration
+ *
+ * @retval  FSP_SUCCESS                If a hardware Meter filter ID was found
+ * @retval  FSP_ERR_INVALID_ARGUMENT   If the logical ID is out of range
+ * @retval  FSP_ERR_BUFFER_EMPTY       If no hardware Meter filter ID is available
  **********************************************************************************************************************/
 static fsp_err_t r_layer3_switch_psfp_select_meter_filter_id (layer3_switch_instance_ctrl_t         * p_instance_ctrl,
                                                               uint32_t                              * p_meter_filter_id,
@@ -3683,6 +4020,11 @@ static fsp_err_t r_layer3_switch_psfp_select_meter_filter_id (layer3_switch_inst
 
     uint32_t minimum_id = 0;
     uint32_t maximum_id = 0;
+
+    /* The logical Meter filter ID subscripts psfp_meter_filter_info_list[], so it must be in range. */
+    FSP_ERROR_RETURN(BSP_FEATURE_ESWM_PSFP_METER_FILTER_SINGLE_BUCKET_METERS_MAX_NUM >
+                     p_psfp_meter_filter_cfg->meter_filter_id,
+                     FSP_ERR_INVALID_ARGUMENT);
 
     /* Set new PSFP Meter filter. */
     if (LAYER3_SWITCH_PSFP_FILTER_STATUS_UNUSED ==
@@ -3701,16 +4043,16 @@ static fsp_err_t r_layer3_switch_psfp_select_meter_filter_id (layer3_switch_inst
             maximum_id = BSP_FEATURE_ESWM_PSFP_METER_FILTER_DOUBLE_BUCKET_METERS_MAX_NUM;
         }
 
-        /* Decide which internal PSFP Meter filter ID to use. */
-        for (uint32_t unused_id = minimum_id;
-             unused_id < maximum_id;
-             unused_id++)
+        /* Decide which hardware Meter filter to use. This loop walks hardware meter numbers, so it has to
+         * test hardware occupancy and not the status of the logical entry sharing the same subscript. */
+        for (uint32_t unused_hw_id = minimum_id;
+             unused_hw_id < maximum_id;
+             unused_hw_id++)
         {
-            /* Use an unused PSFP Meter filter ID. */
-            if (LAYER3_SWITCH_PSFP_FILTER_STATUS_UNUSED ==
-                p_instance_ctrl->psfp_meter_filter_info_list[unused_id].status)
+            /* Use an unused hardware Meter filter. */
+            if (!r_layer3_switch_psfp_is_meter_filter_hw_id_used(p_instance_ctrl, unused_hw_id))
             {
-                *p_meter_filter_id = unused_id;
+                *p_meter_filter_id = unused_hw_id;
                 err                = FSP_SUCCESS;
                 break;
             }
@@ -3722,6 +4064,9 @@ static fsp_err_t r_layer3_switch_psfp_select_meter_filter_id (layer3_switch_inst
 
 /*******************************************************************************************************************//**
  * Initialize PSFP MSDU filter.
+ *
+ * @retval  FSP_SUCCESS                   Operation completed successfully.
+ * @retval  FSP_ERR_BUFFER_EMPTY          MSDU filter ID is out of range.
  **********************************************************************************************************************/
 static fsp_err_t r_layer3_switch_psfp_msdu_filter_init (layer3_switch_instance_ctrl_t               * p_instance_ctrl,
                                                         uint32_t                                      msdu_filter_id,
@@ -3737,7 +4082,7 @@ static fsp_err_t r_layer3_switch_psfp_msdu_filter_init (layer3_switch_instance_c
     p_fwpmfgc_reg = (volatile uint32_t *) ((uint8_t *) &R_MFWD->FWPMFGC0 + \
                                            (LAYER3_SWITCH_PSFP_MSDU_FILTER_REGISTER_OFFSET * msdu_filter_id));
 
-    /* Enable or disable the MSDU filter. */
+    /* Enable the error interrupt of the MSDU filter. */
     R_MFWD->FWEIE2_b.PMFE = (1U << msdu_filter_id);
 
     /* Configure the MSDU filter mode and maximum frame size. */
@@ -3772,6 +4117,10 @@ static fsp_err_t r_layer3_switch_psfp_msdu_filter_init (layer3_switch_instance_c
 
 /*******************************************************************************************************************//**
  * Initialize PSFP Meter filter setting.
+ *
+ * @retval  FSP_SUCCESS                   Operation completed successfully.
+ * @retval  FSP_ERR_INVALID_ARGUMENT      PCP handling policy is invalid.
+ * @retval  FSP_ERR_BUFFER_EMPTY          Meter filter ID is out of range.
  **********************************************************************************************************************/
 static fsp_err_t r_layer3_switch_psfp_meter_filter_init (layer3_switch_instance_ctrl_t               * p_instance_ctrl,
                                                          uint32_t                                      meter_filter_id,
@@ -4066,9 +4415,18 @@ void layer3_switch_gwdi_isr (void)
         }
     }
 
-    /* Get queue ISR happened. */
-    for (uint32_t i = 0; i < (LAYER3_SWITCH_CFG_AVAILABLE_QUEUE_NUM / LAYER3_SWITCH_REGISTER_SIZE) + 1; i++)
+    /* Get queue ISR happened. Each status register has the bits of LAYER3_SWITCH_REGISTER_SIZE queues. */
+    for (uint32_t i = 0;
+         i < ((LAYER3_SWITCH_CFG_AVAILABLE_QUEUE_NUM + LAYER3_SWITCH_REGISTER_SIZE - 1) / LAYER3_SWITCH_REGISTER_SIZE);
+         i++)
     {
+        /* The number of the available queues that the bits of this status register indicate. */
+        uint32_t queue_num_in_register = LAYER3_SWITCH_CFG_AVAILABLE_QUEUE_NUM - (i * LAYER3_SWITCH_REGISTER_SIZE);
+        if (queue_num_in_register > LAYER3_SWITCH_REGISTER_SIZE)
+        {
+            queue_num_in_register = LAYER3_SWITCH_REGISTER_SIZE;
+        }
+
         /* Get status register address. */
         p_gwca_gwdi_reg =
             (uint32_t *) ((uintptr_t) &(p_instance_ctrl->p_gwca_reg->GWDIS0) +
@@ -4090,10 +4448,10 @@ void layer3_switch_gwdi_isr (void)
         {
             callback_arg.channel = p_instance_ctrl->p_cfg->channel;
 
-            for (uint32_t j = 0; j < (LAYER3_SWITCH_CFG_AVAILABLE_QUEUE_NUM % LAYER3_SWITCH_REGISTER_SIZE); j++)
+            for (uint32_t j = 0; j < queue_num_in_register; j++)
             {
                 /* Check RX/TX complete event. */
-                if (gwdi_status & (1 << j))
+                if (gwdi_status & (1U << j))
                 {
                     /* Store index of queue. */
                     callback_arg.queue_index = j + (i * LAYER3_SWITCH_REGISTER_SIZE);
@@ -4104,18 +4462,8 @@ void layer3_switch_gwdi_isr (void)
                     if (LAYER3_SWITCH_QUEUE_TYPE_RX ==
                         p_instance_ctrl->p_queues_status[callback_arg.queue_index].p_queue_cfg->type)
                     {
-                        /* Check if queue is active. */
-                        if (r_layer3_switch_is_descriptor_queue_active(p_instance_ctrl, callback_arg.queue_index))
-                        {
-                            callback_arg.event = ETHER_SWITCH_EVENT_RX_COMPLETE;
-                        }
-                        else
-                        {
-                            callback_arg.event = ETHER_SWITCH_EVENT_RX_QUEUE_FULL;
-
-                            /* Clear the status bit. */
-                            *p_gwca_gwdi_reg = (1 << j);
-                        }
+                        /* Provide RX_COMPLETE in using the Ring RX descriptor queue */
+                        callback_arg.event = ETHER_SWITCH_EVENT_RX_COMPLETE;
                     }
                     else
                     {
@@ -4129,7 +4477,7 @@ void layer3_switch_gwdi_isr (void)
                 }
 
                 /* Check RX descriptor queue full error event. */
-                if (gwei2_status & (1 << j))
+                if (gwei2_status & (1U << j))
                 {
                     /* Store index of queue. */
                     callback_arg.queue_index = j + (i * LAYER3_SWITCH_REGISTER_SIZE);

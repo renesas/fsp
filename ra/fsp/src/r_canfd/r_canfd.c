@@ -108,7 +108,7 @@ static uint8_t r_canfd_bytes_to_dlc(uint8_t bytes);
 
 #endif
 
-static void r_candfd_global_error_handler(uint32_t instance);
+static void r_canfd_global_error_handler(uint32_t instance);
 static void r_canfd_rx_fifo_handler(uint32_t instance);
 static void r_canfd_mb_read(R_CANFD_Type * p_reg, uint32_t buffer, can_frame_t * const frame);
 static void r_canfd_call_callback(canfd_instance_ctrl_t * p_ctrl, can_callback_args_t * p_args);
@@ -992,7 +992,7 @@ fsp_err_t R_CANFD_CallbackSet (can_ctrl_t * const          p_api_ctrl,
 }
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup CAN)
+ * @} (end addtogroup CANFD)
  **********************************************************************************************************************/
 
 /***********************************************************************************************************************
@@ -1173,7 +1173,7 @@ static void r_canfd_call_callback (canfd_instance_ctrl_t * p_ctrl, can_callback_
  *
  * Handles the Global Error IRQ for a given instance of CANFD.
  **********************************************************************************************************************/
-static void r_candfd_global_error_handler (uint32_t instance)
+static void r_canfd_global_error_handler (uint32_t instance)
 {
     canfd_instance_ctrl_t * p_ctrl = gp_ctrl[instance];
 
@@ -1228,12 +1228,12 @@ void canfd_error_isr (void)
         {
             if (NULL != gp_ctrl[i])
             {
-                r_candfd_global_error_handler(i);
+                r_canfd_global_error_handler(i);
             }
         }
 
 #else
-        r_candfd_global_error_handler(CANFD_CFG_GLOBAL_ERROR_CH);
+        r_canfd_global_error_handler(CANFD_CFG_GLOBAL_ERROR_CH);
 #endif
     }
     else

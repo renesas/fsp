@@ -204,11 +204,12 @@ const lvd_api_t g_lvd_on_lvd =
  * Example:
  * @snippet r_lvd_example.c R_LVD_Open
  *
- * @retval      FSP_SUCCESS             Successful
- * @retval      FSP_ERR_ASSERTION       Requested configuration was invalid
- * @retval      FSP_ERR_ALREADY_OPEN    The instance was already opened
- * @retval      FSP_ERR_IN_USE          Another instance is already using the desired monitor
- * @retval      FSP_ERR_UNSUPPORTED     Digital filter was enabled on a device that does not support it
+ * @retval      FSP_SUCCESS              Successful
+ * @retval      FSP_ERR_ASSERTION        Requested configuration was invalid
+ * @retval      FSP_ERR_ALREADY_OPEN     The instance was already opened
+ * @retval      FSP_ERR_IN_USE           Another instance is already using the desired monitor
+ * @retval      FSP_ERR_UNSUPPORTED      Digital filter was enabled on a device that does not support it
+ * @retval      FSP_ERR_INVALID_ARGUMENT Requested voltage threshold is not available on this MCU.
  **********************************************************************************************************************/
 fsp_err_t R_LVD_Open (lvd_ctrl_t * const p_api_ctrl, lvd_cfg_t const * const p_cfg)
 {
@@ -829,11 +830,12 @@ static uint32_t r_lvd_filter_delay (lvd_sample_clock_t sample_clock_divisor)
  * @param[in]   p_ctrl                  Pointer to the control block structure for the driver instance
  * @param[in]   p_cfg                   Pointer to the configuration structure for the driver instance
  *
- * @retval      FSP_SUCCESS             Successful
- * @retval      FSP_ERR_ASSERTION       Requested configuration was invalid
- * @retval      FSP_ERR_ALREADY_OPEN    The instance was already opened
- * @retval      FSP_ERR_IN_USE          Another instance is already using the desired monitor
- * @retval      FSP_ERR_UNSUPPORTED     Digital filter was enabled on a device that does not support it
+ * @retval      FSP_SUCCESS              Successful
+ * @retval      FSP_ERR_ASSERTION        Requested configuration was invalid
+ * @retval      FSP_ERR_ALREADY_OPEN     The instance was already opened
+ * @retval      FSP_ERR_IN_USE           Another instance is already using the desired monitor
+ * @retval      FSP_ERR_UNSUPPORTED      Digital filter was enabled on a device that does not support it
+ * @retval      FSP_ERR_INVALID_ARGUMENT Requested voltage threshold is not available on this MCU.
  **********************************************************************************************************************/
 static fsp_err_t lvd_open_parameter_check (lvd_instance_ctrl_t * p_ctrl, lvd_cfg_t const * const p_cfg)
 {

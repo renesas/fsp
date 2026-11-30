@@ -1352,7 +1352,7 @@ void usb_hstd_nrdy_pipe_process (usb_utr_t * ptr, uint16_t bitsts)
                     {
                         /* @1 */
                         /* End of data transfer */
-                        usb_hstd_forced_termination(ptr, i, (uint16_t) USB_DATA_OVR);
+                        usb_hstd_forced_termination(ptr, i, (uint16_t) USB_ISO_OVRN_ERR);
                         USB_PRINTF1("###ISO OVRN %lu\n", (unsigned long) g_usb_hstd_data_cnt[ptr->ip][i]);
                     }
                     else

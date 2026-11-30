@@ -26,7 +26,7 @@ FSP_HEADER
 
 /* Version Number of Module. */
 #define FSP_R_RSIP_PROTECTED_VERSION_MAJOR    (2U)
-#define FSP_R_RSIP_PROTECTED_VERSION_MINOR    (5U)
+#define FSP_R_RSIP_PROTECTED_VERSION_MINOR    (7U)
 #define FSP_R_RSIP_PROTECTED_VERSION_PATCH    (0U)
 
 /** Returns the plain key size formatted for RSIP driver of the key type. */

@@ -6,7 +6,9 @@
 
 #include "hw_sce_ra_private.h"
 
-fsp_err_t HW_SCE_Aes128CmacInitSub (const uint32_t InData_KeyType[], const uint32_t InData_KeyIndex[])
+fsp_err_t HW_SCE_Aes128CmacInitSub (const uint32_t InData_KeyMode[],
+                                    const uint32_t InData_KeyIndex[],
+                                    const uint32_t InData_Key[])
 {
     if (RD1_MASK(REG_14BCH, 0x0000001fU) != 0)
     {
@@ -20,85 +22,26 @@ fsp_err_t HW_SCE_Aes128CmacInitSub (const uint32_t InData_KeyType[], const uint3
     WR1_PROG(REG_1B00H, 0x00410001U);
     WR1_PROG(REG_144CH, 0x00000000U);
 
-    WR1_PROG(REG_1A24H, 0x0a4500e5U);
-    WAIT_STS(REG_1444H, 31, 1);
-    WR4_ADDR(REG_1420H, &S_RAM[16 + 0]);
-
     WR1_PROG(REG_1444H, 0x000000c7U);
     WR1_PROG(REG_1608H, 0x80010000U);
     WAIT_STS(REG_1444H, 31, 1);
-    WR1_PROG(REG_1420H, InData_KeyType[0]);
+    WR1_PROG(REG_1420H, InData_KeyMode[0]);
     WR1_PROG(REG_1458H, 0x00000000U);
 
-    WR1_PROG(REG_1600H, 0x38008800U);
-    WR1_PROG(REG_1600H, 0x00000001U);
+    WR1_PROG(REG_1600H, 0x38000c00U);
     WR1_PROG(REG_1608H, 0x00000080U);
     WR1_PROG(REG_143CH, 0x00260000U);
 
-    HW_SCE_p_func100(0xdfc57672U, 0x71c07ee6U, 0x048173f7U, 0xdd10518dU);
+    HW_SCE_p_func100(0x68c435bfU, 0x7cb1ddedU, 0x3d7e96caU, 0x7148cf63U);
     WR1_PROG(REG_143CH, 0x00400000U);
 
     if (CHCK_STS(REG_143CH, 22, 1))
     {
-        HW_SCE_p_func102(0x34de0d44U, 0xefa9be4cU, 0x52976c53U, 0x4bccb4c9U);
-        WR1_PROG(REG_14BCH, 0x00000040U);
-        WAIT_STS(REG_142CH, 12, 0);
-
-        return FSP_ERR_CRYPTO_SCE_FAIL;
-    }
-    else
-    {
-        WR1_PROG(REG_1600H, 0x38000c00U);
-        WR1_PROG(REG_1608H, 0x00000080U);
-        WR1_PROG(REG_143CH, 0x00260000U);
-
-        HW_SCE_p_func100(0xabd00620U, 0x84b96a47U, 0x457d3154U, 0x604f09c0U);
-        WR1_PROG(REG_143CH, 0x00400000U);
-
-        if (CHCK_STS(REG_143CH, 22, 1))
-        {
-            WR1_PROG(REG_1444H, 0x000000c7U);
-            WR1_PROG(REG_1608H, 0x800100e0U);
-            WAIT_STS(REG_1444H, 31, 1);
-            WR1_PROG(REG_1420H, InData_KeyIndex[0]);
-            WR1_PROG(REG_1458H, 0x00000000U);
-
-            WR1_PROG(REG_1444H, 0x000000a7U);
-            WR1_PROG(REG_1608H, 0x800103a0U);
-            WAIT_STS(REG_1444H, 31, 1);
-            WR1_PROG(REG_1420H, change_endian_long(0x00000041U));
-            WR1_PROG(REG_1458H, 0x00000000U);
-
-            HW_SCE_p_func101(0xd78b8698U, 0x6e2d0468U, 0xe51bd901U, 0x7c4034f4U);
-            HW_SCE_p_func043_r1();
-
-            WR1_PROG(REG_1600H, 0x0000b4e0U);
-            WR1_PROG(REG_1600H, 0x00000005U);
-
-            HW_SCE_p_func101(0xd3576312U, 0x65121b33U, 0x8ed7b055U, 0x09334b94U);
-        }
-        else
-        {
-            WR1_PROG(REG_1444H, 0x000000c7U);
-            WR1_PROG(REG_1608H, 0x80010140U);
-            WAIT_STS(REG_1444H, 31, 1);
-            WR1_PROG(REG_1420H, InData_KeyIndex[0]);
-            WR1_PROG(REG_1458H, 0x00000000U);
-
-            WR1_PROG(REG_1444H, 0x000000a7U);
-            WR1_PROG(REG_1608H, 0x800103a0U);
-            WAIT_STS(REG_1444H, 31, 1);
-            WR1_PROG(REG_1420H, change_endian_long(0x00000041U));
-            WR1_PROG(REG_1458H, 0x00000000U);
-
-            HW_SCE_p_func101(0xd61b4038U, 0x545d41cdU, 0xfe987164U, 0xb45f3039U);
-            HW_SCE_p_func068_r1();
-
-            WR1_PROG(REG_1600H, 0x0000b4e0U);
-            WR1_PROG(REG_1600H, 0x2a46c04bU);
-
-            HW_SCE_p_func101(0x0b2eb70cU, 0xb454acb3U, 0x9d60a63bU, 0xc708479aU);
-        }
+        WR1_PROG(REG_1444H, 0x000000c7U);
+        WR1_PROG(REG_1608H, 0x800100e0U);
+        WAIT_STS(REG_1444H, 31, 1);
+        WR1_PROG(REG_1420H, InData_KeyIndex[0]);
+        WR1_PROG(REG_1458H, 0x00000000U);
 
         WR1_PROG(REG_1444H, 0x000000a7U);
         WR1_PROG(REG_1608H, 0x800103a0U);
@@ -106,7 +49,19 @@ fsp_err_t HW_SCE_Aes128CmacInitSub (const uint32_t InData_KeyType[], const uint3
         WR1_PROG(REG_1420H, change_endian_long(0x00000041U));
         WR1_PROG(REG_1458H, 0x00000000U);
 
-        HW_SCE_p_func101(0x54a15d7aU, 0xf7480cb8U, 0x01cb7905U, 0x422294f4U);
+        HW_SCE_p_func101(0x641b9edcU, 0x4e4fd2d5U, 0x42ca5704U, 0xbfd5f4f4U);
+        HW_SCE_p_func043_r1();
+
+        WR1_PROG(REG_1600H, 0x0000b4e0U);
+        WR1_PROG(REG_1600H, 0x00000005U);
+
+        WR1_PROG(REG_1444H, 0x000000a7U);
+        WR1_PROG(REG_1608H, 0x800103a0U);
+        WAIT_STS(REG_1444H, 31, 1);
+        WR1_PROG(REG_1420H, change_endian_long(0x00000041U));
+        WR1_PROG(REG_1458H, 0x00000000U);
+
+        HW_SCE_p_func101(0x0158304dU, 0x8950021bU, 0x83ba8a46U, 0xd32e4e2dU);
         HW_SCE_p_func044_r1();
 
         HW_SCE_p_func100(0x3e38d8a1U, 0x69334ffdU, 0xaacf1d1dU, 0xf4a1927eU);
@@ -132,25 +87,39 @@ fsp_err_t HW_SCE_Aes128CmacInitSub (const uint32_t InData_KeyType[], const uint3
         WAIT_STS(REG_1404H, 30, 0);
         WR1_PROG(REG_143CH, 0x00001800U);
 
-        HW_SCE_p_func100(0xb710c6e0U, 0x8bb9a1b1U, 0xa9effa5dU, 0xac5b7fcfU);
-        WR1_PROG(REG_143CH, 0x00400000U);
+        HW_SCE_p_func101(0xb61438f7U, 0x8317d9cbU, 0xe1e2b94eU, 0x23708716U);
+    }
+    else
+    {
+        HW_SCE_p_func100(0x211518e4U, 0x27108a83U, 0xe77138efU, 0x82791f55U);
+        WR1_PROG(REG_1444H, 0x000003c1U);
+        WR1_PROG(REG_1824H, 0x08000085U);
+        WAIT_STS(REG_1444H, 31, 1);
+        WR4_ADDR(REG_1420H, &InData_Key[0]);
 
-        if (CHCK_STS(REG_143CH, 22, 1))
-        {
-            HW_SCE_p_func102(0x12b97540U, 0x8824df76U, 0xb0799edcU, 0x8a9e0009U);
-            WR1_PROG(REG_14BCH, 0x00000040U);
-            WAIT_STS(REG_142CH, 12, 0);
+        HW_SCE_p_func101(0x3d415362U, 0x50794e64U, 0xa11091aaU, 0x49215ce2U);
+    }
 
-            return FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL;
-        }
-        else
-        {
-            WR1_PROG(REG_1444H, 0x000000a1U);
-            WR1_PROG(REG_1824H, 0x08000044U);
-            WAIT_STS(REG_1444H, 31, 1);
-            WR1_PROG(REG_1420H, change_endian_long(0x00000000U));
+    HW_SCE_p_func100(0x0ff3b710U, 0xc6311cf5U, 0xd2f2581eU, 0xa7e0d0f5U);
+    WR1_PROG(REG_143CH, 0x00400000U);
 
-            return FSP_SUCCESS;
-        }
+    if (CHCK_STS(REG_143CH, 22, 1))
+    {
+        HW_SCE_p_func102(0xb3d880d8U, 0x1664cdf0U, 0xd62d0f4dU, 0xb04e7084U);
+        WR1_PROG(REG_14BCH, 0x00000040U);
+        WAIT_STS(REG_142CH, 12, 0);
+
+        return FSP_ERR_CRYPTO_SCE_KEY_SET_FAIL;
+    }
+    else
+    {
+        WR1_PROG(REG_1444H, 0x000000a1U);
+        WR1_PROG(REG_1824H, 0x08000044U);
+        WAIT_STS(REG_1444H, 31, 1);
+        WR1_PROG(REG_1420H, change_endian_long(0x00000000U));
+
+        HW_SCE_p_func101(0x772297efU, 0x927c0b44U, 0x09ffa51cU, 0x8469dac2U);
+
+        return FSP_SUCCESS;
     }
 }

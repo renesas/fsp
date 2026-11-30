@@ -87,7 +87,7 @@ fsp_err_t R_CEC_CallbackSet(cec_ctrl_t * const          p_ctrl,
                             cec_callback_args_t * const p_callback_memory);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup CEC)
+ * @} (end addtogroup CEC)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

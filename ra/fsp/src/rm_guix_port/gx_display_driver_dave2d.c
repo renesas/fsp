@@ -2561,6 +2561,10 @@ VOID _gx_dave2d_ellipse_fill (GX_DRAW_CONTEXT * context, INT xcenter, INT ycente
     _gx_display_driver_generic_ellipse_fill(context, xcenter, ycenter, a, b);
 }
 
+/*******************************************************************************************************************//**
+ * @} (end addtogroup RM_GUIX_PORT)
+ **********************************************************************************************************************/
+
  #endif                                /* is GUIX arc drawing support enabled? */
 
 /*******************************************************************************************************************//**
@@ -2850,10 +2854,6 @@ VOID _gx_renesas_jpeg_draw (GX_DRAW_CONTEXT * p_context, INT x, INT y, GX_PIXELM
 }                                      /* End of function _gx_driver_jpeg_draw() */
 
 #endif /* (GX_USE_RENESAS_JPEG)  */
-
-/*******************************************************************************************************************//**
- * @} (end addtogroup RM_GUIX_PORT)
- **********************************************************************************************************************/
 
 #if (GX_RENESAS_DAVE2D_DRAW == 1)
 
@@ -3862,7 +3862,7 @@ static UINT gx_renesas_jpeg_draw_minimum_height_get (jpeg_color_space_t format, 
  *  This function is called by _gx_renesas_jpeg_draw_output_streaming().
  * @param   p_jpeg[in]                 Pointer to a parameter set for the JPEG decode framework instance
  * @retval  FSP_SUCCESS       Display device was opened successfully.
- * @retval  Others            See @ref Common_Error_Codes for other possible return codes. This function calls
+ * @retval  Others            See @ref RENESAS_ERROR_CODES for other possible return codes. This function calls
  *                            jpeg_api_t::wait.
  **********************************************************************************************************************/
 static INT gx_renesas_jpeg_draw_output_streaming_wait (void)

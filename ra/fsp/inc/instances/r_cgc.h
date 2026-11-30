@@ -97,7 +97,7 @@ fsp_err_t R_CGC_CallbackSet(cgc_ctrl_t * const          p_api_ctrl,
 fsp_err_t R_CGC_Close(cgc_ctrl_t * const p_ctrl);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup CGC)
+ * @} (end addtogroup CGC)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

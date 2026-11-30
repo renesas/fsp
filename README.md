@@ -4,13 +4,13 @@ Flexible Software Package (FSP) for Renesas RA MCU Family
 
 FSP is the next generation Arm® MCU software package from Renesas, that enables secure devices and IoT connectivity through production ready peripheral drivers, Azure RTOS or FreeRTOS, and portable middleware stacks.
 FSP includes best-in-class HAL drivers with high performance and low memory footprint. Middleware stacks with Azure RTOS and FreeRTOS integration are included to ease implementation of complex modules like communication and security.
-The e² studio ISDE provides support with intuitive configurators and intelligent code generation to make programming and debugging easier and faster.
+The e2 studio IDE and its integrated configuration tools, and the standalone RA Smart Configurator (RASC) - for use with the Renesas extensions for Visual Studio Code, and third party IDEs such as IAR EWARM and Arm/Keil MDK - provide intuitive configurators and intelligent code generation to make development easier and faster.
 
 FSP uses an open software ecosystem and provides flexibility in using your preferred RTOS, legacy code, and third-party ecosystem solutions.
 
 ### Current Release
 
-[FSP v6.6.0](https://github.com/renesas/fsp/releases/tag/v6.6.0)
+[FSP v6.7.0](https://github.com/renesas/fsp/releases/tag/v6.7.0)
 
 ### Supported RA MCU Kits
 
@@ -128,6 +128,7 @@ It is important to note that updates for Azure RTOS on these hardware will no lo
 - FSP versions of 6.3.0 and later require a minimum e² studio version of 2025-12.
 - FSP versions of 6.5.0 and later require a minimum e² studio version of 2026-04.2.
 - FSP versions of 6.6.0 and later require a minimum e² studio version of 2026-07.
+- FSP versions of 6.7.0 and later require a minimum e² studio version of 2026-10.1.
 
 If you have already installed a previous FSP release that included e² studio then you can download the packs separately. These are available for download under the Assets section for each release. There is a zipped version, FSP_Packs_\<version\>.zip, that will work on any supported OS. There is also a self-extracting installer version, FSP_Packs_\<version\>.exe, that will work on Windows.
 
@@ -135,17 +136,20 @@ When using the zipped version of the packs the zip file should be extracted into
 
 #### For new users that are using FSP with e² studio
 
-1.	Download the FSP with e² studio Installer from the Assets section of the [current release](https://github.com/renesas/fsp/releases/tag/v6.6.0).
+1.	Download the FSP with e² studio Installer from the Assets section of the [current release](https://github.com/renesas/fsp/releases/tag/v6.7.0).
 2.	Run the installer. This will install the e² studio tool, FSP packs, chosen toolchains (GCC and/or LLVM) and other tools required to use this software. No additional installations are required.
+3. Open e² studio and click File > New > C/C++ Project.
+4. In the window that pops up, choose Renesas RA in the left pane.
+
+#### If using RA Smart Configurator (RASC) with Renesas extensions for Visual Studio Code
+1. See [Renesas VS Code Extensions User Guide](https://tool-support.renesas.com/e2studio/vscode/docs/).
+2. See RASC Quick Start Guide (available from the RASC Help menu).
 
 #### If using RA Smart Configurator (RASC) with IAR Embedded Workbench or Keil MDK ####
 
-1.  See [RASC User Guide for MDK and IAR](https://renesas.github.io/fsp/_s_t_a_r_t__d_e_v.html#RASC-MDK-IAR-user-guide).
+1. See [FSP Documentation - RASC User Guide for MDK and IAR ](https://renesas.github.io/fsp/_s_t_a_r_t__d_e_v.html#RASC-MDK-IAR-user-guide).
 
-### Starting Development
-
-1. Open e² studio and click File > New > C/C++ Project.
-2. In the window that pops up, choose Renesas RA in the left pane.
+2. See RASC Quick Start Guide (available from the RASC Help menu).
 
 ### Related Links
 

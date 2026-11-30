@@ -7,7 +7,7 @@
 #ifndef BSP_MODULE_H
 #define BSP_MODULE_H
 
-/** Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
+/* Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
 FSP_HEADER
 
 /*******************************************************************************************************************//**
@@ -383,7 +383,7 @@ FSP_HEADER
 #define BSP_MSTP_BIT_FSP_IP_OPAMP(channel)              (1U << (31U - channel));
 #define BSP_MSTP_REG_TYPE_FSP_IP_OPAMP(channel)         uint32_t
 
-/** Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
+/* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
 FSP_FOOTER
 
 #endif

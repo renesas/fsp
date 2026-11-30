@@ -19,7 +19,7 @@
 #include "fx_api.h"
 #include "rm_filex_block_media_api.h"
 
-/** Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
+/* Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
 FSP_HEADER
 
 /**********************************************************************************************************************
@@ -57,7 +57,7 @@ extern const rm_filex_block_media_api_t g_filex_on_block_media;
 
 /** @endcond */
 
-/** Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
+/* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
 FSP_FOOTER
 
 /*******************************************************************************************************************//**

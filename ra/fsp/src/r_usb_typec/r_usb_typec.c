@@ -119,6 +119,7 @@ static void      hw_usb_typec_module_uninit(void);
  * @retval  FSP_ERR_NOT_OPEN        USB TYPEC module is not open.
  * @retval  FSP_ERR_ALREADY_OPEN    Control block has already been opened or channel is being used by another
  *                                  instance. Call close() then open() to reconfigure.
+ * @retval  FSP_ERR_ASSERTION       Pointer to control block or configuration structure is NULL.
  ***********************************************************************************************************************/
 fsp_err_t R_USB_TYPEC_Open (usb_typec_ctrl_t * const p_ctrl, usb_typec_cfg_t const * const p_cfg)
 {
@@ -159,6 +160,7 @@ fsp_err_t R_USB_TYPEC_Open (usb_typec_ctrl_t * const p_ctrl, usb_typec_cfg_t con
  *
  * @retval  FSP_SUCCESS             Channel successfully closed.
  * @retval  FSP_ERR_NOT_OPEN        USB TYPEC module is not open.
+ * @retval  FSP_ERR_ASSERTION       Pointer to control block is NULL.
  *
  ***********************************************************************************************************************/
 fsp_err_t R_USB_TYPEC_Close (usb_typec_ctrl_t * const p_ctrl)
@@ -187,8 +189,9 @@ fsp_err_t R_USB_TYPEC_Close (usb_typec_ctrl_t * const p_ctrl)
 /**************************************************************************//**
  * @brief Get USB Type-C connect Information. Implements @ref usb_typec_api_t::infoGet.
  *
- * @retval FSP_SUCCESS              Successful completion.
- * @retval FSP_ERR_NOT_OPEN         USB TYPEC module is not open.
+ * @retval FSP_SUCCESS       Successful completion.
+ * @retval FSP_ERR_NOT_OPEN  USB TYPEC module is not open.
+ * @retval FSP_ERR_ASSERTION Pointer to control block or configuration structure is NULL.
  ******************************************************************************/
 fsp_err_t R_USB_TYPEC_InfoGet (usb_typec_ctrl_t * const p_ctrl, usb_typec_info_t * p_info)
 {
@@ -242,9 +245,10 @@ fsp_err_t R_USB_TYPEC_InfoGet (usb_typec_ctrl_t * const p_ctrl, usb_typec_info_t
 /**************************************************************************//**
  * @brief Set IRQ Mode for USB Type-C module by Low Power Mode. Implements @ref usb_typec_api_t::lowPowerModeSet.
  *
- * @retval FSP_SUCCESS              Successful completion.
- * @retval FSP_ERR_NOT_OPEN         USB TYPEC module is not open.
- * @retval FSP_ERR_USB_PARAMETER    Parameter error.
+ * @retval FSP_SUCCESS           Successful completion.
+ * @retval FSP_ERR_NOT_OPEN      USB TYPEC module is not open.
+ * @retval FSP_ERR_USB_PARAMETER Status is not valid.
+ * @retval FSP_ERR_ASSERTION     Pointer to control block is NULL.
  ******************************************************************************/
 fsp_err_t R_USB_TYPEC_LowPowerModeSet (usb_typec_ctrl_t * const p_ctrl, usb_typec_ccs_status_t status)
 {
@@ -298,13 +302,14 @@ fsp_err_t R_USB_TYPEC_LowPowerModeSet (usb_typec_ctrl_t * const p_ctrl, usb_type
  * @} (end addtogroup USB_TYPEC)
  **********************************************************************************************************************/
 
-/******************************************************************************
- * Function Name   : hw_usb_typec_module_init
- * Description     : Initialization of USB TypeC module
- * Arguments       : USB Type-C configuration
+/*******************************************************************************************************************//**
+ * @brief Initialization of USB TypeC module.
+ *
+ * @param[in] p_cfg  USB Type-C configuration
+ *
  * @retval FSP_SUCCESS           Success.
  * @retval FSP_ERR_USB_BUSY      USB is in use.
- ******************************************************************************/
+ **********************************************************************************************************************/
 static fsp_err_t hw_usb_typec_module_init (usb_typec_cfg_t const * const p_cfg)
 {
     FSP_ERROR_RETURN(0 != R_MSTP->MSTPCRB_b.MSTPB14, FSP_ERR_USB_BUSY)

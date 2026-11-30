@@ -115,7 +115,7 @@ UINT sce_nx_crypto_ccm_encrypt_init (NX_CRYPTO_AES * aes_ctx,
     uint32_t        indata_type[1]    = {0};
     uint32_t        indata_seqnum[1]  = {0};
     uint32_t        indata_textlen[1] = {0};
-    uint8_t         work_buffer[HW_SCE_AES_CCM_B_FORMAT_BYTE_SIZE] = {0};
+    uint8_t         work_buffer[HW_SCE_AES_CCM_B_FORMAT_BYTE_SIZE] BSP_ALIGN_VARIABLE(4) = {0};
     NX_CRYPTO_CCM * p_ccm_metadata = &aes_ctx->nx_crypto_aes_mode_context.ccm;
 
     indata_textlen[0] = change_endian_long(length);
@@ -200,7 +200,7 @@ UINT sce_nx_crypto_ccm_encrypt_update (NX_CRYPTO_AES * aes_ctx, UCHAR * input, U
     fsp_err_t       err              = FSP_SUCCESS;
     uint32_t        input_length     = length;
     uint32_t        length_remaining = length % NX_CRYPTO_CCM_BLOCK_SIZE;
-    uint8_t         work_buffer[NX_CRYPTO_CCM_BLOCK_SIZE] = {0};
+    uint8_t         work_buffer[NX_CRYPTO_CCM_BLOCK_SIZE] BSP_ALIGN_VARIABLE(4) = {0};
     uint32_t        indata_textlen[1] = {0};
     NX_CRYPTO_CCM * p_ccm_metadata    = &aes_ctx->nx_crypto_aes_mode_context.ccm;
 
@@ -308,7 +308,7 @@ UINT sce_nx_crypto_ccm_decrypt_init (NX_CRYPTO_AES * crypto_metadata,
     fsp_err_t err           = FSP_SUCCESS;
     UINT      ret           = NX_CRYPTO_NOT_SUCCESSFUL;
     UINT      header_length = 0;
-    uint8_t   work_buffer[HW_SCE_AES_CCM_B_FORMAT_BYTE_SIZE] = {0};
+    uint8_t   work_buffer[HW_SCE_AES_CCM_B_FORMAT_BYTE_SIZE] BSP_ALIGN_VARIABLE(4) = {0};
     uint32_t  key_type[1]         = {SCE9_AES_CCM_KEY_TYPE_GENERAL};
     uint32_t  indata_cmd[1]       = {0};
     uint32_t  indata_type[1]      = {0};
@@ -448,7 +448,7 @@ UINT sce_nx_crypto_ccm_decrypt_final (NX_CRYPTO_AES * crypto_metadata,
                                       UINT            block_size)
 {
     fsp_err_t err = FSP_SUCCESS;
-    uint8_t   work_buffer[NX_CRYPTO_CCM_BLOCK_SIZE] = {0};
+    uint8_t   work_buffer[NX_CRYPTO_CCM_BLOCK_SIZE] BSP_ALIGN_VARIABLE(4) = {0};
     uint32_t  indata_maclength[1] = {0};
     uint32_t  indata_textlen[1]   = {0};
 

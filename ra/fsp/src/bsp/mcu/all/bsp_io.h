@@ -457,7 +457,7 @@ __STATIC_INLINE void R_BSP_PinAccessDisable (void)
 #endif
 }
 
-/** @} (end addtogroup BSP_IO) */
+/** @} (end defgroup BSP_IO) */
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
 FSP_FOOTER

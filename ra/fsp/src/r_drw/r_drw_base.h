@@ -17,7 +17,7 @@
 #include "bsp_api.h"
 #include "dave_base.h"
 
-/** Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
+/* Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
 FSP_HEADER
 
 /**********************************************************************************************************************
@@ -41,7 +41,7 @@ typedef struct _d1_device_flex
 d1_int_t d1_initirq_intern(d1_device_flex * handle);
 d1_int_t d1_shutdownirq_intern(d1_device_flex * handle);
 
-/** Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
+/* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
 FSP_FOOTER
 
 #endif

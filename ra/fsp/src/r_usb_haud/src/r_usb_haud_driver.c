@@ -169,6 +169,16 @@ void usb_haud_read_complete (usb_utr_t * mess, uint16_t devadr, uint16_t data2)
             break;
         }
 
+        case USB_ISO_OVRN_ERR:
+        {
+            /*
+             * Inform the user when an OVRN error occurs.
+             * OVRN occurs when an IN token is issued while no space is available in the FIFO buffer.
+             */
+            ctrl.status = FSP_ERR_USB_ISO_OVRN;
+            break;
+        }
+
         case USB_DATA_ERR:
         default:
         {
@@ -210,6 +220,14 @@ void usb_haud_write_complete (usb_utr_t * mess, uint16_t devadr, uint16_t data2)
     if (USB_DATA_NONE == mess->status)
     {
         ctrl.status = FSP_SUCCESS;
+    }
+    else if (USB_ISO_OVRN_ERR == mess->status)
+    {
+        /*
+         * Inform the user when an OVRN error occurs.
+         * OVRN occurs when an OUT token is issued before the CPU or DMA/DTC can write data to the FIFO.
+         */
+        ctrl.status = FSP_ERR_USB_ISO_OVRN;
     }
     else
     {

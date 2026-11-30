@@ -149,6 +149,12 @@ rm_hs400x_api_t const g_hs400x_on_hs400x =
  * @retval FSP_ERR_ALREADY_OPEN     Module is already open.  This module can only be opened once.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::open
+ *             * @ref rm_comms_api_t::read
+ *             * @ref rm_comms_api_t::write
+ *             * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 fsp_err_t RM_HS400X_Open (rm_hs400x_ctrl_t * const p_api_ctrl, rm_hs400x_cfg_t const * const p_cfg)
 {
@@ -244,6 +250,9 @@ fsp_err_t RM_HS400X_Close (rm_hs400x_ctrl_t * const p_api_ctrl)
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
  * @retval FSP_ERR_UNSUPPORTED      Hold measurement is unsupported.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::write
  **********************************************************************************************************************/
 fsp_err_t RM_HS400X_MeasurementStart (rm_hs400x_ctrl_t * const p_api_ctrl)
 {
@@ -298,6 +307,9 @@ fsp_err_t RM_HS400X_MeasurementStart (rm_hs400x_ctrl_t * const p_api_ctrl)
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
  * @retval FSP_ERR_UNSUPPORTED      Hold and No-Hold measurement are unsupported.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::write
  **********************************************************************************************************************/
 fsp_err_t RM_HS400X_MeasurementStop (rm_hs400x_ctrl_t * const p_api_ctrl)
 {
@@ -335,6 +347,10 @@ fsp_err_t RM_HS400X_MeasurementStop (rm_hs400x_ctrl_t * const p_api_ctrl)
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::read
+ *             * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 fsp_err_t RM_HS400X_Read (rm_hs400x_ctrl_t * const p_api_ctrl, rm_hs400x_raw_data_t * const p_raw_data)
 {
@@ -450,7 +466,7 @@ fsp_err_t RM_HS400X_DataCalculate (rm_hs400x_ctrl_t * const     p_api_ctrl,
 }
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup HS400X)
+ * @} (end addtogroup RM_HS400X)
  **********************************************************************************************************************/
 
 /*******************************************************************************************************************//**
@@ -535,6 +551,9 @@ void rm_hs400x_comms_i2c_callback (rm_comms_callback_args_t * p_args)
  * @retval FSP_SUCCESS              successfully configured.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::write
  **********************************************************************************************************************/
 static fsp_err_t rm_hs400x_write (rm_hs400x_ctrl_t * const p_api_ctrl, uint8_t * const p_src, uint32_t const bytes)
 {
@@ -577,6 +596,9 @@ static fsp_err_t rm_hs400x_write (rm_hs400x_ctrl_t * const p_api_ctrl, uint8_t *
  * @retval FSP_SUCCESS              successfully configured.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::read
  **********************************************************************************************************************/
 static fsp_err_t rm_hs400x_read (rm_hs400x_ctrl_t * const p_api_ctrl, uint8_t * const p_dest, uint32_t const bytes)
 {
@@ -619,6 +641,9 @@ static fsp_err_t rm_hs400x_read (rm_hs400x_ctrl_t * const p_api_ctrl, uint8_t * 
  * @retval FSP_SUCCESS              successfully configured.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 static fsp_err_t rm_hs400x_write_read (rm_hs400x_ctrl_t * const p_api_ctrl, rm_comms_write_read_params_t const params)
 {
@@ -659,6 +684,10 @@ static fsp_err_t rm_hs400x_write_read (rm_hs400x_ctrl_t * const p_api_ctrl, rm_c
  * @retval FSP_SUCCESS              successfully configured.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::read
+ *             * @ref rm_comms_api_t::write
  **********************************************************************************************************************/
 static fsp_err_t rm_hs400x_all_measurements_stop (rm_hs400x_ctrl_t * const p_api_ctrl)
 {
@@ -685,6 +714,9 @@ static fsp_err_t rm_hs400x_all_measurements_stop (rm_hs400x_ctrl_t * const p_api
  * @retval FSP_SUCCESS              successfully configured.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::write
  **********************************************************************************************************************/
 static fsp_err_t rm_hs400x_periodic_measurement_stop (rm_hs400x_ctrl_t * const p_api_ctrl)
 {
@@ -705,6 +737,10 @@ static fsp_err_t rm_hs400x_periodic_measurement_stop (rm_hs400x_ctrl_t * const p
  * @retval FSP_SUCCESS              successfully configured.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref rm_comms_api_t::write
+ *             * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 static fsp_err_t rm_hs400x_resolution_set (rm_hs400x_ctrl_t * const                 p_api_ctrl,
                                            rm_hs400x_temperature_resolution_t const temperature,

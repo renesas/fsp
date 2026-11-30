@@ -1,3 +1,8 @@
+/*
+* Copyright (c) 2020 - 2026 Renesas Electronics Corporation and/or its affiliates
+*
+* SPDX-License-Identifier: BSD-3-Clause
+*/
 #include "common.h"
 
 #if defined(MBEDTLS_ML_DSA_C)
@@ -10,29 +15,175 @@
 #include "mbedtls/platform.h"
 #include "r_pqc_api.h"
 #include "r_sha_api.h"
+#include "mbedtls/shake.h"
 
 #define PQC_BUF_BYTESIZE    (PQC_BUFSIZE_USECASE_ALL)
 #define PQC_SHA_BYTESIZE    (232U)
+#define PSA_TO_PQC_RET(status) ((PSA_SUCCESS == (status)) ? PQC_RET_OK : PQC_RET_INTERNALERR)
 
 static uint32_t         pqc_buf[PQC_BUF_BYTESIZE / 4];
-static uint32_t         sha_buf[PQC_SHA_BYTESIZE / 4];
-static uint32_t         sha_buf2[PQC_SHA_BYTESIZE / 4];
 
 static st_pqc_hash_t    hash_info_shake128;
 static st_pqc_hash_t    hash_info_shake256;
+
+#if defined(MBEDTLS_SHAKE_ALT)
+
+#define PQC_DIGEST_BUF_SIZE    (918U)
+
+typedef struct
+{
+    mbedtls_shake_context mbedtls_ctx;
+    uint8_t             * p_digest_buf;
+    size_t                bytes_squeezed;
+    bool squeezing;
+    bool initted;
+} pqc_lib_shake_context_t;
+
+static pqc_lib_shake_context_t ctx_sw_shake128;
+static pqc_lib_shake_context_t ctx_sw_shake256;
+static uint8_t                 digest_buffer[PQC_DIGEST_BUF_SIZE];
+
+#else
+
 static st_sha_ctx_t     ctx_sw_shake128;
 static st_sha_ctx_t     ctx_sw_shake256;
+static uint32_t         sha_buf[PQC_SHA_BYTESIZE / 4];
+static uint32_t         sha_buf2[PQC_SHA_BYTESIZE / 4];
 
+#endif
+
+
+#if defined(MBEDTLS_SHAKE_ALT)
+static uint32_t shake_accel_init(void * const p_hash_ctx);
+static uint32_t shake_accel_update(void * const p_hash_ctx, const uint32_t * const p_data, const uint32_t data_len);
+static uint32_t shake_accel_final(void * const p_hash_ctx, uint32_t * const p_md, uint32_t * const p_md_len);
+#else
+static uint32_t shake_internal_init(void * const p_hash_ctx);
+static uint32_t shake_internal_update(void * const p_hash_ctx, const uint32_t * const p_data, const uint32_t data_len);
+static uint32_t shake_internal_final(void * const p_hash_ctx, uint32_t * const p_md, uint32_t * const p_md_len);
+#endif
 static void mldsa_initialize_context(st_pqc_mldsa_ctx_t * ctx, mbedtls_mldsa_bits_t bits);
-static uint32_t mldsa_sha3_internal_init (void * const p_hash_ctx);
-static uint32_t mldsa_sha3_internal_update (void * const p_hash_ctx,
-                                            const uint32_t * const p_data,
-                                            const uint32_t data_len);
-static uint32_t mldsa_sha3_internal_final (void * const p_hash_ctx,
-                                           uint32_t * const p_md,
-                                           uint32_t * const p_md_len);
 static int mbedtls_mldsa_generate_key_helper(mbedtls_mldsa_context *ctx, st_pqc_mldsa_ctx_t* pqc_ctx, st_pqc_data_t* seed);
 static int mbedtls_mldsa_oid_get(mbedtls_md_type_t md_alg, char *oid_buf, size_t *oid_len);
+
+#if defined(MBEDTLS_SHAKE_ALT)
+
+static uint32_t shake_accel_init (void * const p_hash_ctx)
+{
+    uint32_t ret = PQC_RET_INTERNALERR;
+    pqc_lib_shake_context_t * ctx         = (pqc_lib_shake_context_t *) p_hash_ctx;
+    mbedtls_shake_context   * mbedtls_ctx = &ctx->mbedtls_ctx;
+
+    ctx->bytes_squeezed = 0;
+    ctx->squeezing      = false;
+    ctx->initted      = true;
+    ret = PSA_TO_PQC_RET(mbedtls_shake_start(mbedtls_ctx, mbedtls_ctx->shake_type));
+    return ret;
+}
+
+static uint32_t shake_accel_update (void * const p_hash_ctx,
+                                    const uint32_t * const p_data,
+                                    const uint32_t data_len)
+{
+    uint32_t ret = PQC_RET_INTERNALERR;
+    pqc_lib_shake_context_t * ctx         = (pqc_lib_shake_context_t *) p_hash_ctx;
+    mbedtls_shake_context   * mbedtls_ctx = &ctx->mbedtls_ctx;
+    ret = PSA_TO_PQC_RET(mbedtls_shake_update(mbedtls_ctx, (uint8_t *) p_data, (size_t) data_len));
+    return ret;
+}
+
+static uint32_t shake_accel_final (void * const p_hash_ctx,
+                                   uint32_t * const p_md,
+                                   uint32_t * const p_md_len)
+{
+    uint32_t ret = PQC_RET_INTERNALERR;
+    size_t requested_digest_len = *p_md_len;
+    pqc_lib_shake_context_t * ctx         = (pqc_lib_shake_context_t *) p_hash_ctx;
+    mbedtls_shake_context   * mbedtls_ctx = &ctx->mbedtls_ctx;
+
+    // PQC-Lib team mentioned only needing to buffer multiple XOF squeezes for SHAKE128. We could implement the same path for
+    // SHAKE256 for simplicity, but keeping them separate saves a large buffer from needing to be reserved for both SHAKE128
+    // and SHAK256
+    if (mbedtls_ctx->shake_type == MBEDTLS_SHAKE_128)
+    {
+        // Check if there is enough data for the current request in the buffer
+        if ((requested_digest_len + ctx->bytes_squeezed) > PQC_DIGEST_BUF_SIZE)
+        {
+            return PSA_TO_PQC_RET(PQC_RET_INTERNALERR);
+        }
+
+        if (!ctx->p_digest_buf)
+        {
+            return PSA_TO_PQC_RET(PQC_RET_INTERNALERR);
+        }
+
+        // Only want to call the HW procedures the first time this function is called for a given hash operation
+        if (!ctx->squeezing)
+        {
+            // Fill buffer with maximum amount of data that PQC-Lib will ask for
+            ret = PSA_TO_PQC_RET(mbedtls_shake_output(mbedtls_ctx, ctx->p_digest_buf, PQC_DIGEST_BUF_SIZE));
+            if (ret == PQC_RET_OK)
+            {
+                ret = PSA_TO_PQC_RET(mbedtls_shake_abort(mbedtls_ctx));
+                if (ret == PQC_RET_OK)
+                {
+                    ctx->squeezing = true;
+                }
+            }
+        }
+
+        // Copy out requested amount from the buffer
+        if (ctx->squeezing)
+        {
+            memcpy(p_md, ctx->p_digest_buf + ctx->bytes_squeezed, requested_digest_len);
+            ctx->bytes_squeezed += requested_digest_len;
+            ret = PQC_RET_OK;
+        }
+    }
+    else
+    {
+        if (!ctx->initted)
+        {
+            return PQC_RET_INTERNALERR;
+        }
+
+        ret = PSA_TO_PQC_RET(mbedtls_shake_output(mbedtls_ctx, (uint8_t *) p_md, requested_digest_len));
+        if (ret == PQC_RET_OK)
+        {
+            ret = PSA_TO_PQC_RET(mbedtls_shake_abort(mbedtls_ctx));
+        }
+    }
+    ctx->initted = false;
+    return ret;
+}
+
+#else
+
+static uint32_t shake_internal_init (void * const p_hash_ctx)
+{
+    uint32_t ret = PQC_RET_INTERNALERR;
+    ret = R_SHA_Sha3Init((st_sha_ctx_t*)p_hash_ctx);
+    return ret;
+}
+
+static uint32_t shake_internal_update (void * const p_hash_ctx,
+                                       const uint32_t * const p_data,
+                                       const uint32_t data_len)
+{
+    uint32_t ret = PQC_RET_INTERNALERR;
+    ret = R_SHA_Sha3Update((st_sha_ctx_t*)p_hash_ctx, p_data, data_len);
+    return ret;
+}
+
+static uint32_t shake_internal_final (void * const p_hash_ctx,
+                                      uint32_t * const p_md,
+                                      uint32_t * const p_md_len)
+{
+    uint32_t ret = PQC_RET_INTERNALERR;
+    ret = R_SHA_Sha3Final((st_sha_ctx_t*)p_hash_ctx, p_md, p_md_len);
+    return ret;
+}
+#endif /* MBEDTLS_SHAKE_ALT */
 
 static void mldsa_initialize_context(st_pqc_mldsa_ctx_t * ctx, mbedtls_mldsa_bits_t bits)
 {
@@ -66,48 +217,45 @@ static void mldsa_initialize_context(st_pqc_mldsa_ctx_t * ctx, mbedtls_mldsa_bit
     ctx->p_hash_info_shake128    = &hash_info_shake128;
     ctx->p_hash_info_shake256    = &hash_info_shake256;
 
+#if defined(MBEDTLS_SHAKE_ALT)
+    ctx_sw_shake128.mbedtls_ctx.shake_type = MBEDTLS_SHAKE_128;
+    ctx_sw_shake128.p_digest_buf           = digest_buffer;
+    ctx_sw_shake128.bytes_squeezed         = 0;
+    ctx_sw_shake128.squeezing              = false;
+    ctx_sw_shake128.initted              = false;
+
+    ctx_sw_shake256.mbedtls_ctx.shake_type = MBEDTLS_SHAKE_256;
+    ctx_sw_shake256.p_digest_buf           = NULL; // Buffering only needed for SHAKE128
+    ctx_sw_shake256.bytes_squeezed         = 0;
+    ctx_sw_shake256.squeezing              = false;
+    ctx_sw_shake256.initted              = false;
+
+    hash_info_shake128.p_hash_ctx               = &ctx_sw_shake128;
+    hash_info_shake128.p_hash_init_api          = shake_accel_init;
+    hash_info_shake128.p_hash_update_api        = shake_accel_update;
+    hash_info_shake128.p_hash_final_api         = shake_accel_final;
+
+    hash_info_shake256.p_hash_ctx               = &ctx_sw_shake256;
+    hash_info_shake256.p_hash_init_api          = shake_accel_init;
+    hash_info_shake256.p_hash_update_api        = shake_accel_update;
+    hash_info_shake256.p_hash_final_api         = shake_accel_final;
+#else
     ctx_sw_shake128.algo_opt            = SHA_ALGO_SHAKE128;
     ctx_sw_shake128.p_buf               = sha_buf;
+
     ctx_sw_shake256.algo_opt            = SHA_ALGO_SHAKE256;
     ctx_sw_shake256.p_buf               = sha_buf2;
 
     hash_info_shake128.p_hash_ctx               = &ctx_sw_shake128;
-    hash_info_shake128.p_hash_init_api          = mldsa_sha3_internal_init;
-    hash_info_shake128.p_hash_update_api        = mldsa_sha3_internal_update;
-    hash_info_shake128.p_hash_final_api         = mldsa_sha3_internal_final;
+    hash_info_shake128.p_hash_init_api          = shake_internal_init;
+    hash_info_shake128.p_hash_update_api        = shake_internal_update;
+    hash_info_shake128.p_hash_final_api         = shake_internal_final;
 
     hash_info_shake256.p_hash_ctx               = &ctx_sw_shake256;
-    hash_info_shake256.p_hash_init_api          = mldsa_sha3_internal_init;
-    hash_info_shake256.p_hash_update_api        = mldsa_sha3_internal_update;
-    hash_info_shake256.p_hash_final_api         = mldsa_sha3_internal_final;
-}
-
-static uint32_t mldsa_sha3_internal_init (void * const p_hash_ctx)
-{
-    uint32_t ret = PQC_RET_INTERNALERR;
-
-    ret = R_SHA_Sha3Init((st_sha_ctx_t*)p_hash_ctx);
-    return ret;
-}
-
-static uint32_t mldsa_sha3_internal_update (void * const p_hash_ctx,
-                                            const uint32_t * const p_data,
-                                            const uint32_t data_len)
-{
-    uint32_t ret = PQC_RET_INTERNALERR;
-
-    ret = R_SHA_Sha3Update((st_sha_ctx_t*)p_hash_ctx, p_data, data_len);
-    return ret;
-}
-
-static uint32_t mldsa_sha3_internal_final (void * const p_hash_ctx,
-                                           uint32_t * const p_md,
-                                           uint32_t * const p_md_len)
-{
-    uint32_t ret = PQC_RET_INTERNALERR;
-
-    ret = R_SHA_Sha3Final((st_sha_ctx_t*)p_hash_ctx, p_md, p_md_len);
-    return ret;
+    hash_info_shake256.p_hash_init_api          = shake_internal_init;
+    hash_info_shake256.p_hash_update_api        = shake_internal_update;
+    hash_info_shake256.p_hash_final_api         = shake_internal_final;
+#endif
 }
 
 static int mbedtls_mldsa_generate_key_helper(mbedtls_mldsa_context *ctx, st_pqc_mldsa_ctx_t* pqc_ctx, st_pqc_data_t* seed)

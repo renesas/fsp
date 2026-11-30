@@ -96,6 +96,7 @@ rm_comms_api_t const g_comms_on_comms_socket =
  * @retval FSP_ERR_ABORTED              Module is not successfully open.
  * @retval FSP_ERR_ALREADY_OPEN         Module is already open.  This module can only be opened once.
  * @retval FSP_ERR_UNSUPPORTED          Socket type is not supported.
+ * @retval FSP_ERR_INTERNAL             RTOS mutex/semaphore failure error.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
  **********************************************************************************************************************/
@@ -213,6 +214,7 @@ fsp_err_t RM_COMMS_SOCKET_Open (rm_comms_ctrl_t * const p_api_ctrl, rm_comms_cfg
  * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_UNSUPPORTED      Socket type is not supported.
+ * @retval FSP_ERR_INTERNAL         RTOS mutex/semaphore failure error.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
  **********************************************************************************************************************/
@@ -322,6 +324,8 @@ fsp_err_t RM_COMMS_SOCKET_CallbackSet (rm_comms_ctrl_t * const p_api_ctrl,
  * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_ENABLED      Operation is disabled when there is no TCP connection.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @retval FSP_ERR_INTERNAL         RTOS mutex/semaphore failure error.
+ * @retval FSP_ERR_UNSUPPORTED      Socket type is not supported.
  * @note   Do not call this API in Interrupt function when enabling mutex or semaphore
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
@@ -388,6 +392,8 @@ fsp_err_t RM_COMMS_SOCKET_Read (rm_comms_ctrl_t * const p_api_ctrl, uint8_t * co
  * @retval FSP_ERR_WRITE_FAILED     No bytes were transferred.
  * @retval FSP_ERR_NOT_ENABLED      Operation is disabled when there is no active TCP connection.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @retval FSP_ERR_INTERNAL         RTOS mutex/semaphore failure error.
+ * @retval FSP_ERR_UNSUPPORTED      Socket type is not supported.
  * @note   Do not call this API in Interrupt function when enabling mutex or semaphore
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
@@ -474,10 +480,7 @@ fsp_err_t RM_COMMS_SOCKET_Write (rm_comms_ctrl_t * const p_api_ctrl, uint8_t * c
 /*******************************************************************************************************************//**
  * @brief Performs simultaneous read and write. Implements @ref rm_comms_api_t::writeRead..
  *
- * @retval FSP_SUCCESS              Transfer was started successfully.
- * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
- * @retval FSP_ERR_NOT_OPEN         Module is not open.
- * @retval FSP_ERR_INVALID_ARGUMENT Read bytes and write bytes are not the same.
+ * @retval FSP_ERR_UNSUPPORTED      This function is not supported by the SOCKET Comms module.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
  *
@@ -522,6 +525,10 @@ static void rm_comms_socket_rtos_connect (rm_comms_socket_instance_ctrl_t * p_ct
 
 /*******************************************************************************************************************//**
  * @brief Private function handles Socket connection request.
+ *
+ * @retval FSP_SUCCESS              Socket is listening for a connection.
+ * @retval FSP_ERR_ABORTED          Network link is down; waiting for the link to come up.
+ * @retval FSP_ERR_UNSUPPORTED      Socket type is not supported.
  **********************************************************************************************************************/
 static fsp_err_t rm_comms_socket_connect (rm_comms_socket_instance_ctrl_t * p_ctrl)
 {

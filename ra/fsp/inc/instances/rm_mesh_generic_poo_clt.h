@@ -86,7 +86,7 @@ fsp_err_t RM_MESH_GENERIC_POO_CLT_OnpowerupSetUnacknowledged(rm_ble_mesh_model_c
                                                              void const * const                      p_parameter);
 
 /*******************************************************************************************************************//**
- * @} (end addgroup RM_MESH_GENERIC_POO_CLT)
+ * @} (end addtogroup RM_MESH_GENERIC_POO_CLT)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

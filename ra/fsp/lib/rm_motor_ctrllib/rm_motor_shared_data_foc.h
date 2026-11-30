@@ -10,6 +10,7 @@
 /***********************************************************************************************************************
  * Includes
  **********************************************************************************************************************/
+#include "rm_motor_shared_ccal_types.h"
 #include "rm_motor_shared_pos_speed_data.h"
 
 /***********************************************************************************************************************
@@ -25,19 +26,19 @@
 /* Structure of shared variables from inner to outer loop */
 typedef struct st_motor_shared_inner_to_outer_foc
 {
-    float   i_d;                       ///< D-axis current [A]
-    float   i_q;                       ///< Q-axis current [A]
-    float   v_ampl_max;
-    float   v_d_ref;                   ///< Reference d-axis voltage [V]
-    float   v_q_ref;                   ///< Reference q-axis voltage [V]
-    uint8_t current_ref_update_flag;   ///< Flag to set d/q-axis current reference
+    ccal_num_t i_d;                     ///< D-axis current
+    ccal_num_t i_q;                     ///< Q-axis current
+    ccal_num_t v_d_ref;                 ///< Reference d-axis voltage
+    ccal_num_t v_q_ref;                 ///< Reference q-axis voltage
+    ccal_num_t v_ampl_max;              ///< Maximum voltage vector
+    uint8_t    current_ref_update_flag; ///< Flag to set d/q-axis current reference
 } motor_shared_inner_to_outer_foc_t;
 
 /* Structure of shared variables from outer to inner loop */
 typedef struct st_motor_shared_outer_to_inner_foc
 {
-    float i_d_ref;                                               ///< D-axis current reference [A] for calculation
-    float i_q_ref;                                               ///< Q-axis current reference [A] for calculation
+    ccal_num_t i_d_ref;                                          ///< D-axis current reference
+    ccal_num_t i_q_ref;                                          ///< Q-axis current reference
     motor_shared_outer_to_position_speed_t pos_speed_input_data; ///< struct of data used by position&speed module
 } motor_shared_outer_to_inner_foc_t;
 

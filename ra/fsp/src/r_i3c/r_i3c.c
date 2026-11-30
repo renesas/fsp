@@ -324,6 +324,13 @@ fsp_err_t R_I3C_Enable (i3c_ctrl_t * const p_api_ctrl)
         /* Write the standard and extended bitrate settings. */
         p_ctrl->p_reg->STDBR = p_extend->bitrate_settings.stdbr;
         p_ctrl->p_reg->EXTBR = p_extend->bitrate_settings.extbr;
+
+ #if BSP_FEATURE_I3C_HAS_OUTCTL_SDHDCYC
+
+        /* Configure SDA hold cycles on supported MCUs. */
+        p_ctrl->p_reg->OUTCTL_b.SDHDCYC =
+            (uint8_t) (p_extend->sda_hold_cycle & (R_I3C0_OUTCTL_SDHDCYC_Msk >> R_I3C0_OUTCTL_SDHDCYC_Pos));
+ #endif
     }
     else
 #endif

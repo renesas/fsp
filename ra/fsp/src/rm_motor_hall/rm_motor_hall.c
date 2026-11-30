@@ -373,6 +373,9 @@ fsp_err_t RM_MOTOR_HALL_ErrorSet (motor_ctrl_t * const p_ctrl, motor_error_t con
  * @retval FSP_ERR_ASSERTION        Null pointer.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref motor_speed_api_t::speedReferenceSet
  * @note
  *
  **********************************************************************************************************************/
@@ -437,6 +440,9 @@ fsp_err_t RM_MOTOR_HALL_StatusGet (motor_ctrl_t * const p_ctrl, uint8_t * const 
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_INVALID_ARGUMENT Data received pointer is invalid..
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref motor_current_api_t::parameterGet
  * @note
  *
  **********************************************************************************************************************/
@@ -476,6 +482,9 @@ fsp_err_t RM_MOTOR_HALL_AngleGet (motor_ctrl_t * const p_ctrl, float * const p_a
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_INVALID_ARGUMENT Data received pointer is invalid..
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref motor_current_api_t::parameterGet
  * @note
  *
  **********************************************************************************************************************/
@@ -515,6 +524,10 @@ fsp_err_t RM_MOTOR_HALL_SpeedGet (motor_ctrl_t * const p_ctrl, float * const p_s
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_INVALID_ARGUMENT Data received pointer is invalid..
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref motor_driver_api_t::currentGet
+ *         * @ref motor_current_api_t::parameterGet
  * @note
  *
  **********************************************************************************************************************/

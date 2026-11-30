@@ -53,8 +53,13 @@ rm_comms_api_t const g_comms_on_comms_uart =
  * @retval FSP_SUCCESS                  UART Comms module successfully configured.
  * @retval FSP_ERR_ASSERTION            Null pointer, or one or more configuration options is invalid.
  * @retval FSP_ERR_ALREADY_OPEN         Module is already open.  This module can only be opened once.
+ * @retval FSP_ERR_INTERNAL             RTOS mutex/semaphore failure error.
+ * @retval FSP_ERR_UNSUPPORTED          Not supported by selected RTOS.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref uart_api_t::callbackSet
+ *             * @ref uart_api_t::open
  **********************************************************************************************************************/
 fsp_err_t RM_COMMS_UART_Open (rm_comms_ctrl_t * const p_api_ctrl, rm_comms_cfg_t const * const p_cfg)
 {
@@ -130,8 +135,12 @@ fsp_err_t RM_COMMS_UART_Open (rm_comms_ctrl_t * const p_api_ctrl, rm_comms_cfg_t
  * @retval FSP_SUCCESS              Successfully closed.
  * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @retval FSP_ERR_INTERNAL         RTOS mutex/semaphore failure error.
+ * @retval FSP_ERR_UNSUPPORTED       Not supported by selected RTOS.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref uart_api_t::close
  **********************************************************************************************************************/
 fsp_err_t RM_COMMS_UART_Close (rm_comms_ctrl_t * const p_api_ctrl)
 {
@@ -214,8 +223,12 @@ fsp_err_t RM_COMMS_UART_CallbackSet (rm_comms_ctrl_t * const p_api_ctrl,
  * @retval FSP_SUCCESS              Successfully data decoded.
  * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @retval FSP_ERR_INTERNAL         RTOS mutex/semaphore failure error.
+ * @retval FSP_ERR_UNSUPPORTED      Not supported by selected RTOS.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref uart_api_t::read
  **********************************************************************************************************************/
 fsp_err_t RM_COMMS_UART_Read (rm_comms_ctrl_t * const p_api_ctrl, uint8_t * const p_dest, uint32_t const bytes)
 {
@@ -272,8 +285,12 @@ fsp_err_t RM_COMMS_UART_Read (rm_comms_ctrl_t * const p_api_ctrl, uint8_t * cons
  * @retval FSP_SUCCESS              Successfully writing data .
  * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @retval FSP_ERR_INTERNAL         RTOS mutex/semaphore failure error.
+ * @retval FSP_ERR_UNSUPPORTED      Not supported by selected RTOS.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref uart_api_t::write
  **********************************************************************************************************************/
 fsp_err_t RM_COMMS_UART_Write (rm_comms_ctrl_t * const p_api_ctrl, uint8_t * const p_src, uint32_t const bytes)
 {

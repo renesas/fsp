@@ -840,8 +840,8 @@ fsp_err_t RM_MOTOR_SENSE_ENCODER_SensorDataSet (motor_angle_ctrl_t * const    p_
     return FSP_ERR_UNSUPPORTED;
 }
 
-/***********************************************************************************************************************
- * @brief Process at speed cyclic interrupt. Implements @ref motor_angle_api_t::speedCyclicProcess
+/*******************************************************************************************************************//**
+ * @brief Process at speed cyclic interrupt.
  *
  * @retval FSP_SUCCESS              Successfully process was performed
  * @retval FSP_ERR_ASSERTION        Null pointer.

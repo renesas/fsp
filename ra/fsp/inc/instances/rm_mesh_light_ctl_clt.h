@@ -277,7 +277,7 @@ fsp_err_t RM_MESH_LIGHT_CTL_CLT_TemperatureRangeSetUnacknowledged(rm_ble_mesh_mo
                                                                   void const * const                      p_parameter);
 
 /*******************************************************************************************************************//**
- * @} (end addgroup RM_MESH_LIGHT_CTL_CLT)
+ * @} (end addtogroup RM_MESH_LIGHT_CTL_CLT)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

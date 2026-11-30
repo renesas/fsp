@@ -138,8 +138,12 @@ rm_comms_api_t const g_comms_on_comms_smbus =
  * @retval FSP_SUCCESS              Communications Middle module successfully configured.
  * @retval FSP_ERR_ASSERTION        Null pointer, or one or more configuration options is invalid.
  * @retval FSP_ERR_ALREADY_OPEN     Module is already open. This module can only be opened once.
+ * @retval FSP_ERR_COMMS_BUS_NOT_OPEN Bus is not open.
+ * @retval FSP_ERR_NOT_OPEN         ELC or timer module is not open.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref timer_api_t::enable
  **********************************************************************************************************************/
 fsp_err_t RM_COMMS_SMBUS_Open (rm_comms_ctrl_t * const p_api_ctrl, rm_comms_cfg_t const * const p_cfg)
 {
@@ -266,6 +270,13 @@ fsp_err_t RM_COMMS_SMBUS_CallbackSet (rm_comms_ctrl_t * const p_api_ctrl,
  * @retval FSP_ERR_INVALID_SIZE     Read data size is invalid.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref timer_api_t::callbackSet
+ *         * @ref timer_api_t::compareMatchSet
+ *         * @ref timer_api_t::disable
+ *         * @ref timer_api_t::reset
+ *         * rm_comms_i2c_bus_read
+ *         * rm_comms_i2c_os_recursive_mutex_acquire
  **********************************************************************************************************************/
 fsp_err_t RM_COMMS_SMBUS_Read (rm_comms_ctrl_t * const p_api_ctrl, uint8_t * const p_dest, uint32_t const bytes)
 {
@@ -324,6 +335,13 @@ fsp_err_t RM_COMMS_SMBUS_Read (rm_comms_ctrl_t * const p_api_ctrl, uint8_t * con
  * @retval FSP_ERR_INVALID_SIZE     Transfer data size is invalid.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref timer_api_t::callbackSet
+ *         * @ref timer_api_t::compareMatchSet
+ *         * @ref timer_api_t::disable
+ *         * @ref timer_api_t::reset
+ *         * rm_comms_i2c_bus_write
+ *         * rm_comms_i2c_os_recursive_mutex_acquire
  **********************************************************************************************************************/
 fsp_err_t RM_COMMS_SMBUS_Write (rm_comms_ctrl_t * const p_api_ctrl, uint8_t * const p_src, uint32_t const bytes)
 {
@@ -413,6 +431,13 @@ fsp_err_t RM_COMMS_SMBUS_Write (rm_comms_ctrl_t * const p_api_ctrl, uint8_t * co
  * @retval FSP_ERR_INVALID_SIZE     Transfer data size is invalid.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref timer_api_t::callbackSet
+ *         * @ref timer_api_t::compareMatchSet
+ *         * @ref timer_api_t::disable
+ *         * @ref timer_api_t::reset
+ *         * rm_comms_i2c_bus_write_read
+ *         * rm_comms_i2c_os_recursive_mutex_acquire
  **********************************************************************************************************************/
 fsp_err_t RM_COMMS_SMBUS_WriteRead (rm_comms_ctrl_t * const            p_api_ctrl,
                                     rm_comms_write_read_params_t const write_read_params)
@@ -483,7 +508,7 @@ fsp_err_t RM_COMMS_SMBUS_WriteRead (rm_comms_ctrl_t * const            p_api_ctr
 }
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup RM_COMM_SMBUS)
+ * @} (end addtogroup RM_COMMS_SMBUS)
  **********************************************************************************************************************/
 
 /***********************************************************************************************************************
@@ -573,6 +598,12 @@ __STATIC_INLINE fsp_err_t rm_comms_smbus_update_mext_val (rm_comms_smbus_instanc
  * @retval FSP_SUCCESS              Successfully configured.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref timer_api_t::callbackSet
+ *         * @ref timer_api_t::compareMatchSet
+ *         * @ref timer_api_t::disable
+ *         * @ref timer_api_t::reset
+ *         * rm_comms_i2c_os_recursive_mutex_acquire
  **********************************************************************************************************************/
 static fsp_err_t rm_comms_smbus_setup_timer (rm_comms_smbus_instance_ctrl_t * const p_ctrl)
 {

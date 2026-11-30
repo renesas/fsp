@@ -294,9 +294,11 @@ typedef struct PTP_PACKED st_ptp_time
  */
 typedef struct PTP_PACKED st_ptp_message_flags
 {
+    /** Message flags */
     union
     {
         uint16_t value;
+        /** Message flags bit fields. */
         struct
         {
             /**
@@ -412,6 +414,7 @@ typedef struct PTP_PACKED st_ptp_message_management
 typedef struct PTP_PACKED st_ptp_message
 {
     ptp_message_header_t header;                                  ///< Header of the message.
+    /** Anonymous union. */
     union
     {
         ptp_message_announce_t              announce;             ///< Valid if this is an announce message.
@@ -685,5 +688,5 @@ FSP_FOOTER
 #endif
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup PTP_API)
+ * @} (end defgroup PTP_API)
  **********************************************************************************************************************/

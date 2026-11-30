@@ -48,7 +48,7 @@
 #if defined(MBEDTLS_CTR_DRBG_C_ALT)
  #include "common.h"
 
- #include "aes_alt.h"
+ #include "mbedtls/aes.h"
 
  #if defined(MBEDTLS_THREADING_C)
   #include "mbedtls/threading.h"
@@ -564,7 +564,6 @@ int mbedtls_ctr_drbg_update_seed_file(mbedtls_ctr_drbg_context *ctx, const char 
 int mbedtls_ctr_drbg_self_test(int verbose);
 
  #endif                                /* MBEDTLS_SELF_TEST */
-void sw_aes_256_enc_test(void);
 
  #ifdef __cplusplus
 }

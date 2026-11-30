@@ -95,6 +95,8 @@ const rm_block_media_api_t g_rm_block_media_on_usb =
  *                                             structure.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref usb_api_t::open
  **********************************************************************************************************************/
 fsp_err_t RM_BLOCK_MEDIA_USB_Open (rm_block_media_ctrl_t * const p_ctrl, rm_block_media_cfg_t const * const p_cfg)
 {
@@ -151,9 +153,12 @@ fsp_err_t RM_BLOCK_MEDIA_USB_Open (rm_block_media_ctrl_t * const p_ctrl, rm_bloc
  *
  * Implements @ref rm_block_media_api_t::mediaInit().
  *
- * @retval     FSP_SUCCESS               Module is initialized and ready to access the memory device.
- * @retval     FSP_ERR_ASSERTION         An input parameter is invalid.
- * @retval     FSP_ERR_NOT_OPEN          Module is not open.
+ * @retval     FSP_SUCCESS            Module is initialized and ready to access the memory device.
+ * @retval     FSP_ERR_ASSERTION      An input parameter is invalid.
+ * @retval     FSP_ERR_NOT_OPEN       Module is not open.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref R_USB_HMSC_StorageCommand
  **********************************************************************************************************************/
 fsp_err_t RM_BLOCK_MEDIA_USB_MediaInit (rm_block_media_ctrl_t * const p_ctrl)
 {
@@ -200,6 +205,12 @@ fsp_err_t RM_BLOCK_MEDIA_USB_MediaInit (rm_block_media_ctrl_t * const p_ctrl)
         {
             break;
         }
+
+        if (USB_STATUS_NONE != event)
+        {
+            /* The event is not the target. Put it back */
+            usb_set_event(event, (usb_instance_ctrl_t *) &event_info);
+        }
     }
 #endif
 
@@ -220,13 +231,16 @@ fsp_err_t RM_BLOCK_MEDIA_USB_MediaInit (rm_block_media_ctrl_t * const p_ctrl)
  *
  * This function blocks until the data is read into the destination buffer.
  *
- * @retval     FSP_SUCCESS                   Data read successfully.
- * @retval     FSP_ERR_ASSERTION             An input parameter is invalid.
- * @retval     FSP_ERR_NOT_OPEN              Module is not open.
- * @retval     FSP_ERR_NOT_INITIALIZED       Module has not been initialized.
- * @retval     FSP_ERR_USB_FAILED            The message could not received completed successfully.
+ * @retval     FSP_SUCCESS              Data read successfully.
+ * @retval     FSP_ERR_ASSERTION        An input parameter is invalid.
+ * @retval     FSP_ERR_NOT_OPEN         Module is not open.
+ * @retval     FSP_ERR_NOT_INITIALIZED  Module has not been initialized.
+ * @retval     FSP_ERR_USB_FAILED       The message could not received completed successfully.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref R_USB_HMSC_DriveNumberGet
+ *         * @ref R_USB_HMSC_StorageReadSector
  **********************************************************************************************************************/
 fsp_err_t RM_BLOCK_MEDIA_USB_Read (rm_block_media_ctrl_t * const p_ctrl,
                                    uint8_t * const               p_dest_address,
@@ -320,13 +334,16 @@ fsp_err_t RM_BLOCK_MEDIA_USB_Read (rm_block_media_ctrl_t * const p_ctrl,
  *
  * This function blocks until the write operation completes.
  *
- * @retval     FSP_SUCCESS                   Write finished successfully.
- * @retval     FSP_ERR_ASSERTION             An input parameter is invalid.
- * @retval     FSP_ERR_NOT_OPEN              Module is not open.
- * @retval     FSP_ERR_NOT_INITIALIZED       Module has not been initialized.
- * @retval     FSP_ERR_USB_FAILED            The message could not received completed successfully.
+ * @retval     FSP_SUCCESS              Write finished successfully.
+ * @retval     FSP_ERR_ASSERTION        An input parameter is invalid.
+ * @retval     FSP_ERR_NOT_OPEN         Module is not open.
+ * @retval     FSP_ERR_NOT_INITIALIZED  Module has not been initialized.
+ * @retval     FSP_ERR_USB_FAILED       The message could not received completed successfully.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref R_USB_HMSC_DriveNumberGet
+ *         * @ref R_USB_HMSC_StorageWriteSector
  **********************************************************************************************************************/
 fsp_err_t RM_BLOCK_MEDIA_USB_Write (rm_block_media_ctrl_t * const p_ctrl,
                                     uint8_t const * const         p_src_address,
@@ -420,12 +437,16 @@ fsp_err_t RM_BLOCK_MEDIA_USB_Write (rm_block_media_ctrl_t * const p_ctrl,
  *
  * This function blocks until erase is complete.
  *
- * @retval     FSP_SUCCESS                   Erase operation requested.
- * @retval     FSP_ERR_ASSERTION             An input parameter is invalid.
- * @retval     FSP_ERR_NOT_OPEN              Module is not open.
- * @retval     FSP_ERR_NOT_INITIALIZED       Module has not been initialized.
+ * @retval     FSP_SUCCESS              Erase operation requested.
+ * @retval     FSP_ERR_ASSERTION        An input parameter is invalid.
+ * @retval     FSP_ERR_NOT_OPEN         Module is not open.
+ * @retval     FSP_ERR_NOT_INITIALIZED  Module has not been initialized.
+ * @retval     FSP_ERR_USB_FAILED       The function could not be completed successfully.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref R_USB_HMSC_DriveNumberGet
+ *         * @ref R_USB_HMSC_StorageWriteSector
  **********************************************************************************************************************/
 fsp_err_t RM_BLOCK_MEDIA_USB_Erase (rm_block_media_ctrl_t * const p_ctrl,
                                     uint32_t const                block_address,
@@ -520,7 +541,10 @@ fsp_err_t RM_BLOCK_MEDIA_USB_Erase (rm_block_media_ctrl_t * const p_ctrl,
  *
  * @note This function is currently unsupported for Block Media over USB.
  *
- * @retval  FSP_ERR_UNSUPPORTED          CallbackSet is not currently supported for Block Media over USB.
+ * @retval     FSP_SUCCESS                 Callback updated successfully.
+ * @retval     FSP_ERR_ASSERTION           A required pointer is NULL.
+ * @retval     FSP_ERR_NOT_OPEN            The control block has not been opened.
+ * @retval     FSP_ERR_NO_CALLBACK_MEMORY  p_callback is non-secure and p_callback_memory is either secure or NULL.
  **********************************************************************************************************************/
 fsp_err_t RM_BLOCK_MEDIA_USB_CallbackSet (rm_block_media_ctrl_t * const p_api_ctrl,
                                           void (                      * p_callback)(
@@ -573,6 +597,8 @@ fsp_err_t RM_BLOCK_MEDIA_USB_CallbackSet (rm_block_media_ctrl_t * const p_api_ct
  * @retval     FSP_ERR_NOT_INITIALIZED       Module has not been initialized.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref usb_api_t::infoGet
  **********************************************************************************************************************/
 fsp_err_t RM_BLOCK_MEDIA_USB_StatusGet (rm_block_media_ctrl_t * const   p_api_ctrl,
                                         rm_block_media_status_t * const p_status)
@@ -656,6 +682,9 @@ fsp_err_t RM_BLOCK_MEDIA_USB_InfoGet (rm_block_media_ctrl_t * const p_ctrl, rm_b
  * @retval     FSP_SUCCESS                   Successful close.
  * @retval     FSP_ERR_ASSERTION             An input parameter is invalid.
  * @retval     FSP_ERR_NOT_OPEN              Module is not open.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref usb_api_t::close
  **********************************************************************************************************************/
 fsp_err_t RM_BLOCK_MEDIA_USB_Close (rm_block_media_ctrl_t * const p_ctrl)
 {

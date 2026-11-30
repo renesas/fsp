@@ -448,7 +448,7 @@ fsp_err_t R_GPT_Close(timer_ctrl_t * const p_ctrl);
 fsp_err_t R_GPT_PwmOutputDelayInitialize(void);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup GPT)
+ * @} (end addtogroup GPT)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

@@ -392,6 +392,7 @@ fsp_err_t R_TML_Reset (timer_ctrl_t * const p_ctrl)
  * @retval FSP_ERR_ASSERTION              p_ctrl was NULL.
  * @retval FSP_ERR_NOT_OPEN               The instance is not opened.
  * @retval FSP_ERR_IP_CHANNEL_NOT_PRESENT The channel requested in the p_cfg parameter is not available on this device.
+ * @retval FSP_ERR_UNSUPPORTED            Interrupt support is not enabled in the configuration.
  **********************************************************************************************************************/
 fsp_err_t R_TML_Enable (timer_ctrl_t * const p_ctrl)
 {
@@ -417,6 +418,7 @@ fsp_err_t R_TML_Enable (timer_ctrl_t * const p_ctrl)
  * @retval FSP_ERR_ASSERTION              p_ctrl was NULL.
  * @retval FSP_ERR_NOT_OPEN               The instance is not opened.
  * @retval FSP_ERR_IP_CHANNEL_NOT_PRESENT The channel requested in the p_cfg parameter is not available on this device.
+ * @retval FSP_ERR_UNSUPPORTED            Interrupt support is not enabled in the configuration.
  **********************************************************************************************************************/
 fsp_err_t R_TML_Disable (timer_ctrl_t * const p_ctrl)
 {
@@ -581,6 +583,7 @@ fsp_err_t R_TML_StatusGet (timer_ctrl_t * const p_ctrl, timer_status_t * const p
  * @retval  FSP_SUCCESS                  Callback updated successfully.
  * @retval  FSP_ERR_ASSERTION            A required pointer is NULL.
  * @retval  FSP_ERR_NOT_OPEN             The control block has not been opened.
+ * @retval  FSP_ERR_UNSUPPORTED          Interrupt support is not enabled in the configuration.
  **********************************************************************************************************************/
 fsp_err_t R_TML_CallbackSet (timer_ctrl_t * const          p_api_ctrl,
                              void (                      * p_callback)(timer_callback_args_t *),
@@ -1091,6 +1094,11 @@ uint32_t r_tml_period_counts_get (tml_instance_ctrl_t * const p_instance_ctrl)
  *
  * @param[in]  p_ctrl        Instance control block.
  * @param[in]  enable        Whether or not to enable disable interrupts.
+ *
+ * @retval  FSP_SUCCESS                       Enabled or disabled interrupts successfully.
+ * @retval  FSP_ERR_NOT_OPEN                  The instance is not opened.
+ * @retval  FSP_ERR_ASSERTION                 p_ctrl was NULL.
+ * @retval  FSP_ERR_IP_CHANNEL_NOT_PRESENT    Channel is not available on this device.
  **********************************************************************************************************************/
 static fsp_err_t r_tml_enable_helper (timer_ctrl_t * const p_ctrl, bool enable)
 {

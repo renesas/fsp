@@ -55,6 +55,7 @@ static bsp_ipc_nmi_cb_t gp_nmi_callback = NULL;
  * @param[in]  p_semaphore_handle Semaphore handle corresponding to IPCSEMn to use.
  *
  * @retval     FSP_SUCCESS                     Semaphore successfully taken
+ * @retval     FSP_ERR_ASSERTION               A required pointer is NULL
  * @retval     FSP_ERR_IN_USE                  Semaphore already taken
  * @retval     FSP_ERR_IP_CHANNEL_NOT_PRESENT  Specified semaphore doesn't exist on device
  **********************************************************************************************************************/
@@ -77,6 +78,7 @@ fsp_err_t R_BSP_IpcSemaphoreTake (bsp_ipc_semaphore_handle_t const * const p_sem
  * @param[in]  p_semaphore_handle Semaphore handle corresponding to IPCSEMn to use.
  *
  * @retval     FSP_SUCCESS                     Semaphore successfully given
+ * @retval     FSP_ERR_ASSERTION               A required pointer is NULL
  * @retval     FSP_ERR_IP_CHANNEL_NOT_PRESENT  Specified semaphore doesn't exist on device
  **********************************************************************************************************************/
 fsp_err_t R_BSP_IpcSemaphoreGive (bsp_ipc_semaphore_handle_t const * const p_semaphore_handle)
@@ -98,6 +100,7 @@ fsp_err_t R_BSP_IpcSemaphoreGive (bsp_ipc_semaphore_handle_t const * const p_sem
  *  @param[in]  p_callback Pointer to callback to use for NMI.
  *
  * @retval     FSP_SUCCESS                  NMI request set
+ * @retval     FSP_ERR_ASSERTION            p_callback is NULL
  **********************************************************************************************************************/
 fsp_err_t R_BSP_IpcNmiEnable (bsp_ipc_nmi_cb_t p_callback)
 {

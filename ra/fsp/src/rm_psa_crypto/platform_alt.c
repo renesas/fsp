@@ -69,8 +69,6 @@ int mbedtls_platform_setup (mbedtls_platform_context * ctx)
  *
  * Example:
  * @snippet rm_psa_crypto_example.c PSA_CRYPTO-PLATFORM-TEARDOWN
- *
- * @retval  N/A
  **********************************************************************************************************************/
 void mbedtls_platform_teardown (mbedtls_platform_context * ctx)
 {

@@ -113,10 +113,14 @@ const sce_key_injection_api_t g_sce_key_injection_on_sce =
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_GenerateAes128KeyIndexSub
+ *             * HW_SCE_GenerateAes128PlainKeyIndexSub
+ *             * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -233,10 +237,13 @@ fsp_err_t R_SCE_AES128_InitialKeyWrap (const uint8_t * const         key_type,
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_GenerateAes192KeyIndexSub
+ *             * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -331,10 +338,14 @@ fsp_err_t R_SCE_AES192_InitialKeyWrap (const uint8_t * const         key_type,
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_GenerateAes256KeyIndexSub
+ *             * HW_SCE_GenerateAes256PlainKeyIndexSub
+ *             * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -449,10 +460,13 @@ fsp_err_t R_SCE_AES256_InitialKeyWrap (const uint8_t * const         key_type,
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_GenerateUpdateKeyRingKeyIndexSub
+ *             * HW_SCE_GenerateUpdatePlainKeyRingKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -525,10 +539,12 @@ fsp_err_t R_SCE_KeyUpdateKeyWrap (const uint8_t * const        wrapped_user_fact
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_UpdateAes128KeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -577,10 +593,12 @@ fsp_err_t R_SCE_AES128_EncryptedKeyWrap (const uint8_t * const              init
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_UpdateAes192KeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -629,10 +647,12 @@ fsp_err_t R_SCE_AES192_EncryptedKeyWrap (const uint8_t * const              init
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_UpdateAes256KeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -687,10 +707,13 @@ fsp_err_t R_SCE_AES256_EncryptedKeyWrap (const uint8_t * const              init
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_GenerateOemKeyIndexSub
+ *             * HW_SCE_GenerateRsa2048PublicKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -787,10 +810,12 @@ fsp_err_t R_SCE_RSA2048_InitialPublicKeyWrap (const uint8_t * const             
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -865,10 +890,12 @@ fsp_err_t R_SCE_RSA3072_InitialPublicKeyWrap (const uint8_t * const             
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -943,10 +970,13 @@ fsp_err_t R_SCE_RSA4096_InitialPublicKeyWrap (const uint8_t * const             
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_GenerateOemKeyIndexSub
+ *             * HW_SCE_GenerateRsa2048PrivateKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -1037,10 +1067,12 @@ fsp_err_t R_SCE_RSA2048_InitialPrivateKeyWrap (const uint8_t * const            
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_UpdateRsa2048PublicKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -1090,10 +1122,12 @@ fsp_err_t R_SCE_RSA2048_EncryptedPublicKeyWrap (const uint8_t * const           
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_UpdateRsa2048PrivateKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -1149,10 +1183,13 @@ fsp_err_t R_SCE_RSA2048_EncryptedPrivateKeyWrap (const uint8_t * const          
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_GenerateEccPublicKeyIndexSub
+ *             * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -1256,10 +1293,13 @@ fsp_err_t R_SCE_ECC_secp256r1_InitialPublicKeyWrap (const uint8_t * const       
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_GenerateEccPublicKeyIndexSub
+ *             * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -1363,10 +1403,13 @@ fsp_err_t R_SCE_ECC_secp256k1_InitialPublicKeyWrap (const uint8_t * const       
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_GenerateEccP384PublicKeyIndexSub
+ *             * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -1468,10 +1511,13 @@ fsp_err_t R_SCE_ECC_secp384r1_InitialPublicKeyWrap (const uint8_t * const       
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_GenerateEccPrivateKeyIndexSub
+ *             * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -1574,10 +1620,13 @@ fsp_err_t R_SCE_ECC_secp256r1_InitialPrivateKeyWrap (const uint8_t * const      
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_GenerateEccPrivateKeyIndexSub
+ *             * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -1680,10 +1729,13 @@ fsp_err_t R_SCE_ECC_secp256k1_InitialPrivateKeyWrap (const uint8_t * const      
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_GenerateEccP384PrivateKeyIndexSub
+ *             * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -1777,10 +1829,12 @@ fsp_err_t R_SCE_ECC_secp384r1_InitialPrivateKeyWrap (const uint8_t * const      
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_UpdateEccPublicKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -1838,10 +1892,12 @@ fsp_err_t R_SCE_ECC_secp256r1_EncryptedPublicKeyWrap (const uint8_t * const     
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_UpdateEccPublicKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -1897,10 +1953,12 @@ fsp_err_t R_SCE_ECC_secp256k1_EncryptedPublicKeyWrap (const uint8_t * const     
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_UpdateEccP384PublicKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -1953,10 +2011,12 @@ fsp_err_t R_SCE_ECC_secp384r1_EncryptedPublicKeyWrap (const uint8_t * const     
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_UpdateEccPrivateKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -2014,10 +2074,12 @@ fsp_err_t R_SCE_ECC_secp256r1_EncryptedPrivateKeyWrap (const uint8_t * const    
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_UpdateEccPrivateKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -2074,10 +2136,12 @@ fsp_err_t R_SCE_ECC_secp256k1_EncryptedPrivateKeyWrap (const uint8_t * const    
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_UpdateEccP384PrivateKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -2136,10 +2200,13 @@ fsp_err_t R_SCE_ECC_secp384r1_EncryptedPrivateKeyWrap (const uint8_t * const    
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_GenerateEccPublicKeyIndexSub
+ *             * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -2243,10 +2310,13 @@ fsp_err_t R_SCE_ECC_brainpoolP256r1_InitialPublicKeyWrap (const uint8_t * const 
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_GenerateEccPrivateKeyIndexSub
+ *             * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -2349,10 +2419,13 @@ fsp_err_t R_SCE_ECC_brainpoolP256r1_InitialPrivateKeyWrap (const uint8_t * const
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_GenerateEccP384PublicKeyIndexSub
+ *             * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -2454,10 +2527,13 @@ fsp_err_t R_SCE_ECC_brainpoolP384r1_InitialPublicKeyWrap (const uint8_t * const 
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_GenerateEccP384PrivateKeyIndexSub
+ *             * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -2551,10 +2627,12 @@ fsp_err_t R_SCE_ECC_brainpoolP384r1_InitialPrivateKeyWrap (const uint8_t * const
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_UpdateEccPublicKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -2612,10 +2690,12 @@ fsp_err_t R_SCE_ECC_brainpoolP256r1_EncryptedPublicKeyWrap (const uint8_t * cons
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_UpdateEccPrivateKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -2673,10 +2753,12 @@ fsp_err_t R_SCE_ECC_brainpoolP256r1_EncryptedPrivateKeyWrap (const uint8_t * con
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_UpdateEccP384PublicKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/
@@ -2729,10 +2811,12 @@ fsp_err_t R_SCE_ECC_brainpoolP384r1_EncryptedPublicKeyWrap (const uint8_t * cons
  *
  * @retval FSP_SUCCESS                          Normal termination.
  * @retval FSP_ERR_UNSUPPORTED                  API not supported.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_CRYPTO_SCE_FAIL Internal I/O buffer is not empty.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
- *
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL              Internal I/O buffer is not empty.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT A resource conflict occurred because a hardware resource needed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         If an error occurs, the return value will be as follows.
+ *         This function calls:
+ *             * HW_SCE_UpdateEccP384PrivateKeyIndexSub
  * @note The pre-run state is SCE Enabled State.
  *       After the function runs the state transitions to SCE Enabled State.
  **********************************************************************************************************************/

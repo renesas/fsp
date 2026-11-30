@@ -102,7 +102,7 @@ fsp_err_t RM_RAI_DATA_SHIPPER_Write(rai_data_shipper_ctrl_t * const         p_ap
 fsp_err_t RM_RAI_DATA_SHIPPER_Close(rai_data_shipper_ctrl_t * const p_api_ctrl);
 
 /*******************************************************************************************************************//**
- * @} (end addgroup RM_RAI_DATA_SHIPPER)
+ * @} (end addtogroup RM_RAI_DATA_SHIPPER)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

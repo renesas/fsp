@@ -126,6 +126,8 @@ typedef struct rm_comms_socket_msg rm_comms_socket_msg_t;
  * Exported global variables
  **********************************************************************************************************************/
 
+/** @cond INC_HEADER_DEFS_SEC */
+/** Filled in Interface API structure for this Instance. */
 extern rm_comms_api_t const g_comms_on_comms_socket;
 
 /** @endcond */

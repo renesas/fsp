@@ -28,6 +28,7 @@
 | [TinyCrypt](https://github.com/intel/tinycrypt/)      | Intel Corporation                  | BSD-3-Clause and BSD-2-Clause. See [LICENSE](https://github.com/intel/tinycrypt/blob/master/LICENSE)|
 | [LVGL](https://github.com/lvgl/lvgl)                  | LVGL Kft                           | MIT and [Other](https://github.com/lvgl/lvgl/blob/master/COPYRIGHTS.md). [Built-In Fonts](https://github.com/lvgl/lvgl/tree/master/scripts/built_in_font/font_license)|
 | [Minimp3](https://github.com/lieff/minimp3)           | Universal                          | [CC0 1.0](https://github.com/lieff/minimp3/blob/master/LICENSE)|
+| [libjpeg-turbo](https://github.com/libjpeg-turbo/libjpeg-turbo) | The libjpeg-turbo Project | IJG License and Modified BSD-3-Clause. See [LICENSE](https://github.com/libjpeg-turbo/libjpeg-turbo/blob/main/LICENSE.md)|
 
 ## BSD 3-Clause License
 

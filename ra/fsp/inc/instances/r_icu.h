@@ -85,7 +85,7 @@ fsp_err_t R_ICU_ExternalIrqCallbackSet(external_irq_ctrl_t * const          p_ap
 fsp_err_t R_ICU_ExternalIrqClose(external_irq_ctrl_t * const p_api_ctrl);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup ICU)
+ * @} (end addtogroup ICU)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

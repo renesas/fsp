@@ -51,8 +51,6 @@
  *
  * @param[in] p_ctrl  Pointer to control structure (unused)
  * @param[in] p_cfg   Pointer to configuration structure (unused)
- *
- * @retval None
  **********************************************************************************************************************/
 void algorithm_disabled (void * p_ctrl, void * p_cfg) {
     FSP_PARAMETER_NOT_USED(p_ctrl);
@@ -68,8 +66,6 @@ void algorithm_disabled (void * p_ctrl, void * p_cfg) {
  *
  * @param[in,out] p_ctrl  Pointer to motor outer control instance
  * @param[in]     p_cfg   Pointer to extended configuration
- *
- * @retval None
  **********************************************************************************************************************/
 void motor_outer_fnctbl_spdobsrv_ctrl (void * p_ctrl, void * p_cfg)
 {
@@ -90,8 +86,6 @@ void motor_outer_fnctbl_spdobsrv_ctrl (void * p_ctrl, void * p_cfg)
  *
  * @param[in,out] p_ctrl  Pointer to motor outer control instance
  * @param[in]     p_cfg   Pointer to extended configuration (unused)
- *
- * @retval None
  **********************************************************************************************************************/
 void motor_outer_fnctbl_spddirct_ctrl (void * p_ctrl, void * p_cfg)
 {
@@ -111,8 +105,6 @@ void motor_outer_fnctbl_spddirct_ctrl (void * p_ctrl, void * p_cfg)
  *
  * @param[in,out] p_ctrl  Pointer to motor outer control instance
  * @param[in]     p_cfg   Pointer to extended configuration (unused)
- *
- * @retval None
  **********************************************************************************************************************/
 void motor_outer_fnctbl_spdlpf_ctrl (void * p_ctrl, void * p_cfg)
 {
@@ -134,8 +126,6 @@ void motor_outer_fnctbl_spdlpf_ctrl (void * p_ctrl, void * p_cfg)
  *
  * @param[in,out] p_ctrl  Pointer to motor outer control instance
  * @param[in]     p_cfg   Pointer to extended configuration
- *
- * @retval None
  **********************************************************************************************************************/
 void motor_outer_fnctbl_extobsrv_ctrl (void * p_ctrl, void * p_cfg)
 {
@@ -178,8 +168,6 @@ void motor_outer_fnctbl_extobsrv_ctrl (void * p_ctrl, void * p_cfg)
  *
  * @param[in,out] p_ctrl  Pointer to motor outer control instance
  * @param[in]     p_cfg   Pointer to extended configuration
- *
- * @retval None
  **********************************************************************************************************************/
 void motor_outer_fnctbl_mtpa_ctrl (void * p_ctrl, void * p_cfg)
 {
@@ -246,8 +234,6 @@ void motor_outer_fnctbl_mtpa_ctrl (void * p_ctrl, void * p_cfg)
  *
  * @param[in,out] p_ctrl  Pointer to motor outer control instance
  * @param[in]     p_cfg   Pointer to extended configuration
- *
- * @retval None
  **********************************************************************************************************************/
 void motor_outer_fnctbl_fw_ctrl (void * p_ctrl, void * p_cfg)
 {

@@ -108,12 +108,16 @@ typedef enum e_spi_b_clock_source
     SPI_B_CLOCK_SOURCE_PCLK
 } spi_b_clock_source_t;
 
+/** @cond DOXYGEN_EXCLUDE */
+
 /** SPI Clock Divider settings. */
 typedef struct
 {
     uint8_t spbr;                      ///< SPBR register setting
     uint8_t brdv : 2;                  ///< BRDV setting in SPCMD0
 } rspck_div_setting_t;
+
+/** @endcond */
 
 /** Extended SPI interface configuration */
 typedef struct st_spi_b_extended_cfg
@@ -194,7 +198,7 @@ fsp_err_t R_SPI_B_CallbackSet(spi_ctrl_t * const          p_api_ctrl,
                               spi_callback_args_t * const p_callback_memory);
 
 /*******************************************************************************************************************//**
- * @} (end ingroup SPI_B)
+ * @} (end addtogroup SPI_B)
  **********************************************************************************************************************/
 
 /** Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

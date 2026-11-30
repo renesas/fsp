@@ -176,6 +176,9 @@ fsp_err_t RM_ETHOSU_Close (rm_ethosu_ctrl_t * p_api_ctrl)
 
     R_BSP_MODULE_STOP(FSP_IP_NPU, 0);
 
+    /* Clear open flag */
+    p_ctrl->open = 0;
+
     return FSP_SUCCESS;
 }
 

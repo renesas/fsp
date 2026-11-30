@@ -171,7 +171,7 @@ typedef struct st_mipi_csi_instance
     mipi_csi_api_t const * p_api;      ///< Pointer to the API structure for this instance
 } mipi_csi_instance_t;
 
-/* @} (end defgroup MIPI_CSI_API) */
+/** @} (end defgroup MIPI_CSI_API) */
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
 FSP_FOOTER

@@ -20,7 +20,7 @@
 #include "lx_api.h"
 #include "rm_levelx_nor_spi.h"
 
-/** Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
+/* Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
 FSP_HEADER
 
 /**********************************************************************************************************************
@@ -89,7 +89,7 @@ void RM_FILEX_LEVELX_NOR_DeviceDriver(FX_MEDIA * p_fx_media);
  * Exported global variables
  **********************************************************************************************************************/
 
-/** Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
+/* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */
 FSP_FOOTER
 
 /*******************************************************************************************************************//**

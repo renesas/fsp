@@ -195,6 +195,19 @@ typedef struct st_touch_api
      * @param[in]  input_drift_freq    Drift frequency value.
      */
     fsp_err_t (* driftControl)(touch_ctrl_t * const p_ctrl, uint16_t input_drift_freq);
+
+    /** Data get to automatic judgement with serial support.
+     *
+     * @param[in]  p_ctrl       Pointer to control structure.
+     * @param[out] p_button_status    Pointer to get bitmap data.
+     */
+    fsp_err_t (* autoJudgementDataGet)(touch_ctrl_t * const p_ctrl, uint64_t * p_button_status);
+
+    /** Adjust the offset value to tune the sensor.
+     *
+     * @param[in]  p_ctrl       Pointer to control structure.
+     */
+    fsp_err_t (* offsetTuning)(touch_ctrl_t * const p_ctrl);
 } touch_api_t;
 
 /** This structure encompasses everything that is needed to use an instance of this interface. */
@@ -211,5 +224,5 @@ FSP_FOOTER
 #endif                                 /* RM_TOUCH_API_H */
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup TOUCH_API)
+ * @} (end defgroup TOUCH_API)
  **********************************************************************************************************************/

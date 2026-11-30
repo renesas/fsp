@@ -163,6 +163,12 @@ const motor_api_t g_motor_on_encoder =
  * @retval FSP_ERR_ALREADY_OPEN     Module is already open.  This module can only be opened once.
  * @retval FSP_ERR_INVALID_ARGUMENT Configuration parameter error.
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref motor_current_api_t::open
+ *             * @ref motor_speed_api_t::open
+ *             * @ref motor_inertia_estimate_api_t::open
+ *             * @ref motor_return_origin_api_t::open
  * @note
  *
  **********************************************************************************************************************/
@@ -256,6 +262,12 @@ fsp_err_t RM_MOTOR_ENCODER_Open (motor_ctrl_t * const p_ctrl, motor_cfg_t const 
  * @retval FSP_ERR_ASSERTION        Null pointer.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref motor_current_api_t::close
+ *             * @ref motor_speed_api_t::close
+ *             * @ref motor_inertia_estimate_api_t::close
+ *             * @ref motor_return_origin_api_t::close
  * @note
  *
  **********************************************************************************************************************/
@@ -455,6 +467,9 @@ fsp_err_t RM_MOTOR_ENCODER_ErrorSet (motor_ctrl_t * const p_ctrl, motor_error_t 
  * @retval FSP_ERR_ASSERTION        Null pointer.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref motor_speed_api_t::speedReferenceSet
  * @note
  *
  **********************************************************************************************************************/
@@ -489,6 +504,9 @@ fsp_err_t RM_MOTOR_ENCODER_SpeedSet (motor_ctrl_t * const p_ctrl, float const sp
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_INVALID_ARGUMENT Data set pointer is invalid..
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref motor_speed_api_t::positionReferenceSet
  * @note
  *
  **********************************************************************************************************************/
@@ -558,6 +576,9 @@ fsp_err_t RM_MOTOR_ENCODER_StatusGet (motor_ctrl_t * const p_ctrl, uint8_t * con
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_INVALID_ARGUMENT Data received pointer is invalid..
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref motor_current_api_t::parameterGet
  * @note
  *
  **********************************************************************************************************************/
@@ -598,6 +619,9 @@ fsp_err_t RM_MOTOR_ENCODER_AngleGet (motor_ctrl_t * const p_ctrl, float * const 
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_INVALID_ARGUMENT Data received pointer is invalid..
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref motor_current_api_t::parameterGet
  * @note
  *
  **********************************************************************************************************************/
@@ -638,6 +662,10 @@ fsp_err_t RM_MOTOR_ENCODER_SpeedGet (motor_ctrl_t * const p_ctrl, float * const 
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_INVALID_ARGUMENT Data received pointer is invalid..
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref motor_driver_api_t::currentGet
+ *             * @ref motor_current_api_t::parameterGet
  * @note
  *
  **********************************************************************************************************************/
@@ -824,6 +852,9 @@ fsp_err_t RM_MOTOR_ENCODER_FunctionSelect (motor_ctrl_t * const p_ctrl, motor_fu
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_INVALID_MODE     Mode unmatch
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref motor_inertia_estimate_api_t::start
  * @note
  *
  **********************************************************************************************************************/
@@ -868,6 +899,9 @@ fsp_err_t RM_MOTOR_ENCODER_InertiaEstimateStart (motor_ctrl_t * const p_ctrl)
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_INVALID_MODE     Mode unmatch
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref motor_inertia_estimate_api_t::stop
  * @note
  *
  **********************************************************************************************************************/
@@ -912,6 +946,9 @@ fsp_err_t RM_MOTOR_ENCODER_InertiaEstimateStop (motor_ctrl_t * const p_ctrl)
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_INVALID_MODE     Mode unmatch
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref motor_return_origin_api_t::start
  * @note
  *
  **********************************************************************************************************************/
@@ -957,6 +994,9 @@ fsp_err_t RM_MOTOR_ENCODER_ReturnOriginStart (motor_ctrl_t * const p_ctrl)
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_INVALID_MODE     Mode unmatch
  *
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *             * @ref motor_return_origin_api_t::stop
  * @note
  *
  **********************************************************************************************************************/

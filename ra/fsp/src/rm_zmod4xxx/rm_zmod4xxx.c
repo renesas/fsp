@@ -143,6 +143,15 @@ static fsp_err_t rm_zmod4xxx_device_error_event_check(rm_zmod4xxx_instance_ctrl_
  * @retval FSP_ERR_UNSUPPORTED      Unsupport product ID.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref external_irq_api_t::callbackSet
+ *         * @ref external_irq_api_t::enable
+ *         * @ref external_irq_api_t::open
+ *         * @ref rm_comms_api_t::open
+ *         * @ref rm_comms_api_t::write
+ *         * @ref rm_comms_api_t::writeRead
+ *         * @ref rm_zmod4xxx_api_t::open
  **********************************************************************************************************************/
 fsp_err_t RM_ZMOD4XXX_Open (rm_zmod4xxx_ctrl_t * const p_api_ctrl, rm_zmod4xxx_cfg_t const * const p_cfg)
 {
@@ -251,6 +260,9 @@ fsp_err_t RM_ZMOD4XXX_Close (rm_zmod4xxx_ctrl_t * const p_api_ctrl)
  * @retval FSP_ERR_NOT_OPEN               Module is not opened configured.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::write
  **********************************************************************************************************************/
 fsp_err_t RM_ZMOD4XXX_MeasurementStart (rm_zmod4xxx_ctrl_t * const p_api_ctrl)
 {
@@ -281,6 +293,9 @@ fsp_err_t RM_ZMOD4XXX_MeasurementStart (rm_zmod4xxx_ctrl_t * const p_api_ctrl)
  * @retval FSP_ERR_NOT_OPEN               Module is not opened configured.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::write
  **********************************************************************************************************************/
 fsp_err_t RM_ZMOD4XXX_MeasurementStop (rm_zmod4xxx_ctrl_t * const p_api_ctrl)
 {
@@ -308,6 +323,9 @@ fsp_err_t RM_ZMOD4XXX_MeasurementStop (rm_zmod4xxx_ctrl_t * const p_api_ctrl)
  * @retval FSP_ERR_NOT_OPEN               Module is not opened configured.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 fsp_err_t RM_ZMOD4XXX_StatusCheck (rm_zmod4xxx_ctrl_t * const p_api_ctrl)
 {
@@ -343,6 +361,9 @@ fsp_err_t RM_ZMOD4XXX_StatusCheck (rm_zmod4xxx_ctrl_t * const p_api_ctrl)
  * @retval FSP_ERR_TIMEOUT          Communication is timeout.
  * @retval FSP_ERR_ABORTED          Communication is aborted.
  * @retval FSP_ERR_SENSOR_MEASUREMENT_NOT_FINISHED          Measurement is not finished.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 fsp_err_t RM_ZMOD4XXX_Read (rm_zmod4xxx_ctrl_t * const p_api_ctrl, rm_zmod4xxx_raw_data_t * const p_raw_data)
 {
@@ -376,6 +397,9 @@ fsp_err_t RM_ZMOD4XXX_Read (rm_zmod4xxx_ctrl_t * const p_api_ctrl, rm_zmod4xxx_r
  * @retval FSP_SUCCESS                            Successfully results are read.
  * @retval FSP_ERR_ASSERTION                      Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN                       Module is not opened configured.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_zmod4xxx_api_t::iaq1stGenDataCalculate
  **********************************************************************************************************************/
 fsp_err_t RM_ZMOD4XXX_Iaq1stGenDataCalculate (rm_zmod4xxx_ctrl_t * const         p_api_ctrl,
                                               rm_zmod4xxx_raw_data_t * const     p_raw_data,
@@ -410,6 +434,9 @@ fsp_err_t RM_ZMOD4XXX_Iaq1stGenDataCalculate (rm_zmod4xxx_ctrl_t * const        
  * @retval FSP_SUCCESS                            Successfully results are read.
  * @retval FSP_ERR_ASSERTION                      Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN                       Module is not opened configured.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_zmod4xxx_api_t::iaq2ndGenDataCalculate
  **********************************************************************************************************************/
 fsp_err_t RM_ZMOD4XXX_Iaq2ndGenDataCalculate (rm_zmod4xxx_ctrl_t * const         p_api_ctrl,
                                               rm_zmod4xxx_raw_data_t * const     p_raw_data,
@@ -444,6 +471,9 @@ fsp_err_t RM_ZMOD4XXX_Iaq2ndGenDataCalculate (rm_zmod4xxx_ctrl_t * const        
  * @retval FSP_SUCCESS                            Successfully results are read.
  * @retval FSP_ERR_ASSERTION                      Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN                       Module is not opened configured.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_zmod4xxx_api_t::sulfurOdorDataCalculate
  **********************************************************************************************************************/
 fsp_err_t RM_ZMOD4XXX_SulfurOdorDataCalculate (rm_zmod4xxx_ctrl_t * const             p_api_ctrl,
                                                rm_zmod4xxx_raw_data_t * const         p_raw_data,
@@ -478,6 +508,9 @@ fsp_err_t RM_ZMOD4XXX_SulfurOdorDataCalculate (rm_zmod4xxx_ctrl_t * const       
  * @retval FSP_SUCCESS                            Successfully results are read.
  * @retval FSP_ERR_ASSERTION                      Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN                       Module is not opened configured.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_zmod4xxx_api_t::oaq2ndGenDataCalculate
  **********************************************************************************************************************/
 fsp_err_t RM_ZMOD4XXX_Oaq2ndGenDataCalculate (rm_zmod4xxx_ctrl_t * const         p_api_ctrl,
                                               rm_zmod4xxx_raw_data_t * const     p_raw_data,
@@ -512,6 +545,9 @@ fsp_err_t RM_ZMOD4XXX_Oaq2ndGenDataCalculate (rm_zmod4xxx_ctrl_t * const        
  * @retval FSP_SUCCESS                            Successfully results are read.
  * @retval FSP_ERR_ASSERTION                      Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN                       Module is not opened configured.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_zmod4xxx_api_t::raqDataCalculate
  **********************************************************************************************************************/
 fsp_err_t RM_ZMOD4XXX_RaqDataCalculate (rm_zmod4xxx_ctrl_t * const     p_api_ctrl,
                                         rm_zmod4xxx_raw_data_t * const p_raw_data,
@@ -546,6 +582,9 @@ fsp_err_t RM_ZMOD4XXX_RaqDataCalculate (rm_zmod4xxx_ctrl_t * const     p_api_ctr
  * @retval FSP_SUCCESS                            Successfully results are read.
  * @retval FSP_ERR_ASSERTION                      Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN                       Module is not opened configured.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_zmod4xxx_api_t::relIaqDataCalculate
  **********************************************************************************************************************/
 fsp_err_t RM_ZMOD4XXX_RelIaqDataCalculate (rm_zmod4xxx_ctrl_t * const         p_api_ctrl,
                                            rm_zmod4xxx_raw_data_t * const     p_raw_data,
@@ -580,6 +619,9 @@ fsp_err_t RM_ZMOD4XXX_RelIaqDataCalculate (rm_zmod4xxx_ctrl_t * const         p_
  * @retval FSP_SUCCESS                            Successfully results are read.
  * @retval FSP_ERR_ASSERTION                      Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN                       Module is not opened configured.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_zmod4xxx_api_t::pbaqDataCalculate
  **********************************************************************************************************************/
 fsp_err_t RM_ZMOD4XXX_PbaqDataCalculate (rm_zmod4xxx_ctrl_t * const      p_api_ctrl,
                                          rm_zmod4xxx_raw_data_t * const  p_raw_data,
@@ -616,6 +658,9 @@ fsp_err_t RM_ZMOD4XXX_PbaqDataCalculate (rm_zmod4xxx_ctrl_t * const      p_api_c
  * @retval FSP_ERR_NOT_OPEN                       Module is not opened configured.
  * @retval FSP_ERR_SENSOR_IN_STABILIZATION        Module is stabilizing.
  * @retval FSP_ERR_SENSOR_INVALID_DATA            Sensor probably damaged. Algorithm results may be incorrect.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_zmod4xxx_api_t::no2O3DataCalculate
  **********************************************************************************************************************/
 fsp_err_t RM_ZMOD4XXX_No2O3DataCalculate (rm_zmod4xxx_ctrl_t * const        p_api_ctrl,
                                           rm_zmod4xxx_raw_data_t * const    p_raw_data,
@@ -725,6 +770,9 @@ fsp_err_t RM_ZMOD4XXX_TemperatureAndHumiditySet (rm_zmod4xxx_ctrl_t * const p_ap
  * @retval FSP_ERR_NOT_OPEN                       Module is not opened configured.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 fsp_err_t RM_ZMOD4XXX_DeviceErrorCheck (rm_zmod4xxx_ctrl_t * const p_api_ctrl)
 {
@@ -747,7 +795,7 @@ fsp_err_t RM_ZMOD4XXX_DeviceErrorCheck (rm_zmod4xxx_ctrl_t * const p_api_ctrl)
 }
 
 /*******************************************************************************************************************//**
- * @} (end addtogroup ZMOD4XXX)
+ * @} (end addtogroup RM_ZMOD4XXX)
  **********************************************************************************************************************/
 
 /*******************************************************************************************************************//**
@@ -865,6 +913,9 @@ void rm_zmod4xxx_comms_i2c_callback (rm_comms_callback_args_t * p_args)
  * @retval FSP_SUCCESS              successfully configured.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 static fsp_err_t rm_zmod4xxx_i2c_read (rm_zmod4xxx_instance_ctrl_t * const p_ctrl,
                                        rm_comms_write_read_params_t const  params)
@@ -913,6 +964,9 @@ static fsp_err_t rm_zmod4xxx_i2c_read (rm_zmod4xxx_instance_ctrl_t * const p_ctr
  * @retval FSP_SUCCESS              successfully configured.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::write
  **********************************************************************************************************************/
 static fsp_err_t rm_zmod4xxx_i2c_write (rm_zmod4xxx_instance_ctrl_t * const p_ctrl,
                                         uint8_t * const                     p_src,
@@ -962,6 +1016,9 @@ static fsp_err_t rm_zmod4xxx_i2c_write (rm_zmod4xxx_instance_ctrl_t * const p_ct
  * @retval FSP_SUCCESS              successfully configured.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 static fsp_err_t rm_zmod4xxx_read_status (rm_zmod4xxx_instance_ctrl_t * const p_ctrl, uint8_t * p_status)
 {
@@ -987,6 +1044,10 @@ static fsp_err_t rm_zmod4xxx_read_status (rm_zmod4xxx_instance_ctrl_t * const p_
  * @retval FSP_ERR_UNSUPPORTED      Unsupport product ID.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::write
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 static fsp_err_t rm_zmod4xxx_read_sensor_info (rm_zmod4xxx_instance_ctrl_t * const p_ctrl)
 {
@@ -1088,6 +1149,10 @@ static fsp_err_t rm_zmod4xxx_calc_factor (zmod4xxx_conf * const conf, uint8_t * 
  * @retval FSP_SUCCESS              successfully configured.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::write
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 static fsp_err_t rm_zmod4xxx_init_sensor (rm_zmod4xxx_instance_ctrl_t * const p_ctrl)
 {
@@ -1218,6 +1283,9 @@ static fsp_err_t rm_zmod4xxx_init_sensor (rm_zmod4xxx_instance_ctrl_t * const p_
  * @retval FSP_SUCCESS              successfully configured.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::write
  **********************************************************************************************************************/
 static fsp_err_t rm_zmod4xxx_init_measurement (rm_zmod4xxx_instance_ctrl_t * const p_ctrl)
 {
@@ -1294,6 +1362,9 @@ static fsp_err_t rm_zmod4xxx_init_measurement (rm_zmod4xxx_instance_ctrl_t * con
  * @retval FSP_SUCCESS              successfully configured.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::write
  **********************************************************************************************************************/
 static fsp_err_t rm_zmod4xxx_start_measurement (rm_zmod4xxx_instance_ctrl_t * const p_ctrl)
 {
@@ -1316,6 +1387,9 @@ static fsp_err_t rm_zmod4xxx_start_measurement (rm_zmod4xxx_instance_ctrl_t * co
  * @retval FSP_SUCCESS              successfully configured.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::write
  **********************************************************************************************************************/
 static fsp_err_t rm_zmod4xxx_stop_measurement (rm_zmod4xxx_instance_ctrl_t * const p_ctrl)
 {
@@ -1336,6 +1410,9 @@ static fsp_err_t rm_zmod4xxx_stop_measurement (rm_zmod4xxx_instance_ctrl_t * con
  * @retval FSP_SUCCESS              successfully configured.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 static fsp_err_t rm_zmod4xxx_read_adc_result (rm_zmod4xxx_instance_ctrl_t * const p_ctrl, uint8_t * const adc_result)
 {
@@ -1363,6 +1440,10 @@ static fsp_err_t rm_zmod4xxx_read_adc_result (rm_zmod4xxx_instance_ctrl_t * cons
  * @retval FSP_ERR_UNSUPPORTED      Unsupport product ID.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::write
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 static fsp_err_t rm_zmod4xxx_configuration (rm_zmod4xxx_instance_ctrl_t * const p_ctrl)
 {
@@ -1405,6 +1486,9 @@ static fsp_err_t rm_zmod4xxx_configuration (rm_zmod4xxx_instance_ctrl_t * const 
  * @retval FSP_SUCCESS              successfully configured.
  * @retval FSP_ERR_TIMEOUT          communication is timeout.
  * @retval FSP_ERR_ABORTED          communication is aborted.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref rm_comms_api_t::writeRead
  **********************************************************************************************************************/
 static fsp_err_t rm_zmod4xxx_device_error_event_check (rm_zmod4xxx_instance_ctrl_t * const p_ctrl)
 {

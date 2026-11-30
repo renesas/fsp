@@ -7,24 +7,36 @@
 /***********************************************************************************************************************
  * Includes
  **********************************************************************************************************************/
-#include <math.h>
-#include "rm_motor_fundlib.h"
 #include "rm_motor_hal_driver_modulation.h"
+#include "rm_motor_shared_qformat.h"
 
-#define     MOD_DEFAULT_MAX_DUTY          (1.0F)      /* Default maximum duty cycle */
-#define     MOD_DEFAULT_MIN_DUTY          (CCAL_ZERO) /* Default minimum duty cycle */
+#if defined(CCAL_QINT)
+ #if ((MTR_Q_VOLTAGE < MTR_Q_DUTY) || \
+    ((MTR_Q_VOLTAGE - MTR_Q_DUTY) >= 32))
+  #error "Voltage-to-duty conversion requires 0 <= MTR_Q_VOLTAGE - MTR_Q_DUTY < 32."
+ #endif
+#endif
 
-#define     MOTOR_DRIVER_SATFLAG_BITU     (1 << 0)    /* Saturation flag bit for U phase */
-#define     MOTOR_DRIVER_SATFLAG_BITV     (1 << 1)    /* Saturation flag bit for V phase */
-#define     MOTOR_DRIVER_SATFLAG_BITW     (1 << 2)    /* Saturation flag bit for W phase */
+#define     MOD_DEFAULT_MAX_DUTY         (CCAL_1(MTR_Q_DUTY)) /* Default maximum duty cycle */
+#define     MOD_DEFAULT_MIN_DUTY         (CCAL_ZERO)          /* Default minimum duty cycle */
+
+#define     MOTOR_DRIVER_SATFLAG_BITU    (1 << 0)             /* Saturation flag bit for U phase */
+#define     MOTOR_DRIVER_SATFLAG_BITV    (1 << 1)             /* Saturation flag bit for V phase */
+#define     MOTOR_DRIVER_SATFLAG_BITW    (1 << 2)             /* Saturation flag bit for W phase */
 
 /*
  * Vamax in this module is calculated by the following equation
  *   SVPWM :  Vdc * (MOD_VDC_TO_VAMAX_MULT) * (Max duty - Min duty) * (MOD_SVPWM_MULT)
  *   SPWM  :  Vdc * (MOD_VDC_TO_VAMAX_MULT) * (Max duty - Min duty)
  */
-#define MOTOR_DRIVER_VDC_TO_VAMAX_MULT    (0.6124F)   /* The basic coefficient used to convert Vdc to Vamax */
-#define MOTOR_DRIVER_SVPWM_MULT           (1.155F)    /* The usable voltage is multiplied by sqrt(4/3) when using SVPWM */
+static const ccal_num_t g_motor_driver_vdc_to_vamax_mult = CCAL_fromfloat(0.6124F, 1.0F, MTR_Q_VOLTAGE);
+static const ccal_num_t g_motor_driver_svpwm_mult        = CCAL_fromfloat(1.155F, 1.0F, MTR_Q_DUTY);
+static inline ccal_num_t rm_motor_hal_driver_voltage_to_duty (ccal_num_t voltage, ccal_num_t inv_vdc)
+{
+
+    /* Pre-scale voltage to duty Q before the 32-bit multiplication. */
+    return CCAL_MUL_32(CCAL_SHIFT_Q(voltage, MTR_Q_VOLTAGE, MTR_Q_DUTY), inv_vdc, MTR_Q_INV_VDC);
+}
 
 /***********************************************************************************************************************
  * Prototype definitions
@@ -223,23 +235,21 @@ void rm_motor_hal_driver_modulation_run (motor_hal_driver_modulation_t * p_mod,
                                          uint8_t                         modulation_method)
 {
     ccal_num_t v_out[3];
-    ccal_num_t inv_vdc;
-
-    inv_vdc = CCAL_RECI(p_mod->v_dc, MTR_Q_VOLTAGE);
+    ccal_num_t inv_vdc = CCAL_RECI_Q(p_mod->v_dc, MTR_Q_VOLTAGE, MTR_Q_INV_VDC);
 
     if (MOTOR_HAL_DRIVER_MODULATION_METHOD_SVPWM == modulation_method)
     {
         rm_motor_hal_driver_modulation_svpwm(&p_v_in[0], &v_out[0]);
 
-        rm_motor_hal_driver_modulation_set_min_duty(p_mod, p_cfg_mod->min_duty);
-        rm_motor_hal_driver_modulation_set_max_duty(p_mod, p_cfg_mod->max_duty);
+        p_mod->min_duty = p_cfg_mod->min_duty;
+        p_mod->max_duty = p_cfg_mod->max_duty;
     }
     else if (MOTOR_HAL_DRIVER_MODULATION_METHOD_DPWM == modulation_method)
     {
         rm_motor_hal_driver_modulation_dpwm(&p_v_in[0], &v_out[0], p_mod->v_dc, p_maxvoltage_flag);
 
-        rm_motor_hal_driver_modulation_set_min_duty(p_mod, MOD_DEFAULT_MIN_DUTY);
-        rm_motor_hal_driver_modulation_set_max_duty(p_mod, MOD_DEFAULT_MAX_DUTY);
+        p_mod->min_duty = MOD_DEFAULT_MIN_DUTY;
+        p_mod->max_duty = MOD_DEFAULT_MAX_DUTY;
     }
     else                               /* SPWM */
     {
@@ -247,14 +257,16 @@ void rm_motor_hal_driver_modulation_run (motor_hal_driver_modulation_t * p_mod,
         v_out[1] = p_v_in[1];
         v_out[2] = p_v_in[2];
 
-        rm_motor_hal_driver_modulation_set_min_duty(p_mod, p_cfg_mod->min_duty);
-        rm_motor_hal_driver_modulation_set_max_duty(p_mod, p_cfg_mod->max_duty);
+        p_mod->min_duty = p_cfg_mod->min_duty;
+        p_mod->max_duty = p_cfg_mod->max_duty;
     }
 
+    p_mod->neutral_duty = CCAL_DIV_BY_2(p_mod->max_duty + p_mod->min_duty);
+
     /* Convert the phase voltage to the PWM duty ratio */
-    p_duty_out[0] = (v_out[0] * inv_vdc) + p_mod->neutral_duty;
-    p_duty_out[1] = (v_out[1] * inv_vdc) + p_mod->neutral_duty;
-    p_duty_out[2] = (v_out[2] * inv_vdc) + p_mod->neutral_duty;
+    p_duty_out[0] = rm_motor_hal_driver_voltage_to_duty(v_out[0], inv_vdc) + p_mod->neutral_duty;
+    p_duty_out[1] = rm_motor_hal_driver_voltage_to_duty(v_out[1], inv_vdc) + p_mod->neutral_duty;
+    p_duty_out[2] = rm_motor_hal_driver_voltage_to_duty(v_out[2], inv_vdc) + p_mod->neutral_duty;
 
     rm_motor_hal_driver_modulation_limit(p_mod, p_duty_out);
 }                                      /* End of function rm_motor_hal_driver_modulation_run() */
@@ -262,6 +274,11 @@ void rm_motor_hal_driver_modulation_run (motor_hal_driver_modulation_t * p_mod,
 /***********************************************************************************************************************
  * Function Name: rm_motor_hal_driver_modulation_set_max_duty
  * Description  : Sets the maximum duty cycle
+ * Precondition : The caller must provide a consistent modulation configuration:
+ *                0 <= min_duty <= max_duty <= 1, with voltage_error_ratio >= 0.
+ *                The duty span must be at least twice voltage_error_ratio
+ *                to keep the usable duty span non-negative.
+ *                This setter does not validate these cross-field constraints.
  * Arguments    : p_mod -
  *                    Pointer to the modulation data structure
  *                max_duty -
@@ -270,7 +287,7 @@ void rm_motor_hal_driver_modulation_run (motor_hal_driver_modulation_t * p_mod,
  **********************************************************************************************************************/
 void rm_motor_hal_driver_modulation_set_max_duty (motor_hal_driver_modulation_t * p_mod, ccal_num_t max_duty)
 {
-    if ((0 != p_mod) && ((max_duty > CCAL_ZERO) && (max_duty <= 1.0F)))
+    if ((0 != p_mod) && ((max_duty > CCAL_ZERO) && (max_duty <= CCAL_1(MTR_Q_DUTY))))
     {
         p_mod->max_duty     = max_duty;
         p_mod->neutral_duty = CCAL_DIV_BY_2(p_mod->max_duty + p_mod->min_duty);
@@ -307,16 +324,19 @@ void rm_motor_hal_driver_modulation_set_min_duty (motor_hal_driver_modulation_t 
 ccal_num_t rm_motor_hal_driver_modulation_get_vamax (motor_hal_driver_modulation_t * p_mod, uint8_t u1_method)
 {
     ccal_num_t usable_duty_cycle;
-    ccal_num_t ret = (MOTOR_DRIVER_VDC_TO_VAMAX_MULT * p_mod->v_dc);
 
+    /* QINT: VDC_TO_VAMAX_MULT and v_dc are both Q28; use FIX_mul_rs to avoid int32 overflow */
+    ccal_num_t ret = CCAL_MUL(g_motor_driver_vdc_to_vamax_mult, p_mod->v_dc, MTR_Q_VOLTAGE);
+
+    /* Configuration must reserve twice voltage_error_ratio within the duty span. */
     usable_duty_cycle = (p_mod->max_duty - p_mod->min_duty) - CCAL_MUL_BY_2(p_mod->voltage_error_ratio);
 
     if (MOTOR_HAL_DRIVER_MODULATION_METHOD_SPWM != u1_method)
     {
-        usable_duty_cycle = usable_duty_cycle * MOTOR_DRIVER_SVPWM_MULT;
+        usable_duty_cycle = CCAL_MUL_32(usable_duty_cycle, g_motor_driver_svpwm_mult, MTR_Q_DUTY);
     }
 
-    ret *= usable_duty_cycle;
+    ret = CCAL_MUL_32(CCAL_SHIFT_Q(ret, MTR_Q_VOLTAGE, MTR_Q_VOLTAGE - MTR_Q_DUTY), usable_duty_cycle, 0);
 
     return ret;
 }                                      /* End of function rm_motor_hal_driver_modulation_get_vamax */

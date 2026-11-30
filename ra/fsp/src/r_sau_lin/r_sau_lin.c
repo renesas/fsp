@@ -158,14 +158,22 @@ static const uint8_t g_wake_up_send_word = SAU_LIN_WAKEUP;
  * Example:
  * @snippet r_sau_lin_example.c R_SAU_LIN_Open
  *
- * @retval  FSP_SUCCESS                    Channel opened successfully.
- * @retval  FSP_ERR_ASSERTION              Pointer to LIN control block, configuration structure, or required dependency is NULL
- * @retval  FSP_ERR_ALREADY_OPEN           Control block has already been opened or channel is being used by another
- *                                         instance. Call close() then open() to reconfigure.
- * @retval  FSP_ERR_INVALID_MODE           Setting not supported for selected mode
+ * @retval  FSP_SUCCESS                     Channel opened successfully.
+ * @retval  FSP_ERR_ASSERTION               Pointer to LIN control block, configuration structure, or required dependency is NULL
+ * @retval  FSP_ERR_ALREADY_OPEN            Control block has already been opened or channel is being used by another
+ *                                          instance. Call close() then open() to reconfigure.
+ * @retval  FSP_ERR_INVALID_MODE            Setting not supported for selected mode
  *
- * @return                                 See @ref RENESAS_ERROR_CODES or functions called by this function for other possible
- *                                         return codes.
+ * @return                                  See @ref RENESAS_ERROR_CODES or functions called by this function for other possible
+ *                                          return codes.
+ *                                          This function calls:
+ *                                          * @ref R_ICU_ExternalIrqCallbackSet
+ *                                          * @ref R_ICU_ExternalIrqOpen
+ *                                          * @ref R_SAU_UART_CallbackSet
+ *                                          * @ref R_SAU_UART_Open
+ *                                          * @ref R_TAU_CallbackSet
+ *                                          * @ref R_TAU_Open
+ *                                          * @ref R_TAU_Start
  **********************************************************************************************************************/
 fsp_err_t R_SAU_LIN_Open (lin_ctrl_t * const p_api_ctrl, lin_cfg_t const * const p_cfg)
 {
@@ -287,14 +295,19 @@ fsp_err_t R_SAU_LIN_Open (lin_ctrl_t * const p_api_ctrl, lin_cfg_t const * const
  * Example:
  * @snippet r_sau_lin_example.c R_SAU_LIN_Write
  *
- * @retval  FSP_SUCCESS              Data transmission started successfully.
- * @retval  FSP_ERR_NOT_OPEN         The control block has not been opened.
- * @retval  FSP_ERR_ASSERTION        Pointer to LIN control block, transfer parameters, or tx/rx buffer is NULL, or 0 bytes length provided。
- * @retval  FSP_ERR_IN_USE           A transmission or reception is currently in progress. Call @ref R_SAU_LIN_CommunicationAbort
- *                                   to cancel it if desired, or wait for the current transfer operation to complete before starting a new one.
+ * @retval  FSP_SUCCESS               Data transmission started successfully.
+ * @retval  FSP_ERR_NOT_OPEN          The control block has not been opened.
+ * @retval  FSP_ERR_ASSERTION         Pointer to LIN control block, transfer parameters, or tx/rx buffer is NULL, or 0 bytes length provided。
+ * @retval  FSP_ERR_IN_USE            A transmission or reception is currently in progress. Call @ref R_SAU_LIN_CommunicationAbort
+ *                                    to cancel it if desired, or wait for the current transfer operation to complete before starting a new one.
+ * @retval  FSP_ERR_INVALID_ARGUMENT  ID is more than 6 bits, or the data address or size is invalid for the UART.
+ * @retval  FSP_ERR_INVALID_STATE     Driver is in bus sleep state. Call @ref R_SAU_LIN_SleepExit to return to active state or wait for wakeup signal.
  *
- * @return                           See @ref RENESAS_ERROR_CODES or functions called by this function for other possible
- *                                   return codes.
+ * @return                            See @ref RENESAS_ERROR_CODES or functions called by this function for other possible
+ *                                    return codes.
+ *                                    This function calls:
+ *                                    * @ref R_SAU_UART_BaudSet
+ *                                    * @ref R_SAU_UART_Write
  **********************************************************************************************************************/
 fsp_err_t R_SAU_LIN_Write (lin_ctrl_t * const p_api_ctrl, const lin_transfer_params_t * const p_transfer_params)
 {
@@ -333,7 +346,7 @@ fsp_err_t R_SAU_LIN_Write (lin_ctrl_t * const p_api_ctrl, const lin_transfer_par
  * The checksum type specifies the checksum type used for validation. If a non-standard algorithm is used,
  * or the application prefers to validate the checksum outside the driver, or the application prefers
  * to skip checksum validation, specify @ref lin_checksum_type_t::LIN_CHECKSUM_TYPE_NONE. If checksum
- * validation is skipped, the @ref lin_checksum_type_t::LIN_EVENT_ERR_INVALID_CHECKSUM event is not possible.
+ * validation is skipped, the @ref lin_event_t::LIN_EVENT_ERR_INVALID_CHECKSUM event is not possible.
  * When  @ref lin_checksum_type_t::LIN_CHECKSUM_TYPE_NONE is used, the number of bytes specified in the receive
  * buffer length will be received  (the driver will not expect to receive an additional 1 checksum byte), so
  * if a non-standard checksum is used,  sufficient space must be allocated in the write buffer and accounted for
@@ -346,17 +359,19 @@ fsp_err_t R_SAU_LIN_Write (lin_ctrl_t * const p_api_ctrl, const lin_transfer_par
  * Example:
  * @snippet r_sau_lin_example.c R_SAU_LIN_Read
  *
- * @retval  FSP_SUCCESS              Data reception started successfully.
- * @retval  FSP_ERR_NOT_OPEN         The control block has not been opened.
- * @retval  FSP_ERR_ASSERTION        Pointer to LIN control block, transfer parameters, or tx/rx buffer is NULL, or 0 bytes length provided,
- *                                   no header matching pid was received(only for slave mode).
- * @retval  FSP_ERR_IN_USE           A transmission or reception is currently in progress. Call @ref R_SAU_LIN_CommunicationAbort
- *                                   to cancel it if desired, or wait for the current transfer operation to complete before starting a new one.
+ * @retval  FSP_SUCCESS               Data reception started successfully.
+ * @retval  FSP_ERR_NOT_OPEN          The control block has not been opened.
+ * @retval  FSP_ERR_ASSERTION         Pointer to LIN control block, transfer parameters, or tx/rx buffer is NULL, or 0 bytes length provided,
+ *                                    no header matching pid was received(only for slave mode).
+ * @retval  FSP_ERR_IN_USE            A transmission or reception is currently in progress. Call @ref R_SAU_LIN_CommunicationAbort
+ *                                    to cancel it if desired, or wait for the current transfer operation to complete before starting a new one.
+ * @retval  FSP_ERR_INVALID_CALL      Data reception is not possible because a header frame has not been received yet (slave mode only).
+ * @retval  FSP_ERR_INVALID_STATE     Driver is in bus sleep state. Call @ref R_SAU_LIN_SleepExit to return to active state or wait for wakeup signal.
  *
- * @retval  FSP_ERR_INVALID_CALL     Data reception is not possible because a header frame has not been received yet (slave mode only).
- *
- * @return                           See @ref RENESAS_ERROR_CODES or functions called by this function for other possible
- *                                   return codes.
+ * @return                            See @ref RENESAS_ERROR_CODES or functions called by this function for other possible
+ *                                    return codes.
+ *                                    This function calls:
+ *                                    * @ref R_SAU_UART_Read
  **********************************************************************************************************************/
 fsp_err_t R_SAU_LIN_Read (lin_ctrl_t * const p_api_ctrl, lin_transfer_params_t * const p_transfer_params)
 {
@@ -401,6 +416,8 @@ fsp_err_t R_SAU_LIN_Read (lin_ctrl_t * const p_api_ctrl, lin_transfer_params_t *
  *
  * @return                         See @ref RENESAS_ERROR_CODES or functions called by this function for other possible
  *                                 return codes.
+ *                                 This function calls:
+ *                                 * @ref R_SAU_UART_Abort
  **********************************************************************************************************************/
 fsp_err_t R_SAU_LIN_CommunicationAbort (lin_ctrl_t * const p_api_ctrl)
 {
@@ -464,14 +481,16 @@ fsp_err_t R_SAU_LIN_CallbackSet (lin_ctrl_t * const          p_api_ctrl,
  * Example:
  * @snippet r_sau_lin_example.c R_SAU_LIN_WakeupSend
  *
- * @retval  FSP_SUCCESS            Wakeup signal transmission successfully started.
- * @retval  FSP_ERR_ASSERTION      Pointer to LIN control block is NULL.
- * @retval  FSP_ERR_NOT_OPEN       The control block has not been opened.
- * @retval  FSP_ERR_UNSUPPORTED    Unsupported when Wake-up Support build option is disabled.
- * @retval  FSP_ERR_INVALID_STATE  Driver is in bus sleep state. Call @ref R_SAU_LIN_SleepExit to return to active state or wait for wakeup signal.
+ * @retval  FSP_SUCCESS               Wakeup signal transmission successfully started.
+ * @retval  FSP_ERR_ASSERTION         Pointer to LIN control block is NULL.
+ * @retval  FSP_ERR_NOT_OPEN          The control block has not been opened.
+ * @retval  FSP_ERR_UNSUPPORTED       Unsupported when Wake-up Support build option is disabled.
+ * @retval  FSP_ERR_INVALID_STATE     Driver is in bus sleep state. Call @ref R_SAU_LIN_SleepExit to return to active state or wait for wakeup signal.
  *
- * @return                         See @ref RENESAS_ERROR_CODES or functions called by this function for other possible
- *                                 return codes.
+ * @return                            See @ref RENESAS_ERROR_CODES or functions called by this function for other possible
+ *                                    return codes.
+ *                                    This function calls:
+ *                                    * @ref R_SAU_UART_Write
  **********************************************************************************************************************/
 fsp_err_t R_SAU_LIN_WakeupSend (lin_ctrl_t * const p_api_ctrl)
 {
@@ -508,15 +527,17 @@ fsp_err_t R_SAU_LIN_WakeupSend (lin_ctrl_t * const p_api_ctrl)
  * Example:
  * @snippet r_sau_lin_example.c R_SAU_LIN_SleepEnter
  *
- * @retval  FSP_SUCCESS            Bus successfully transitioned to sleep state.
- * @retval  FSP_ERR_ASSERTION      Pointer to LIN control block is NULL.
- * @retval  FSP_ERR_NOT_OPEN       The control block has not been opened.
- * @retval  FSP_ERR_UNSUPPORTED    Unsupported when Wake-up Support build option is disabled.
- * @retval  FSP_ERR_INVALID_STATE  Driver is in bus sleep state. Call @ref R_SAU_LIN_SleepExit to return to active state or wait for wakeup signal.
- * @retval  FSP_ERR_NOT_ENABLED    ICU module is not enabled.
+ * @retval  FSP_SUCCESS               Bus successfully transitioned to sleep state.
+ * @retval  FSP_ERR_ASSERTION         Pointer to LIN control block is NULL.
+ * @retval  FSP_ERR_NOT_OPEN          The control block has not been opened.
+ * @retval  FSP_ERR_UNSUPPORTED       Unsupported when Wake-up Support build option is disabled.
+ * @retval  FSP_ERR_INVALID_STATE     Driver is in bus sleep state. Call @ref R_SAU_LIN_SleepExit to return to active state or wait for wakeup signal.
+ * @retval  FSP_ERR_NOT_ENABLED       ICU module is not enabled.
  *
- * @return                         See @ref RENESAS_ERROR_CODES or functions called by this function for other possible
- *                                 return codes.
+ * @return                            See @ref RENESAS_ERROR_CODES or functions called by this function for other possible
+ *                                    return codes.
+ *                                    This function calls:
+ *                                    * @ref R_ICU_ExternalIrqEnable
  **********************************************************************************************************************/
 fsp_err_t R_SAU_LIN_SleepEnter (lin_ctrl_t * const p_api_ctrl)
 {
@@ -911,8 +932,10 @@ static uint8_t r_sau_lin_checksum_calculate (uint8_t               id,
  * @param[in]  send_header               Set to true if the LIN header should be transmitted before the data (master mode only)
  *
  * @retval     FSP_SUCCESS               Transmission started successfully
- * @retval     FSP_ERR_ASSERTION         The new SDR register setting will exceed the register upper limit,
- *                                       please increase the baud rate or adjust the clock setting first.
+ * @return                               See @ref RENESAS_ERROR_CODES or functions called by this function for other possible
+ *                                       return codes. This function calls:
+ *                                           * @ref R_SAU_UART_BaudSet
+ *                                           * @ref R_SAU_UART_Write
  * **********************************************************************************************************************/
 static fsp_err_t r_sau_lin_frame_write (sau_lin_instance_ctrl_t * const     p_ctrl,
                                         const lin_transfer_params_t * const p_transfer_params,
@@ -1000,6 +1023,9 @@ static fsp_err_t r_sau_lin_set_state_active (sau_lin_instance_ctrl_t * const p_c
  * @param[in]  p_ctrl                    Pointer to driver control block
  *
  * @retval     FSP_SUCCESS               Communication aborted successfully
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref R_SAU_UART_Abort
  **********************************************************************************************************************/
 static fsp_err_t r_sau_lin_communication_abort (sau_lin_instance_ctrl_t * const p_ctrl)
 {

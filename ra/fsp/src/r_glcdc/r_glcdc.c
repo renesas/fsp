@@ -338,6 +338,9 @@ static glcdc_dithering_output_format_t g_pdtha_lut[] =
  * @retval  FSP_ERR_INVALID_ALIGNMENT          Input buffer alignment invalid.
  * @retval  FSP_ERR_INVALID_GAMMA_SETTING      Invalid gamma correction setting found
  * @retval  FSP_ERR_INVALID_BRIGHTNESS_SETTING Invalid brightness correction setting found
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref mipi_dsi_api_t::open
  * @note    PCLKA  must be supplied to Graphics LCD Controller (GLCDC) and  GLCDC pins must be set in IOPORT before
  *           calling this API.
  **********************************************************************************************************************/
@@ -455,6 +458,9 @@ fsp_err_t R_GLCDC_Open (display_ctrl_t * const p_api_ctrl, display_cfg_t const *
  *                                           DISPLAY_STATE_CLOSED.
  * @retval  FSP_ERR_INVALID_UPDATE_TIMING   A function call is performed when the GLCDC is updating register values
  *                                           internally.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref mipi_dsi_api_t::close
  * @note    This API can be called when the driver is not in DISPLAY_STATE_CLOSED state. It returns an error
  *           if the register update operation for the background screen generation block is being held.
  **********************************************************************************************************************/
@@ -526,6 +532,9 @@ fsp_err_t R_GLCDC_Close (display_ctrl_t * const p_api_ctrl)
  * @retval  FSP_SUCCESS                  Device was started successfully.
  * @retval  FSP_ERR_NOT_OPEN             GLCDC module has not been opened.
  * @retval  FSP_ERR_ASSERTION            Pointer to the control block is NULL.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref mipi_dsi_api_t::start
  * @note    This API can be called when the driver is not in DISPLAY_STATE_OPENED status.
  **********************************************************************************************************************/
 fsp_err_t R_GLCDC_Start (display_ctrl_t * const p_api_ctrl)
@@ -570,6 +579,9 @@ fsp_err_t R_GLCDC_Start (display_ctrl_t * const p_api_ctrl)
  *                                        DISPLAY_STATE_DISPLAYING.
  * @retval  FSP_ERR_INVALID_UPDATE_TIMING The function call is performed while the GLCDC is updating register values
  *                                          internally.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref mipi_dsi_api_t::stop
  * @note    This API can be called when the driver is in the DISPLAY_STATE_DISPLAYING state. It returns an
  *          error if the register update operation for the background screen generation blocks, the graphics data I/F
  *          blocks, or the output control block is being held.
@@ -893,7 +905,7 @@ fsp_err_t R_GLCDC_StatusGet (display_ctrl_t const * const p_api_ctrl, display_st
     return FSP_SUCCESS;
 }
 
-/* @} (end addtogroup GLCDC) */
+/** @} (end addtogroup GLCDC) */
 
 /***********************************************************************************************************************
  * Private Functions
@@ -905,6 +917,9 @@ fsp_err_t R_GLCDC_StatusGet (display_ctrl_t const * const p_api_ctrl, display_st
  * @retval  FSP_SUCCESS                   Stoped successfully.
  * @retval  FSP_ERR_INVALID_UPDATE_TIMING The function call is performed while the GLCDC is updating register values
  *                                          internally.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref mipi_dsi_api_t::stop
  **********************************************************************************************************************/
 static fsp_err_t r_glcdc_stop (glcdc_instance_ctrl_t * const p_ctrl)
 {
@@ -1874,7 +1889,7 @@ static void r_glcdc_gamma_correction (display_cfg_t const * const p_cfg)
 /*******************************************************************************************************************//**
  * Subroutine to get the bit size of the specified format.
  * @param[in]     format   Color format (specify display_in_format_t type enumeration value)
- * @retval        Bit size
+ * @returns       Bit size
  **********************************************************************************************************************/
 static inline uint16_t r_glcdc_get_bit_size (display_in_format_t const format)
 {
@@ -1886,7 +1901,6 @@ static inline uint16_t r_glcdc_get_bit_size (display_in_format_t const format)
  *           This ISR is called when the number of the display line reaches the designated number of lines. If a
  *           callback function is registered in R_GLCDC_Open(), it is called from this ISR and the
  *           DISPLAY_EVENT_LINE_DETECTION event code is set as its argument.
- * @retval        none
  **********************************************************************************************************************/
 void glcdc_line_detect_isr (void)
 {
@@ -1932,7 +1946,6 @@ void glcdc_line_detect_isr (void)
  *           This ISR is called when the underflow occurs in the graphics plane 1 control block. If a callback function
  *           is registered in R_GLCDC_Open(), it is called back from this ISR and the DISPLAY_EVENT_GR1_UNDERFLOW event
  *           code is set as its argument.
- * @retval        none
  **********************************************************************************************************************/
 void glcdc_underflow_1_isr (void)
 {
@@ -1963,7 +1976,6 @@ void glcdc_underflow_1_isr (void)
  *           This ISR is called when the underflow occurs in the graphics plane 2 control block. If a callback function
  *           is registered in R_GLCDC_Open(), it is called from this ISR and the DISPLAY_EVENT_GR2_UNDERFLOW event
  *           code is set as its argument.
- * @retval        none
  **********************************************************************************************************************/
 void glcdc_underflow_2_isr (void)
 {

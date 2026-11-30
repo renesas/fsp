@@ -65,7 +65,7 @@ fsp_err_t R_POEG_Reset(poeg_ctrl_t * const p_ctrl);
 fsp_err_t R_POEG_Close(poeg_ctrl_t * const p_ctrl);
 
 /*******************************************************************************************************************//**
- * @} (end defgroup POEG)
+ * @} (end addtogroup POEG)
  **********************************************************************************************************************/
 
 /* Common macro for FSP header files. There is also a corresponding FSP_HEADER macro at the top of this file. */

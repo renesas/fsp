@@ -311,14 +311,9 @@ fsp_err_t R_MRAM_Open (flash_ctrl_t * const p_api_ctrl, flash_cfg_t const * cons
  * @retval     FSP_SUCCESS              Operation successful.
  * @retval     FSP_ERR_IN_USE           The MRAM peripheral is busy with a prior on-going transaction.
  * @retval     FSP_ERR_NOT_OPEN         The MRAM API is not Open.
- * @retval     FSP_ERR_CMD_LOCKED       MRAM Application Command Interface is in locked state
- * @retval     FSP_ERR_WRITE_FAILED     Status is indicating a Programming error for the requested operation. This may
- *                                      be returned if the requested MRAM area is not blank.
- * @retval     FSP_ERR_TIMEOUT          Timed out waiting for write operation to complete.
  * @retval     FSP_ERR_INVALID_SIZE     Number of bytes provided was invalid
  * @retval     FSP_ERR_INVALID_ADDRESS  Invalid address was input or address not on programming boundary.
  * @retval     FSP_ERR_ASSERTION        NULL provided for p_ctrl.
- * @retval     FSP_ERR_PE_FAILURE       Failed to enter or exit P/E mode.
  **********************************************************************************************************************/
 fsp_err_t R_MRAM_Write (flash_ctrl_t * const p_api_ctrl,
                         uint32_t const       src_address,
@@ -355,12 +350,8 @@ fsp_err_t R_MRAM_Write (flash_ctrl_t * const p_api_ctrl,
  * @retval     FSP_ERR_INVALID_BLOCKS   Invalid number of blocks specified
  * @retval     FSP_ERR_INVALID_ADDRESS  Invalid address specified.
  * @retval     FSP_ERR_IN_USE           Other MRAM operation in progress, or API not initialized
- * @retval     FSP_ERR_CMD_LOCKED       MRAM Application Command Interface is in locked state
  * @retval     FSP_ERR_ASSERTION        NULL provided for p_ctrl
  * @retval     FSP_ERR_NOT_OPEN         The MRAM API is not Open.
- * @retval     FSP_ERR_ERASE_FAILED     Status is indicating a Erase error.
- * @retval     FSP_ERR_TIMEOUT          Timed out waiting for the MACI to become ready.
- * @retval     FSP_ERR_PE_FAILURE       Failed to enter or exit P/E mode.
  **********************************************************************************************************************/
 fsp_err_t R_MRAM_Erase (flash_ctrl_t * const p_api_ctrl, uint32_t const address, uint32_t const num_blocks)
 {
@@ -497,12 +488,12 @@ fsp_err_t R_MRAM_AccessWindowClear (flash_ctrl_t * const p_api_ctrl)
  * No attempt is made to check if the MRAM is busy before executing the reset since the assumption is that a reset will
  * terminate any existing operation.
  *
- * @retval     FSP_SUCCESS         MRAM circuit successfully reset.
- * @retval     FSP_ERR_ASSERTION   NULL provided for p_ctrl.
- * @retval     FSP_ERR_NOT_OPEN    The control block is not open.
- * @retval     FSP_ERR_PE_FAILURE  Failed to enter or exit P/E mode.
- * @retval     FSP_ERR_TIMEOUT     Timed out waiting for the MACI to become ready.
- * @retval     FSP_ERR_CMD_LOCKED  MRAM Application Command Interface is in locked state
+ * @retval     FSP_SUCCESS              MRAM successfully reset.
+ * @retval     FSP_ERR_ASSERTION        Pointer to control block was NULL
+ * @retval     FSP_ERR_NOT_OPEN         The control block is not open.
+ * @retval     FSP_ERR_TIMEOUT          Timed out waiting for the MACI to become ready.
+ * @retval     FSP_ERR_CMD_LOCKED       MRAM Application Command Interface is in locked state
+ * @retval     FSP_ERR_HUK_ZEROIZATION  HUK zeroization was executed.
  **********************************************************************************************************************/
 fsp_err_t R_MRAM_Reset (flash_ctrl_t * const p_api_ctrl)
 {
@@ -530,14 +521,13 @@ fsp_err_t R_MRAM_Reset (flash_ctrl_t * const p_api_ctrl)
  * temporary), or permanent subsequent to the next reset. Implements
  * @ref flash_api_t::startupAreaSelect.
  *
- * @retval     FSP_SUCCESS               Start-up area successfully toggled.
- * @retval     FSP_ERR_IN_USE            MRAM peripheral is busy with a prior operation.
- * @retval     FSP_ERR_ASSERTION         NULL provided for p_ctrl.
- * @retval     FSP_ERR_NOT_OPEN          The control block is not open.
- * @retval     FSP_ERR_PE_FAILURE        Failed to enter or exit MRAM P/E mode.
- * @retval     FSP_ERR_TIMEOUT           Timed out waiting for the MACI to become ready.
- * @retval     FSP_ERR_WRITE_FAILED      Status is indicating a Programming error for the requested operation.
- * @retval     FSP_ERR_CMD_LOCKED        MRAM Application Command Interface is in locked state
+ * @retval     FSP_SUCCESS              Start-up area successfully toggled.
+ * @retval     FSP_ERR_IN_USE           MRAM peripheral is busy with a prior operation.
+ * @retval     FSP_ERR_ASSERTION        NULL provided for p_ctrl
+ * @retval     FSP_ERR_NOT_OPEN         The control block is not open.
+ * @retval     FSP_ERR_TIMEOUT          Timed out waiting for the MACI to become ready.
+ * @retval     FSP_ERR_CMD_LOCKED       MRAM Application Command Interface is in locked state
+ * @retval     FSP_ERR_HUK_ZEROIZATION  HUK zeroization was executed.
  **********************************************************************************************************************/
 fsp_err_t R_MRAM_StartUpAreaSelect (flash_ctrl_t * const      p_api_ctrl,
                                     flash_startup_area_swap_t swap_type,
@@ -670,10 +660,11 @@ fsp_err_t R_MRAM_Close (flash_ctrl_t * const p_api_ctrl)
  * Updates the user callback with the option to provide memory for the callback argument structure.
  * Implements @ref flash_api_t::callbackSet.
  *
- * @retval  FSP_SUCCESS                  Callback updated successfully.
- * @retval  FSP_ERR_ASSERTION            A required pointer is NULL.
- * @retval  FSP_ERR_NOT_OPEN             The control block has not been opened.
- * @retval  FSP_ERR_NO_CALLBACK_MEMORY   p_callback is non-secure and p_callback_memory is either secure or NULL.
+ * @retval     FSP_SUCCESS                 Callback updated successfully.
+ * @retval     FSP_ERR_ASSERTION           A required pointer is NULL.
+ * @retval     FSP_ERR_NOT_OPEN            The control block has not been opened.
+ * @retval     FSP_ERR_IRQ_BSP_DISABLED    Caller is requesting BGO but the MRAM interrupts are not supported.
+ * @retval     FSP_ERR_NO_CALLBACK_MEMORY  p_callback is non-secure and p_callback_memory is either secure or NULL.
  **********************************************************************************************************************/
 fsp_err_t R_MRAM_CallbackSet (flash_ctrl_t * const          p_api_ctrl,
                               void (                      * p_callback)(flash_callback_args_t *),
@@ -724,15 +715,16 @@ fsp_err_t R_MRAM_CallbackSet (flash_ctrl_t * const          p_api_ctrl,
  *
  * Implements @ref flash_api_t::antiRollbackCounterIncrement
  *
- * @retval     FSP_SUCCESS          Counter incremented successfully
- * @retval     FSP_ERR_NOT_OPEN     The control block is not open.
- * @retval     FSP_ERR_ASSERTION    NULL provided for p_api_ctrl
- * @retval     FSP_ERR_NOT_ENABLED  The specified counter has not been configured (configuration is only required for ARC_NSEC)
- * @retval     FSP_ERR_OVERFLOW     The counter cannot be incremented because it is already at its max value
- * @retval     FSP_ERR_PE_FAILURE   Failed to enter or exit MRAM P/E mode.
- * @retval     FSP_ERR_TIMEOUT      Timed out waiting for the MACI to become ready.
- * @retval     FSP_ERR_CMD_LOCKED   MRAM Application Command Interface is in locked state
- * @retval     FSP_ERR_UNSUPPORTED  Selected anti-rollback counter is not supported on this MCU
+ * @retval     FSP_SUCCESS              Counter incremented successfully
+ * @retval     FSP_ERR_NOT_OPEN         The control block is not open.
+ * @retval     FSP_ERR_ASSERTION        NULL provided for p_api_ctrl
+ * @retval     FSP_ERR_NOT_ENABLED      The specified counter has not been configured (configuration is only required for ARC_NSEC)
+ * @retval     FSP_ERR_OVERFLOW         The counter cannot be incremented because it is already at its max value
+ * @retval     FSP_ERR_TIMEOUT          Timed out waiting for the MACI to become ready.
+ * @retval     FSP_ERR_CMD_LOCKED       MRAM Application Command Interface is in locked state
+ * @retval     FSP_ERR_UNSUPPORTED      Selected anti-rollback counter is not supported on this MCU
+ * @retval     FSP_ERR_HUK_ZEROIZATION  HUK zeroization was executed.
+ * @retval     FSP_ERR_IN_USE           The MRAM peripheral is busy with a prior on-going transaction.
  **********************************************************************************************************************/
 fsp_err_t R_MRAM_AntiRollbackCounterIncrement (flash_ctrl_t * const p_api_ctrl, flash_arc_t counter)
 {
@@ -796,13 +788,15 @@ fsp_err_t R_MRAM_AntiRollbackCounterRefresh (flash_ctrl_t * const p_api_ctrl, fl
  *
  * Implements @ref flash_api_t::antiRollbackCounterRead
  *
- * @retval     FSP_SUCCESS          Counter read successfully into p_count
- * @retval     FSP_ERR_NOT_OPEN     The control block is not open.
- * @retval     FSP_ERR_ASSERTION    NULL provided for p_api_ctrl or p_count
- * @retval     FSP_ERR_NOT_ENABLED  The specified counter has not been configured (configuration is only required for ARC_NSEC)
- * @retval     FSP_ERR_PE_FAILURE   Failed to enter or exit MRAM P/E mode.
- * @retval     FSP_ERR_TIMEOUT      Timed out waiting for the MACI to become ready.
- * @retval     FSP_ERR_CMD_LOCKED   MRAM Application Command Interface is in locked state
+ * @retval     FSP_SUCCESS              Counter read successfully into p_count
+ * @retval     FSP_ERR_NOT_OPEN         The control block is not open.
+ * @retval     FSP_ERR_ASSERTION        NULL provided for p_api_ctrl or p_count
+ * @retval     FSP_ERR_NOT_ENABLED      The specified counter has not been configured (configuration is only required for ARC_NSEC)
+ * @retval     FSP_ERR_TIMEOUT          Timed out waiting for the MACI to become ready.
+ * @retval     FSP_ERR_CMD_LOCKED       MRAM Application Command Interface is in locked state
+ * @retval     FSP_ERR_UNSUPPORTED      Selected anti-rollback counter is not supported on this MCU
+ * @retval     FSP_ERR_HUK_ZEROIZATION  HUK zeroization was executed.
+ * @retval     FSP_ERR_IN_USE           The MRAM peripheral is busy with a prior on-going transaction.
  **********************************************************************************************************************/
 fsp_err_t R_MRAM_AntiRollbackCounterRead (flash_ctrl_t * const p_api_ctrl, flash_arc_t counter,
                                           uint32_t * const p_count)
@@ -856,7 +850,6 @@ fsp_err_t R_MRAM_UserLockableAreaWrite (flash_ctrl_t * const p_api_ctrl,
  * @param[in]  num_bytes           Number of bytes to write
  *
  * @retval     FSP_SUCCESS         Write completed successfully
- * @retval     FSP_ERR_TIMEOUT     MRAM timed out during write operation.
  **********************************************************************************************************************/
 static fsp_err_t mram_write_data (uint32_t src_address, uint32_t mram_address, uint32_t num_bytes)
 {
@@ -911,8 +904,7 @@ static fsp_err_t mram_write_data (uint32_t src_address, uint32_t mram_address, u
  * @param[in]  address          Address of the simulated block to start erasing
  * @param[in]  num_blocks       Number of simulated blocks to erase
  *
- * @retval     FSP_SUCCESS     The erase completed successfully.
- * @retval     FSP_ERR_TIMEOUT The erase operation timed out.
+ * @retval     FSP_SUCCESS      The erase completed successfully.
  **********************************************************************************************************************/
 static fsp_err_t mram_erase_blocks (uint32_t address, uint32_t num_blocks)
 {
@@ -993,11 +985,12 @@ static void mram_program_control (uint32_t address, bool enable)
 /*******************************************************************************************************************//**
  * Check for errors after a MRAM operation
  *
- * @param[in]  p_ctrl              MRAM control block
- * @param[in]  previous_error      The previous error
+ * @param[in]  p_ctrl                   MRAM control block
+ * @param[in]  previous_error           The previous error
  *
- * @retval     FSP_SUCCESS         Command completed successfully
- * @retval     FSP_ERR_CMD_LOCKED  MRAM entered command locked state
+ * @retval     FSP_SUCCESS              Command completed successfully
+ * @retval     FSP_ERR_CMD_LOCKED       MRAM is in command locked state
+ * @retval     FSP_ERR_HUK_ZEROIZATION  HUK zeroization was executed.
  **********************************************************************************************************************/
 static fsp_err_t mram_check_errors (mram_instance_ctrl_t * const p_ctrl, fsp_err_t previous_error)
 {
@@ -1042,9 +1035,7 @@ static fsp_err_t mram_check_errors (mram_instance_ctrl_t * const p_ctrl, fsp_err
  * @retval     FSP_SUCCESS              Parameter checking completed without error.
  * @retval     FSP_ERR_IN_USE           The MRAM peripheral is busy with a prior on-going transaction.
  * @retval     FSP_ERR_NOT_OPEN         The MRAM API is not Open.
- * @retval     FSP_ERR_ASSERTION        Null pointer
- * @retval     FSP_ERR_INVALID_SIZE     Number of bytes provided was not a multiple of the programming size or exceeded
- *                                      the maximum range.
+ * @retval     FSP_ERR_ASSERTION        NULL provided for p_ctrl
  * @retval     FSP_ERR_INVALID_ADDRESS  Invalid address was input or address not on programming boundary.
  **********************************************************************************************************************/
 static fsp_err_t r_mram_write_erase_parameter_checking (mram_instance_ctrl_t * const p_ctrl,
@@ -1166,6 +1157,12 @@ static uint8_t mram_counter_to_mcntselr_convert (flash_arc_t counter)
  * @param p_count    The counter value
  *
  * @returns mCNTSELR value
+ *
+ * @retval     FSP_SUCCESS              Counter read successfully.
+ * @retval     FSP_ERR_NOT_ENABLED      The specified counter has not been configured.
+ * @retval     FSP_ERR_TIMEOUT          Timed out waiting for the MACI to become ready.
+ * @retval     FSP_ERR_CMD_LOCKED       MRAM Application Command Interface is in locked state
+ * @retval     FSP_ERR_HUK_ZEROIZATION  HUK zeroization was executed.
  **********************************************************************************************************************/
 static fsp_err_t mram_arc_read (mram_instance_ctrl_t * const p_ctrl, uint8_t mcntselr, uint32_t * const p_count)
 {
@@ -1245,6 +1242,11 @@ static fsp_err_t mram_arc_read (mram_instance_ctrl_t * const p_ctrl, uint8_t mcn
  * @param[in] wait_count                   The command timeout
  *
  * @returns mCNTSELR value
+ *
+ * @retval     FSP_SUCCESS                 Command completed successfully.
+ * @retval     FSP_ERR_TIMEOUT             Timed out waiting for the MACI to become ready.
+ * @retval     FSP_ERR_CMD_LOCKED          MRAM Application Command Interface is in locked state
+ * @retval     FSP_ERR_HUK_ZEROIZATION     HUK zeroization was executed.
  **********************************************************************************************************************/
 static fsp_err_t mram_arc_cmd_execute (mram_instance_ctrl_t * const p_ctrl,
                                        uint8_t                      mcntselr,
@@ -1332,9 +1334,10 @@ static void mram_init (mram_instance_ctrl_t * p_ctrl)
 /*******************************************************************************************************************//**
  * This function switches the peripheral from P/E mode for Extra MRAM to Read mode.
  *
- * @retval     FSP_SUCCESS         Successfully entered P/E mode.
- * @retval     FSP_ERR_PE_FAILURE  Failed to exited P/E mode
- * @retval     FSP_ERR_CMD_LOCKED  MRAM entered command locked state.
+ * @retval     FSP_SUCCESS              Successfully entered P/E mode.
+ * @retval     FSP_ERR_CMD_LOCKED       MRAM entered command locked state.
+ * @retval     FSP_ERR_TIMEOUT          Timed out waiting for the MACI to become ready.
+ * @retval     FSP_ERR_HUK_ZEROIZATION  HUK zeroization was executed.
  **********************************************************************************************************************/
 static fsp_err_t mram_transition_to_read_mode (mram_instance_ctrl_t * p_ctrl)
 {
@@ -1369,11 +1372,11 @@ static fsp_err_t mram_transition_to_read_mode (mram_instance_ctrl_t * p_ctrl)
 
 /*******************************************************************************************************************//**
  * This function resets the MRAM peripheral.
- * @param[in]  p_ctrl              Pointer to the MRAM instance control block.
- * @retval     FSP_SUCCESS         Reset completed
- * @retval     FSP_ERR_PE_FAILURE  Failed to enter or exit P/E mode.
- * @retval     FSP_ERR_TIMEOUT     Timed out waiting for the MACI to become ready.
- * @retval     FSP_ERR_CMD_LOCKED  MRAM Application Command Interface is in locked state
+ * @param[in]  p_ctrl                   Pointer to the MRAM instance control block.
+ * @retval     FSP_SUCCESS              Reset completed
+ * @retval     FSP_ERR_TIMEOUT          Timed out waiting for the MACI to become ready.
+ * @retval     FSP_ERR_CMD_LOCKED       MRAM Application Command Interface is in locked state
+ * @retval     FSP_ERR_HUK_ZEROIZATION  HUK zeroization was executed.
  **********************************************************************************************************************/
 static fsp_err_t mram_reset (mram_instance_ctrl_t * p_ctrl)
 {
@@ -1400,9 +1403,10 @@ static fsp_err_t mram_reset (mram_instance_ctrl_t * p_ctrl)
 /*******************************************************************************************************************//**
  * This function is used to force stop the MRAM during an ongoing operation.
  *
- * @retval     FSP_SUCCESS         Successful stop.
- * @retval     FSP_ERR_TIMEOUT     Timeout executing the Forced Stop Command.
- * @retval     FSP_ERR_CMD_LOCKED  Peripheral in command locked state.
+ * @retval     FSP_SUCCESS              Successful stop.
+ * @retval     FSP_ERR_TIMEOUT          Timeout executing the Forced Stop Command.
+ * @retval     FSP_ERR_CMD_LOCKED       Peripheral in command locked state.
+ * @retval     FSP_ERR_HUK_ZEROIZATION  HUK zeroization was executed.
  **********************************************************************************************************************/
 static fsp_err_t mram_stop (mram_instance_ctrl_t * p_ctrl)
 {
@@ -1443,11 +1447,10 @@ static fsp_err_t mram_stop (mram_instance_ctrl_t * p_ctrl)
  * @param[in]  swap_type             The swap type Alternate or Default.
  * @param[in]  is_temporary          Indicates if the swap should be temporary or permanent.
  *
- * @retval     FSP_SUCCESS           Access window successfully removed.
- * @retval     FSP_ERR_CMD_LOCKED    MRAM Application Command Interface is in locked state
- * @retval     FSP_ERR_WRITE_FAILED  Status is indicating a Programming error for the requested operation.
- * @retval     FSP_ERR_TIMEOUT       Timed out waiting for the MACI to become ready.
- * @retval     FSP_ERR_PE_FAILURE    Failed to enter or exit MRAM P/E mode.
+ * @retval     FSP_SUCCESS              Access window successfully removed.
+ * @retval     FSP_ERR_CMD_LOCKED       MRAM Application Command Interface is in locked state
+ * @retval     FSP_ERR_TIMEOUT          Timed out waiting for the MACI to become ready.
+ * @retval     FSP_ERR_HUK_ZEROIZATION  HUK zeroization was executed.
  **********************************************************************************************************************/
 static fsp_err_t mram_set_startup_area_boot (mram_instance_ctrl_t    * p_ctrl,
                                              flash_startup_area_swap_t swap_type,

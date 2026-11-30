@@ -157,6 +157,7 @@
 #define BSP_FEATURE_CGC_HOCOWTCR_VALUE                                  (6UL)           // HOCO stabilization wait time register value for 64 MHz.
 #define BSP_FEATURE_CGC_ICLK_DIV_RESET                                  (BSP_CLOCKS_SYS_CLOCK_DIV_16)   // Reset value of the ICLK divider.
 #define BSP_FEATURE_CGC_LOCO_STABILIZATION_MAX_US                       (100UL)         // LOCO stabilization time in microseconds.
+#define BSP_FEATURE_CGC_LOW_SPEED_ICLK_MATCHES_PCLKB                    (0UL)           // Low-speed mode requires SCKDIVCR.ICK to match SCKDIVCR.PCKB (ICLK must equal PCLKB).
 #define BSP_FEATURE_CGC_LOW_SPEED_MAX_FREQ_HZ                           (1000000UL)     // Maximum frequency during low-speed operation.
 #define BSP_FEATURE_CGC_LOW_SPEED_SUPPORT_MAIN_OSC                      (1UL)           // The main clock oscillator is available in low-speed mode.
 #define BSP_FEATURE_CGC_LOW_VOLTAGE_MAX_FREQ_HZ                         (4000000UL)     // Maximum frequency during low-voltage mode.
@@ -234,6 +235,7 @@
 #define BSP_FEATURE_DMAC_HAS_DELSR                                      (0UL)           // DELSRn registers are available in the DMA peripheral block.
 #define BSP_FEATURE_DMAC_HAS_DMCTL                                      (0UL)           // DMCTL register is available in the DMA peripheral block.
 #define BSP_FEATURE_DMAC_HAS_REPEAT_BLOCK_MODE                          (0UL)           // DMTMD register's MD bit-field allows repeat-block transfers (value: 0b11).
+#define BSP_FEATURE_DMAC_HAS_TRANSFER_KEEP                              (0UL)           // DMTMD register's TKP bit-field is available for Free-running support.
 #define BSP_FEATURE_DMAC_NUM_CHANNELS                                   (4UL)           // Number of DMAC channels available.
 #define BSP_FEATURE_DMAC_SUPPORT_TRANSFER_8_BYTE                        (0UL)           // DMAC Support 64 bit transfer size.
 
@@ -346,6 +348,7 @@
 #define BSP_FEATURE_I3C_IS_AVAILABLE                                    (0UL)
 #define BSP_FEATURE_I3C_HAS_CLOCK                                       (0UL)           // Feature not available on this device.
 #define BSP_FEATURE_I3C_HAS_HDR_MODE                                    (0UL)           // Feature not available on this device.
+#define BSP_FEATURE_I3C_HAS_OUTCTL_SDHDCYC                              (0UL)           // Feature not available on this device.
 #define BSP_FEATURE_I3C_MAX_DEV_COUNT                                   (0UL)           // Feature not available on this device.
 #define BSP_FEATURE_I3C_MSTP_OFFSET                                     (0UL)           // Feature not available on this device.
 #define BSP_FEATURE_I3C_NTDTBP0_DEPTH                                   (0UL)           // Feature not available on this device.

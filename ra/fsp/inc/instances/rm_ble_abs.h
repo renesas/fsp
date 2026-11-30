@@ -67,7 +67,7 @@ typedef struct st_abs_scan_parameter
 {
     ble_abs_scan_parameter_t     scan_parameter;           ///< Scan parameters.
     ble_abs_scan_phy_parameter_t scan_phy_parameter_1M;    ///< 1M phy parameters for scan.
-    ble_abs_scan_phy_parameter_t scan_phy_parameter_coded; ///< Coded phy parameters for scan. */
+    ble_abs_scan_phy_parameter_t scan_phy_parameter_coded; ///< Coded phy parameters for scan.
     uint32_t scan_status;                                  /* Scan status. */
 } abs_scan_parameter_t;
 

@@ -290,6 +290,10 @@ static const ether_event_mask_t ether_ecsr_event_mask[ETHER_ECSR_EVENT_NUM] =
  * @retval  FSP_ERR_INVALID_POINTER                 Pointer to extend config structure or MAC address is NULL.
  * @retval  FSP_ERR_INVALID_ARGUMENT                Interrupt is not enabled.
  * @retval  FSP_ERR_ETHER_PHY_ERROR_LINK            Initialization of PHY-LSI failed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *           * @ref ether_phy_api_t::open
+ *           * @ref ether_phy_api_t::chipInit
  ***********************************************************************************************************************/
 fsp_err_t R_ETHER_Open (ether_ctrl_t * const p_ctrl, ether_cfg_t const * const p_cfg)
 {
@@ -618,6 +622,10 @@ fsp_err_t R_ETHER_RxBufferUpdate (ether_ctrl_t * const p_ctrl, void * const p_bu
  * @retval  FSP_ERR_INVALID_POINTER                     When reopening the PHY interface the MAC address pointer was NULL.
  * @retval  FSP_ERR_INVALID_ARGUMENT                    When reopening the PHY interface the interrupt was not enabled.
  * @retval  FSP_ERR_ETHER_PHY_ERROR_LINK                Initialization of the PHY-LSI failed.
+ * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *           * @ref ether_phy_api_t::open
+ *           * @ref ether_phy_api_t::chipInit
  ***********************************************************************************************************************/
 fsp_err_t R_ETHER_LinkProcess (ether_ctrl_t * const p_ctrl)
 {

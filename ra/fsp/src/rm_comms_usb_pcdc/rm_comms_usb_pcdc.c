@@ -74,8 +74,17 @@ static usb_callback_args_t g_comms_usb_pcdc_event_callback[USB_NUM_USBIP];
  * @retval FSP_SUCCESS                  USB PCDC Comms module successfully configured.
  * @retval FSP_ERR_ASSERTION            Null pointer, or one or more configuration options is invalid.
  * @retval FSP_ERR_ALREADY_OPEN         Module is already open.  This module can only be opened once.
+ * @retval FSP_ERR_INTERNAL             RTOS internal error.
+ * @retval FSP_ERR_UNSUPPORTED          Not supported by selected RTOS.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref timer_api_t::open
+ *         * @ref timer_api_t::callbackSet
+ *         * @ref timer_api_t::start
+ *         * @ref usb_api_t::open
+ *         * @ref usb_api_t::callback
+ *         * @ref usb_api_t::callbackMemorySet
  **********************************************************************************************************************/
 fsp_err_t RM_COMMS_USB_PCDC_Open (rm_comms_ctrl_t * const p_api_ctrl, rm_comms_cfg_t const * const p_cfg)
 {
@@ -192,8 +201,13 @@ fsp_err_t RM_COMMS_USB_PCDC_Open (rm_comms_ctrl_t * const p_api_ctrl, rm_comms_c
  * @retval FSP_SUCCESS              Successfully closed.
  * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @retval FSP_ERR_INTERNAL         RTOS internal error.
+ * @retval FSP_ERR_UNSUPPORTED      Not supported by selected RTOS.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref timer_api_t::close
+ *         * @ref usb_api_t::close
  **********************************************************************************************************************/
 fsp_err_t RM_COMMS_USB_PCDC_Close (rm_comms_ctrl_t * const p_api_ctrl)
 {
@@ -290,8 +304,12 @@ fsp_err_t RM_COMMS_USB_PCDC_CallbackSet (rm_comms_ctrl_t * const p_api_ctrl,
  * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_NOT_ENABLED      USB device needs connecting from USB host to operate.
+ * @retval FSP_ERR_INTERNAL         RTOS internal error.
+ * @retval FSP_ERR_UNSUPPORTED      Not supported by selected RTOS.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref usb_api_t::read
  **********************************************************************************************************************/
 fsp_err_t RM_COMMS_USB_PCDC_Read (rm_comms_ctrl_t * const p_api_ctrl, uint8_t * const p_dest, uint32_t const bytes)
 {
@@ -360,8 +378,12 @@ fsp_err_t RM_COMMS_USB_PCDC_Read (rm_comms_ctrl_t * const p_api_ctrl, uint8_t * 
  * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
  * @retval FSP_ERR_NOT_ENABLED      USB device needs connecting from USB host to operate.
+ * @retval FSP_ERR_INTERNAL         RTOS internal error.
+ * @retval FSP_ERR_UNSUPPORTED      Not supported by selected RTOS.
  *
  * @return See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * @ref usb_api_t::write
  **********************************************************************************************************************/
 fsp_err_t RM_COMMS_USB_PCDC_Write (rm_comms_ctrl_t * const p_api_ctrl, uint8_t * const p_src, uint32_t const bytes)
 {

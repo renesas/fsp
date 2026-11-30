@@ -59,7 +59,6 @@ const motor_algorithm_api_t g_motor_algorithm_on_motor_pm_foc =
  *
  * @retval FSP_SUCCESS              Motor Driver successfully configured.
  * @retval FSP_ERR_ASSERTION        Null pointer, or one or more configuration options is invalid.
- * @retval FSP_ERR_ALREADY_OPEN     Module is already open.  This module can only be opened once.
  **********************************************************************************************************************/
 fsp_err_t RM_MOTOR_PM_FOC_Open (motor_algorithm_ctrl_t * const p_ctrl, motor_algorithm_cfg_t const * const p_cfg)
 {

@@ -4,8 +4,8 @@
 * SPDX-License-Identifier: BSD-3-Clause
 */
 
-#ifndef R_MOTOR_TUNER_PM_FUNCTION_H
-#define R_MOTOR_TUNER_PM_FUNCTION_H
+#ifndef RM_MOTOR_TUNER_FUNCTION_H
+#define RM_MOTOR_TUNER_FUNCTION_H
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -19,27 +19,27 @@
  ***********************************************************************************************************************/
 typedef struct st_motor_tuner_dft
 {
-    float a_sum;
-    float b_sum;
-    float cnt;
+    float a_sum;                       /* Accumulated signal multiplied by sine */
+    float b_sum;                       /* Accumulated signal multiplied by negative cosine */
+    float cnt;                         /* Number of accumulated samples */
 } motor_tuner_dft_t;
 
 typedef struct st_motor_tuner_dftdiff
 {
-    float a_sum[2];
-    float b_sum[2];
-    float cnt;
+    float a_sum[2];                    /* Sine accumulators for numerator [0] and denominator [1] signals */
+    float b_sum[2];                    /* Cosine accumulators for numerator [0] and denominator [1] signals */
+    float cnt;                         /* Number of accumulated sample pairs */
 } motor_tuner_dftdiff_t;
 
 typedef struct st_motor_tuner_sinref
 {
-    float freq;
-    float amp;
-    float offset;
-    float ctrl_period;
-    float w_ref;
-    float angle_ref;
-    float sinref;
+    float freq;                        /* Sine reference frequency [Hz] */
+    float amp;                         /* Sine reference amplitude */
+    float offset;                      /* Sine reference offset */
+    float ctrl_period;                 /* Reference update period [s] */
+    float w_ref;                       /* Reference angular frequency [rad/s] */
+    float angle_ref;                   /* Reference phase angle [rad] */
+    float sinref;                      /* Generated sine reference including amplitude and offset */
 } motor_tuner_sinref_t;
 
 /***********************************************************************************************************************
@@ -67,4 +67,4 @@ void  rm_motor_tuner_sinref_set_amp(motor_tuner_sinref_t * p_sinref, float amp);
 void rm_motor_tuner_linear_regression(const float * px, const float * py, int32_t n, float * slope, float * intercept);
 bool rm_motor_tuner_is_equalf(float a, float b);
 
-#endif                                 /* R_MOTOR_TUNER_PM_FUNCTION_H */
+#endif                                 /* RM_MOTOR_TUNER_FUNCTION_H */

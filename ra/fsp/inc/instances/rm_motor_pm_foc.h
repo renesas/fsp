@@ -36,23 +36,24 @@ FSP_HEADER
 /** Error information */
 typedef enum e_rm_motor_pm_foc_error
 {
-    MOTOR_PM_FOC_ERROR_NONE                     = 0x0000,
-    MOTOR_PM_FOC_ERROR_OVER_CURRENT_HW          = 0x0001, /* Hardware Detection entered */
-    MOTOR_PM_FOC_ERROR_OVER_VOLTAGE             = 0x0002, /* vdc High voltage */
-    MOTOR_PM_FOC_ERROR_OVER_SPEED               = 0x0004, /* The motor's speed limit has been exceeded */
-    MOTOR_PM_FOC_ERROR_HALL_TIMEOUT             = 0x0008, /* Unable to get value from hall sensor */
-    MOTOR_PM_FOC_ERROR_BEMF_TIMEOUT             = 0x0010, /* Back electromotive force cannot be obtained from the sensor */
-    MOTOR_PM_FOC_ERROR_HALL_PATTERN             = 0x0020, /* The hall pattern is different from what was expected */
-    MOTOR_PM_FOC_ERROR_BEMF_PATTERN             = 0x0040, /* The back electromotive force reception pattern is different from what was expected */
-    MOTOR_PM_FOC_ERROR_LOW_VOLTAGE              = 0x0080, /* vdc low voltage */
-    MOTOR_PM_FOC_ERROR_OVER_CURRENT_SW          = 0x0100, /* u,v,w, Which one is over limit */
-    MOTOR_PM_FOC_ERROR_INDUCTION_CORRECT        = 0x0200, /* The motor inductance setting is incorrect */
-    MOTOR_PM_FOC_ERROR_ABNOMAL_OFFSET_VALUE     = 0x0400, /* Current offset value (result) is exceeding n% or more */
-    MOTOR_PM_FOC_ERROR_PHASE_CONNECTION_FAILURE = 0x0800, /* Detects the difference of Duty waveform and current waveform */
-    MOTOR_PM_FOC_ERROR_DISCONNECTION_DETECTION  = 0x1000, /* Current value always 0A when duty outputs */
-    MOTOR_PM_FOC_ERROR_MTPA_INCORRECT           = 0x2000, /* MTPA Parameters incorrect error */
-    MOTOR_PM_FOC_ERROR_FLUX_WEAKENING           = 0x4000, /* Flux weakening error */
-    MOTOR_PM_FOC_ERROR_UNKNOWN                  = 0xFFFF, /* Does not exist error */
+    MOTOR_PM_FOC_ERROR_NONE                     = 0x0000, ///< No error
+    MOTOR_PM_FOC_ERROR_OVER_CURRENT_HW          = 0x0001, ///< Hardware Detection entered
+    MOTOR_PM_FOC_ERROR_OVER_VOLTAGE             = 0x0002, ///< vdc High voltage
+    MOTOR_PM_FOC_ERROR_OVER_SPEED               = 0x0004, ///< The motor's speed limit has been exceeded
+    MOTOR_PM_FOC_ERROR_HALL_TIMEOUT             = 0x0008, ///< Unable to get value from hall sensor
+    MOTOR_PM_FOC_ERROR_BEMF_TIMEOUT             = 0x0010, ///< Back electromotive force cannot be obtained from the sensor
+    MOTOR_PM_FOC_ERROR_HALL_PATTERN             = 0x0020, ///< The hall pattern is different from what was expected
+    MOTOR_PM_FOC_ERROR_BEMF_PATTERN             = 0x0040, ///< The back electromotive force reception pattern is different from what was expected
+    MOTOR_PM_FOC_ERROR_LOW_VOLTAGE              = 0x0080, ///< vdc low voltage
+    MOTOR_PM_FOC_ERROR_OVER_CURRENT_SW          = 0x0100, ///< u,v,w, Which one is over limit
+    MOTOR_PM_FOC_ERROR_INDUCTION_CORRECT        = 0x0200, ///< The motor inductance setting is incorrect
+    MOTOR_PM_FOC_ERROR_ABNOMAL_OFFSET_VALUE     = 0x0400, ///< Current offset value (result) is exceeding n% or more
+    MOTOR_PM_FOC_ERROR_PHASE_CONNECTION_FAILURE = 0x0800, ///< Detects the difference of Duty waveform and current waveform
+    MOTOR_PM_FOC_ERROR_DISCONNECTION_DETECTION  = 0x1000, ///< Current value always 0A when duty outputs
+    MOTOR_PM_FOC_ERROR_MTPA_INCORRECT           = 0x2000, ///< MTPA Parameters incorrect error
+    MOTOR_PM_FOC_ERROR_FLUX_WEAKENING           = 0x4000, ///< Flux weakening error
+    MOTOR_PM_FOC_ERROR_HFI_FAIL                 = 0x8000, ///< HFI failure detected
+    MOTOR_PM_FOC_ERROR_UNKNOWN                  = 0xFFFF, ///< Does not exist error
 } motor_error_pm_foc_t;
 
 /** Configuration parameters. */

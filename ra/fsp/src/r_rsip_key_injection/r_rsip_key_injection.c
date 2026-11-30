@@ -138,13 +138,14 @@ const rsip_key_injection_api_t g_rsip_key_injection_on_rsip =
  * @param[out] p_wrapped_key                           128-bit AES wrapped key
  *
  * @retval FSP_SUCCESS                           Normal termination.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_ASSERTION                     A required parameter is NULL.
- *         * FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
- *         * FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
- *         * FSP_ERR_INVALID_STATE                 Internal state is illegal.
- *
+ * @retval FSP_ERR_ASSERTION                     A required parameter is NULL.
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
+ * @retval FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
+ * @retval FSP_ERR_INVALID_STATE                 Internal state is illegal.
+ * @return If an error occurs, the return value will be as follows. See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is RSIP Enabled State.
  *       After the function runs the state transitions to RSIP Enabled State.
  **********************************************************************************************************************/
@@ -201,14 +202,15 @@ fsp_err_t R_RSIP_AES128_InitialKeyWrap (rsip_key_injection_type_t const key_inje
  * @param[out] p_wrapped_key                           192-bit AES wrapped key
  *
  * @retval FSP_SUCCESS                           Normal termination.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_ASSERTION                     A required parameter is NULL.
- *         * FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
- *         * FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
- *         * FSP_ERR_INVALID_STATE                 Internal state is illegal.
- *         * FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
- *
+ * @retval FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
+ * @retval FSP_ERR_ASSERTION                     A required parameter is NULL.
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
+ * @retval FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
+ * @retval FSP_ERR_INVALID_STATE                 Internal state is illegal.
+ * @return If an error occurs, the return value will be as follows. See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is RSIP Enabled State.
  *       After the function runs the state transitions to RSIP Enabled State.
  **********************************************************************************************************************/
@@ -276,13 +278,14 @@ fsp_err_t R_RSIP_AES192_InitialKeyWrap (rsip_key_injection_type_t const key_inje
  * @param[out] p_wrapped_key                           256-bit AES wrapped key
  *
  * @retval FSP_SUCCESS                           Normal termination.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_ASSERTION                     A required parameter is NULL.
- *         * FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
- *         * FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
- *         * FSP_ERR_INVALID_STATE                 Internal state is illegal.
- *
+ * @retval FSP_ERR_ASSERTION                     A required parameter is NULL.
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
+ * @retval FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
+ * @retval FSP_ERR_INVALID_STATE                 Internal state is illegal.
+ * @return If an error occurs, the return value will be as follows. See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is RSIP Enabled State.
  *       After the function runs the state transitions to RSIP Enabled State.
  **********************************************************************************************************************/
@@ -339,14 +342,15 @@ fsp_err_t R_RSIP_AES256_InitialKeyWrap (rsip_key_injection_type_t const key_inje
  * @param[out] p_wrapped_key                           128-bit AES-XTS wrapped key
  *
  * @retval FSP_SUCCESS                           Normal termination.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_ASSERTION                     A required parameter is NULL.
- *         * FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
- *         * FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
- *         * FSP_ERR_INVALID_STATE                 Internal state is illegal.
- *         * FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
- *
+ * @retval FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
+ * @retval FSP_ERR_ASSERTION                     A required parameter is NULL.
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
+ * @retval FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
+ * @retval FSP_ERR_INVALID_STATE                 Internal state is illegal.
+ * @return If an error occurs, the return value will be as follows. See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is RSIP Enabled State.
  *       After the function runs the state transitions to RSIP Enabled State.
  **********************************************************************************************************************/
@@ -414,14 +418,15 @@ fsp_err_t R_RSIP_AES128_XTS_InitialKeyWrap (rsip_key_injection_type_t const key_
  * @param[out] p_wrapped_key                           256-bit AES-XTS wrapped key
  *
  * @retval FSP_SUCCESS                           Normal termination.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_ASSERTION                     A required parameter is NULL.
- *         * FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
- *         * FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
- *         * FSP_ERR_INVALID_STATE                 Internal state is illegal.
- *         * FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
- *
+ * @retval FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
+ * @retval FSP_ERR_ASSERTION                     A required parameter is NULL.
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
+ * @retval FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
+ * @retval FSP_ERR_INVALID_STATE                 Internal state is illegal.
+ * @return If an error occurs, the return value will be as follows. See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is RSIP Enabled State.
  *       After the function runs the state transitions to RSIP Enabled State.
  **********************************************************************************************************************/
@@ -489,14 +494,15 @@ fsp_err_t R_RSIP_AES256_XTS_InitialKeyWrap (rsip_key_injection_type_t const key_
  * @param[out] p_wrapped_key                           256-bit ChaCha20 wrapped key
  *
  * @retval FSP_SUCCESS                           Normal termination.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_ASSERTION                     A required parameter is NULL.
- *         * FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
- *         * FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
- *         * FSP_ERR_INVALID_STATE                 Internal state is illegal.
- *         * FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
- *
+ * @retval FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
+ * @retval FSP_ERR_ASSERTION                     A required parameter is NULL.
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
+ * @retval FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
+ * @retval FSP_ERR_INVALID_STATE                 Internal state is illegal.
+ * @return If an error occurs, the return value will be as follows. See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is RSIP Enabled State.
  *       After the function runs the state transitions to RSIP Enabled State.
  **********************************************************************************************************************/
@@ -564,14 +570,15 @@ fsp_err_t R_RSIP_ChaCha20_InitialKeyWrap (rsip_key_injection_type_t const     ke
  * @param[out] p_wrapped_key                           2048-bit RSA wrapped private key
  *
  * @retval FSP_SUCCESS                           Normal termination.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_ASSERTION                     A required parameter is NULL.
- *         * FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
- *         * FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
- *         * FSP_ERR_INVALID_STATE                 Internal state is illegal.
- *         * FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
- *
+ * @retval FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
+ * @retval FSP_ERR_ASSERTION                     A required parameter is NULL.
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
+ * @retval FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
+ * @retval FSP_ERR_INVALID_STATE                 Internal state is illegal.
+ * @return If an error occurs, the return value will be as follows. See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is RSIP Enabled State.
  *       After the function runs the state transitions to RSIP Enabled State.
  **********************************************************************************************************************/
@@ -640,14 +647,15 @@ fsp_err_t R_RSIP_RSA2048_InitialPrivateKeyWrap (rsip_key_injection_type_t const 
  * @param[out] p_wrapped_key                           3072-bit RSA wrapped private key
  *
  * @retval FSP_SUCCESS                           Normal termination.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_ASSERTION                     A required parameter is NULL.
- *         * FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
- *         * FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
- *         * FSP_ERR_INVALID_STATE                 Internal state is illegal.
- *         * FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
- *
+ * @retval FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
+ * @retval FSP_ERR_ASSERTION                     A required parameter is NULL.
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
+ * @retval FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
+ * @retval FSP_ERR_INVALID_STATE                 Internal state is illegal.
+ * @return If an error occurs, the return value will be as follows. See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is RSIP Enabled State.
  *       After the function runs the state transitions to RSIP Enabled State.
  **********************************************************************************************************************/
@@ -715,14 +723,15 @@ fsp_err_t R_RSIP_RSA3072_InitialPrivateKeyWrap (rsip_key_injection_type_t const 
  * @param[out] p_wrapped_key                           4096-bit RSA wrapped private key
  *
  * @retval FSP_SUCCESS                           Normal termination.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_ASSERTION                     A required parameter is NULL.
- *         * FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
- *         * FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
- *         * FSP_ERR_INVALID_STATE                 Internal state is illegal.
- *         * FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
- *
+ * @retval FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
+ * @retval FSP_ERR_ASSERTION                     A required parameter is NULL.
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
+ * @retval FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
+ * @retval FSP_ERR_INVALID_STATE                 Internal state is illegal.
+ * @return If an error occurs, the return value will be as follows. See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is RSIP Enabled State.
  *       After the function runs the state transitions to RSIP Enabled State.
  **********************************************************************************************************************/
@@ -790,13 +799,14 @@ fsp_err_t R_RSIP_RSA4096_InitialPrivateKeyWrap (rsip_key_injection_type_t const 
  * @param[out] p_wrapped_key                           256-bit ECC wrapped private key
  *
  * @retval FSP_SUCCESS                           Normal termination.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_ASSERTION                     A required parameter is NULL.
- *         * FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
- *         * FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
- *         * FSP_ERR_INVALID_STATE                 Internal state is illegal.
- *
+ * @retval FSP_ERR_ASSERTION                     A required parameter is NULL.
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
+ * @retval FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
+ * @retval FSP_ERR_INVALID_STATE                 Internal state is illegal.
+ * @return If an error occurs, the return value will be as follows. See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is RSIP Enabled State.
  *       After the function runs the state transitions to RSIP Enabled State.
  **********************************************************************************************************************/
@@ -853,14 +863,15 @@ fsp_err_t R_RSIP_ECC_secp256r1_InitialPrivateKeyWrap (rsip_key_injection_type_t 
  * @param[out] p_wrapped_key                           384-bit ECC wrapped private key
  *
  * @retval FSP_SUCCESS                           Normal termination.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_ASSERTION                     A required parameter is NULL.
- *         * FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
- *         * FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
- *         * FSP_ERR_INVALID_STATE                 Internal state is illegal.
- *         * FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
- *
+ * @retval FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
+ * @retval FSP_ERR_ASSERTION                     A required parameter is NULL.
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
+ * @retval FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
+ * @retval FSP_ERR_INVALID_STATE                 Internal state is illegal.
+ * @return If an error occurs, the return value will be as follows. See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is RSIP Enabled State.
  *       After the function runs the state transitions to RSIP Enabled State.
  **********************************************************************************************************************/
@@ -929,14 +940,15 @@ fsp_err_t R_RSIP_ECC_secp384r1_InitialPrivateKeyWrap (rsip_key_injection_type_t 
  * @param[out] p_wrapped_key                           521-bit ECC wrapped private key
  *
  * @retval FSP_SUCCESS                           Normal termination.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_ASSERTION                     A required parameter is NULL.
- *         * FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
- *         * FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
- *         * FSP_ERR_INVALID_STATE                 Internal state is illegal.
- *         * FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
- *
+ * @retval FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
+ * @retval FSP_ERR_ASSERTION                     A required parameter is NULL.
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
+ * @retval FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
+ * @retval FSP_ERR_INVALID_STATE                 Internal state is illegal.
+ * @return If an error occurs, the return value will be as follows. See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is RSIP Enabled State.
  *       After the function runs the state transitions to RSIP Enabled State.
  **********************************************************************************************************************/
@@ -1004,14 +1016,15 @@ fsp_err_t R_RSIP_ECC_secp521r1_InitialPrivateKeyWrap (rsip_key_injection_type_t 
  * @param[out] p_wrapped_key                           256-bit ECC wrapped private key
  *
  * @retval FSP_SUCCESS                           Normal termination.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_ASSERTION                     A required parameter is NULL.
- *         * FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
- *         * FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
- *         * FSP_ERR_INVALID_STATE                 Internal state is illegal.
- *         * FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
- *
+ * @retval FSP_ERR_ASSERTION                     A required parameter is NULL.
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
+ * @retval FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
+ * @retval FSP_ERR_INVALID_STATE                 Internal state is illegal.
+ * @retval FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
+ * @return If an error occurs, the return value will be as follows. See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is RSIP Enabled State.
  *       After the function runs the state transitions to RSIP Enabled State.
  **********************************************************************************************************************/
@@ -1068,14 +1081,15 @@ fsp_err_t R_RSIP_ECC_secp256k1_InitialPrivateKeyWrap (rsip_key_injection_type_t 
  * @param[out] p_wrapped_key                           256-bit ECC wrapped private key
  *
  * @retval FSP_SUCCESS                           Normal termination.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_ASSERTION                     A required parameter is NULL.
- *         * FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
- *         * FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
- *         * FSP_ERR_INVALID_STATE                 Internal state is illegal.
- *         * FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
- *
+ * @retval FSP_ERR_ASSERTION                     A required parameter is NULL.
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
+ * @retval FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
+ * @retval FSP_ERR_INVALID_STATE                 Internal state is illegal.
+ * @retval FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
+ * @return If an error occurs, the return value will be as follows. See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is RSIP Enabled State.
  *       After the function runs the state transitions to RSIP Enabled State.
  **********************************************************************************************************************/
@@ -1132,14 +1146,15 @@ fsp_err_t R_RSIP_ECC_brainpoolP256r1_InitialPrivateKeyWrap (rsip_key_injection_t
  * @param[out] p_wrapped_key                           384-bit ECC wrapped key
  *
  * @retval FSP_SUCCESS                           Normal termination.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_ASSERTION                     A required parameter is NULL.
- *         * FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
- *         * FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
- *         * FSP_ERR_INVALID_STATE                 Internal state is illegal.
- *         * FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
- *
+ * @retval FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
+ * @retval FSP_ERR_ASSERTION                     A required parameter is NULL.
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
+ * @retval FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
+ * @retval FSP_ERR_INVALID_STATE                 Internal state is illegal.
+ * @return If an error occurs, the return value will be as follows. See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is RSIP Enabled State.
  *       After the function runs the state transitions to RSIP Enabled State.
  **********************************************************************************************************************/
@@ -1208,14 +1223,15 @@ fsp_err_t R_RSIP_ECC_brainpoolP384r1_InitialPrivateKeyWrap (rsip_key_injection_t
  * @param[out] p_wrapped_key                           512-bit ECC wrapped private key
  *
  * @retval FSP_SUCCESS                           Normal termination.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_ASSERTION                     A required parameter is NULL.
- *         * FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
- *         * FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
- *         * FSP_ERR_INVALID_STATE                 Internal state is illegal.
- *         * FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
- *
+ * @retval FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
+ * @retval FSP_ERR_ASSERTION                     A required parameter is NULL.
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
+ * @retval FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
+ * @retval FSP_ERR_INVALID_STATE                 Internal state is illegal.
+ * @return If an error occurs, the return value will be as follows. See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is RSIP Enabled State.
  *       After the function runs the state transitions to RSIP Enabled State.
  **********************************************************************************************************************/
@@ -1283,14 +1299,15 @@ fsp_err_t R_RSIP_ECC_brainpoolP512r1_InitialPrivateKeyWrap (rsip_key_injection_t
  * @param[out] p_wrapped_key                           256-bit ECC wrapped private key
  *
  * @retval FSP_SUCCESS                           Normal termination.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_ASSERTION                     A required parameter is NULL.
- *         * FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
- *         * FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
- *         * FSP_ERR_INVALID_STATE                 Internal state is illegal.
- *         * FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
- *
+ * @retval FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
+ * @retval FSP_ERR_ASSERTION                     A required parameter is NULL.
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
+ * @retval FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
+ * @retval FSP_ERR_INVALID_STATE                 Internal state is illegal.
+ * @return If an error occurs, the return value will be as follows. See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is RSIP Enabled State.
  *       After the function runs the state transitions to RSIP Enabled State.
  **********************************************************************************************************************/
@@ -1359,13 +1376,15 @@ fsp_err_t R_RSIP_ECC_Ed25519_InitialPrivateKeyWrap (rsip_key_injection_type_t co
  * @param[out] p_wrapped_key                           224-bit HMAC-SHA wrapped key
  *
  * @retval FSP_SUCCESS                           Normal termination.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_ASSERTION                     A required parameter is NULL.
- *         * FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
- *         * FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
- *         * FSP_ERR_INVALID_STATE                 Internal state is illegal.
- *
+ * @retval FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
+ * @retval FSP_ERR_ASSERTION                     A required parameter is NULL.
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
+ * @retval FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
+ * @retval FSP_ERR_INVALID_STATE                 Internal state is illegal.
+ * @return If an error occurs, the return value will be as follows. See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is RSIP Enabled State.
  *       After the function runs the state transitions to RSIP Enabled State.
  **********************************************************************************************************************/
@@ -1435,13 +1454,14 @@ fsp_err_t R_RSIP_HMAC_SHA224_InitialKeyWrap (rsip_key_injection_type_t const    
  * @param[out] p_wrapped_key                           256-bit HMAC-SHA wrapped key
  *
  * @retval FSP_SUCCESS                           Normal termination.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_ASSERTION                     A required parameter is NULL.
- *         * FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
- *         * FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
- *         * FSP_ERR_INVALID_STATE                 Internal state is illegal.
- *
+ * @retval FSP_ERR_ASSERTION                     A required parameter is NULL.
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
+ * @retval FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
+ * @retval FSP_ERR_INVALID_STATE                 Internal state is illegal.
+ * @return If an error occurs, the return value will be as follows. See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is RSIP Enabled State.
  *       After the function runs the state transitions to RSIP Enabled State.
  **********************************************************************************************************************/
@@ -1498,14 +1518,15 @@ fsp_err_t R_RSIP_HMAC_SHA256_InitialKeyWrap (rsip_key_injection_type_t const    
  * @param[out] p_wrapped_key                           384-bit HMAC-SHA wrapped key
  *
  * @retval FSP_SUCCESS                           Normal termination.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_ASSERTION                     A required parameter is NULL.
- *         * FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
- *         * FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
- *         * FSP_ERR_INVALID_STATE                 Internal state is illegal.
- *         * FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
- *
+ * @retval FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
+ * @retval FSP_ERR_ASSERTION                     A required parameter is NULL.
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
+ * @retval FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
+ * @retval FSP_ERR_INVALID_STATE                 Internal state is illegal.
+ * @return If an error occurs, the return value will be as follows. See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is RSIP Enabled State.
  *       After the function runs the state transitions to RSIP Enabled State.
  **********************************************************************************************************************/
@@ -1574,14 +1595,15 @@ fsp_err_t R_RSIP_HMAC_SHA384_InitialKeyWrap (rsip_key_injection_type_t const    
  * @param[out] p_wrapped_key                           512-bit HMAC-SHA wrapped key
  *
  * @retval FSP_SUCCESS                           Normal termination.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_ASSERTION                     A required parameter is NULL.
- *         * FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
- *         * FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
- *         * FSP_ERR_INVALID_STATE                 Internal state is illegal.
- *         * FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
- *
+ * @retval FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
+ * @retval FSP_ERR_ASSERTION                     A required parameter is NULL.
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
+ * @retval FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
+ * @retval FSP_ERR_INVALID_STATE                 Internal state is illegal.
+ * @return If an error occurs, the return value will be as follows. See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is RSIP Enabled State.
  *       After the function runs the state transitions to RSIP Enabled State.
  **********************************************************************************************************************/
@@ -1650,14 +1672,15 @@ fsp_err_t R_RSIP_HMAC_SHA512_InitialKeyWrap (rsip_key_injection_type_t const    
  * @param[out] p_wrapped_key                           512/224-bit HMAC-SHA wrapped key
  *
  * @retval FSP_SUCCESS                           Normal termination.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_ASSERTION                     A required parameter is NULL.
- *         * FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
- *         * FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
- *         * FSP_ERR_INVALID_STATE                 Internal state is illegal.
- *         * FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
- *
+ * @retval FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
+ * @retval FSP_ERR_ASSERTION                     A required parameter is NULL.
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
+ * @retval FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
+ * @retval FSP_ERR_INVALID_STATE                 Internal state is illegal.
+ * @return If an error occurs, the return value will be as follows. See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is RSIP Enabled State.
  *       After the function runs the state transitions to RSIP Enabled State.
  **********************************************************************************************************************/
@@ -1726,14 +1749,15 @@ fsp_err_t R_RSIP_HMAC_SHA512_224_InitialKeyWrap (rsip_key_injection_type_t const
  * @param[out] p_wrapped_key                           512/256-bit HMAC-SHA wrapped key
  *
  * @retval FSP_SUCCESS                           Normal termination.
- * @return If an error occurs, the return value will be as follows.
- *         * FSP_ERR_ASSERTION                     A required parameter is NULL.
- *         * FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
- *         * FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
- *         * FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
- *         * FSP_ERR_INVALID_STATE                 Internal state is illegal.
- *         * FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
- *
+ * @retval FSP_ERR_UNSUPPORTED                   This API is not supported on this device.
+ * @retval FSP_ERR_ASSERTION                     A required parameter is NULL.
+ * @retval FSP_ERR_CRYPTO_SCE_FAIL               MAC anomaly detection.
+ * @retval FSP_ERR_CRYPTO_SCE_RESOURCE_CONFLICT  Resource conflict.
+ * @retval FSP_ERR_CRYPTO_UNKNOWN                An unknown error occurred.
+ * @retval FSP_ERR_INVALID_STATE                 Internal state is illegal.
+ * @return If an error occurs, the return value will be as follows. See @ref RENESAS_ERROR_CODES or functions called by this function for other possible return codes.
+ *         This function calls:
+ *         * HW_SCE_GenerateOemKeyIndexSub
  * @note The pre-run state is RSIP Enabled State.
  *       After the function runs the state transitions to RSIP Enabled State.
  **********************************************************************************************************************/

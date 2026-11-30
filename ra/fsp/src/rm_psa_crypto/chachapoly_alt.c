@@ -117,7 +117,7 @@ int mbedtls_chachapoly_starts(mbedtls_chachapoly_context *ctx,
                               mbedtls_chachapoly_mode_t mode)
 {
     int ret = MBEDTLS_ERR_ERROR_CORRUPTION_DETECTED;
-    unsigned char poly1305_key[64];
+    unsigned char poly1305_key[64] BSP_ALIGN_VARIABLE(4);
 
     /* Set counter = 0, will be update to 1 when generating Poly1305 key */
     ret = mbedtls_chacha20_starts(&ctx->chacha20_ctx, nonce, 0U);

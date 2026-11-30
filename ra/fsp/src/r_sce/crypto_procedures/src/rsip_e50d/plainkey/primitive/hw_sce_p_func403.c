@@ -6,7 +6,7 @@
 
 #include "hw_sce_ra_private.h"
 
-void HW_SCE_p_func403 (void)
+void HW_SCE_p_func403_r1 (void)
 {
     WR1_PROG(REG_1014H, 0x00000660U);
     WR1_PROG(REG_1018H, 0x000006b0U);
@@ -19,7 +19,7 @@ void HW_SCE_p_func403 (void)
     WAIT_STS(REG_1000H, 0, 0);
 
     WR1_PROG(REG_1014H, 0x00000ac0U);
-    WR1_PROG(REG_1018H, 0x00000b40U);
+    WR1_PROG(REG_1018H, 0x00000b10U);
     WR1_PROG(REG_1020H, 0x000002a0U);
 
     WR1_PROG(REG_1004H, 0x0404000aU);

@@ -32,8 +32,8 @@ typedef struct st_motor_extobserver
     float              f4_ctrl_period_s;       /* The interval of estimator execution */
     float              f4_nominal_cur_peak;    /* Nominal current peak*/
     float              f4_nominal_cur;         /* Nominal current */
-    float              f4_outputlim_start_rad; /*  */
-    float              f4_outputlim_end_rad;   /*  */
+    float              f4_outputlim_start_rad; /* Absolute rotor speed at which disturbance current limit reduction starts [rad/s] */
+    float              f4_outputlim_end_rad;   /* Absolute rotor speed at which the disturbance current limit reaches zero [rad/s] */
     motor_common_lpf_t st_lpf;                 /* The LPF*/
 } motor_extobserver_t;
 

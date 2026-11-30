@@ -57,9 +57,10 @@ static fsp_err_t rm_levelx_nor_spi_wait_write_erase_complete(rm_levelx_nor_spi_i
  * @retval FSP_SUCCESS                  LevelX NOR driver is successfully opened.
  * @retval FSP_ERR_ASSERTION            p_ctrl or p_cfg is NULL.
  * @retval FSP_ERR_ALREADY_OPEN         Driver is already in OPEN state.
- * @return                              See @ref Common_Error_Codes or lower level drivers for other possible return
- *                                      codes. This function calls
- *                                        * spi_flash_api_t:open
+ * @return                              See @ref RENESAS_ERROR_CODES or lower level drivers for other possible return
+ *                                      codes.
+ *                                      This function calls:
+ *                                        * @ref spi_flash_api_t::open
  **********************************************************************************************************************/
 fsp_err_t RM_LEVELX_NOR_SPI_Open (rm_levelx_nor_spi_instance_ctrl_t * const p_ctrl,
                                   rm_levelx_nor_spi_cfg_t const * const     p_cfg)
@@ -124,7 +125,7 @@ fsp_err_t RM_LEVELX_NOR_SPI_Open (rm_levelx_nor_spi_instance_ctrl_t * const p_ct
  * @retval FSP_SUCCESS                  LevelX NOR flash sector read successful.
  * @retval FSP_ERR_ASSERTION            p_ctrl, p_flash_addr or p_dest is NULL.
  * @retval FSP_ERR_NOT_OPEN             Driver not in OPEN state for reading.
- * @return                              See @ref Common_Error_Codes or lower level drivers for other possible return
+ * @return                              See @ref RENESAS_ERROR_CODES or lower level drivers for other possible return
  *                                      codes.
  **********************************************************************************************************************/
 fsp_err_t RM_LEVELX_NOR_SPI_Read (rm_levelx_nor_spi_instance_ctrl_t * const p_ctrl,
@@ -166,9 +167,11 @@ fsp_err_t RM_LEVELX_NOR_SPI_Read (rm_levelx_nor_spi_instance_ctrl_t * const p_ct
  * @retval FSP_ERR_TIMEOUT              Timeout occurred while waiting for operation to complete.
  * @retval FSP_ERR_WRITE_FAILED         Verification of Write operation failed.
  * @retval FSP_ERR_INVALID_ADDRESS      Write address or size falls outside of flash memory range.
- * @return                              See @ref Common_Error_Codes or lower level drivers for other possible return
- *                                      codes. This function calls
- *                                        * spi_flash_api_t:write
+ * @return                              See @ref RENESAS_ERROR_CODES or lower level drivers for other possible return
+ *                                      codes.
+ *                                      This function calls:
+ *                                        * @ref spi_flash_api_t::statusGet
+ *                                        * @ref spi_flash_api_t::write
  **********************************************************************************************************************/
 fsp_err_t RM_LEVELX_NOR_SPI_Write (rm_levelx_nor_spi_instance_ctrl_t * const p_ctrl,
                                    ULONG * const                             p_flash_addr,
@@ -263,9 +266,11 @@ fsp_err_t RM_LEVELX_NOR_SPI_Write (rm_levelx_nor_spi_instance_ctrl_t * const p_c
  * @retval FSP_ERR_ASSERTION            p_ctrl is NULL.
  * @retval FSP_ERR_NOT_OPEN             Driver not in OPEN state for erasing.
  * @retval FSP_ERR_TIMEOUT              Timeout occurred while waiting for operation to complete.
- * @return                              See @ref Common_Error_Codes or lower level drivers for other possible return
- *                                      codes. This function calls
- *                                        * spi_flash_api_t:erase
+ * @return                              See @ref RENESAS_ERROR_CODES or lower level drivers for other possible return
+ *                                      codes.
+ *                                      This function calls:
+ *                                        * @ref spi_flash_api_t::erase
+ *                                        * @ref spi_flash_api_t::statusGet
  **********************************************************************************************************************/
 fsp_err_t RM_LEVELX_NOR_SPI_BlockErase (rm_levelx_nor_spi_instance_ctrl_t * const p_ctrl, ULONG block,
                                         ULONG erase_count)
@@ -310,7 +315,7 @@ fsp_err_t RM_LEVELX_NOR_SPI_BlockErase (rm_levelx_nor_spi_instance_ctrl_t * cons
  * @retval FSP_ERR_ASSERTION            p_ctrl or lower level driver is NULL.
  * @retval FSP_ERR_NOT_OPEN             Driver not in OPEN state for verifying.
  * @retval FSP_ERR_NOT_ERASED           The block is not erased properly.
- * @return                              See @ref Common_Error_Codes or lower level drivers for other possible return
+ * @return                              See @ref RENESAS_ERROR_CODES or lower level drivers for other possible return
  *                                      codes.
  **********************************************************************************************************************/
 fsp_err_t RM_LEVELX_NOR_SPI_BlockErasedVerify (rm_levelx_nor_spi_instance_ctrl_t * const p_ctrl, ULONG block)
@@ -346,7 +351,7 @@ fsp_err_t RM_LEVELX_NOR_SPI_BlockErasedVerify (rm_levelx_nor_spi_instance_ctrl_t
  * @retval FSP_SUCCESS                  LevelX flash is available and is now open for read, write, and control access.
  * @retval FSP_ERR_ASSERTION            p_ctrl is NULL.
  * @retval FSP_ERR_NOT_OPEN             Driver not in OPEN state for closing.
- * @return                              See @ref Common_Error_Codes or lower level drivers for other possible return
+ * @return                              See @ref RENESAS_ERROR_CODES or lower level drivers for other possible return
  *                                      codes. This function calls
  *                                        * spi_flash_api_t:close
  **********************************************************************************************************************/
@@ -383,10 +388,10 @@ fsp_err_t RM_LEVELX_NOR_SPI_Close (rm_levelx_nor_spi_instance_ctrl_t * const p_c
  * @param      p_ctrl                   The instance control block
  * @retval     FSP_SUCCESS              Successfully waited.
  * @retval     FSP_ERR_TIMEOUT          Wait timed out.
- * @return                              See @ref Common_Error_Codes or HAL driver for other possible return codes or
+ * @return                              See @ref RENESAS_ERROR_CODES or HAL driver for other possible return codes or
  *                                      causes.
- *                                      This function calls
- *                                          * spi_flash_api_t::statusGet
+ *                                      This function calls:
+ *                                          * @ref spi_flash_api_t::statusGet
  **********************************************************************************************************************/
 static fsp_err_t rm_levelx_nor_spi_wait_write_erase_complete (rm_levelx_nor_spi_instance_ctrl_t * const p_ctrl)
 {

@@ -206,6 +206,7 @@ const ether_phy_api_t g_ether_phy_on_rmac_phy =
  * @retval  FSP_ERR_INVALID_CHANNEL                 Invalid channel number is given.
  * @retval  FSP_ERR_INVALID_POINTER                 Pointer to p_cfg is NULL.
  * @retval  FSP_ERR_INVALID_MODE                    Function is called when not in CONFIG mode.
+ * @retval  FSP_ERR_INVALID_ARGUMENT                The PHY LSI configuration is invalid.
  ***********************************************************************************************************************/
 fsp_err_t R_RMAC_PHY_Open (ether_phy_ctrl_t * const p_ctrl, ether_phy_cfg_t const * const p_cfg)
 {
@@ -610,6 +611,7 @@ fsp_err_t R_RMAC_PHY_LinkStatusGet (ether_phy_ctrl_t * const p_ctrl)
  * @retval  FSP_ERR_NOT_OPEN                        The control block has not been opened.
  * @retval  FSP_ERR_TIMEOUT                         PHY-LSI Reset wait timeout.
  * @retval  FSP_ERR_INVALID_MODE                    Function is called when not in OPERATION mode.
+ * @retval  FSP_ERR_INVALID_POINTER                 A required pointer is NULL.
  ***********************************************************************************************************************/
 fsp_err_t R_RMAC_PHY_ChipInit (ether_phy_ctrl_t * const p_ctrl, ether_phy_cfg_t const * const p_cfg)
 {
@@ -663,7 +665,6 @@ fsp_err_t R_RMAC_PHY_ChipInit (ether_phy_ctrl_t * const p_ctrl, ether_phy_cfg_t 
  * @retval  FSP_ERR_INVALID_POINTER                     Pointer to read buffer is NULL.
  * @retval  FSP_ERR_INVALID_ARGUMENT                    Address is not a valid size
  * @retval  FSP_ERR_NOT_INITIALIZED                     The control block has not been initialized
- * @retval  FSP_ERR_INVALID_MODE                        Function is called when not in OPERATION mode.
  ***********************************************************************************************************************/
 fsp_err_t R_RMAC_PHY_Read (ether_phy_ctrl_t * const p_ctrl, uint32_t reg_addr, uint32_t * const p_data)
 {

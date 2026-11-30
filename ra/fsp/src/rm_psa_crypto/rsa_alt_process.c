@@ -204,14 +204,14 @@ fsp_err_t HW_SCE_RSA_1024PublicKeyEncrypt (const uint32_t * InData_Text,
     fsp_err_t err = FSP_SUCCESS;
 
     /* Create storage to hold the generated OEM key index */
-    sce_rsa1024_public_key_index_t formatted_rsa_public_key_output          = {0};
-    uint8_t formatted_rsa_public_key_input[HW_SCE_RSA1024_NE_KEY_BYTE_SIZE] = {0};
+    sce_rsa1024_public_key_index_t formatted_rsa_public_key_output = {0};
+    uint8_t formatted_rsa_public_key_input[HW_SCE_RSA1024_NE_KEY_BYTE_SIZE] BSP_ALIGN_VARIABLE(4) = {0};
     memcpy(&formatted_rsa_public_key_input[0], InData_N, HW_SCE_RSA_1024_KEY_N_LENGTH_BYTE_SIZE);
     memcpy(&formatted_rsa_public_key_input[HW_SCE_RSA_1024_KEY_N_LENGTH_BYTE_SIZE],
            InData_PublicKey,
            HW_SCE_RSA_1024_KEY_E_LENGTH_BYTE_SIZE);
 
-   #if (0U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) /* RSA-1024 public key wrap unsupported on RSIP-E51A */
+   #if ((0U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) && (0U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED)) /* RSA-1024 public key wrap unsupported on RSIP-E51A and RSIP-E50D */
     err =
         HW_SCE_GenerateOemKeyIndexPrivate(SCE_OEM_KEY_TYPE_PLAIN,
                                           SCE_OEM_CMD_RSA1024_PUBLIC,
@@ -276,7 +276,7 @@ fsp_err_t HW_SCE_HRK_RSA_3072KeyGenerate (uint32_t   num_tries,
     return err;
 }
 
-   #if BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED
+   #if BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED || BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED
 fsp_err_t HW_SCE_RSA_3072KeyGenerate(uint32_t   num_tries,
                                      uint32_t * OutData_PrivateKey,
                                      uint32_t * OutData_N,
@@ -430,7 +430,7 @@ fsp_err_t HW_SCE_HRK_RSA_4096KeyGenerate (uint32_t   num_tries,
     return err;
 }
 
-   #if BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED
+   #if BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED || BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED
 fsp_err_t HW_SCE_RSA_4096KeyGenerate(uint32_t   num_tries,
                                      uint32_t * OutData_PrivateKey,
                                      uint32_t * OutData_N,
@@ -647,7 +647,8 @@ fsp_err_t HW_SCE_RSA_2048KeyGenerate (uint32_t   num_tries,
 
 {
     fsp_err_t err = FSP_SUCCESS;
-  #if (BSP_FEATURE_RSIP_SCE7_SUPPORTED || BSP_FEATURE_RSIP_SCE9_SUPPORTED || BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED)
+  #if (BSP_FEATURE_RSIP_SCE7_SUPPORTED || BSP_FEATURE_RSIP_SCE9_SUPPORTED || BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED || \
+       BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED)
     uint32_t local_private_key[HW_SCE_RSA2048_RANDOM_PRIVATE_KEY_BYTE_SIZE / 4U] = {0};
     uint32_t local_public_key[HW_SCE_RSA2048_RANDOM_PUBLIC_KEY_BYTE_SIZE / 4U]   = {0};
 
@@ -671,7 +672,7 @@ fsp_err_t HW_SCE_RSA_2048KeyGenerate (uint32_t   num_tries,
 
     if (FSP_SUCCESS == err)
     {
-   #if BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED
+   #if BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED || BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED
 
         /* Unlike SCE module, private key in RSIP returns with a pair of (N, D)
          * MbedTLS only cares about the D component (see how mbedtls_rsa_gen_key handles p_rsa_private_exponent) */
@@ -792,7 +793,8 @@ int mbedtls_rsa_gen_key (mbedtls_rsa_context * ctx,
         }
         else
         {
-   #if !(BSP_FEATURE_RSIP_SCE7_SUPPORTED || BSP_FEATURE_RSIP_SCE9_SUPPORTED || BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED)
+   #if !(BSP_FEATURE_RSIP_SCE7_SUPPORTED || BSP_FEATURE_RSIP_SCE9_SUPPORTED || BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED || \
+         BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED)
             ret = MBEDTLS_ERR_PLATFORM_FEATURE_UNSUPPORTED;
    #endif
             private_key_size_bytes = RSA_MODULUS_SIZE_BYTES(2048);
@@ -811,9 +813,9 @@ int mbedtls_rsa_gen_key (mbedtls_rsa_context * ctx,
             private_key_size_bytes   = sizeof(sce_rsa3072_private_key_index_t);
         }
 
-     #if BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED
+     #if BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED || BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED
 
-        /* Only RSIP-E51A supports RSA 3072 plaintext key generation */
+        /* Only RSIP-E51A, RSIP-E50D supports RSA 3072 plaintext key generation */
         else
         {
             p_hw_sce_rsa_generatekey = HW_SCE_RSA_3072KeyGenerate;
@@ -832,9 +834,9 @@ int mbedtls_rsa_gen_key (mbedtls_rsa_context * ctx,
             private_key_size_bytes   = sizeof(sce_rsa4096_private_key_index_t);
         }
 
-     #if BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED
+     #if BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED || BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED
 
-        /* Only RSIP-E51A supports RSA 4096 plaintext key generation */
+        /* Only RSIP-E51A, RSIP-E50D supports RSA 4096 plaintext key generation */
         else
         {
             p_hw_sce_rsa_generatekey = HW_SCE_RSA_4096KeyGenerate;
@@ -971,14 +973,14 @@ fsp_err_t HW_SCE_RSA_4096PublicKeyEncrypt (const uint32_t * InData_Text,
     fsp_err_t err = FSP_SUCCESS;
 
     /* Create storage to hold the generated OEM key index */
-    sce_rsa4096_public_key_index_t formatted_rsa_public_key_output          = {0};
-    uint8_t formatted_rsa_public_key_input[HW_SCE_RSA4096_NE_KEY_BYTE_SIZE] = {0};
+    sce_rsa4096_public_key_index_t formatted_rsa_public_key_output = {0};
+    uint8_t formatted_rsa_public_key_input[HW_SCE_RSA4096_NE_KEY_BYTE_SIZE] BSP_ALIGN_VARIABLE(4) = {0};
     memcpy(&formatted_rsa_public_key_input[0], InData_N, HW_SCE_RSA_4096_KEY_N_LENGTH_BYTE_SIZE);
     memcpy(&formatted_rsa_public_key_input[HW_SCE_RSA_4096_KEY_N_LENGTH_BYTE_SIZE],
            InData_PublicKey,
            HW_SCE_RSA_4096_KEY_E_LENGTH_BYTE_SIZE);
 
-  #if (0U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) /*RSA-4096 public key wrap unsupported on RSIP-E51A*/
+  #if (0U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) && (0U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) /*RSA-4096 public key wrap unsupported on RSIP-E51A & RSIP-E50D*/
     err =
         HW_SCE_GenerateOemKeyIndexPrivate(SCE_OEM_KEY_TYPE_PLAIN,
                                           SCE_OEM_CMD_RSA4096_PUBLIC,
@@ -1009,14 +1011,14 @@ fsp_err_t HW_SCE_RSA_3072PublicKeyEncrypt (const uint32_t * InData_Text,
     fsp_err_t err = FSP_SUCCESS;
 
     /* Create storage to hold the generated OEM key index */
-    sce_rsa3072_public_key_index_t formatted_rsa_public_key_output          = {0};
-    uint8_t formatted_rsa_public_key_input[HW_SCE_RSA3072_NE_KEY_BYTE_SIZE] = {0};
+    sce_rsa3072_public_key_index_t formatted_rsa_public_key_output = {0};
+    uint8_t formatted_rsa_public_key_input[HW_SCE_RSA3072_NE_KEY_BYTE_SIZE] BSP_ALIGN_VARIABLE(4) = {0};
     memcpy(&formatted_rsa_public_key_input[0], InData_N, HW_SCE_RSA_3072_KEY_N_LENGTH_BYTE_SIZE);
     memcpy(&formatted_rsa_public_key_input[HW_SCE_RSA_3072_KEY_N_LENGTH_BYTE_SIZE],
            InData_PublicKey,
            HW_SCE_RSA_3072_KEY_E_LENGTH_BYTE_SIZE);
 
-  #if (0U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) /*RSA-3072 public key wrap unsupported on RSIP-E51A*/
+  #if (0U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) && (0U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) /*RSA-3072 public key wrap unsupported on RSIP-E51A & RSIP-E50D*/
     err =
         HW_SCE_GenerateOemKeyIndexPrivate(SCE_OEM_KEY_TYPE_PLAIN,
                                           SCE_OEM_CMD_RSA3072_PUBLIC,
@@ -1047,14 +1049,14 @@ fsp_err_t HW_SCE_RSA_2048PublicKeyEncrypt (const uint32_t * InData_Text,
     fsp_err_t err = FSP_SUCCESS;
 
     /* Create storage to hold the generated OEM key index */
-    sce_rsa2048_public_key_index_t formatted_rsa_public_key_output          = {0};
-    uint8_t formatted_rsa_public_key_input[HW_SCE_RSA2048_NE_KEY_BYTE_SIZE] = {0};
+    sce_rsa2048_public_key_index_t formatted_rsa_public_key_output = {0};
+    uint8_t formatted_rsa_public_key_input[HW_SCE_RSA2048_NE_KEY_BYTE_SIZE] BSP_ALIGN_VARIABLE(4) = {0};
     memcpy(&formatted_rsa_public_key_input[0], InData_N, HW_SCE_RSA_2048_KEY_N_LENGTH_BYTE_SIZE);
     memcpy(&formatted_rsa_public_key_input[HW_SCE_RSA_2048_KEY_N_LENGTH_BYTE_SIZE],
            InData_PublicKey,
            HW_SCE_RSA_2048_KEY_E_LENGTH_BYTE_SIZE);
 
-  #if (0U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) /*RSA-2048 public key wrap unsupported on RSIP-E51A*/
+  #if (0U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) && (0U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) /*RSA-2048 public key wrap unsupported on RSIP-E51A & RSIP-E50D*/
     err =
         HW_SCE_GenerateOemKeyIndexPrivate(SCE_OEM_KEY_TYPE_PLAIN,
                                           SCE_OEM_CMD_RSA2048_PUBLIC,
