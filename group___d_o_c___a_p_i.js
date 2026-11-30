@@ -10,22 +10,21 @@ var group___d_o_c___a_p_i =
       [ "doc_data_extra", "group___d_o_c___a_p_i.html#a00de0f13c95921533c14dd3427ecc5e2", null ],
       [ "ipl", "group___d_o_c___a_p_i.html#ab475d31f98b5c8f661eb51b3cb1a09d1", null ],
       [ "irq", "group___d_o_c___a_p_i.html#a45684e420b6afc4836687ce497f4a946", null ],
-      [ "p_callback", "group___d_o_c___a_p_i.html#a6a590908bc73ffeaf3dded64f96a5a1e", null ],
+      [ "p_callback", "group___d_o_c___a_p_i.html#a474a32a5e312d60224a562ca252a4442", null ],
       [ "p_context", "group___d_o_c___a_p_i.html#a0653eaa6dacb20ffaf38595166b0c1dc", null ]
     ] ],
     [ "doc_api_t", "group___d_o_c___a_p_i.html#structdoc__api__t", [
-      [ "open", "group___d_o_c___a_p_i.html#abbbbf13adc94767c3efdb1aaa7b948ae", null ],
-      [ "close", "group___d_o_c___a_p_i.html#ad2214941bcd6ee492790b34239861dcf", null ],
-      [ "read", "group___d_o_c___a_p_i.html#ac1dc79126e15b9645898828e42c93eab", null ],
-      [ "write", "group___d_o_c___a_p_i.html#ae2544a78047cbd0f852d24da5d3f1050", null ],
-      [ "callbackSet", "group___d_o_c___a_p_i.html#aabad4f27a94ebbc03b94a7438fee5db8", null ]
+      [ "open", "group___d_o_c___a_p_i.html#a0756a7b02507acda3caa0b534802000a", null ],
+      [ "close", "group___d_o_c___a_p_i.html#a547c572672c99444cb01e250b4bf608b", null ],
+      [ "read", "group___d_o_c___a_p_i.html#a02abfa4d6c7700abb212832c59106a0d", null ],
+      [ "write", "group___d_o_c___a_p_i.html#a23de27404f20c50bb66d86e714cc7454", null ],
+      [ "callbackSet", "group___d_o_c___a_p_i.html#a7e0bd1c09733bdd63c4182f6922ac78d", null ]
     ] ],
     [ "doc_instance_t", "group___d_o_c___a_p_i.html#structdoc__instance__t", [
       [ "p_ctrl", "group___d_o_c___a_p_i.html#a0174fec705f46b8edd28917a4d3ad77b", null ],
       [ "p_cfg", "group___d_o_c___a_p_i.html#abeea89b7f765520e66a8f535115d9436", null ],
       [ "p_api", "group___d_o_c___a_p_i.html#ad92748002780c7bd7d8b73c6a1f4a931", null ]
     ] ],
-    [ "doc_ctrl_t", "group___d_o_c___a_p_i.html#gaf04723af6be7642657d11b713a90ccc6", null ],
     [ "doc_event_t", "group___d_o_c___a_p_i.html#ga0ff188142746d68859b2acb3c3d0f2fe", [
       [ "DOC_EVENT_COMPARISON_MISMATCH", "group___d_o_c___a_p_i.html#gga0ff188142746d68859b2acb3c3d0f2fea576179771341175f50daa22aeeaf0dd8", null ],
       [ "DOC_EVENT_ADDITION", "group___d_o_c___a_p_i.html#gga0ff188142746d68859b2acb3c3d0f2fea7decc1683a69bbb27f7d2007c27dd788", null ],

@@ -12,7 +12,7 @@ var group___r_m___l_e_v_e_l_x___n_o_r___s_p_i =
       [ "size", "group___r_m___l_e_v_e_l_x___n_o_r___s_p_i.html#a28e980602115f51ad7b912d79d42015a", null ],
       [ "poll_status_count", "group___r_m___l_e_v_e_l_x___n_o_r___s_p_i.html#ab18036aee930a79ce8cc82caefa8bc63", null ],
       [ "p_context", "group___r_m___l_e_v_e_l_x___n_o_r___s_p_i.html#a166aad26844679ac2a44935fe88fb4c0", null ],
-      [ "p_callback", "group___r_m___l_e_v_e_l_x___n_o_r___s_p_i.html#aebbd865b547c53c18bec452285c0f52b", null ]
+      [ "p_callback", "group___r_m___l_e_v_e_l_x___n_o_r___s_p_i.html#a603ac3fc2a9e8fa415e2a9e710bfe651", null ]
     ] ],
     [ "rm_levelx_nor_spi_instance_ctrl_t", "group___r_m___l_e_v_e_l_x___n_o_r___s_p_i.html#structrm__levelx__nor__spi__instance__ctrl__t", [
       [ "p_cfg", "group___r_m___l_e_v_e_l_x___n_o_r___s_p_i.html#a1c848864f90d349dd5f73ad44330bf60", null ],

@@ -16,22 +16,21 @@ var group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i =
       [ "p_access_instance", "group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i.html#a07c8305d82dce230537c6cb1b0581e82", null ],
       [ "model_handle", "group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i.html#afa6e75924d1ff20bb2a45e912550e0bf", null ],
       [ "setup_server_handle", "group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i.html#a08589afa2deb276842ea048cb9b85fa7", null ],
-      [ "p_callback", "group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i.html#afa97e890dc20190b951d09680bf920da", null ],
-      [ "p_timeout_callback", "group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i.html#aae93d4d3abd9a46470edbb3c1c7e196e", null ],
+      [ "p_callback", "group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i.html#a950a1498e5b1f01109040a030ff4384e", null ],
+      [ "p_timeout_callback", "group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i.html#a5c32c3ba0af91553c4ef6e1c3208170b", null ],
       [ "p_context", "group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i.html#a3bdffbdf518a4d7e3e0042698120fab3", null ],
       [ "p_extend", "group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i.html#aafd7cdadbb1b57a166ca7469e2ddb8ad", null ]
     ] ],
     [ "rm_ble_mesh_scene_server_api_t", "group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i.html#structrm__ble__mesh__scene__server__api__t", [
-      [ "open", "group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i.html#af39ab289e694ce2bb438322d373a494f", null ],
-      [ "close", "group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i.html#a2f245f7327af1eaf5d6c0a52ed8a9a80", null ],
-      [ "stateUpdate", "group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i.html#a682c47ec44ac956ffe56a9201951a513", null ]
+      [ "open", "group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i.html#af3b7778cc920cc4c55371e344cfe571f", null ],
+      [ "close", "group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i.html#a31e0624d60dc621190a2ee77d0ff2b55", null ],
+      [ "stateUpdate", "group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i.html#a8a4c715a1d8f526b0229e1372c79a572", null ]
     ] ],
     [ "rm_ble_mesh_scene_server_instance_t", "group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i.html#structrm__ble__mesh__scene__server__instance__t", [
       [ "p_ctrl", "group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i.html#a34e2244d3341372cb9cf630e362d4bac", null ],
       [ "p_cfg", "group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i.html#a5745c944671837abcad0a92350022d5b", null ],
       [ "p_api", "group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i.html#af3dce8e517659c26a730bf445b4f0aa5", null ]
     ] ],
-    [ "rm_ble_mesh_scene_server_ctrl_t", "group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i.html#ga37cc209102b5e3b040736c8804603a24", null ],
     [ "rm_ble_mesh_scene_srv_event_t", "group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i.html#ga28809a69e9f35eff1a7a4a28abab1d0a", [
       [ "RM_BLE_MESH_SCENE_SRV_EVENT_STORE", "group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i.html#gga28809a69e9f35eff1a7a4a28abab1d0aa0fe80bfc4287d0ccd13033bcacce316f", null ],
       [ "RM_BLE_MESH_SCENE_SRV_EVENT_DELETE", "group___r_m___b_l_e___m_e_s_h___s_c_e_n_e___s_e_r_v_e_r___a_p_i.html#gga28809a69e9f35eff1a7a4a28abab1d0aa944bb09882fde04d7792da028a93cd7e", null ],

@@ -1,6 +1,16 @@
 var group___c_a_n_f_d =
 [
-    [ "canfd_afl_entry_t", "group___c_a_n_f_d.html#structcanfd__afl__entry__t", null ],
+    [ "canfd_afl_entry_t", "group___c_a_n_f_d.html#structcanfd__afl__entry__t", [
+      [ "id", "group___c_a_n_f_d.html#aa81ae6c99cf75de9464a61628696dbb5", null ],
+      [ "frame_type", "group___c_a_n_f_d.html#a574de9aaeefb79ac446b6eafb356850f", null ],
+      [ "id_mode", "group___c_a_n_f_d.html#abbc5b77bf36f1f0bea43b3e77c40fba2", null ],
+      [ "mask_id", "group___c_a_n_f_d.html#a87e7ebf4fc0d0a8681db35c91530aea3", null ],
+      [ "mask_frame_type", "group___c_a_n_f_d.html#a98fa3a718acfa14f77ff5881c18122c8", null ],
+      [ "mask_id_mode", "group___c_a_n_f_d.html#a30d6d3e1bd0c7aa6e977f6e10842bda5", null ],
+      [ "minimum_dlc", "group___c_a_n_f_d.html#ad56561521487d28a5ea333f1f4e5315d", null ],
+      [ "rx_buffer", "group___c_a_n_f_d.html#a639aad5722c597312148b55119c6311b", null ],
+      [ "fifo_select_flags", "group___c_a_n_f_d.html#ae3910571998f13e39febd936a349acb0", null ]
+    ] ],
     [ "canfd_global_cfg_t", "group___c_a_n_f_d.html#structcanfd__global__cfg__t", [
       [ "global_interrupts", "group___c_a_n_f_d.html#ac6305ab75909afd62029f3c76b235549", null ],
       [ "global_config", "group___c_a_n_f_d.html#afd7545e297144152431f5b1f3628fff7", null ],

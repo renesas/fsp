@@ -1,0 +1,1011 @@
+<!-- HTML header for doxygen 1.14.0-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>RA FSP Documentation: Motor Sensor BEMF fixed-point middleware (rm_motor_sensor_bemf_fixed)</title>
+<link rel="icon" href="favicon.ico" type="image/x-icon" />
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css"/>
+<link href="fsp_sidebar_resize.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript">
+	DoxygenAwesomeDarkModeToggle.init()
+</script>
+<script type="text/javascript" src="fsp_doxygen_overrides.js"></script>
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+<script type="text/javascript" src="search/lunr.js"></script>
+    <script src="search/lunr_index.js"></script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+	<td id="projectlogo">
+	 <img class="fsp-logo-light" alt="Logo" src="renesas_logomark_blue.webp"/>
+	 <img class="fsp-logo-dark" alt="Logo" src="renesas_logomark_white.webp"/>
+	</td>
+  <td id="projectalign">
+	<div id="projectname">RA FSP Documentation<span id="projectnumber">Release v6.7.0</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Search',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('group___r_m___m_o_t_o_r___s_e_n_s_o_r___b_e_m_f___f_i_x_e_d.html','',''); });
+</script>
+<div id="container">
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  const highlightSearchTerms = () => {
+    const context = document.querySelector("div.contents");
+    const query = new URLSearchParams(window.location.search).get("highlight");
+    if (!context || !query || context.dataset.searchHighlightState) {
+      // There is no content area or search query, or if highlighting was already done
+      return;
+    }
+    if (typeof Mark === "undefined") {
+      console.warn("Mark.js failed to load");
+      return;
+    }
+    const terms = [...new Set((query.match(/[a-z0-9_]+/gi) || [])
+      .map((term) => term.toLowerCase())
+      .filter((term) => term.length <= 100))].slice(0, 20); // Extract search terms
+    if (!terms.length) {
+      return;
+    }
+    context.dataset.searchHighlightState = "running";
+    const text = context.textContent;
+    const ranges = [];
+    // Limit highlighting to 8 matches to prevent highlighting huge area of page for common terms
+    const expression = new RegExp(terms.sort((a, b) => b.length - a.length)
+      .join("|"), "gi");
+    let match;
+    while (ranges.length < 8 && (match = expression.exec(text)) !== null) {
+      // Record the positions of the match in the text
+      ranges.push({ start: match.index, length: match[0].length });
+      if (match[0].length === 0) expression.lastIndex++;
+    }
+    if (!ranges.length) {
+      delete context.dataset.searchHighlightState;
+      return;
+    }
+    new Mark(context).markRanges(ranges, {
+      className: "search-highlight",
+      done: () => {
+        context.dataset.searchHighlightState = "done";
+        setTimeout(() => {
+          // In case match was in collasible table, expand the relevant rows to make the match/highlight visible
+          const headersToOpen = new Set();
+          for (const mark of context.querySelectorAll("mark.search-highlight")) {
+            const row = mark.closest("tr"); // Closest table row containing the mark
+            // Check if the row has a class indicating its tree level and item number
+            const itemMatch = row && [...row.classList].map((className) =>
+              className.match(/^tree_lvl_([0-9]+)_item$/)
+            ).find((match) => match);
+            if (!itemMatch) {
+              continue;
+            }
+            const headers = [];
+            // Walk backwards through the table to find all parent headers to expand
+            for (let level = Number(itemMatch[1]); level > 0; level--) {
+              let header = row.previousElementSibling;
+              while (header && !header.classList.contains(`tree_lvl_${level}`)) {
+                header = header.previousElementSibling;
+              }
+              if (header) {
+                headers.unshift(header);
+              }
+            }
+            headers.forEach((header) => headersToOpen.add(header));
+          }
+          // Expand all parent headers to make the highlighted matches visible
+          headersToOpen.forEach((header) => {
+            const chevron = header.querySelector(".chevron-collapsed, .chevron-expanded");
+            const isCollapsed = chevron && chevron.classList.contains("chevron-collapsed");
+            if (isCollapsed) {
+              header.click();
+            }
+          });
+          for (const mark of context.querySelectorAll("mark.search-highlight")) {
+            const row = mark.closest("tr");
+            if (row) {
+              row.style.display = ""; // A handler can re-hide the item while opening its parent.
+            }
+          }
+          const firstMark = [...context.querySelectorAll("mark.search-highlight")] // Find the first mark element that is actually visible
+            .find((mark) => mark.getClientRects().length > 0);
+          if (firstMark) {
+            firstMark.scrollIntoView({block: "center"}); // Scroll to the first visible match
+          }
+        }, 0);
+      }
+    });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", highlightSearchTerms);
+  } else {
+    highlightSearchTerms();
+  }
+  window.addEventListener("load", highlightSearchTerms, {once: true});
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Motor Sensor BEMF fixed-point middleware (rm_motor_sensor_bemf_fixed) <div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___m_o_t_o_r___m_o_d_u_l_e_s.html">Motor</a> &raquo; <a class="el" href="group___r_a_p_i_d_l_y___a_d_a_p_t_a_b_l_e___m_o_t_o_r___m_o_d_u_l_e_s.html">RAMP (Rapidly Adaptable Motor Control Platform)</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:gaeb6c2b849dd816105fc2947d6bf3735a" id="r_gaeb6c2b849dd816105fc2947d6bf3735a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaeb6c2b849dd816105fc2947d6bf3735a">RM_MOTOR_SENSOR_BEMF_FIXED_Open</a> (<a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#structmotor__sensor__cfg__t">motor_sensor_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="memdesc:gaeb6c2b849dd816105fc2947d6bf3735a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens and configures the Angle Estimation module. Implements <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ae8540108cb23ec660268ce2c2ca6b043">motor_sensor_api_t::open</a>.  <br /></td></tr>
+<tr class="memitem:ga94852c31e1f7ee05bd8a14a2e64eb3c3" id="r_ga94852c31e1f7ee05bd8a14a2e64eb3c3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga94852c31e1f7ee05bd8a14a2e64eb3c3">RM_MOTOR_SENSOR_BEMF_FIXED_Close</a> (<a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:ga94852c31e1f7ee05bd8a14a2e64eb3c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Disables specified Angle Estimation module. Implements <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#aa5c4c6898d757255d2262aeb914cbe50">motor_sensor_api_t::close</a>.  <br /></td></tr>
+<tr class="memitem:ga2a6998eb1e5067a3bfb5411634f168ba" id="r_ga2a6998eb1e5067a3bfb5411634f168ba"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga2a6998eb1e5067a3bfb5411634f168ba">RM_MOTOR_SENSOR_BEMF_FIXED_Reset</a> (<a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:ga2a6998eb1e5067a3bfb5411634f168ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset variables of Angle Estimation module. Implements <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#a5c7272435706dcfdd9a6864be3e0736d">motor_sensor_api_t::reset</a>.  <br /></td></tr>
+<tr class="memitem:gaed26561be35178fb5e3981b19f4a91ef" id="r_gaed26561be35178fb5e3981b19f4a91ef"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaed26561be35178fb5e3981b19f4a91ef">RM_MOTOR_SENSOR_BEMF_FIXED_ParameterUpdate</a> (<a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#structmotor__sensor__cfg__t">motor_sensor_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="memdesc:gaed26561be35178fb5e3981b19f4a91ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update the parameters of Angle&amp;Speed Estimation. Implements <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#a3660fdeb7ee6f2ace34f62b8cfe00c3c">motor_sensor_api_t::parameterUpdate</a>.  <br /></td></tr>
+<tr class="memitem:ga5f28271143d740b3ea3b2f2ee3464a9a" id="r_ga5f28271143d740b3ea3b2f2ee3464a9a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga5f28271143d740b3ea3b2f2ee3464a9a">RM_MOTOR_SENSOR_BEMF_FIXED_AngleSpeedInit</a> (<a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const p_ctrl, float **pp_speed, float **pp_angle, <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#gac4b190661cfe803ea577ebdac1302352">motor_sensor_data_exchange_t</a> *const p_out_extra_data)</td></tr>
+<tr class="memdesc:ga5f28271143d740b3ea3b2f2ee3464a9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets pointers to angle and speed variables, and configures extra data structures for the BEMF observer.  <br /></td></tr>
+<tr class="memitem:ga3cbb116cdbec420b354678d93b89de55" id="r_ga3cbb116cdbec420b354678d93b89de55"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga3cbb116cdbec420b354678d93b89de55">RM_MOTOR_SENSOR_BEMF_FIXED_AngleSpeedCalc</a> (<a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga2919fb22cfa69a2be2526ed10ec90b70">motor_sensor_input_inner_t</a> *const p_input_inner, <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga5679d1080cde3e19529ebe1c073c4986">motor_sensor_input_outer_t</a> *const p_input_outer)</td></tr>
+<tr class="memdesc:ga3cbb116cdbec420b354678d93b89de55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates angle and speed using BEMF observer and open-loop estimator.  <br /></td></tr>
+<tr class="memitem:ga90031aec5a6a08913dba3dd2d9fde50a" id="r_ga90031aec5a6a08913dba3dd2d9fde50a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga90031aec5a6a08913dba3dd2d9fde50a">RM_MOTOR_SENSOR_BEMF_FIXED_PositionSpeedGet</a> (<a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const p_ctrl, float *const p_pos, float *const p_speed)</td></tr>
+<tr class="memdesc:ga90031aec5a6a08913dba3dd2d9fde50a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves the rotor position and speed in mechanical [rad] and [rad/s].  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<p>Motor Sensor BEMF on RA MCUs. This module implements the <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html">Motor sensor Interface</a>. </p>
+<h1 class="doxsection"><a class="anchor" id="rm_motor_sensor_bemf_fixed-overview"></a>
+Overview</h1>
+<p>The Motor Sensor BEMF module provides sensorless rotor angle and speed estimation using a Back-EMF (BEMF) observer combined with a Phase-Locked Loop (PLL). This module is designed for brushless DC (BLDC) and permanent magnet synchronous motor (PMSM) control applications where encoder or Hall sensor feedback is not available.</p>
+<h2 class="doxsection"><a class="anchor" id="rm_motor_sensor_bemf_fixed-features"></a>
+Features</h2>
+<p>The Motor Sensor BEMF module has the following key features:</p><ul>
+<li>Sensorless rotor angle estimation using BEMF observer</li>
+<li>Speed estimation using PLL (Phase-Locked Loop)</li>
+<li>Open-loop startup with configurable d-axis current injection</li>
+<li>Smooth transition from open-loop to sensorless control</li>
+<li>Optional open-loop damping for improved stability</li>
+<li>Configurable observer and PLL bandwidth parameters</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="rm_motor_sensor_bemf_fixed-configuration"></a>
+Configuration</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1258"></a>
+BEMF Observer Parameters</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Parameter  </th><th class="markdownTableHeadNone">Description  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">e_obs_omega  </td><td class="markdownTableBodyNone">Natural frequency of BEMF observer [Hz]  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">e_obs_zeta  </td><td class="markdownTableBodyNone">Damping ratio of BEMF observer  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">pll_est_omega  </td><td class="markdownTableBodyNone">Natural frequency of PLL speed estimate loop [Hz]  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">pll_est_zeta  </td><td class="markdownTableBodyNone">Damping ratio of PLL speed estimate loop  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1259"></a>
+Open-Loop Parameters</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Parameter  </th><th class="markdownTableHeadNone">Description  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">f4_ol_id_ref  </td><td class="markdownTableBodyNone">Open-loop d-axis current reference [A]  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">f4_id_up_speed_mech_rad  </td><td class="markdownTableBodyNone">Speed threshold for Id ramp-up [rad/s mech]  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">f4_id_down_speed_mech_rad  </td><td class="markdownTableBodyNone">Speed threshold for Id ramp-down [rad/s mech]  </td></tr>
+</table>
+<h2 class="doxsection" id="build-time-configurations-for-rm_motor_sensor_bemf_fixed">Build Time Configurations for rm_motor_sensor_bemf_fixed</h2>
+<p>The following build time configurations are defined in fsp_cfg/rm_motor_sensor_bemf_fixed_cfg.h:</p>
+<p><br  />
+</p><table class="doxtable fsp-collapsible-table">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description</th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>If selected code for parameter checking is included in the build.</td></tr>
+</table>
+<h2 class="doxsection" id="configurations-for-module_middleware_motor_sensor_on_motor_sensor_bemf_fixed">Configurations for Motor &gt; RAMP (Rapidly Adaptable Motor Control Platform) &gt; Motor Angle and Speed Calculation with BEMF sensors fixed (rm_motor_sensor_bemf_fixed)</h2>
+<p>This module can be added to the Stacks tab via New Stack &gt; Motor &gt; RAMP (Rapidly Adaptable Motor Control Platform) &gt; Motor Angle and Speed Calculation with BEMF sensors fixed (rm_motor_sensor_bemf_fixed).</p>
+<p><br  />
+</p><table class="doxtable fsp-collapsible-table">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description</th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_motor0_sensor_bemf_fixed </td><td>Module name.</td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Open Loop </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> Open Loop &gt; Current Reference </td></tr>
+<tr>
+<td>Open Loop &gt; Current Reference &gt; Id Reference[A] </td><td>Must be a valid non-negative value.</td><td>0.5 </td><td>The d-axis current reference [A] in open-loop drive</td></tr>
+<tr>
+<td>Open Loop &gt; Current Reference &gt; Id Up Step [step]</td><td>Must be a valid non-negative value.</td><td>256 </td><td>Number of steps required to reach the Id reference, with one step applied each inner-loop period.</td></tr>
+<tr>
+<td>Open Loop &gt; Current Reference &gt; Id Down Step [step]</td><td>Must be a valid non-negative value.</td><td>500 </td><td>Number of steps required to ramp-down from the Id reference, with one step applied each inner-loop period.</td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Iq Down Proportion</td><td>Must be a valid non-negative value.</td><td>1.0 </td><td>The Iq reference ramping down proportion to Iqref before open-loop</td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> Open Loop &gt; Transition </td></tr>
+<tr>
+<td>Open Loop &gt; Transition &gt; Speed Threshold to FOC [rpm]</td><td>Must be a valid non-negative value.</td><td>600.0 </td><td>The control method switches from Open-loop to FOC when speed exceeds this value</td></tr>
+<tr>
+<td>Open Loop &gt; Transition &gt; Speed Thereshold to Open-loop [rpm]</td><td>Must be a valid non-negative value.</td><td>400.0 </td><td>The control method switches from FOC to Open-loop when speed falls below this value</td></tr>
+<tr>
+<td>Open Loop &gt; Transition &gt; Transition Time to FOC [s]</td><td>Must be a valid non-negative value.</td><td>0.025 </td><td>Transition time from Open-loop to FOC</td></tr>
+<tr>
+<td>Open Loop &gt; Transition &gt; Phase Error Threshold to FOC [degree]</td><td>Must be a valid non-negative value.</td><td>10.0 </td><td>Switches from Open-loop to FOC only when the phase error is below this threshold.</td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> Open Loop &gt; Design Parameter </td></tr>
+<tr>
+<td>Open Loop &gt; Design Parameter &gt; Ed HPF Cut-off Frequency [Hz]</td><td>Must be a valid non-negative value.</td><td>10.0 </td><td>Cut-off frequency for High Pass Filter in open-loop damping gain design</td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Open-loop Damping Zeta</td><td>Must be a valid non-negative value.</td><td>0.5 </td><td>Damping ratio for open-loop damping gain design</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Open Loop Damping</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Enable </td><td>Enables damping control in Open-loop</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Soft Switch</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Enable </td><td>Enables soft switching to eliminate phase error during the transition from open-loop to FOC</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Limit of Speed Feedback Rate</td><td>Must be a valid non-negative value.</td><td>0.2499 </td><td>The limit of speed feedback rate</td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> BEMF Observer </td></tr>
+<tr>
+<td>BEMF Observer &gt; Natural Frequency [Hz]</td><td>Must be a valid non-negative value.</td><td>1000.0 </td><td>Natural frequency of BEMF observer</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Damping Ratio</td><td>Must be a valid non-negative value.</td><td>1.0 </td><td>Damping ratio of BEMF observer</td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> PLL </td></tr>
+<tr>
+<td>PLL &gt; Natural Frequency [Hz]</td><td>Must be a valid non-negative value.</td><td>20.0 </td><td>Natural frequency of PLL Speed estimate loop</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Damping Ratio</td><td>Must be a valid non-negative value.</td><td>2.0 </td><td>Damping ratio of PLL Speed estimate loop</td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Fixed-point Configuration </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> Fixed-point Configuration &gt; Q-Format Settings </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">PLL Kp</td><td>Must be a valid non-negative value.</td><td>23 </td><td>Q-format of PI proportional gain for PLL Kp</td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">PLL Ki·dt</td><td>Must be a valid non-negative value.</td><td>19 </td><td>Q-format of PI integral gain for PLL Ki·dt</td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="rm_motor_sensor_bemf_fixed-pin-configuration"></a>
+Pin Configuration</h2>
+<p>This module does not use I/O pins directly. Current and voltage measurements are provided by the inner loop (FOC) module.</p>
+<h1 class="doxsection"><a class="anchor" id="rm_motor_sensor_bemf_fixed-usage_notes"></a>
+Usage Notes</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1260"></a>
+Fixed-point Build</h2>
+<p>This <span class="tt">_fixed</span> module requires fixed-point arithmetic. Define <span class="tt">CCAL_QINT</span> as a compiler preprocessor symbol for every application and motor-library compilation unit. Do not define <span class="tt">CCAL_FLOAT</span> in the same build.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1261"></a>
+Startup Sequence</h2>
+<p>The BEMF observer requires sufficient back-EMF voltage for accurate angle estimation. During startup:</p>
+<ol type="1">
+<li>The module injects d-axis current (Id) to establish rotor flux</li>
+<li>Speed reference is ramped up in open-loop mode</li>
+<li>When speed exceeds the threshold (<span class="tt">f4_id_down_speed_mech_rad</span>), the module transitions to sensorless mode</li>
+<li>The PLL locks onto the estimated angle and provides continuous tracking</li>
+</ol>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1262"></a>
+Parameter Tuning</h2>
+<ul>
+<li><b>Observer bandwidth (e_obs_omega)</b>: Higher values provide faster response but may amplify noise</li>
+<li><b>PLL bandwidth (pll_est_omega)</b>: Should be lower than observer bandwidth for stability</li>
+<li><b>Damping ratios (e_obs_zeta, pll_est_zeta)</b>: Values around 1.0 provide critically damped response</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1263"></a>
+Open-Loop Damping</h2>
+<p>When <span class="tt">openloop_damping</span> is enabled, the module applies active damping during open-loop operation to suppress oscillations. This is particularly useful for motors with low inertia.</p>
+<h2 class="doxsection"><a class="anchor" id="rm_motor_sensor_bemf_fixed-limitations"></a>
+Limitations</h2>
+<p>Developers should be aware of the following limitations:</p>
+<ul>
+<li>Supply target-compatible assembly implementing <span class="tt">RM_DSP_RA2_GCC_32BIT_func.h</span> at the E2S application layer. The portable C implementation under <span class="tt">!test/!lib</span> is injected only into CI builds (GCC, IAR, LLVM and AC6), is excluded from the FSP pack, and must not be used for motor operation. It does not certify the timing or approximation error of the production assembly.</li>
+<li>Define <span class="tt">CCAL_QINT</span> for all compilation units in a fixed-point application; do not define <span class="tt">CCAL_FLOAT</span>.</li>
+<li>When configuring a parent FOC stack, explicitly select the Motor HAL Driver and GPT three-phase PWM dependencies. If using the shared ADC stack, also enable Shared ADC support in the HAL Driver configuration.</li>
+<li>The BEMF observer requires minimum motor speed for accurate estimation (typically &gt; 5% of rated speed)</li>
+<li>Estimation accuracy depends on accurate motor parameter values (resistance, inductance, flux linkage)</li>
+<li>High-frequency noise in current measurements can affect estimation quality</li>
+<li>The module assumes sinusoidal back-EMF waveform</li>
+<li>Only the functions/types/macros exposed via rm_motor_sensor_bemf_fixed.h and rm_motor_sensor_api.h should be accessed by user code and that the contents of the other headers is subject to change.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="rm_motor_sensor_bemf_fixed-examples"></a>
+Examples</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1264"></a>
+Basic Example</h2>
+<p>This is a basic example of minimal use of the Motor Sensor BEMF module in an application.</p>
+<div class="fragment"><div class="line"> </div>
+<div class="line"><span class="comment">/* Configure BEMF observer extended parameters */</span></div>
+<div class="line"><span class="keyword">static</span> <span class="keyword">const</span> motor_sensor_bemf_fixed_extended_cfg_t g_motor_sensor_bemf_fixed_ext_cfg =</div>
+<div class="line">{</div>
+<div class="line">    .e_obs_omega   = 300.0F,           <span class="comment">/* Natural frequency of BEMF observer [Hz] */</span></div>
+<div class="line">    .e_obs_zeta    = 1.0F,             <span class="comment">/* Damping ratio of BEMF observer */</span></div>
+<div class="line">    .pll_est_omega = 20.0F,            <span class="comment">/* Natural frequency of PLL speed estimate loop [Hz] */</span></div>
+<div class="line">    .pll_est_zeta  = 1.0F,             <span class="comment">/* Damping ratio of PLL speed estimate loop */</span></div>
+<div class="line"> </div>
+<div class="line">    .openloop_damping = MOTOR_MCSENSOR_OPENLOOP_DAMPING_DISABLE,</div>
+<div class="line">    .less_switch      = MOTOR_MCSENSOR_LESS_SWITCH_DISABLE,</div>
+<div class="line"> </div>
+<div class="line">    .ol_param                    =</div>
+<div class="line">    {</div>
+<div class="line">        .ol_id_ref               = 1,                              <span class="comment">/* Open-loop d-axis current reference (QINT PU) */</span></div>
+<div class="line">        .ol_id_up_step           = 1,                              <span class="comment">/* Id ramp-up step (QINT PU/control period) */</span></div>
+<div class="line">        .ol_id_down_step         = 1,                              <span class="comment">/* Id ramp-down step (QINT PU/control period) */</span></div>
+<div class="line">        .ol_iq_down_step_ratio   = 1,                              <span class="comment">/* Iq ramp-down step ratio (QINT PU) */</span></div>
+<div class="line">        .f4_id_up_speed_mech_rad = 10.0F,                          <span class="comment">/* Speed threshold for Id ramp-up [rad/s mech] */</span></div>
+<div class="line">        .id_down_speed_mech_rad  = 1,                              <span class="comment">/* Speed threshold for Id ramp-down (QINT PU) */</span></div>
+<div class="line">        .opl2less_sw_time        = 1,                              <span class="comment">/* Open-loop to sensorless switching time (QINT) */</span></div>
+<div class="line">        .f4_switch_phase_err_rad = 5.0F * MOTOR_FUNDLIB_RAD_TRANS, <span class="comment">/* Phase error threshold for switching [rad] */</span></div>
+<div class="line">    },</div>
+<div class="line"> </div>
+<div class="line">    .ol_sub_param                =</div>
+<div class="line">    {</div>
+<div class="line">        .fb_speed_limit_rate     = 1,</div>
+<div class="line">    },</div>
+<div class="line"> </div>
+<div class="line">    .d_param                     =</div>
+<div class="line">    {</div>
+<div class="line">        .ed_hpf_omega    = 10.0F,      <span class="comment">/* HPF natural frequency for open-loop damping [Hz] */</span></div>
+<div class="line">        .ol_damping_zeta = 1.0F,       <span class="comment">/* Damping ratio for open-loop damping */</span></div>
+<div class="line">    },</div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">/* Configure BEMF sensor module */</span></div>
+<div class="line"><span class="keyword">static</span> <span class="keyword">const</span> <a class="code hl_struct" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#structmotor__sensor__cfg__t">motor_sensor_cfg_t</a> g_motor_sensor_bemf_fixed_cfg =</div>
+<div class="line">{</div>
+<div class="line">    .p_context = NULL,</div>
+<div class="line">    .p_extend  = &amp;g_motor_sensor_bemf_fixed_ext_cfg,</div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">/* Control structure */</span></div>
+<div class="line"><span class="keyword">static</span> motor_sensor_bemf_fixed_instance_ctrl_t g_motor_sensor_bemf_fixed_ctrl;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> rm_motor_sensor_bemf_fixed_basic_example (<span class="keywordtype">void</span>)</div>
+<div class="line">{</div>
+<div class="line">    <a class="code hl_enumeration" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> err = FSP_SUCCESS;</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">/* Open and configure the BEMF sensor module */</span></div>
+<div class="line">    err = <a class="code hl_function" href="#gaeb6c2b849dd816105fc2947d6bf3735a">RM_MOTOR_SENSOR_BEMF_FIXED_Open</a>(&amp;g_motor_sensor_bemf_fixed_ctrl, &amp;g_motor_sensor_bemf_fixed_cfg);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">/* Handle any errors. This function should be defined by the user. */</span></div>
+<div class="line">    handle_error(err);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">/* Reset the BEMF sensor module variables */</span></div>
+<div class="line">    err = <a class="code hl_function" href="#ga2a6998eb1e5067a3bfb5411634f168ba">RM_MOTOR_SENSOR_BEMF_FIXED_Reset</a>(&amp;g_motor_sensor_bemf_fixed_ctrl);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    handle_error(err);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">/* Close the BEMF sensor module */</span></div>
+<div class="line">    err = <a class="code hl_function" href="#ga94852c31e1f7ee05bd8a14a2e64eb3c3">RM_MOTOR_SENSOR_BEMF_FIXED_Close</a>(&amp;g_motor_sensor_bemf_fixed_ctrl);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    handle_error(err);</div>
+<div class="line">}</div>
+<div class="line"> </div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1265"></a>
+Advanced Example</h2>
+<p>This example demonstrates the complete usage including angle/speed calculation in a control loop. The FOC module supplies initialized shared data, including motor parameters, per-unit scales, and control periods. The example accepts that data without duplicating its initialization. QINT angle and speed outputs are exchanged with FOC through motor_shared_sensor_data_exchange_t; float output pointers are retained for API compatibility.</p>
+<div class="fragment"><div class="line"> </div>
+<div class="line"><span class="comment">/* Shared data is initialized and supplied by the FOC module. */</span></div>
+<div class="line"><span class="keywordtype">void</span> rm_motor_sensor_bemf_fixed_advanced_example (motor_shared_sensor_data_exchange_t * p_sensor_exchange,</div>
+<div class="line">                                                  <a class="code hl_typedef" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga2919fb22cfa69a2be2526ed10ec90b70">motor_sensor_input_inner_t</a>          * p_inner_data,</div>
+<div class="line">                                                  <a class="code hl_typedef" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga5679d1080cde3e19529ebe1c073c4986">motor_sensor_input_outer_t</a>          * p_outer_data)</div>
+<div class="line">{</div>
+<div class="line">    <a class="code hl_enumeration" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> err = FSP_SUCCESS;</div>
+<div class="line">    <span class="keywordtype">float</span>   * p_speed_el;</div>
+<div class="line">    <span class="keywordtype">float</span>   * p_angle_el;</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">/* Open the BEMF sensor module */</span></div>
+<div class="line">    err = <a class="code hl_function" href="#gaeb6c2b849dd816105fc2947d6bf3735a">RM_MOTOR_SENSOR_BEMF_FIXED_Open</a>(&amp;g_motor_sensor_bemf_fixed_ctrl, &amp;g_motor_sensor_bemf_fixed_cfg);</div>
+<div class="line">    handle_error(err);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">/* Set pointers for angle and speed, and configure shared data */</span></div>
+<div class="line">    err = <a class="code hl_function" href="#ga5f28271143d740b3ea3b2f2ee3464a9a">RM_MOTOR_SENSOR_BEMF_FIXED_AngleSpeedInit</a>(&amp;g_motor_sensor_bemf_fixed_ctrl,</div>
+<div class="line">                                                    &amp;p_speed_el,</div>
+<div class="line">                                                    &amp;p_angle_el,</div>
+<div class="line">                                                    p_sensor_exchange);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    handle_error(err);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">/* Update parameters (e.g., after motor parameter identification) */</span></div>
+<div class="line">    err = <a class="code hl_function" href="#gaed26561be35178fb5e3981b19f4a91ef">RM_MOTOR_SENSOR_BEMF_FIXED_ParameterUpdate</a>(&amp;g_motor_sensor_bemf_fixed_ctrl, &amp;g_motor_sensor_bemf_fixed_cfg);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    handle_error(err);</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">/* Main control loop example */</span></div>
+<div class="line">    <span class="keywordflow">while</span> (<span class="keyword">true</span>)</div>
+<div class="line">    {</div>
+<div class="line">        <span class="comment">/* The FOC module supplies measured currents and voltages through the shared data. */</span></div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">        <span class="comment">/* Calculate angle and speed estimation */</span></div>
+<div class="line">        err = <a class="code hl_function" href="#ga3cbb116cdbec420b354678d93b89de55">RM_MOTOR_SENSOR_BEMF_FIXED_AngleSpeedCalc</a>(&amp;g_motor_sensor_bemf_fixed_ctrl, p_inner_data, p_outer_data);</div>
+<div class="line">        handle_error(err);</div>
+<div class="line"></div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">        <span class="comment">/* Get mechanical position and speed */</span></div>
+<div class="line">        <span class="keywordtype">float</span> pos_mech   = 0.0F;</div>
+<div class="line">        <span class="keywordtype">float</span> speed_mech = 0.0F;</div>
+<div class="line">        err = <a class="code hl_function" href="#ga90031aec5a6a08913dba3dd2d9fde50a">RM_MOTOR_SENSOR_BEMF_FIXED_PositionSpeedGet</a>(&amp;g_motor_sensor_bemf_fixed_ctrl, &amp;pos_mech, &amp;speed_mech);</div>
+<div class="line">        handle_error(err);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">        <span class="comment">/* Use estimated values for motor control */</span></div>
+<div class="line">        <a class="code hl_define" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gaf0afcbc9a110ac9366a811d96ee06029">FSP_PARAMETER_NOT_USED</a>(pos_mech);</div>
+<div class="line">        <a class="code hl_define" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gaf0afcbc9a110ac9366a811d96ee06029">FSP_PARAMETER_NOT_USED</a>(speed_mech);</div>
+<div class="line">    }</div>
+<div class="line">}</div>
+<div class="line"> </div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1266"></a>
+API Usage Examples</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md1267"></a>
+Opening the Module</h3>
+<div class="fragment"><div class="line"> </div>
+<div class="line">    <span class="comment">/* Open and configure the BEMF sensor module */</span></div>
+<div class="line">    err = <a class="code hl_function" href="#gaeb6c2b849dd816105fc2947d6bf3735a">RM_MOTOR_SENSOR_BEMF_FIXED_Open</a>(&amp;g_motor_sensor_bemf_fixed_ctrl, &amp;g_motor_sensor_bemf_fixed_cfg);</div>
+<div class="line"> </div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1268"></a>
+Setting Angle and Speed Pointers</h3>
+<div class="fragment"><div class="line"> </div>
+<div class="line">    <span class="comment">/* Set pointers for angle and speed, and configure shared data */</span></div>
+<div class="line">    err = <a class="code hl_function" href="#ga5f28271143d740b3ea3b2f2ee3464a9a">RM_MOTOR_SENSOR_BEMF_FIXED_AngleSpeedInit</a>(&amp;g_motor_sensor_bemf_fixed_ctrl,</div>
+<div class="line">                                                    &amp;p_speed_el,</div>
+<div class="line">                                                    &amp;p_angle_el,</div>
+<div class="line">                                                    p_sensor_exchange);</div>
+<div class="line"> </div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1269"></a>
+Calculating Angle and Speed</h3>
+<div class="fragment"><div class="line"> </div>
+<div class="line">        <span class="comment">/* Calculate angle and speed estimation */</span></div>
+<div class="line">        err = <a class="code hl_function" href="#ga3cbb116cdbec420b354678d93b89de55">RM_MOTOR_SENSOR_BEMF_FIXED_AngleSpeedCalc</a>(&amp;g_motor_sensor_bemf_fixed_ctrl, p_inner_data, p_outer_data);</div>
+<div class="line">        handle_error(err);</div>
+<div class="line"> </div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1270"></a>
+Getting Mechanical Position and Speed</h3>
+<div class="fragment"><div class="line"> </div>
+<div class="line">        <span class="comment">/* Get mechanical position and speed */</span></div>
+<div class="line">        <span class="keywordtype">float</span> pos_mech   = 0.0F;</div>
+<div class="line">        <span class="keywordtype">float</span> speed_mech = 0.0F;</div>
+<div class="line">        err = <a class="code hl_function" href="#ga90031aec5a6a08913dba3dd2d9fde50a">RM_MOTOR_SENSOR_BEMF_FIXED_PositionSpeedGet</a>(&amp;g_motor_sensor_bemf_fixed_ctrl, &amp;pos_mech, &amp;speed_mech);</div>
+<div class="line">        handle_error(err);</div>
+<div class="line"> </div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1271"></a>
+Updating Parameters</h3>
+<div class="fragment"><div class="line"> </div>
+<div class="line">    <span class="comment">/* Update parameters (e.g., after motor parameter identification) */</span></div>
+<div class="line">    err = <a class="code hl_function" href="#gaed26561be35178fb5e3981b19f4a91ef">RM_MOTOR_SENSOR_BEMF_FIXED_ParameterUpdate</a>(&amp;g_motor_sensor_bemf_fixed_ctrl, &amp;g_motor_sensor_bemf_fixed_cfg);</div>
+<div class="line"> </div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1272"></a>
+Resetting the Module</h3>
+<div class="fragment"><div class="line"> </div>
+<div class="line">    <span class="comment">/* Reset the BEMF sensor module variables */</span></div>
+<div class="line">    err = <a class="code hl_function" href="#ga2a6998eb1e5067a3bfb5411634f168ba">RM_MOTOR_SENSOR_BEMF_FIXED_Reset</a>(&amp;g_motor_sensor_bemf_fixed_ctrl);</div>
+<div class="line"> </div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md1273"></a>
+Closing the Module</h3>
+<div class="fragment"><div class="line"> </div>
+<div class="line">    <span class="comment">/* Close the BEMF sensor module */</span></div>
+<div class="line">    err = <a class="code hl_function" href="#ga94852c31e1f7ee05bd8a14a2e64eb3c3">RM_MOTOR_SENSOR_BEMF_FIXED_Close</a>(&amp;g_motor_sensor_bemf_fixed_ctrl);</div>
+<div class="line"> </div>
+</div><!-- fragment --><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="gaeb6c2b849dd816105fc2947d6bf3735a" name="gaeb6c2b849dd816105fc2947d6bf3735a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaeb6c2b849dd816105fc2947d6bf3735a">&#9670;&#160;</a></span>RM_MOTOR_SENSOR_BEMF_FIXED_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_SENSOR_BEMF_FIXED_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#structmotor__sensor__cfg__t">motor_sensor_cfg_t</a> const *const</td>          <td class="paramname"><span class="paramname"><em>p_cfg</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Opens and configures the Angle Estimation module. Implements <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ae8540108cb23ec660268ce2c2ca6b043">motor_sensor_api_t::open</a>. </p>
+<p>Example: </p><div class="fragment"><div class="line"> </div>
+<div class="line">    <span class="comment">/* Open and configure the BEMF sensor module */</span></div>
+<div class="line">    err = <a class="code hl_function" href="#gaeb6c2b849dd816105fc2947d6bf3735a">RM_MOTOR_SENSOR_BEMF_FIXED_Open</a>(&amp;g_motor_sensor_bemf_fixed_ctrl, &amp;g_motor_sensor_bemf_fixed_cfg);</div>
+<div class="line"> </div>
+</div><!-- fragment --><dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>MTR_ANGL_EST successfully configured. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer, or one or more configuration options is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>Module is already open. This module can only be opened once. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Configuration parameter error. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga94852c31e1f7ee05bd8a14a2e64eb3c3" name="ga94852c31e1f7ee05bd8a14a2e64eb3c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga94852c31e1f7ee05bd8a14a2e64eb3c3">&#9670;&#160;</a></span>RM_MOTOR_SENSOR_BEMF_FIXED_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_SENSOR_BEMF_FIXED_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Disables specified Angle Estimation module. Implements <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#aa5c4c6898d757255d2262aeb914cbe50">motor_sensor_api_t::close</a>. </p>
+<p>Example: </p><div class="fragment"><div class="line"> </div>
+<div class="line">    <span class="comment">/* Close the BEMF sensor module */</span></div>
+<div class="line">    err = <a class="code hl_function" href="#ga94852c31e1f7ee05bd8a14a2e64eb3c3">RM_MOTOR_SENSOR_BEMF_FIXED_Close</a>(&amp;g_motor_sensor_bemf_fixed_ctrl);</div>
+<div class="line"> </div>
+</div><!-- fragment --><dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully closed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga2a6998eb1e5067a3bfb5411634f168ba" name="ga2a6998eb1e5067a3bfb5411634f168ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2a6998eb1e5067a3bfb5411634f168ba">&#9670;&#160;</a></span>RM_MOTOR_SENSOR_BEMF_FIXED_Reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_SENSOR_BEMF_FIXED_Reset </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reset variables of Angle Estimation module. Implements <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#a5c7272435706dcfdd9a6864be3e0736d">motor_sensor_api_t::reset</a>. </p>
+<p>Example: </p><div class="fragment"><div class="line"> </div>
+<div class="line">    <span class="comment">/* Reset the BEMF sensor module variables */</span></div>
+<div class="line">    err = <a class="code hl_function" href="#ga2a6998eb1e5067a3bfb5411634f168ba">RM_MOTOR_SENSOR_BEMF_FIXED_Reset</a>(&amp;g_motor_sensor_bemf_fixed_ctrl);</div>
+<div class="line"> </div>
+</div><!-- fragment --><dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully reset. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaed26561be35178fb5e3981b19f4a91ef" name="gaed26561be35178fb5e3981b19f4a91ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaed26561be35178fb5e3981b19f4a91ef">&#9670;&#160;</a></span>RM_MOTOR_SENSOR_BEMF_FIXED_ParameterUpdate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_SENSOR_BEMF_FIXED_ParameterUpdate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#structmotor__sensor__cfg__t">motor_sensor_cfg_t</a> const *const</td>          <td class="paramname"><span class="paramname"><em>p_cfg</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Update the parameters of Angle&amp;Speed Estimation. Implements <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#a3660fdeb7ee6f2ace34f62b8cfe00c3c">motor_sensor_api_t::parameterUpdate</a>. </p>
+<p>Example: </p><div class="fragment"><div class="line"> </div>
+<div class="line">    <span class="comment">/* Update parameters (e.g., after motor parameter identification) */</span></div>
+<div class="line">    err = <a class="code hl_function" href="#gaed26561be35178fb5e3981b19f4a91ef">RM_MOTOR_SENSOR_BEMF_FIXED_ParameterUpdate</a>(&amp;g_motor_sensor_bemf_fixed_ctrl, &amp;g_motor_sensor_bemf_fixed_cfg);</div>
+<div class="line"> </div>
+</div><!-- fragment --><dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully data is update. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga5f28271143d740b3ea3b2f2ee3464a9a" name="ga5f28271143d740b3ea3b2f2ee3464a9a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5f28271143d740b3ea3b2f2ee3464a9a">&#9670;&#160;</a></span>RM_MOTOR_SENSOR_BEMF_FIXED_AngleSpeedInit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_SENSOR_BEMF_FIXED_AngleSpeedInit </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float **</td>          <td class="paramname"><span class="paramname"><em>pp_speed</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float **</td>          <td class="paramname"><span class="paramname"><em>pp_angle</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#gac4b190661cfe803ea577ebdac1302352">motor_sensor_data_exchange_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_out_extra_data</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets pointers to angle and speed variables, and configures extra data structures for the BEMF observer. </p>
+<p>Example: </p><div class="fragment"><div class="line"> </div>
+<div class="line">    <span class="comment">/* Set pointers for angle and speed, and configure shared data */</span></div>
+<div class="line">    err = <a class="code hl_function" href="#ga5f28271143d740b3ea3b2f2ee3464a9a">RM_MOTOR_SENSOR_BEMF_FIXED_AngleSpeedInit</a>(&amp;g_motor_sensor_bemf_fixed_ctrl,</div>
+<div class="line">                                                    &amp;p_speed_el,</div>
+<div class="line">                                                    &amp;p_angle_el,</div>
+<div class="line">                                                    p_sensor_exchange);</div>
+<div class="line"> </div>
+</div><!-- fragment --><p>This function initializes pointer outputs for speed and angle, sets up shared data pointers for communication between control layers, and updates motor parameters from the inner loop input. It also triggers parameter recalculation for the observer.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to motor angle control structure. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">pp_speed</td><td>Pointer to output variable for speed pointer. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">pp_angle</td><td>Pointer to output variable for angle pointer. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_out_extra_data</td><td>Pointer to extra output data structure pointer.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully set pointers. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga3cbb116cdbec420b354678d93b89de55" name="ga3cbb116cdbec420b354678d93b89de55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3cbb116cdbec420b354678d93b89de55">&#9670;&#160;</a></span>RM_MOTOR_SENSOR_BEMF_FIXED_AngleSpeedCalc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_SENSOR_BEMF_FIXED_AngleSpeedCalc </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga2919fb22cfa69a2be2526ed10ec90b70">motor_sensor_input_inner_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_input_inner</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga5679d1080cde3e19529ebe1c073c4986">motor_sensor_input_outer_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_input_outer</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calculates angle and speed using BEMF observer and open-loop estimator. </p>
+<p>Example: </p><div class="fragment"><div class="line"> </div>
+<div class="line">        <span class="comment">/* Calculate angle and speed estimation */</span></div>
+<div class="line">        err = <a class="code hl_function" href="#ga3cbb116cdbec420b354678d93b89de55">RM_MOTOR_SENSOR_BEMF_FIXED_AngleSpeedCalc</a>(&amp;g_motor_sensor_bemf_fixed_ctrl, p_inner_data, p_outer_data);</div>
+<div class="line">        handle_error(err);</div>
+<div class="line"> </div>
+</div><!-- fragment --><p>This function estimates the rotor angle and speed based on motor feedback and control mode. It updates internal references and manages open-loop/PI transitions.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to motor angle control structure. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_input_inner</td><td>Pointer to inner loop input data. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_input_outer</td><td>Pointer to outer loop input data.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Calculation successful. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer or not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga90031aec5a6a08913dba3dd2d9fde50a" name="ga90031aec5a6a08913dba3dd2d9fde50a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga90031aec5a6a08913dba3dd2d9fde50a">&#9670;&#160;</a></span>RM_MOTOR_SENSOR_BEMF_FIXED_PositionSpeedGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_SENSOR_BEMF_FIXED_PositionSpeedGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *const</td>          <td class="paramname"><span class="paramname"><em>p_pos</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *const</td>          <td class="paramname"><span class="paramname"><em>p_speed</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retrieves the rotor position and speed in mechanical [rad] and [rad/s]. </p>
+<p>Example: </p><div class="fragment"><div class="line"> </div>
+<div class="line">        <span class="comment">/* Get mechanical position and speed */</span></div>
+<div class="line">        <span class="keywordtype">float</span> pos_mech   = 0.0F;</div>
+<div class="line">        <span class="keywordtype">float</span> speed_mech = 0.0F;</div>
+<div class="line">        err = <a class="code hl_function" href="#ga90031aec5a6a08913dba3dd2d9fde50a">RM_MOTOR_SENSOR_BEMF_FIXED_PositionSpeedGet</a>(&amp;g_motor_sensor_bemf_fixed_ctrl, &amp;pos_mech, &amp;speed_mech);</div>
+<div class="line">        handle_error(err);</div>
+<div class="line"> </div>
+</div><!-- fragment --><p>This function calculates the mechanical speed from the internal electrical speed state, converting it using the motor's pole pair count. The position output is currently not implemented.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the motor sensor control instance. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_pos</td><td>Pointer to store the calculated mechanical position [rad]. (Currently not implemented.) </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_speed</td><td>Pointer to store the calculated mechanical speed [rad/s].</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Calculation successful. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer or not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents"><ul class="page-outline" data-fsp-custom-page-outline>
+<li id="nav-header-func-members"><div class="item"><span class="arrow" style="padding-left: 0px"></span><a href="#header-func-members">Functions</a></div></li>
+<li id="nav-header-details"><div class="item"><span class="arrow" style="padding-left: 0px"></span><a href="#header-details">Detailed Description</a></div></li>
+<li id="nav-rm_motor_sensor_bemf_fixed-overview"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#rm_motor_sensor_bemf_fixed-overview">Overview</a></div></li>
+<li id="nav-rm_motor_sensor_bemf_fixed-features"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#rm_motor_sensor_bemf_fixed-features">Features</a></div></li>
+<li id="nav-rm_motor_sensor_bemf_fixed-configuration"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#rm_motor_sensor_bemf_fixed-configuration">Configuration</a></div></li>
+<li id="nav-autotoc_md1258"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#autotoc_md1258">BEMF Observer Parameters</a></div></li>
+<li id="nav-autotoc_md1259"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#autotoc_md1259">Open-Loop Parameters</a></div></li>
+<li id="nav-build-time-configurations-for-rm_motor_sensor_bemf_fixed"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#build-time-configurations-for-rm_motor_sensor_bemf_fixed">Build Time Configurations for rm_motor_sensor_bemf_fixed</a></div></li>
+<li id="nav-configurations-for-module_middleware_motor_sensor_on_motor_sensor_bemf_fixed"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#configurations-for-module_middleware_motor_sensor_on_motor_sensor_bemf_fixed">Configurations for Motor &gt; RAMP (Rapidly Adaptable Motor Control Platform) &gt; Motor Angle and Speed Calculation with BEMF sensors fixed (rm_motor_sensor_bemf_fixed)</a></div></li>
+<li id="nav-rm_motor_sensor_bemf_fixed-pin-configuration"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#rm_motor_sensor_bemf_fixed-pin-configuration">Pin Configuration</a></div></li>
+<li id="nav-rm_motor_sensor_bemf_fixed-usage_notes"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#rm_motor_sensor_bemf_fixed-usage_notes">Usage Notes</a></div></li>
+<li id="nav-autotoc_md1260"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#autotoc_md1260">Fixed-point Build</a></div></li>
+<li id="nav-autotoc_md1261"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#autotoc_md1261">Startup Sequence</a></div></li>
+<li id="nav-autotoc_md1262"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#autotoc_md1262">Parameter Tuning</a></div></li>
+<li id="nav-autotoc_md1263"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#autotoc_md1263">Open-Loop Damping</a></div></li>
+<li id="nav-rm_motor_sensor_bemf_fixed-limitations"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#rm_motor_sensor_bemf_fixed-limitations">Limitations</a></div></li>
+<li id="nav-rm_motor_sensor_bemf_fixed-examples"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#rm_motor_sensor_bemf_fixed-examples">Examples</a></div></li>
+<li id="nav-autotoc_md1264"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#autotoc_md1264">Basic Example</a></div></li>
+<li id="nav-autotoc_md1265"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#autotoc_md1265">Advanced Example</a></div></li>
+<li id="nav-autotoc_md1266"><div class="item"><span class="arrow" style="padding-left: 16px"><span class="arrowhead opened"></span></span><a href="#autotoc_md1266">API Usage Examples</a></div></li>
+<li id="nav-autotoc_md1267"><div class="item"><span class="arrow" style="padding-left: 32px"></span><a href="#autotoc_md1267">Opening the Module</a></div></li>
+<li id="nav-autotoc_md1268"><div class="item"><span class="arrow" style="padding-left: 32px"></span><a href="#autotoc_md1268">Setting Angle and Speed Pointers</a></div></li>
+<li id="nav-autotoc_md1269"><div class="item"><span class="arrow" style="padding-left: 32px"></span><a href="#autotoc_md1269">Calculating Angle and Speed</a></div></li>
+<li id="nav-autotoc_md1270"><div class="item"><span class="arrow" style="padding-left: 32px"></span><a href="#autotoc_md1270">Getting Mechanical Position and Speed</a></div></li>
+<li id="nav-autotoc_md1271"><div class="item"><span class="arrow" style="padding-left: 32px"></span><a href="#autotoc_md1271">Updating Parameters</a></div></li>
+<li id="nav-autotoc_md1272"><div class="item"><span class="arrow" style="padding-left: 32px"></span><a href="#autotoc_md1272">Resetting the Module</a></div></li>
+<li id="nav-autotoc_md1273"><div class="item"><span class="arrow" style="padding-left: 32px"></span><a href="#autotoc_md1273">Closing the Module</a></div></li>
+<li id="nav-header-doc-func-members"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#header-doc-func-members">Function Documentation</a></div></li>
+<li id="nav-gaeb6c2b849dd816105fc2947d6bf3735a"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#gaeb6c2b849dd816105fc2947d6bf3735a">RM_MOTOR_SENSOR_BEMF_FIXED_Open()</a></div></li>
+<li id="nav-ga94852c31e1f7ee05bd8a14a2e64eb3c3"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga94852c31e1f7ee05bd8a14a2e64eb3c3">RM_MOTOR_SENSOR_BEMF_FIXED_Close()</a></div></li>
+<li id="nav-ga2a6998eb1e5067a3bfb5411634f168ba"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga2a6998eb1e5067a3bfb5411634f168ba">RM_MOTOR_SENSOR_BEMF_FIXED_Reset()</a></div></li>
+<li id="nav-gaed26561be35178fb5e3981b19f4a91ef"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#gaed26561be35178fb5e3981b19f4a91ef">RM_MOTOR_SENSOR_BEMF_FIXED_ParameterUpdate()</a></div></li>
+<li id="nav-ga5f28271143d740b3ea3b2f2ee3464a9a"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga5f28271143d740b3ea3b2f2ee3464a9a">RM_MOTOR_SENSOR_BEMF_FIXED_AngleSpeedInit()</a></div></li>
+<li id="nav-ga3cbb116cdbec420b354678d93b89de55"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga3cbb116cdbec420b354678d93b89de55">RM_MOTOR_SENSOR_BEMF_FIXED_AngleSpeedCalc()</a></div></li>
+<li id="nav-ga90031aec5a6a08913dba3dd2d9fde50a"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga90031aec5a6a08913dba3dd2d9fde50a">RM_MOTOR_SENSOR_BEMF_FIXED_PositionSpeedGet()</a></div></li>
+</ul></div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.14.0-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+      <li class="footer">FSP Release v6.7.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+<script src="search/lunrclient.js"></script>
+</body>
+</html>

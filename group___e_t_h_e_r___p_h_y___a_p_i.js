@@ -22,21 +22,20 @@ var group___e_t_h_e_r___p_h_y___a_p_i =
       [ "type", "group___e_t_h_e_r___p_h_y___a_p_i.html#a199fb48c0853971581d7156958e881b8", null ]
     ] ],
     [ "ether_phy_api_t", "group___e_t_h_e_r___p_h_y___a_p_i.html#structether__phy__api__t", [
-      [ "open", "group___e_t_h_e_r___p_h_y___a_p_i.html#aa566d14c1e722f4b1abdd65bae92393e", null ],
-      [ "close", "group___e_t_h_e_r___p_h_y___a_p_i.html#a2b473db67f11af9cfafc790727c0660a", null ],
-      [ "chipInit", "group___e_t_h_e_r___p_h_y___a_p_i.html#a2b29375fbcbb38ee52182c41e2eef170", null ],
-      [ "read", "group___e_t_h_e_r___p_h_y___a_p_i.html#a3277c2961f534a7b8ae6c85fc4869e07", null ],
-      [ "write", "group___e_t_h_e_r___p_h_y___a_p_i.html#a445821efa6ddb204376956458f0d04aa", null ],
-      [ "startAutoNegotiate", "group___e_t_h_e_r___p_h_y___a_p_i.html#ae7f449454459fc8ec9a3c14c0c6238ea", null ],
-      [ "linkPartnerAbilityGet", "group___e_t_h_e_r___p_h_y___a_p_i.html#a0dd6047b8aa7ad85139ec4f4e6abb3fc", null ],
-      [ "linkStatusGet", "group___e_t_h_e_r___p_h_y___a_p_i.html#ae2dabb88baba5326509f297e44b35f92", null ]
+      [ "open", "group___e_t_h_e_r___p_h_y___a_p_i.html#a5d40b6c88461a9745eb9107b301172f9", null ],
+      [ "close", "group___e_t_h_e_r___p_h_y___a_p_i.html#ad2ead2fd8ab21ba1994b254264751ddb", null ],
+      [ "chipInit", "group___e_t_h_e_r___p_h_y___a_p_i.html#a452bf9e792ddedb34fa5d6c89a5bfe1e", null ],
+      [ "read", "group___e_t_h_e_r___p_h_y___a_p_i.html#ab0cdebe8d1c1353bfdcab6d435ddcaaa", null ],
+      [ "write", "group___e_t_h_e_r___p_h_y___a_p_i.html#a678346e850a0802acca612dd3735db4b", null ],
+      [ "startAutoNegotiate", "group___e_t_h_e_r___p_h_y___a_p_i.html#aa7d62af5452242128fdc91e89d5b1c02", null ],
+      [ "linkPartnerAbilityGet", "group___e_t_h_e_r___p_h_y___a_p_i.html#a32f037e5ffe159e0dc6421ba07139d8e", null ],
+      [ "linkStatusGet", "group___e_t_h_e_r___p_h_y___a_p_i.html#a4dadf57a7079d3bca7cbfa28ce8c59e0", null ]
     ] ],
     [ "ether_phy_instance_t", "group___e_t_h_e_r___p_h_y___a_p_i.html#structether__phy__instance__t", [
       [ "p_ctrl", "group___e_t_h_e_r___p_h_y___a_p_i.html#aa038161c98da2c0d2149e2a76416b7de", null ],
       [ "p_cfg", "group___e_t_h_e_r___p_h_y___a_p_i.html#a930f1d149827484398230529b8cbffc7", null ],
       [ "p_api", "group___e_t_h_e_r___p_h_y___a_p_i.html#a7d127f0f108bb037be0e02a5ef260735", null ]
     ] ],
-    [ "ether_phy_ctrl_t", "group___e_t_h_e_r___p_h_y___a_p_i.html#ga3896c518dba03a28855c9a86f747e03c", null ],
     [ "ether_phy_lsi_type_t", "group___e_t_h_e_r___p_h_y___a_p_i.html#ga52ba7820524fdf3472ec06b109d4e9a5", [
       [ "ETHER_PHY_LSI_TYPE_DEFAULT", "group___e_t_h_e_r___p_h_y___a_p_i.html#gga52ba7820524fdf3472ec06b109d4e9a5af54eff8466eb8c190b1f5ed76a89154b", null ],
       [ "ETHER_PHY_LSI_TYPE_KSZ8091RNB", "group___e_t_h_e_r___p_h_y___a_p_i.html#gga52ba7820524fdf3472ec06b109d4e9a5a0b6ce5fcecaa476b673310ed1369c3a3", null ],

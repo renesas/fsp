@@ -8,7 +8,7 @@ var group___t_m_l =
       [ "open", "group___t_m_l.html#a8a75e79b81b5f27cf07f4811f3d8915c", null ],
       [ "p_cfg", "group___t_m_l.html#a998c4e91a8ef3eb35545c16fe6a2534b", null ],
       [ "channel_mask", "group___t_m_l.html#abc7c39990e565f196633be8240d60225", null ],
-      [ "p_callback", "group___t_m_l.html#af801e77c5d1e75520623ea6ea11c0888", null ],
+      [ "p_callback", "group___t_m_l.html#ac6500b2adeeee63517a3e13327a7b6cb", null ],
       [ "p_context", "group___t_m_l.html#aa36d1387104e468a46cbc82a26287431", null ]
     ] ],
     [ "tml_clock_t", "group___t_m_l.html#ga22eff268fd61dc006f8591e02c415c9c", [

@@ -19,7 +19,7 @@ var group___p_d_m___a_p_i =
       [ "pcm_width", "group___p_d_m___a_p_i.html#a5ef7c8d0fc16829d08bf291a64b996b7", null ],
       [ "pcm_edge", "group___p_d_m___a_p_i.html#ab612a5c37643d9c506a10a9967b887c8", null ],
       [ "p_transfer_rx", "group___p_d_m___a_p_i.html#ad25f36a51d384189ebc129a471f88c4c", null ],
-      [ "p_callback", "group___p_d_m___a_p_i.html#aee193c08a4d958f6dc4905479594109f", null ],
+      [ "p_callback", "group___p_d_m___a_p_i.html#a0e5ba1975dde3e59fbe01c2e72fa1204", null ],
       [ "p_context", "group___p_d_m___a_p_i.html#a21fafde266ee885ba6d43453051344f6", null ],
       [ "p_extend", "group___p_d_m___a_p_i.html#abff3295dd414d671e7c75d538d657cf7", null ],
       [ "dat_ipl", "group___p_d_m___a_p_i.html#a298ee7b058b5cddae6a30ac90a093818", null ],
@@ -30,22 +30,21 @@ var group___p_d_m___a_p_i =
       [ "err_irq", "group___p_d_m___a_p_i.html#a2f4774f5b5da972990370a2efbeae9f3", null ]
     ] ],
     [ "pdm_api_t", "group___p_d_m___a_p_i.html#structpdm__api__t", [
-      [ "open", "group___p_d_m___a_p_i.html#a9144eb5d334c37cba16c54a931ff0b39", null ],
-      [ "start", "group___p_d_m___a_p_i.html#abf43fd87ed8c5bdaccb5474009fa6006", null ],
-      [ "stop", "group___p_d_m___a_p_i.html#ad8342d4be5d02082a860b08303d0478c", null ],
-      [ "soundDetectionEnable", "group___p_d_m___a_p_i.html#a7505ff95fb609170382ac5c91db60abf", null ],
-      [ "soundDetectionDisable", "group___p_d_m___a_p_i.html#ac73ccdf3b6695640bf0abfc5ecbd3570", null ],
-      [ "read", "group___p_d_m___a_p_i.html#ac5a449eb8492fef49421d8e3babf205f", null ],
-      [ "statusGet", "group___p_d_m___a_p_i.html#a2b1840e35134d539722e741e0b00042c", null ],
-      [ "close", "group___p_d_m___a_p_i.html#a37bb473e04c42ef4dc01e03f6c52ce75", null ],
-      [ "callbackSet", "group___p_d_m___a_p_i.html#a4d32e65923124bdd22cc0a241402995a", null ]
+      [ "open", "group___p_d_m___a_p_i.html#ad6e864551cc79e5d5933237f31ba6580", null ],
+      [ "start", "group___p_d_m___a_p_i.html#a2cc152e25242a432413daa4a652e7c62", null ],
+      [ "stop", "group___p_d_m___a_p_i.html#aedbc1f1ed13a9e4e090254133d966fbd", null ],
+      [ "soundDetectionEnable", "group___p_d_m___a_p_i.html#a4e4f3b7cd65b479a309a580bf2edb681", null ],
+      [ "soundDetectionDisable", "group___p_d_m___a_p_i.html#a9f2a66c2ea23ba621f7026a43d4c9cd9", null ],
+      [ "read", "group___p_d_m___a_p_i.html#a68dd6787e8a7de0991f16137602fa4f3", null ],
+      [ "statusGet", "group___p_d_m___a_p_i.html#a5b0f86aa30e74e3a78faa3eedcbdfc81", null ],
+      [ "close", "group___p_d_m___a_p_i.html#a47163023da163b511b0b8c389bbd27fa", null ],
+      [ "callbackSet", "group___p_d_m___a_p_i.html#a5d88eb14eac83db35ca99d0117e5099a", null ]
     ] ],
     [ "pdm_instance_t", "group___p_d_m___a_p_i.html#structpdm__instance__t", [
       [ "p_ctrl", "group___p_d_m___a_p_i.html#a3c9a2ef616d009192da8185b064ba3ab", null ],
       [ "p_cfg", "group___p_d_m___a_p_i.html#aa7507f32d16aa2574b645cd8ac720e30", null ],
       [ "p_api", "group___p_d_m___a_p_i.html#a82eac8296ce13d4a73f461bd10bf9242", null ]
     ] ],
-    [ "pdm_ctrl_t", "group___p_d_m___a_p_i.html#ga16be2346ab1fd4d3929228a28914430c", null ],
     [ "pdm_pcm_width_t", "group___p_d_m___a_p_i.html#gac80768e70548497f4a739b84d0af572f", [
       [ "PDM_PCM_WIDTH_20_BITS_0_18", "group___p_d_m___a_p_i.html#ggac80768e70548497f4a739b84d0af572fa66dcfd2b5e3f5c788bf30d09e33ecea9", null ],
       [ "PDM_PCM_WIDTH_20_BITS_1_18", "group___p_d_m___a_p_i.html#ggac80768e70548497f4a739b84d0af572fa5c1961f77255f5cc1e9b10bb2eb7a610", null ],

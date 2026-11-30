@@ -7,7 +7,13 @@ var group___d_i_s_p_l_a_y___a_p_i =
       [ "sync_width", "group___d_i_s_p_l_a_y___a_p_i.html#aa7296f26f5b561467c74da65ad199312", null ],
       [ "sync_polarity", "group___d_i_s_p_l_a_y___a_p_i.html#a0c17403d02742ce4c0dc663c410047c2", null ]
     ] ],
-    [ "display_color_t", "group___d_i_s_p_l_a_y___a_p_i.html#structdisplay__color__t", null ],
+    [ "display_color_t", "group___d_i_s_p_l_a_y___a_p_i.html#structdisplay__color__t", [
+      [ "argb", "group___d_i_s_p_l_a_y___a_p_i.html#a1b69a6eba54c1594aec7278d03b38328", null ],
+      [ "b", "group___d_i_s_p_l_a_y___a_p_i.html#a35008b0c3e4ad4428f9756b821afaa88", null ],
+      [ "g", "group___d_i_s_p_l_a_y___a_p_i.html#a20519352b05f54363cdb5546f34568ec", null ],
+      [ "r", "group___d_i_s_p_l_a_y___a_p_i.html#a93f4251f7c5a360b07e456790c20cbc5", null ],
+      [ "a", "group___d_i_s_p_l_a_y___a_p_i.html#a947a7b6fcb2b0f86e3cbdecfdbe262bf", null ]
+    ] ],
     [ "display_coordinate_t", "group___d_i_s_p_l_a_y___a_p_i.html#structdisplay__coordinate__t", [
       [ "x", "group___d_i_s_p_l_a_y___a_p_i.html#a339bbe221a09feba4ac389d8e9fc06ad", null ],
       [ "y", "group___d_i_s_p_l_a_y___a_p_i.html#a1ddcda3c2e18db3982c2a5edbe7fac9a", null ]
@@ -92,7 +98,7 @@ var group___d_i_s_p_l_a_y___a_p_i =
       [ "line_detect_irq", "group___d_i_s_p_l_a_y___a_p_i.html#a335946e69d18bab7d1d19f80f1d18906", null ],
       [ "underflow_1_irq", "group___d_i_s_p_l_a_y___a_p_i.html#a6d5a1539547d96032d069b293816c5b2", null ],
       [ "underflow_2_irq", "group___d_i_s_p_l_a_y___a_p_i.html#a339c532a3d62b28af846be326a5b4ac2", null ],
-      [ "p_callback", "group___d_i_s_p_l_a_y___a_p_i.html#ae33f2048706974d3603dc41b9309d577", null ],
+      [ "p_callback", "group___d_i_s_p_l_a_y___a_p_i.html#a6b5b8aae5a54ad42dcb5da801e1b68e0", null ],
       [ "p_context", "group___d_i_s_p_l_a_y___a_p_i.html#abc5efd0167afc0580a2edbfe517b43ad", null ],
       [ "p_extend", "group___d_i_s_p_l_a_y___a_p_i.html#a3efcb593d49cab8768fe8acff349881d", null ]
     ] ],
@@ -110,24 +116,23 @@ var group___d_i_s_p_l_a_y___a_p_i =
       [ "fade_status", "group___d_i_s_p_l_a_y___a_p_i.html#a25afab0ed85e1453eb6a3aa07c1db10a", null ]
     ] ],
     [ "display_api_t", "group___d_i_s_p_l_a_y___a_p_i.html#structdisplay__api__t", [
-      [ "open", "group___d_i_s_p_l_a_y___a_p_i.html#af8ce6bc891272717179b56585a4cc0ea", null ],
-      [ "close", "group___d_i_s_p_l_a_y___a_p_i.html#aa281796ae7bfbb1d00a1b933ce133f84", null ],
-      [ "start", "group___d_i_s_p_l_a_y___a_p_i.html#aaa947aabb12b342b84b5f801de4ad7b2", null ],
-      [ "stop", "group___d_i_s_p_l_a_y___a_p_i.html#abc61ac909f456d4f2606b6a4bc4644fe", null ],
-      [ "layerChange", "group___d_i_s_p_l_a_y___a_p_i.html#ac012f204038e500efa90632c7c8ce5a8", null ],
-      [ "bufferChange", "group___d_i_s_p_l_a_y___a_p_i.html#a6551b58832a32c7767f078ee7bce31ac", null ],
-      [ "correction", "group___d_i_s_p_l_a_y___a_p_i.html#a33e37feda5af926e37370700569d0450", null ],
-      [ "clut", "group___d_i_s_p_l_a_y___a_p_i.html#a5a2c9cd2bae48a2a69da0bbc45cb340f", null ],
-      [ "clutEdit", "group___d_i_s_p_l_a_y___a_p_i.html#adf095eb456db9e413a39ce5cb6042ced", null ],
-      [ "colorKeySet", "group___d_i_s_p_l_a_y___a_p_i.html#a3aa694c063096d84506f63d604c6c18b", null ],
-      [ "statusGet", "group___d_i_s_p_l_a_y___a_p_i.html#a58901881db804c805aa9dbe363200393", null ]
+      [ "open", "group___d_i_s_p_l_a_y___a_p_i.html#acd39d9440b514e043aa9515a0c8a20bf", null ],
+      [ "close", "group___d_i_s_p_l_a_y___a_p_i.html#a43a6e78e69325069a287ef020f19b78b", null ],
+      [ "start", "group___d_i_s_p_l_a_y___a_p_i.html#a324a4e77fb29b8edde47bd977919b028", null ],
+      [ "stop", "group___d_i_s_p_l_a_y___a_p_i.html#a03ba2b5c81d7b113a6bfe34e91390282", null ],
+      [ "layerChange", "group___d_i_s_p_l_a_y___a_p_i.html#ac8585c865663aa4089643b6dc6d4c2b8", null ],
+      [ "bufferChange", "group___d_i_s_p_l_a_y___a_p_i.html#afacf1a3588a8e40c21dcd193b4933f9f", null ],
+      [ "correction", "group___d_i_s_p_l_a_y___a_p_i.html#a4842d708ebf2bec2152760b627b62de8", null ],
+      [ "clut", "group___d_i_s_p_l_a_y___a_p_i.html#afb16a851e6b408761ea86fb1ee9bf830", null ],
+      [ "clutEdit", "group___d_i_s_p_l_a_y___a_p_i.html#ade4a9b220bc6d12e7393f1a7682253ea", null ],
+      [ "colorKeySet", "group___d_i_s_p_l_a_y___a_p_i.html#ae4e2d52655928d35abd114bcd805431f", null ],
+      [ "statusGet", "group___d_i_s_p_l_a_y___a_p_i.html#af3b3645bd7970f566b19e940ef59b556", null ]
     ] ],
     [ "display_instance_t", "group___d_i_s_p_l_a_y___a_p_i.html#structdisplay__instance__t", [
       [ "p_ctrl", "group___d_i_s_p_l_a_y___a_p_i.html#a793d312d7e6559d3a1874de04c43f4c6", null ],
       [ "p_cfg", "group___d_i_s_p_l_a_y___a_p_i.html#a553be4212c35515753b2173a6b1d24df", null ],
       [ "p_api", "group___d_i_s_p_l_a_y___a_p_i.html#ac7e150a0e2ee8ee616365f4f351aa0a8", null ]
     ] ],
-    [ "display_ctrl_t", "group___d_i_s_p_l_a_y___a_p_i.html#gafff5c06483fd448fc33c2e2302602d5f", null ],
     [ "display_frame_layer_t", "group___d_i_s_p_l_a_y___a_p_i.html#ga364ba16397d9d24efb92170246c024ab", [
       [ "DISPLAY_FRAME_LAYER_1", "group___d_i_s_p_l_a_y___a_p_i.html#gga364ba16397d9d24efb92170246c024aba51c83734d0c0b788dda73e597e534095", null ],
       [ "DISPLAY_FRAME_LAYER_2", "group___d_i_s_p_l_a_y___a_p_i.html#gga364ba16397d9d24efb92170246c024abaa8909f0860fc041b67bc8df8ceba4143", null ]

@@ -1,0 +1,1121 @@
+<!-- HTML header for doxygen 1.14.0-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>RA FSP Documentation: SMCI (r_sci_b_smci)</title>
+<link rel="icon" href="favicon.ico" type="image/x-icon" />
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css"/>
+<link href="fsp_sidebar_resize.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript">
+	DoxygenAwesomeDarkModeToggle.init()
+</script>
+<script type="text/javascript" src="fsp_doxygen_overrides.js"></script>
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+<script type="text/javascript" src="search/lunr.js"></script>
+    <script src="search/lunr_index.js"></script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+	<td id="projectlogo">
+	 <img class="fsp-logo-light" alt="Logo" src="renesas_logomark_blue.webp"/>
+	 <img class="fsp-logo-dark" alt="Logo" src="renesas_logomark_white.webp"/>
+	</td>
+  <td id="projectalign">
+	<div id="projectname">RA FSP Documentation<span id="projectnumber">Release v6.7.0</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Search',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('group___s_c_i___b___s_m_c_i.html','',''); });
+</script>
+<div id="container">
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  const highlightSearchTerms = () => {
+    const context = document.querySelector("div.contents");
+    const query = new URLSearchParams(window.location.search).get("highlight");
+    if (!context || !query || context.dataset.searchHighlightState) {
+      // There is no content area or search query, or if highlighting was already done
+      return;
+    }
+    if (typeof Mark === "undefined") {
+      console.warn("Mark.js failed to load");
+      return;
+    }
+    const terms = [...new Set((query.match(/[a-z0-9_]+/gi) || [])
+      .map((term) => term.toLowerCase())
+      .filter((term) => term.length <= 100))].slice(0, 20); // Extract search terms
+    if (!terms.length) {
+      return;
+    }
+    context.dataset.searchHighlightState = "running";
+    const text = context.textContent;
+    const ranges = [];
+    // Limit highlighting to 8 matches to prevent highlighting huge area of page for common terms
+    const expression = new RegExp(terms.sort((a, b) => b.length - a.length)
+      .join("|"), "gi");
+    let match;
+    while (ranges.length < 8 && (match = expression.exec(text)) !== null) {
+      // Record the positions of the match in the text
+      ranges.push({ start: match.index, length: match[0].length });
+      if (match[0].length === 0) expression.lastIndex++;
+    }
+    if (!ranges.length) {
+      delete context.dataset.searchHighlightState;
+      return;
+    }
+    new Mark(context).markRanges(ranges, {
+      className: "search-highlight",
+      done: () => {
+        context.dataset.searchHighlightState = "done";
+        setTimeout(() => {
+          // In case match was in collasible table, expand the relevant rows to make the match/highlight visible
+          const headersToOpen = new Set();
+          for (const mark of context.querySelectorAll("mark.search-highlight")) {
+            const row = mark.closest("tr"); // Closest table row containing the mark
+            // Check if the row has a class indicating its tree level and item number
+            const itemMatch = row && [...row.classList].map((className) =>
+              className.match(/^tree_lvl_([0-9]+)_item$/)
+            ).find((match) => match);
+            if (!itemMatch) {
+              continue;
+            }
+            const headers = [];
+            // Walk backwards through the table to find all parent headers to expand
+            for (let level = Number(itemMatch[1]); level > 0; level--) {
+              let header = row.previousElementSibling;
+              while (header && !header.classList.contains(`tree_lvl_${level}`)) {
+                header = header.previousElementSibling;
+              }
+              if (header) {
+                headers.unshift(header);
+              }
+            }
+            headers.forEach((header) => headersToOpen.add(header));
+          }
+          // Expand all parent headers to make the highlighted matches visible
+          headersToOpen.forEach((header) => {
+            const chevron = header.querySelector(".chevron-collapsed, .chevron-expanded");
+            const isCollapsed = chevron && chevron.classList.contains("chevron-collapsed");
+            if (isCollapsed) {
+              header.click();
+            }
+          });
+          for (const mark of context.querySelectorAll("mark.search-highlight")) {
+            const row = mark.closest("tr");
+            if (row) {
+              row.style.display = ""; // A handler can re-hide the item while opening its parent.
+            }
+          }
+          const firstMark = [...context.querySelectorAll("mark.search-highlight")] // Find the first mark element that is actually visible
+            .find((mark) => mark.getClientRects().length > 0);
+          if (firstMark) {
+            firstMark.scrollIntoView({block: "center"}); // Scroll to the first visible match
+          }
+        }, 0);
+      }
+    });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", highlightSearchTerms);
+  } else {
+    highlightSearchTerms();
+  }
+  window.addEventListener("load", highlightSearchTerms, {once: true});
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">SMCI (r_sci_b_smci) <div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___c_o_n_n_e_c_t_i_v_i_t_y___m_o_d_u_l_e_s.html">Connectivity</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga1fd7bdc9a5aced6c87b1dd4aa14eda44" id="r_ga1fd7bdc9a5aced6c87b1dd4aa14eda44"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1fd7bdc9a5aced6c87b1dd4aa14eda44">R_SCI_B_SMCI_Open</a> (<a class="el" href="group___s_m_c_i___a_p_i.html#ga57de10ab58c1265be3227fa2f8cf9fd1">smci_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___s_m_c_i___a_p_i.html#structsmci__cfg__t">smci_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="memitem:gaba14bf55ad2bfe5a2b1c60197e813d09" id="r_gaba14bf55ad2bfe5a2b1c60197e813d09"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaba14bf55ad2bfe5a2b1c60197e813d09">R_SCI_B_SMCI_Write</a> (<a class="el" href="group___s_m_c_i___a_p_i.html#ga57de10ab58c1265be3227fa2f8cf9fd1">smci_ctrl_t</a> *const p_api_ctrl, uint8_t const *const p_src, uint32_t const bytes)</td></tr>
+<tr class="memitem:gad9c57961ab33d0d03d3f5ae407a25718" id="r_gad9c57961ab33d0d03d3f5ae407a25718"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad9c57961ab33d0d03d3f5ae407a25718">R_SCI_B_SMCI_Read</a> (<a class="el" href="group___s_m_c_i___a_p_i.html#ga57de10ab58c1265be3227fa2f8cf9fd1">smci_ctrl_t</a> *const p_api_ctrl, uint8_t *const p_dest, uint32_t const bytes)</td></tr>
+<tr class="memitem:gaa1039895a857ed1b07794c581e326198" id="r_gaa1039895a857ed1b07794c581e326198"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaa1039895a857ed1b07794c581e326198">R_SCI_B_SMCI_TransferModeSet</a> (<a class="el" href="group___s_m_c_i___a_p_i.html#ga57de10ab58c1265be3227fa2f8cf9fd1">smci_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___s_m_c_i___a_p_i.html#structsmci__transfer__mode__t">smci_transfer_mode_t</a> const *const p_transfer_mode_params)</td></tr>
+<tr class="memitem:ga042b1da662d957745eb5732d0adc3eed" id="r_ga042b1da662d957745eb5732d0adc3eed"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga042b1da662d957745eb5732d0adc3eed">R_SCI_B_SMCI_BaudSet</a> (<a class="el" href="group___s_m_c_i___a_p_i.html#ga57de10ab58c1265be3227fa2f8cf9fd1">smci_ctrl_t</a> *const p_api_ctrl, void const *const p_baud_setting)</td></tr>
+<tr class="memitem:ga036ea62b6210e56f909320fe74b8196f" id="r_ga036ea62b6210e56f909320fe74b8196f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga036ea62b6210e56f909320fe74b8196f">R_SCI_B_SMCI_StatusGet</a> (<a class="el" href="group___s_m_c_i___a_p_i.html#ga57de10ab58c1265be3227fa2f8cf9fd1">smci_ctrl_t</a> *const p_api_ctrl, <a class="el" href="group___s_m_c_i___a_p_i.html#structsmci__status__t">smci_status_t</a> *const p_status)</td></tr>
+<tr class="memitem:ga8f5eba48a641c5c14bc77dab631b3703" id="r_ga8f5eba48a641c5c14bc77dab631b3703"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga8f5eba48a641c5c14bc77dab631b3703">R_SCI_B_SMCI_ClockControl</a> (<a class="el" href="group___s_m_c_i___a_p_i.html#ga57de10ab58c1265be3227fa2f8cf9fd1">smci_ctrl_t</a> *const p_api_ctrl, bool clock_enable)</td></tr>
+<tr class="memitem:ga4b9ff697a14de736efecd1b13423abef" id="r_ga4b9ff697a14de736efecd1b13423abef"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4b9ff697a14de736efecd1b13423abef">R_SCI_B_SMCI_CallbackSet</a> (<a class="el" href="group___s_m_c_i___a_p_i.html#ga57de10ab58c1265be3227fa2f8cf9fd1">smci_ctrl_t</a> *const p_api_ctrl, void(*p_callback)(<a class="el" href="group___s_m_c_i___a_p_i.html#structsmci__callback__args__t">smci_callback_args_t</a> *), void *const p_context, <a class="el" href="group___s_m_c_i___a_p_i.html#structsmci__callback__args__t">smci_callback_args_t</a> *const p_callback_memory)</td></tr>
+<tr class="memitem:ga14c5b8c652c6f7e14d764fd68312438c" id="r_ga14c5b8c652c6f7e14d764fd68312438c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga14c5b8c652c6f7e14d764fd68312438c">R_SCI_B_SMCI_Close</a> (<a class="el" href="group___s_m_c_i___a_p_i.html#ga57de10ab58c1265be3227fa2f8cf9fd1">smci_ctrl_t</a> *const p_api_ctrl)</td></tr>
+<tr class="memitem:gad15654818eab7bc44c2b31769febbbda" id="r_gad15654818eab7bc44c2b31769febbbda"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad15654818eab7bc44c2b31769febbbda">R_SCI_B_SMCI_BaudCalculate</a> (<a class="el" href="group___s_m_c_i___a_p_i.html#structsmci__speed__params__t">smci_speed_params_t</a> const *const p_speed_params, uint32_t baud_rate_error_x_1000, void *const p_baud_setting)</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<p>Driver for the SCI peripheral on RA MCUs. This module implements the <a class="el" href="group___s_m_c_i___a_p_i.html">SMCI Interface</a>. </p>
+<h1 class="doxsection"><a class="anchor" id="r-sci-b-smci-overview"></a>
+Overview</h1>
+<h2 class="doxsection"><a class="anchor" id="r-sci-b-smci-features"></a>
+Features</h2>
+<p>The SCI B SMCI module supports the following features:</p><ul>
+<li>Abort in-progress read/write operations<a class="anchor" id="um_sci_b_smci_close"></a><a class="anchor" id="um_sci_b_smci_statusget"></a></li>
+<li>Interrupt-driven data transmission and reception<a class="anchor" id="um_sci_b_smci_interruptBasedtransmission"></a></li>
+<li>Invoking the user-callback function with an event code (RX/TX complete, RX char, error, etc)<a class="anchor" id="um_sci_b_smci_callbackset"></a></li>
+<li>Transfer mode (normal and block) and data convention type change at run time.<a class="anchor" id="um_sci_b_smci_transfer_mode_set"></a></li>
+<li>All channels with SMCI support shall be configurable by the driver<a class="anchor" id="um_sci_b_smci_multiple_channel_support"></a> <br  />
+</li>
+<li>Baud-rate (and ETU) calculation and change based on ISO7816 asynchronous parameters at run-time. ETU is 1/baud.<a class="anchor" id="um_sci_b_smci_baudcalculate"></a><a class="anchor" id="um_sci_b_smci_baudset"></a></li>
+<li>Error notifications of parity error, error signal reception (guard time) and overrun.<a class="anchor" id="um_sci_b_smci_errorhandling"></a></li>
+<li>Operation clock selection (PCLK or SCICLK)<a class="anchor" id="um_sci_b_smci_clock_source_select"></a> </li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="r-sci-b-smci-supported-devices"></a>
+Supported Devices</h2>
+<table class="doxtable">
+<tr>
+<th>Device Group</th><th>Devices</th></tr>
+<tr>
+<td>RA6</td><td>RA6T2</td></tr>
+<tr>
+<td>RA8</td><td>RA8D1, RA8D2, RA8E1, RA8E2, RA8M1, RA8M2, RA8P1, RA8T1, RA8T2</td></tr>
+</table>
+<h1 class="doxsection"><a class="anchor" id="r-sci-b-smci-configuration"></a>
+Configuration</h1>
+<h2 class="doxsection" id="build-time-configurations-for-r_sci_b_smci">Build Time Configurations for r_sci_b_smci</h2>
+<p>The following build time configurations are defined in fsp_cfg/r_sci_b_smci_cfg.h:</p>
+<p><br  />
+</p><table class="doxtable fsp-collapsible-table">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description</th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>If selected code for parameter checking is included in the build.</td></tr>
+</table>
+<h2 class="doxsection" id="configurations-for-module_driver_smci_on_sci_b_smci">Configurations for Connectivity &gt; SMCI (r_sci_b_smci)</h2>
+<p>This module can be added to the Stacks tab via New Stack &gt; Connectivity &gt; SMCI (r_sci_b_smci). Non-secure callable guard functions can be generated for this module by right clicking the module in the RA Configuration tool and checking the "Non-secure Callable" box.</p>
+<p><br  />
+</p><table class="doxtable fsp-collapsible-table">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description</th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_smci0 </td><td>Module name.</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Channel</td><td>Value must be a non-negative integer</td><td>0 </td><td>Select the SCI channel.</td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Baud </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Clock Source</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+PCLK</li>
+<li>
+SCICLK</li>
+</ul>
+</td><td>PCLK </td><td>Select whether the peripheral clock (PCLK) or SCICLK is used for generating the SCK frequency.</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Baud Rate</td><td>Value must be an integer greater than 0</td><td>9600 </td><td>Enter the desired baud rate.<br  />
+<br  />
+If the requested baud rate cannot be achieved, the settings with the smallest percent error are used. The theoretical calculated baud rate and percent error are printed in a comment in the generated <a class="el" href="group___s_c_i___u_a_r_t.html#structbaud__setting__t">baud_setting_t</a> structure.</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Clock conversion integer</td><td>Refer to the RA Configuration tool for available options.</td><td>F=372 fmax=5MHz D=1 </td><td>Clock rate conversion integer is one of transmission parameters defined by ISO7816-3 as F and also decodes to f-max of the output clock.</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Max Error (%)</td><td>Must be a valid non negative integer with a maximum configurable value of 20</td><td>5 </td><td>Maximum percent error allowed during baud calculation. This is used by the algorithm to determine whether or not to consider using less accurate alternative register settings.<br  />
+<br  />
+NOTE: The baud calculation does not show an error in the tool if this percent error was not achieved. The calculated percent error is recorded in a comment in the generated <a class="el" href="group___s_c_i___u_a_r_t.html#structbaud__setting__t">baud_setting_t</a> structure.</td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Interrupts </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Callback</td><td>Name must be a valid C symbol</td><td>user_smci_callback </td><td>A user callback function can be provided. If this callback function is provided, it will be called from the interrupt service routine (ISR).</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Receive Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Select the receive interrupt priority.</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Transmit Data Empty Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Select the transmit interrupt priority.</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Error Interrupt Priority</td><td>MCU Specific Options</td><td></td><td>Select the error interrupt priority.</td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="r-sci-b-smci-clock-configuration"></a>
+Clock Configuration</h2>
+<p>The clock for this module is derived from the following peripheral clock for each MCU group:</p>
+<p><br  />
+</p><table class="doxtable">
+<tr>
+<th>MCU Group</th><th>Peripheral Clock</th></tr>
+<tr>
+<td>RA6T2</td><td>PCLKA</td></tr>
+<tr>
+<td>RA8D1</td><td>PCLKA</td></tr>
+<tr>
+<td>RA8D2</td><td>PCLKA</td></tr>
+<tr>
+<td>RA8E1</td><td>PCLKA</td></tr>
+<tr>
+<td>RA8E2</td><td>PCLKA</td></tr>
+<tr>
+<td>RA8M1</td><td>PCLKA</td></tr>
+<tr>
+<td>RA8M2</td><td>PCLKA</td></tr>
+<tr>
+<td>RA8P1</td><td>PCLKA</td></tr>
+<tr>
+<td>RA8T1</td><td>PCLKA</td></tr>
+<tr>
+<td>RA8T2</td><td>PCLKA</td></tr>
+</table>
+<p>The clock source for the baud-rate clock generator is the PCLK. It is scaled by the SMR_SMCI.CKS bits to achieve the requested baud rate. This is done in R_SCI_B_SMCI_BaudSet routine.<a class="anchor" id="um_sci_b_smci_clock_configuration"></a> </p>
+<h2 class="doxsection"><a class="anchor" id="r-sci-b-smci-pin-configuration"></a>
+Pin Configuration</h2>
+<p>This module uses TXDx and RXDx to communicate to external devices. TXDx and RXDx need to be tied together and pulled up to VCC externally via a pullup resistor and connected to the DATA line of a connected card.</p>
+<p>The SmartCard clock signal is generated by the SMCI module on the SCKx pin. The clock frequency produced by the module is <span class="tt">(baudrate * F) / D</span>. The ISO specification defines the valid maximum frequency range as 4Mhz to 20MHz; only certain combinations of Fi, Di and f(max) are allowed.</p>
+<p>When writing the application for the driver, the application developer must also allocate a software controlled Reset line via a GPIO. This will allow the reliable receipt of the ATR message. Optionally, VCC and VPP can also be controlled by a GPIO output, so that cold starts can be forced. <br  />
+</p>
+<h1 class="doxsection"><a class="anchor" id="r-sci-b-smci-usage_notes"></a>
+Usage Notes</h1>
+<p>The SMCI module is compliant to ISO7816-3. SMCI is a half duplex interface. Direct convention in T0 mode is the default. The driver supports both direct and indirect (inverted) modes of transmission. It also supports GSM mode in which the output clock can be enabled and disabled while the interface is still active. If it is known that the device connected is a device in inverse convention, the convention can be changed with <a class="el" href="group___s_m_c_i___a_p_i.html#a5ae6961df515e0d9e88ab290706caadf">smci_api_t::transferModeSet()</a> after calling open.</p>
+<p>The MCU creates the clock for the attached SMCI device based on the initial baudrate setting. Upon reset the SmartCard device advertises the Di and Fi parameters as well as the max clock speed it can handle. The Di and Fi parameters dictate at what rate the SmartCard device can sample the data line as a function of the supplied clock generated by the RA MCU. Only certain combinations of D and F are supported by the SMCI on SCI module. Only combinations where the the ratio of S=F/D corresponds to a value of S of 32, 64, 93, 128, 186, 256, 372, or 512 (for example see Table "Base clock settings in smart card interface mode" in the SCI section of the relevant hardware manual).</p>
+<p>The baud rate (1/ETU) can be changed while the device is open to allow for speed negotiation based on the attached device's capabilities. <br  />
+</p>
+<p>The SMCI module does not contain a FIFO, and as such the receipt of multi-byte data has to be handled by interrupt initiated callback. The application developer must develop their callback so that the receipt of data is handled sufficiently without receiver overrun. If the read routine is called with a length=0, every receive interrupt will initiate a call to the user's callback. If the read is called with a non-zero length... the interrupt will fill the user's read buffer and initiate the callback after the last byte is complete. In many cases, the user can send an event from their callback so that the reading routine can wait for the event with a timeout. If a timeout occurs, the user can return the read state machine to an idle state by calling the read routine with a length of 0.</p>
+<h2 class="doxsection"><a class="anchor" id="r-sci-b-smci-limitations"></a>
+Limitations</h2>
+<ul>
+<li>DTC/DMAC is not supported.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="r-sci-b-smci-examples"></a>
+Examples</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1455"></a>
+SCI B SMCI Example</h2>
+<div class="fragment"><div class="line">uint8_t  g_dest[TRANSFER_LENGTH];</div>
+<div class="line">uint8_t  g_src[TRANSFER_LENGTH];</div>
+<div class="line">uint8_t  g_out_of_band_received[TRANSFER_LENGTH];</div>
+<div class="line">uint32_t g_transfer_complete = 0;</div>
+<div class="line">uint32_t g_receive_complete  = 0;</div>
+<div class="line">uint32_t g_out_of_band_index = 0;</div>
+<div class="line"><span class="keywordtype">void</span> r_sci_b_smci_basic_example (<span class="keywordtype">void</span>)</div>
+<div class="line">{</div>
+<div class="line">    <span class="comment">/* Initialize g_src to known data */</span></div>
+<div class="line">    <span class="keywordflow">for</span> (uint32_t i = 0; i &lt; TRANSFER_LENGTH; i++)</div>
+<div class="line">    {</div>
+<div class="line">        g_src[i] = (uint8_t) (<span class="charliteral">&#39;A&#39;</span> + (i % 26));</div>
+<div class="line">    }</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">/* Open the smci instance with initial configuration. */</span></div>
+<div class="line">    <a class="code hl_enumeration" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> err = <a class="code hl_function" href="#ga1fd7bdc9a5aced6c87b1dd4aa14eda44">R_SCI_B_SMCI_Open</a>(&amp;g_smci0_ctrl, &amp;g_smci0_cfg);</div>
+<div class="line"></div>
+<div class="line">    assert(FSP_SUCCESS == err);</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">/* Need to have clock on inorder to receive or transmit*/</span></div>
+<div class="line">    <a class="code hl_function" href="#ga8f5eba48a641c5c14bc77dab631b3703">R_SCI_B_SMCI_ClockControl</a>(&amp;g_smci0_ctrl, <span class="keyword">true</span>);</div>
+<div class="line"></div>
+<div class="line"></div>
+<div class="line">    err = <a class="code hl_function" href="#gad9c57961ab33d0d03d3f5ae407a25718">R_SCI_B_SMCI_Read</a>(&amp;g_smci0_ctrl, g_dest, TRANSFER_LENGTH);</div>
+<div class="line"></div>
+<div class="line">    assert(FSP_SUCCESS == err);</div>
+<div class="line"></div>
+<div class="line"></div>
+<div class="line">    err = <a class="code hl_function" href="#gaba14bf55ad2bfe5a2b1c60197e813d09">R_SCI_B_SMCI_Write</a>(&amp;g_smci0_ctrl, g_src, TRANSFER_LENGTH);</div>
+<div class="line"></div>
+<div class="line">    assert(FSP_SUCCESS == err);</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">while</span> (!g_transfer_complete)</div>
+<div class="line">    {</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">while</span> (!g_receive_complete)</div>
+<div class="line">    {</div>
+<div class="line">    }</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> user_smci_callback (<a class="code hl_struct" href="group___s_m_c_i___a_p_i.html#structsmci__callback__args__t">smci_callback_args_t</a> * p_args)</div>
+<div class="line">{</div>
+<div class="line">    <span class="comment">/* Handle the SMCI event */</span></div>
+<div class="line">    <span class="keywordflow">switch</span> (p_args-&gt;<a class="code hl_variable" href="group___s_m_c_i___a_p_i.html#ad4350398420bfc484382c51fe6d7a45f">event</a>)</div>
+<div class="line">    {</div>
+<div class="line">        <span class="comment">/* Received a character */</span></div>
+<div class="line">        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="group___s_m_c_i___a_p_i.html#ggaa4182189b3196a6fd900d0498837ffe0afeede5c8b61e49e217a9cd3650d753b5">SMCI_EVENT_RX_CHAR</a>:</div>
+<div class="line">        {</div>
+<div class="line">            <span class="comment">/* Only put the next character in the receive buffer if there is space for it */</span></div>
+<div class="line">            <span class="keywordflow">if</span> (<span class="keyword">sizeof</span>(g_out_of_band_received) &gt; g_out_of_band_index)</div>
+<div class="line">            {</div>
+<div class="line">                <span class="comment">/* Write either the next one or two bytes depending on the receive data size */</span></div>
+<div class="line">                g_out_of_band_received[g_out_of_band_index++] = p_args-&gt;<a class="code hl_variable" href="group___s_m_c_i___a_p_i.html#a8793eceeb57502f91db935dee7e73d78">data</a>;</div>
+<div class="line">            }</div>
+<div class="line"> </div>
+<div class="line">            <span class="keywordflow">break</span>;</div>
+<div class="line">        }</div>
+<div class="line"> </div>
+<div class="line">        <span class="comment">/* Receive complete */</span></div>
+<div class="line">        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="group___s_m_c_i___a_p_i.html#ggaa4182189b3196a6fd900d0498837ffe0afe55cbb059f0927458c135e06745d241">SMCI_EVENT_RX_COMPLETE</a>:</div>
+<div class="line">        {</div>
+<div class="line">            g_receive_complete = 1;</div>
+<div class="line">            <span class="keywordflow">break</span>;</div>
+<div class="line">        }</div>
+<div class="line"> </div>
+<div class="line">        <span class="comment">/* Transmit complete */</span></div>
+<div class="line">        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="group___s_m_c_i___a_p_i.html#ggaa4182189b3196a6fd900d0498837ffe0aa8e228fba65d991db52a54a54f360a8a">SMCI_EVENT_TX_COMPLETE</a>:</div>
+<div class="line">        {</div>
+<div class="line">            g_transfer_complete = 1;</div>
+<div class="line">            <span class="keywordflow">break</span>;</div>
+<div class="line">        }</div>
+<div class="line"> </div>
+<div class="line">        <span class="keywordflow">default</span>:</div>
+<div class="line">        {</div>
+<div class="line">        }</div>
+<div class="line">    }</div>
+<div class="line">}</div>
+<div class="line"> </div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1456"></a>
+SCI B SMCI Baud Set Example</h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#define SCI_B_SMCI_BAUDRATE_28800              (28800)</span></div>
+<div class="line"><span class="preprocessor">#define SCI_B_SMCI_BAUDRATE_ERROR_PERCENT_5    (5000)</span></div>
+<div class="line"><span class="keywordtype">void</span> r_sci_b_smci_baud_example (<span class="keywordtype">void</span>)</div>
+<div class="line">{</div>
+<div class="line">    <a class="code hl_struct" href="group___s_m_c_i___a_p_i.html#structsmci__speed__params__t">smci_speed_params_t</a>       speed_settings;</div>
+<div class="line">    <a class="code hl_struct" href="#structsci__b__smci__baud__setting__t">sci_b_smci_baud_setting_t</a> baud_setting;</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    speed_settings.<a class="code hl_variable" href="group___s_m_c_i___a_p_i.html#a5c866965929776f3cfae03ad3d121234">baudrate</a> = SCI_B_SMCI_BAUDRATE_28800;</div>
+<div class="line">    speed_settings.<a class="code hl_variable" href="group___s_m_c_i___a_p_i.html#a20ab30399e1128ec9cc6c9df0da11e77">fi</a>       = <a class="code hl_enumvalue" href="group___s_m_c_i___a_p_i.html#ggaf3ce6b7f8d14861c050c192f69d961fbad75afc725f816f4a5dc349c49dee5d91">SMCI_CLOCK_CONVERSION_INTEGER_512_5</a>;</div>
+<div class="line">    speed_settings.<a class="code hl_variable" href="group___s_m_c_i___a_p_i.html#a318d491043ce8d20bd563573fc237522">di</a>       = <a class="code hl_enumvalue" href="group___s_m_c_i___a_p_i.html#ggadd6e0bc7d0dc581c5f24068321bd6ac5ade5dbdcbbb6642a35519c6b656fbf2b8">SMCI_BAUDRATE_ADJUSTMENT_INTEGER_4</a>;</div>
+<div class="line"> </div>
+<div class="line">    <a class="code hl_enumeration" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> err = <a class="code hl_function" href="#gad15654818eab7bc44c2b31769febbbda">R_SCI_B_SMCI_BaudCalculate</a>(&amp;speed_settings, SCI_B_SMCI_BAUDRATE_ERROR_PERCENT_5, &amp;baud_setting);</div>
+<div class="line">    assert(FSP_SUCCESS == err);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    err = <a class="code hl_function" href="#ga042b1da662d957745eb5732d0adc3eed">R_SCI_B_SMCI_BaudSet</a>(&amp;g_smci0_ctrl, (<span class="keywordtype">void</span> *) &amp;baud_setting);</div>
+<div class="line">    assert(FSP_SUCCESS == err);</div>
+<div class="line">}</div>
+<div class="line"> </div>
+</div><!-- fragment --><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:sci_5Fb_5Fsmci_5Finstance_5Fctrl_5Ft_5Fstructsci_5F_5Fb_5F_5Fsmci_5F_5Finstance_5F_5Fctrl_5F_5Ft" id="r_sci_5Fb_5Fsmci_5Finstance_5Fctrl_5Ft_5Fstructsci_5F_5Fb_5F_5Fsmci_5F_5Finstance_5F_5Fctrl_5F_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#structsci__b__smci__instance__ctrl__t">sci_b_smci_instance_ctrl_t</a></td></tr>
+<tr class="memitem:sci_5Fb_5Fsmci_5Fbaud_5Fsetting_5Ft_5Fstructsci_5F_5Fb_5F_5Fsmci_5F_5Fbaud_5F_5Fsetting_5F_5Ft" id="r_sci_5Fb_5Fsmci_5Fbaud_5Fsetting_5Ft_5Fstructsci_5F_5Fb_5F_5Fsmci_5F_5Fbaud_5F_5Fsetting_5F_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#structsci__b__smci__baud__setting__t">sci_b_smci_baud_setting_t</a></td></tr>
+<tr class="memitem:sci_5Fb_5Fsmci_5Fextended_5Fcfg_5Ft_5Fstructsci_5F_5Fb_5F_5Fsmci_5F_5Fextended_5F_5Fcfg_5F_5Ft" id="r_sci_5Fb_5Fsmci_5Fextended_5Fcfg_5Ft_5Fstructsci_5F_5Fb_5F_5Fsmci_5F_5Fextended_5F_5Fcfg_5F_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#structsci__b__smci__extended__cfg__t">sci_b_smci_extended_cfg_t</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga2132ec230115d6f4145df7bb7d368a8e" id="r_ga2132ec230115d6f4145df7bb7d368a8e"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga2132ec230115d6f4145df7bb7d368a8e">sci_b_smci_clock_source_t</a> </td></tr>
+</table>
+<hr/><h2 id="header-inline_5Fclasses" class="groupheader">Data Structure Documentation</h2>
+<a name="structsci__b__smci__instance__ctrl__t" id="structsci__b__smci__instance__ctrl__t"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structsci__b__smci__instance__ctrl__t">&#9670;&#160;</a></span>sci_b_smci_instance_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct sci_b_smci_instance_ctrl_t</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>SMCI instance control block. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a904d119ee79ebf4843917dfb10b92bbd" id="r_a904d119ee79ebf4843917dfb10b92bbd"><td class="memItemLeft" align="right" valign="top"><a id="a904d119ee79ebf4843917dfb10b92bbd" name="a904d119ee79ebf4843917dfb10b92bbd"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>open</b></td></tr>
+<tr class="memdesc:a904d119ee79ebf4843917dfb10b92bbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used to determine if the channel is configured. <br /></td></tr>
+<tr class="memitem:a164aa24f2977a7aa6d6a7b68343f21e7" id="r_a164aa24f2977a7aa6d6a7b68343f21e7"><td class="memItemLeft" align="right" valign="top"><a id="a164aa24f2977a7aa6d6a7b68343f21e7" name="a164aa24f2977a7aa6d6a7b68343f21e7"></a>
+uint8_t const  *&#160;</td><td class="memItemRight" valign="bottom"><b>p_tx_src</b></td></tr>
+<tr class="memdesc:a164aa24f2977a7aa6d6a7b68343f21e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Source buffer pointer used to fill hardware TDR from transmit ISR. <br /></td></tr>
+<tr class="memitem:a130bb06b76dd6cda08365e7c749be5b5" id="r_a130bb06b76dd6cda08365e7c749be5b5"><td class="memItemLeft" align="right" valign="top"><a id="a130bb06b76dd6cda08365e7c749be5b5" name="a130bb06b76dd6cda08365e7c749be5b5"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>tx_src_bytes</b></td></tr>
+<tr class="memdesc:a130bb06b76dd6cda08365e7c749be5b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Size of source buffer pointer used to fill hardware FIFO from transmit ISR. <br /></td></tr>
+<tr class="memitem:a36a353c94b1a7c89385c25cfbb3de3d0" id="r_a36a353c94b1a7c89385c25cfbb3de3d0"><td class="memItemLeft" align="right" valign="top"><a id="a36a353c94b1a7c89385c25cfbb3de3d0" name="a36a353c94b1a7c89385c25cfbb3de3d0"></a>
+uint8_t *&#160;</td><td class="memItemRight" valign="bottom"><b>p_rx_dest</b></td></tr>
+<tr class="memdesc:a36a353c94b1a7c89385c25cfbb3de3d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destination buffer pointer used for receiving data. <br /></td></tr>
+<tr class="memitem:a31414c100c3ec931bcd1331409a993fb" id="r_a31414c100c3ec931bcd1331409a993fb"><td class="memItemLeft" align="right" valign="top"><a id="a31414c100c3ec931bcd1331409a993fb" name="a31414c100c3ec931bcd1331409a993fb"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>rx_dest_bytes</b></td></tr>
+<tr class="memdesc:a31414c100c3ec931bcd1331409a993fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Size of destination buffer pointer used for receiving data. <br /></td></tr>
+<tr class="memitem:afa5c14d8f85f351dcfe256ab1370e9dd" id="r_afa5c14d8f85f351dcfe256ab1370e9dd"><td class="memItemLeft" align="right" valign="top"><a id="afa5c14d8f85f351dcfe256ab1370e9dd" name="afa5c14d8f85f351dcfe256ab1370e9dd"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>rx_bytes_received</b></td></tr>
+<tr class="memdesc:afa5c14d8f85f351dcfe256ab1370e9dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of bytes received. <br /></td></tr>
+<tr class="memitem:a921607cbda1862a24ba4dbbba2bd1900" id="r_a921607cbda1862a24ba4dbbba2bd1900"><td class="memItemLeft" align="right" valign="top"><a id="a921607cbda1862a24ba4dbbba2bd1900" name="a921607cbda1862a24ba4dbbba2bd1900"></a>
+<a class="el" href="group___s_m_c_i___a_p_i.html#structsmci__cfg__t">smci_cfg_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><b>p_cfg</b></td></tr>
+<tr class="memdesc:a921607cbda1862a24ba4dbbba2bd1900"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to the configuration block. <br /></td></tr>
+<tr class="memitem:afd2442428e16b19d184f98a39d0d2acb" id="r_afd2442428e16b19d184f98a39d0d2acb"><td class="memItemLeft" align="right" valign="top"><a id="afd2442428e16b19d184f98a39d0d2acb" name="afd2442428e16b19d184f98a39d0d2acb"></a>
+<a class="el" href="group___s_m_c_i___a_p_i.html#ga7a61b0b370f0be4ef8bf93731ccbcdec">smci_state_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>smci_state</b></td></tr>
+<tr class="memdesc:afd2442428e16b19d184f98a39d0d2acb"><td class="mdescLeft">&#160;</td><td class="mdescRight">State of this instance of the SMCI. <br /></td></tr>
+<tr class="memitem:ad6fce7b6a7ee9a5279ff19b4ee87eeeb" id="r_ad6fce7b6a7ee9a5279ff19b4ee87eeeb"><td class="memItemLeft" align="right" valign="top"><a id="ad6fce7b6a7ee9a5279ff19b4ee87eeeb" name="ad6fce7b6a7ee9a5279ff19b4ee87eeeb"></a>
+R_SCI_B0_Type *&#160;</td><td class="memItemRight" valign="bottom"><b>p_reg</b></td></tr>
+<tr class="memdesc:ad6fce7b6a7ee9a5279ff19b4ee87eeeb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Base register for this channel. <br /></td></tr>
+<tr class="memitem:a6b6ef0b815fcab478dba0d2f826473fb" id="r_a6b6ef0b815fcab478dba0d2f826473fb"><td class="memItemLeft" align="right" valign="top"><a id="a6b6ef0b815fcab478dba0d2f826473fb" name="a6b6ef0b815fcab478dba0d2f826473fb"></a>
+void(*&#160;</td><td class="memItemRight" valign="bottom"><b>p_callback</b> )(<a class="el" href="group___s_m_c_i___a_p_i.html#structsmci__callback__args__t">smci_callback_args_t</a> *)</td></tr>
+<tr class="memdesc:a6b6ef0b815fcab478dba0d2f826473fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to callback that is called when a <a class="el" href="group___s_m_c_i___a_p_i.html#gaa4182189b3196a6fd900d0498837ffe0">smci_event_t</a> occurs. <br /></td></tr>
+<tr class="memitem:aa2e51b86e1cd149bd864173d93416e30" id="r_aa2e51b86e1cd149bd864173d93416e30"><td class="memItemLeft" align="right" valign="top"><a id="aa2e51b86e1cd149bd864173d93416e30" name="aa2e51b86e1cd149bd864173d93416e30"></a>
+<a class="el" href="group___s_m_c_i___a_p_i.html#structsmci__callback__args__t">smci_callback_args_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>p_callback_memory</b></td></tr>
+<tr class="memdesc:aa2e51b86e1cd149bd864173d93416e30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to non-secure memory that can be used to pass arguments to a callback in non-secure memory. <br /></td></tr>
+<tr class="memitem:a6e585f96e138cc2d9c1176f68946eca7" id="r_a6e585f96e138cc2d9c1176f68946eca7"><td class="memItemLeft" align="right" valign="top"><a id="a6e585f96e138cc2d9c1176f68946eca7" name="a6e585f96e138cc2d9c1176f68946eca7"></a>
+void *&#160;</td><td class="memItemRight" valign="bottom"><b>p_context</b></td></tr>
+<tr class="memdesc:a6e585f96e138cc2d9c1176f68946eca7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to context to be passed into callback function. <br /></td></tr>
+</table>
+
+</div>
+</div>
+<a name="structsci__b__smci__baud__setting__t" id="structsci__b__smci__baud__setting__t"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structsci__b__smci__baud__setting__t">&#9670;&#160;</a></span>sci_b_smci_baud_setting_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct sci_b_smci_baud_setting_t</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Register settings to achieve a desired baud rate in Smart Card mode </p>
+</div>
+</div>
+</div>
+<a name="structsci__b__smci__extended__cfg__t" id="structsci__b__smci__extended__cfg__t"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structsci__b__smci__extended__cfg__t">&#9670;&#160;</a></span>sci_b_smci_extended_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct sci_b_smci_extended_cfg_t</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>SMCI on SCI B device Configuration </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a66351908449e722dc690a0ecc4f06190" id="r_a66351908449e722dc690a0ecc4f06190"><td class="memItemLeft" align="right" valign="top"><a id="a66351908449e722dc690a0ecc4f06190" name="a66351908449e722dc690a0ecc4f06190"></a>
+<a class="el" href="#structsci__b__smci__baud__setting__t">sci_b_smci_baud_setting_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>p_smci_baud_setting</b></td></tr>
+<tr class="memdesc:a66351908449e722dc690a0ecc4f06190"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register settings for a desired baud rate. <br /></td></tr>
+<tr class="memitem:a339406ebdcdca3154835f8976afb2220" id="r_a339406ebdcdca3154835f8976afb2220"><td class="memItemLeft" align="right" valign="top"><a id="a339406ebdcdca3154835f8976afb2220" name="a339406ebdcdca3154835f8976afb2220"></a>
+<a class="el" href="#ga2132ec230115d6f4145df7bb7d368a8e">sci_b_smci_clock_source_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>clock_source</b></td></tr>
+<tr class="memdesc:a339406ebdcdca3154835f8976afb2220"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clock source (PCLK or SCISPICLK) <br /></td></tr>
+</table>
+
+</div>
+</div>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga2132ec230115d6f4145df7bb7d368a8e" name="ga2132ec230115d6f4145df7bb7d368a8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2132ec230115d6f4145df7bb7d368a8e">&#9670;&#160;</a></span>sci_b_smci_clock_source_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#ga2132ec230115d6f4145df7bb7d368a8e">sci_b_smci_clock_source_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>SCI clock source </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga2132ec230115d6f4145df7bb7d368a8ea6410b3de4b72d1c74896ff1a4c2fa8cb" name="gga2132ec230115d6f4145df7bb7d368a8ea6410b3de4b72d1c74896ff1a4c2fa8cb"></a>SCI_B_SMCI_CLOCK_SOURCE_SCISPICLK&#160;</td><td class="fielddoc"><p>SCI clock source. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2132ec230115d6f4145df7bb7d368a8ea1ac240a7ab9607cc7f1ae23fd2e15e83" name="gga2132ec230115d6f4145df7bb7d368a8ea1ac240a7ab9607cc7f1ae23fd2e15e83"></a>SCI_B_SMCI_CLOCK_SOURCE_PCLK&#160;</td><td class="fielddoc"><p>PCLK source. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ga1fd7bdc9a5aced6c87b1dd4aa14eda44" name="ga1fd7bdc9a5aced6c87b1dd4aa14eda44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1fd7bdc9a5aced6c87b1dd4aa14eda44">&#9670;&#160;</a></span>R_SCI_B_SMCI_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> R_SCI_B_SMCI_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_m_c_i___a_p_i.html#ga57de10ab58c1265be3227fa2f8cf9fd1">smci_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_api_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___s_m_c_i___a_p_i.html#structsmci__cfg__t">smci_cfg_t</a> const *const</td>          <td class="paramname"><span class="paramname"><em>p_cfg</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configures the Smart Card Interface driver based on the input configurations. The interface stays in the clock-off state without enabling reception at the end of this function. ISO7816-3 default communication parameters are used to initialize SMCI port speed and parameters, as the ATR message is always sent in that format. Only if Inverse convention is expected should the transfer mode be changed after reset. Implements <a class="el" href="group___s_m_c_i___a_p_i.html#a8ad35365f589005175b57d19db1593bf">smci_api_t::open</a></p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_api_ctrl</td><td>Pointer to SMCI control block that is to be opened </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to the config structure that shall be used to set parameters of the SMCI baud calculations needed to be have done and set into p_cfg-&gt;p_extend-&gt;p_smci_baud_setting</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Channel opened successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to SMCI control block or configuration structure is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IP_CHANNEL_NOT_PRESENT</td><td>The requested channel does not exist on this MCU. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>Control block has already been opened or channel is being used by another instance. Call close() then open() to reconfigure.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or functions called by this function for other possible return codes. </dd></dl>
+
+</div>
+</div>
+<a id="gaba14bf55ad2bfe5a2b1c60197e813d09" name="gaba14bf55ad2bfe5a2b1c60197e813d09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaba14bf55ad2bfe5a2b1c60197e813d09">&#9670;&#160;</a></span>R_SCI_B_SMCI_Write()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> R_SCI_B_SMCI_Write </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_m_c_i___a_p_i.html#ga57de10ab58c1265be3227fa2f8cf9fd1">smci_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_api_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t const *const</td>          <td class="paramname"><span class="paramname"><em>p_src</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t const</td>          <td class="paramname"><span class="paramname"><em>bytes</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Transmits user specified number of bytes from the source buffer pointer. Implements <a class="el" href="group___s_m_c_i___a_p_i.html#a5e5bb5d1a275b8d409e894274f3a1e4e">smci_api_t::write</a></p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_api_ctrl</td><td>Pointer to SMCI control block that is to be opened </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_src</td><td>Pointer to buffer that will be written out </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">bytes</td><td>Number of bytes to be transferred</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Data transmission started successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to SMCI control block is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>A SMCI transmission is in progress</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or functions called by this function for other possible return codes. </dd></dl>
+
+</div>
+</div>
+<a id="gad9c57961ab33d0d03d3f5ae407a25718" name="gad9c57961ab33d0d03d3f5ae407a25718"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad9c57961ab33d0d03d3f5ae407a25718">&#9670;&#160;</a></span>R_SCI_B_SMCI_Read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> R_SCI_B_SMCI_Read </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_m_c_i___a_p_i.html#ga57de10ab58c1265be3227fa2f8cf9fd1">smci_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_api_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *const</td>          <td class="paramname"><span class="paramname"><em>p_dest</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t const</td>          <td class="paramname"><span class="paramname"><em>bytes</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Receives user specified number of bytes into destination buffer pointer. Receiving is done at the isr level as there is no FIFO. If 0 is passed in as the length, reception will always invoke the user callback. Implements <a class="el" href="group___s_m_c_i___a_p_i.html#a19ceaedc05dcc921506000b22de4b69d">smci_api_t::read</a></p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_api_ctrl</td><td>Pointer to SMCI control block that is to be opened </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_dest</td><td>Pointer to the buffer top be read into </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">bytes</td><td>Number of bytes to copy from the SMCI receive register</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Data reception successfully ends. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to SMCI control block or read buffer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>A previous read operation is still in progress.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or functions called by this function for other possible return codes. </dd></dl>
+
+</div>
+</div>
+<a id="gaa1039895a857ed1b07794c581e326198" name="gaa1039895a857ed1b07794c581e326198"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa1039895a857ed1b07794c581e326198">&#9670;&#160;</a></span>R_SCI_B_SMCI_TransferModeSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> R_SCI_B_SMCI_TransferModeSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_m_c_i___a_p_i.html#ga57de10ab58c1265be3227fa2f8cf9fd1">smci_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_api_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___s_m_c_i___a_p_i.html#structsmci__transfer__mode__t">smci_transfer_mode_t</a> const *const</td>          <td class="paramname"><span class="paramname"><em>p_transfer_mode_params</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Updates the settings of block transfer mode and data transfer convention. The CCR3 and CCR1 registers will be set according to the input arguments of protocol type, data convention type, and mode. Implements <a class="el" href="group___s_m_c_i___a_p_i.html#a5ae6961df515e0d9e88ab290706caadf">smci_api_t::transferModeSet</a></p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_api_ctrl</td><td>Pointer to SMCI control block that is to be modified </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_transfer_mode_params</td><td>Pointer to SMCI settings like protocol, convention, and gsm_mode</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section warning"><dt>Warning</dt><dd>This terminates any in-progress transmission and reception.</dd></dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Transfer mode and data transfer direction was successfully changed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>Unable to change transfer mode as device has clock off or is actively RX or TX </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer was passed as a parameter </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or functions called by this function for other possible return codes. </dd></dl>
+
+</div>
+</div>
+<a id="ga042b1da662d957745eb5732d0adc3eed" name="ga042b1da662d957745eb5732d0adc3eed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga042b1da662d957745eb5732d0adc3eed">&#9670;&#160;</a></span>R_SCI_B_SMCI_BaudSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> R_SCI_B_SMCI_BaudSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_m_c_i___a_p_i.html#ga57de10ab58c1265be3227fa2f8cf9fd1">smci_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_api_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void const *const</td>          <td class="paramname"><span class="paramname"><em>p_baud_setting</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Updates the baud rate and clock output. p_baud_setting is a pointer to a <a class="el" href="#structsci__b__smci__baud__setting__t">sci_b_smci_baud_setting_t</a> structure that needs to have already been filled by R_SCI_B_SMCI_BaudCalculate Implements <a class="el" href="group___s_m_c_i___a_p_i.html#a4259a6908ddce9cb3a07217a003ea5dd">smci_api_t::baudSet</a></p>
+<dl class="section warning"><dt>Warning</dt><dd>This terminates any in-progress transmission.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_api_ctrl</td><td>Pointer to SMCI control block that is to be modified </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_baud_setting</td><td>Pointer to baud setting information to be written to the SMCI hardware registers</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Baud rate was successfully changed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to SMCI control block or p_baud_setting is NUL </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>The p_baud_setting does not seem to be set correctly </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga036ea62b6210e56f909320fe74b8196f" name="ga036ea62b6210e56f909320fe74b8196f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga036ea62b6210e56f909320fe74b8196f">&#9670;&#160;</a></span>R_SCI_B_SMCI_StatusGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> R_SCI_B_SMCI_StatusGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_m_c_i___a_p_i.html#ga57de10ab58c1265be3227fa2f8cf9fd1">smci_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_api_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___s_m_c_i___a_p_i.html#structsmci__status__t">smci_status_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_status</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Provides the state of the driver and the # of bytes received since read was called Implements <a class="el" href="group___s_m_c_i___a_p_i.html#ab8876a55768bce8ae3461bf931d9e427">smci_api_t::statusGet</a></p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_api_ctrl</td><td>Pointer to SMCI control block of this SMCI instance </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_status</td><td>Pointer structure that will be filled in with status info</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Information stored in provided p_info. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to SMCI control block, or info structure is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga8f5eba48a641c5c14bc77dab631b3703" name="ga8f5eba48a641c5c14bc77dab631b3703"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8f5eba48a641c5c14bc77dab631b3703">&#9670;&#160;</a></span>R_SCI_B_SMCI_ClockControl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> R_SCI_B_SMCI_ClockControl </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_m_c_i___a_p_i.html#ga57de10ab58c1265be3227fa2f8cf9fd1">smci_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_api_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>clock_enable</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Enable or disable the clock signal that is provided by interface the baud rate. When the clock is enabled, reception is enabled at the end of this function. Clock output control as defined in "Clock Output Control" of "Operation in Smart Card Interface Mode" in the SCI section of the relevant hardware manual. Implements <a class="el" href="group___s_m_c_i___a_p_i.html#a8930fc70973c5d1241f4d55050af9d60">smci_api_t::clockControl</a></p>
+<dl class="section warning"><dt>Warning</dt><dd>This terminates any in-progress transmission and reception.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_api_ctrl</td><td>Pointer to SMCI control block </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">clock_enable</td><td>true=Enable or false=disable the Smart Card Interface clock</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Clock output setting was successfully changed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to SMCI control block is NULL </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_MODE</td><td>Clock cannot be disabled if GSM mode isnt active </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga4b9ff697a14de736efecd1b13423abef" name="ga4b9ff697a14de736efecd1b13423abef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4b9ff697a14de736efecd1b13423abef">&#9670;&#160;</a></span>R_SCI_B_SMCI_CallbackSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> R_SCI_B_SMCI_CallbackSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_m_c_i___a_p_i.html#ga57de10ab58c1265be3227fa2f8cf9fd1">smci_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_api_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void(*</td>          <td class="paramname"><span class="paramname"><em>p_callback&#160;</em></span>)(<a class="el" href="group___s_m_c_i___a_p_i.html#structsmci__callback__args__t">smci_callback_args_t</a> *), </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *const</td>          <td class="paramname"><span class="paramname"><em>p_context</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___s_m_c_i___a_p_i.html#structsmci__callback__args__t">smci_callback_args_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_callback_memory</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Updates the user callback and has option of providing memory for callback structure. Implements <a class="el" href="group___s_m_c_i___a_p_i.html#a53b833c0a82ef7be29ecc3344a1d5a1d">smci_api_t::callbackSet</a></p>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Callback updated successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NO_CALLBACK_MEMORY</td><td>p_callback is non-secure and p_callback_memory is either secure or NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga14c5b8c652c6f7e14d764fd68312438c" name="ga14c5b8c652c6f7e14d764fd68312438c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga14c5b8c652c6f7e14d764fd68312438c">&#9670;&#160;</a></span>R_SCI_B_SMCI_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> R_SCI_B_SMCI_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_m_c_i___a_p_i.html#ga57de10ab58c1265be3227fa2f8cf9fd1">smci_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_api_ctrl</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Aborts any in progress transfers. Disables interrupts, receiver, and transmitter. Implements <a class="el" href="group___s_m_c_i___a_p_i.html#a6d156961d7907f3979147bd3f6d7c773">smci_api_t::close</a></p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_api_ctrl</td><td>Pointer to SMCI control block that is reqested to close</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Channel successfully closed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Pointer to SMCI control block is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The control block has not been opened </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gad15654818eab7bc44c2b31769febbbda" name="gad15654818eab7bc44c2b31769febbbda"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad15654818eab7bc44c2b31769febbbda">&#9670;&#160;</a></span>R_SCI_B_SMCI_BaudCalculate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> R_SCI_B_SMCI_BaudCalculate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_m_c_i___a_p_i.html#structsmci__speed__params__t">smci_speed_params_t</a> const *const</td>          <td class="paramname"><span class="paramname"><em>p_speed_params</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>baud_rate_error_x_1000</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *const</td>          <td class="paramname"><span class="paramname"><em>p_baud_setting</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Calculates baud rate register settings. Evaluates and determines the best possible settings set to the baud rate related registers. And then updates the SCI registers.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_speed_params</td><td>structure including speed defining paramets, baud, F, D, and max frequency </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">baud_rate_error_x_1000</td><td>&lt;baud_rate_percent_error&gt; x 1000 required for module to function. Absolute max baud_rate_error is 20000 (20%) according to the ISO spec. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_baud_setting</td><td>Baud setting information stored here if successful</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Baud rate setting calculation successful </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>p_speed params or p_baud is a null pointer </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Baud rate is '0', freq is '0', or error in calculated baud rate is larger than 20%. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents"><ul class="page-outline" data-fsp-custom-page-outline>
+<li id="nav-header-func-members"><div class="item"><span class="arrow" style="padding-left: 0px"></span><a href="#header-func-members">Functions</a></div></li>
+<li id="nav-header-details"><div class="item"><span class="arrow" style="padding-left: 0px"></span><a href="#header-details">Detailed Description</a></div></li>
+<li id="nav-r-sci-b-smci-overview"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#r-sci-b-smci-overview">Overview</a></div></li>
+<li id="nav-r-sci-b-smci-features"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#r-sci-b-smci-features">Features</a></div></li>
+<li id="nav-r-sci-b-smci-supported-devices"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#r-sci-b-smci-supported-devices">Supported Devices</a></div></li>
+<li id="nav-r-sci-b-smci-configuration"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#r-sci-b-smci-configuration">Configuration</a></div></li>
+<li id="nav-build-time-configurations-for-r_sci_b_smci"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#build-time-configurations-for-r_sci_b_smci">Build Time Configurations for r_sci_b_smci</a></div></li>
+<li id="nav-configurations-for-module_driver_smci_on_sci_b_smci"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#configurations-for-module_driver_smci_on_sci_b_smci">Configurations for Connectivity &gt; SMCI (r_sci_b_smci)</a></div></li>
+<li id="nav-r-sci-b-smci-clock-configuration"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#r-sci-b-smci-clock-configuration">Clock Configuration</a></div></li>
+<li id="nav-r-sci-b-smci-pin-configuration"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#r-sci-b-smci-pin-configuration">Pin Configuration</a></div></li>
+<li id="nav-r-sci-b-smci-usage_notes"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#r-sci-b-smci-usage_notes">Usage Notes</a></div></li>
+<li id="nav-r-sci-b-smci-limitations"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#r-sci-b-smci-limitations">Limitations</a></div></li>
+<li id="nav-r-sci-b-smci-examples"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#r-sci-b-smci-examples">Examples</a></div></li>
+<li id="nav-autotoc_md1455"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#autotoc_md1455">SCI B SMCI Example</a></div></li>
+<li id="nav-autotoc_md1456"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#autotoc_md1456">SCI B SMCI Baud Set Example</a></div></li>
+<li id="nav-header-nested-classes"><div class="item"><span class="arrow" style="padding-left: 0px"></span><a href="#header-nested-classes">Data Structures</a></div></li>
+<li id="nav-header-enum-members"><div class="item"><span class="arrow" style="padding-left: 0px"></span><a href="#header-enum-members">Enumerations</a></div></li>
+<li id="nav-header-inline_5Fclasses"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#header-inline_5Fclasses">Data Structure Documentation</a></div></li>
+<li id="nav-structsci__b__smci__instance__ctrl__t"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#structsci__b__smci__instance__ctrl__t">sci_b_smci_instance_ctrl_t</a></div></li>
+<li id="nav-structsci__b__smci__baud__setting__t"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#structsci__b__smci__baud__setting__t">sci_b_smci_baud_setting_t</a></div></li>
+<li id="nav-structsci__b__smci__extended__cfg__t"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#structsci__b__smci__extended__cfg__t">sci_b_smci_extended_cfg_t</a></div></li>
+<li id="nav-header-doc-enum-members"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#header-doc-enum-members">Enumeration Type Documentation</a></div></li>
+<li id="nav-ga2132ec230115d6f4145df7bb7d368a8e"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga2132ec230115d6f4145df7bb7d368a8e">sci_b_smci_clock_source_t</a></div></li>
+<li id="nav-header-doc-func-members"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#header-doc-func-members">Function Documentation</a></div></li>
+<li id="nav-ga1fd7bdc9a5aced6c87b1dd4aa14eda44"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga1fd7bdc9a5aced6c87b1dd4aa14eda44">R_SCI_B_SMCI_Open()</a></div></li>
+<li id="nav-gaba14bf55ad2bfe5a2b1c60197e813d09"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#gaba14bf55ad2bfe5a2b1c60197e813d09">R_SCI_B_SMCI_Write()</a></div></li>
+<li id="nav-gad9c57961ab33d0d03d3f5ae407a25718"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#gad9c57961ab33d0d03d3f5ae407a25718">R_SCI_B_SMCI_Read()</a></div></li>
+<li id="nav-gaa1039895a857ed1b07794c581e326198"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#gaa1039895a857ed1b07794c581e326198">R_SCI_B_SMCI_TransferModeSet()</a></div></li>
+<li id="nav-ga042b1da662d957745eb5732d0adc3eed"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga042b1da662d957745eb5732d0adc3eed">R_SCI_B_SMCI_BaudSet()</a></div></li>
+<li id="nav-ga036ea62b6210e56f909320fe74b8196f"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga036ea62b6210e56f909320fe74b8196f">R_SCI_B_SMCI_StatusGet()</a></div></li>
+<li id="nav-ga8f5eba48a641c5c14bc77dab631b3703"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga8f5eba48a641c5c14bc77dab631b3703">R_SCI_B_SMCI_ClockControl()</a></div></li>
+<li id="nav-ga4b9ff697a14de736efecd1b13423abef"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga4b9ff697a14de736efecd1b13423abef">R_SCI_B_SMCI_CallbackSet()</a></div></li>
+<li id="nav-ga14c5b8c652c6f7e14d764fd68312438c"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga14c5b8c652c6f7e14d764fd68312438c">R_SCI_B_SMCI_Close()</a></div></li>
+<li id="nav-gad15654818eab7bc44c2b31769febbbda"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#gad15654818eab7bc44c2b31769febbbda">R_SCI_B_SMCI_BaudCalculate()</a></div></li>
+</ul></div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.14.0-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+      <li class="footer">FSP Release v6.7.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+<script src="search/lunrclient.js"></script>
+</body>
+</html>

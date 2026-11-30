@@ -2,6 +2,10 @@ var group___s_c_i___u_a_r_t =
 [
     [ "sci_uart_instance_ctrl_t", "group___s_c_i___u_a_r_t.html#structsci__uart__instance__ctrl__t", null ],
     [ "baud_setting_t", "group___s_c_i___u_a_r_t.html#structbaud__setting__t", [
+      [ "brme", "group___s_c_i___u_a_r_t.html#a5104700d7f905095481bd59d87f21eb7", null ],
+      [ "abcse", "group___s_c_i___u_a_r_t.html#afdf385074ff011ae2ed2e5c438f39fd9", null ],
+      [ "abcs", "group___s_c_i___u_a_r_t.html#ac74f8fd7072d04e59aa7744dc8616937", null ],
+      [ "bgdm", "group___s_c_i___u_a_r_t.html#ad9a45707270b6c2927fbc9a564344c28", null ],
       [ "cks", "group___s_c_i___u_a_r_t.html#a1020681fcd736e343ef2e9000f57afff", null ],
       [ "brr", "group___s_c_i___u_a_r_t.html#abff978485c36105a9801ed8694148434", null ],
       [ "mddr", "group___s_c_i___u_a_r_t.html#a19ef6bb6f6c798e98e5500acbfca2ba3", null ]
@@ -11,7 +15,11 @@ var group___s_c_i___u_a_r_t =
       [ "polarity", "group___s_c_i___u_a_r_t.html#aafcbd1f2c02e2f81d81371bb9e6b895d", null ],
       [ "de_control_pin", "group___s_c_i___u_a_r_t.html#a2e764fad5f11c412720a531a8e1b6815", null ]
     ] ],
-    [ "sci_uart_irda_setting_t", "group___s_c_i___u_a_r_t.html#structsci__uart__irda__setting__t", null ],
+    [ "sci_uart_irda_setting_t", "group___s_c_i___u_a_r_t.html#structsci__uart__irda__setting__t", [
+      [ "irrxinv", "group___s_c_i___u_a_r_t.html#a95edf1140ebaa05decbd75f11930a4f9", null ],
+      [ "irtxinv", "group___s_c_i___u_a_r_t.html#adac72944f701687abc1027f4aeaaeaac", null ],
+      [ "ire", "group___s_c_i___u_a_r_t.html#a0b639301507ced9e610021d18310d00f", null ]
+    ] ],
     [ "sci_uart_extended_cfg_t", "group___s_c_i___u_a_r_t.html#structsci__uart__extended__cfg__t", [
       [ "clock", "group___s_c_i___u_a_r_t.html#aee928f639adab85124e31e500bfa6559", null ],
       [ "rx_edge_start", "group___s_c_i___u_a_r_t.html#a553d9e2a24e696b7ef0e4621a2db01d9", null ],

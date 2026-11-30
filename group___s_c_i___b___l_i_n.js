@@ -5,6 +5,9 @@ var group___s_c_i___b___l_i_n =
       [ "bflw", "group___s_c_i___b___l_i_n.html#a3d66ac9966cd2b8abc79721dbdd7df9a", null ]
     ] ],
     [ "sci_b_lin_baud_setting_t", "group___s_c_i___b___l_i_n.html#structsci__b__lin__baud__setting__t", [
+      [ "abcs", "group___s_c_i___b___l_i_n.html#a518c89aeca0617d04897d97ff90603a4", null ],
+      [ "brr", "group___s_c_i___b___l_i_n.html#ae15d6a80f7d51bd79a8a4879088b9432", null ],
+      [ "cks", "group___s_c_i___b___l_i_n.html#a6bd176daf887a41a130c18966976fdeb", null ],
       [ "timer_setting", "group___s_c_i___b___l_i_n.html#a877b7a8e7bfbdd346e7a3ec6d30828ae", null ]
     ] ],
     [ "sci_b_lin_id_filter_setting_t", "group___s_c_i___b___l_i_n.html#structsci__b__lin__id__filter__setting__t", [
@@ -22,6 +25,14 @@ var group___s_c_i___b___l_i_n =
       [ "break_bits", "group___s_c_i___b___l_i_n.html#a2ac5de8e69277da539c395be89c06b4b", null ]
     ] ],
     [ "sci_b_lin_extended_cfg_t", "group___s_c_i___b___l_i_n.html#structsci__b__lin__extended__cfg__t", [
+      [ "clock_source", "group___s_c_i___b___l_i_n.html#ad0633282d10fe2cefd1d9f15bc228d03", null ],
+      [ "noise_cancel", "group___s_c_i___b___l_i_n.html#a75b000e8e7d3c3f38be329f270397836", null ],
+      [ "break_delimiter", "group___s_c_i___b___l_i_n.html#ab9e41b730027b8663b940293e4dadfe5", null ],
+      [ "bus_conflict_detection", "group___s_c_i___b___l_i_n.html#aa20443da701bc8e0b90dc0a3ff6b6b1b", null ],
+      [ "bus_conflict_clock", "group___s_c_i___b___l_i_n.html#a9d82c7042075ddf7c172547814094e06", null ],
+      [ "auto_synchronization", "group___s_c_i___b___l_i_n.html#aeabc221577066870fd71988a83a32d1d", null ],
+      [ "noise_cancel_clock", "group___s_c_i___b___l_i_n.html#add00440738f3fd70dbb5241eff84738d", null ],
+      [ "base_clock_cycles_per_bit", "group___s_c_i___b___l_i_n.html#aabd75f1f6e66a175573096f8b752bf6b", null ],
       [ "baud_setting", "group___s_c_i___b___l_i_n.html#a28014c9991f9a25e95803c07e0b3f6fd", null ],
       [ "filter_setting", "group___s_c_i___b___l_i_n.html#af5d05646d6d4f54af2c84eb56a0edca7", null ],
       [ "bfd_irq", "group___s_c_i___b___l_i_n.html#a212b0c46ff0e872c0b7fca4ae375a210", null ],

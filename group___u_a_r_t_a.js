@@ -1,6 +1,8 @@
 var group___u_a_r_t_a =
 [
     [ "uarta_baud_setting_t", "group___u_a_r_t_a.html#structuarta__baud__setting__t", [
+      [ "utanck", "group___u_a_r_t_a.html#a42b7d235bf5e73c72530b6485c82960e", null ],
+      [ "utasel", "group___u_a_r_t_a.html#ad2dc44c46aa32e9c66074f0d6d2424c1", null ],
       [ "brgca", "group___u_a_r_t_a.html#a0e5255750966a185d843cfaed5ff4c0d", null ],
       [ "delay_time", "group___u_a_r_t_a.html#a139ed7e1fefa04aef8af5250b48856ff", null ]
     ] ],

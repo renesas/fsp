@@ -1,8 +1,8 @@
 var group___u_s_b___h_c_d_c___e_c_m =
 [
     [ "usb_hcdc_ecm_instance_ctrl_t", "group___u_s_b___h_c_d_c___e_c_m.html#structusb__hcdc__ecm__instance__ctrl__t", [
-      [ "__attribute__", "group___u_s_b___h_c_d_c___e_c_m.html#a41f0f1b545544cf12650f50344a4a7b8", null ],
       [ "open", "group___u_s_b___h_c_d_c___e_c_m.html#aa1967546ff4967113d0a16ac1f4dadc5", null ],
+      [ "read_buffer", "group___u_s_b___h_c_d_c___e_c_m.html#a81ea06706c5fe0d0c41cda3e036b0c2f", null ],
       [ "receive_size", "group___u_s_b___h_c_d_c___e_c_m.html#a4a197bad4b1a483dc1f706f0ea15036e", null ],
       [ "receive_status", "group___u_s_b___h_c_d_c___e_c_m.html#af7b0370a0dfe825077623683a49f9b97", null ]
     ] ],

@@ -1,7 +1,7 @@
 var group___r_m___a_u_d_i_o___p_l_a_y_b_a_c_k___p_w_m =
 [
     [ "audio_playback_pwm_instance_ctrl_t", "group___r_m___a_u_d_i_o___p_l_a_y_b_a_c_k___p_w_m.html#structaudio__playback__pwm__instance__ctrl__t", [
-      [ "p_callback", "group___r_m___a_u_d_i_o___p_l_a_y_b_a_c_k___p_w_m.html#a36e60dda6d25ed6ad7ecb4a1239f39d0", null ],
+      [ "p_callback", "group___r_m___a_u_d_i_o___p_l_a_y_b_a_c_k___p_w_m.html#ac9917c84484d986d39fb0c2350052854", null ],
       [ "p_context", "group___r_m___a_u_d_i_o___p_l_a_y_b_a_c_k___p_w_m.html#a9de66771e8d0e1589420b0e21f507c78", null ],
       [ "p_cfg", "group___r_m___a_u_d_i_o___p_l_a_y_b_a_c_k___p_w_m.html#abaa0d7cdb4fe4fd916e0efede2d95832", null ],
       [ "open", "group___r_m___a_u_d_i_o___p_l_a_y_b_a_c_k___p_w_m.html#aa7129cc96c6ecca272b57e693d2761fc", null ],

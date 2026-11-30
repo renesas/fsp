@@ -22,9 +22,9 @@ var group___u_s_b___h_a_u_d___a_p_i =
       [ "protocol", "group___u_s_b___h_a_u_d___a_p_i.html#afd888db6086c8f050418269ed84769fe", null ]
     ] ],
     [ "usb_haud_api_t", "group___u_s_b___h_a_u_d___a_p_i.html#structusb__haud__api__t", [
-      [ "infoGet", "group___u_s_b___h_a_u_d___a_p_i.html#a7f0596e031cd80062422e619af6f48da", null ],
-      [ "clockSourceGet", "group___u_s_b___h_a_u_d___a_p_i.html#a13582267d5573b3dce2b3f9873258ad5", null ],
-      [ "alternateNumberGet", "group___u_s_b___h_a_u_d___a_p_i.html#a8cc55e928dcca90a3ad25dfe4778606c", null ],
-      [ "pipeSet", "group___u_s_b___h_a_u_d___a_p_i.html#a541a0ac0a4346a7080c29d08a33c39c0", null ]
+      [ "infoGet", "group___u_s_b___h_a_u_d___a_p_i.html#adc7b63a268c8220f3a98a828ee2251f6", null ],
+      [ "clockSourceGet", "group___u_s_b___h_a_u_d___a_p_i.html#a19d9a78daee5f60691bcef4c88fe7008", null ],
+      [ "alternateNumberGet", "group___u_s_b___h_a_u_d___a_p_i.html#aef8a58e7e633c022a10e9da9a1d14162", null ],
+      [ "pipeSet", "group___u_s_b___h_a_u_d___a_p_i.html#a714f693d27666dcd083ca261f782cccf", null ]
     ] ]
 ];

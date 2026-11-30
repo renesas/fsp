@@ -11,28 +11,27 @@ var group___r_m___v_e_e___a_p_i =
       [ "ref_data_size", "group___r_m___v_e_e___a_p_i.html#add602f247291cbd3c0ec3d85050fc1a9", null ],
       [ "record_max_id", "group___r_m___v_e_e___a_p_i.html#acd8744e620366980739912f30af4b45c", null ],
       [ "rec_offset", "group___r_m___v_e_e___a_p_i.html#a3aed6af80b7c6c56e55da9199c3ab2b0", null ],
-      [ "p_callback", "group___r_m___v_e_e___a_p_i.html#a6b4cedcf941d94bc97029ca15705fcec", null ],
+      [ "p_callback", "group___r_m___v_e_e___a_p_i.html#a1dd85423aa5244451f4d8eb4eab98770", null ],
       [ "p_context", "group___r_m___v_e_e___a_p_i.html#aea5b52a953ad284a5aa468715048df64", null ],
       [ "p_extend", "group___r_m___v_e_e___a_p_i.html#a7666f6551b1479d17ff3debfbfbd019e", null ]
     ] ],
     [ "rm_vee_api_t", "group___r_m___v_e_e___a_p_i.html#structrm__vee__api__t", [
-      [ "open", "group___r_m___v_e_e___a_p_i.html#a5f9d456c3dfb6ee20259e591e8279b62", null ],
-      [ "recordWrite", "group___r_m___v_e_e___a_p_i.html#a637948b75158fe47b318c6186b63f701", null ],
-      [ "recordPtrGet", "group___r_m___v_e_e___a_p_i.html#a20e88931fb315f6bc3ac67e8424adb4d", null ],
-      [ "refDataWrite", "group___r_m___v_e_e___a_p_i.html#a37728b42299e1f7f25c9ed13235aca8d", null ],
-      [ "refDataPtrGet", "group___r_m___v_e_e___a_p_i.html#acd39a373fcd9b60c0f0c3f1733479e92", null ],
-      [ "statusGet", "group___r_m___v_e_e___a_p_i.html#a3bdb3d09f70fca2b78380d2dfb8eefc3", null ],
-      [ "refresh", "group___r_m___v_e_e___a_p_i.html#af9b151f78090db849beecfad30c734ae", null ],
-      [ "format", "group___r_m___v_e_e___a_p_i.html#a8dfcc3419ebd36cf3081a6b0a87618cc", null ],
-      [ "callbackSet", "group___r_m___v_e_e___a_p_i.html#a523f381debb383e99117ca3af38b0d09", null ],
-      [ "close", "group___r_m___v_e_e___a_p_i.html#ac275b976b44492bffacf67e6badcab7b", null ]
+      [ "open", "group___r_m___v_e_e___a_p_i.html#aad35761f0362ba0069b5681b753eec23", null ],
+      [ "recordWrite", "group___r_m___v_e_e___a_p_i.html#a233c29fbfe21c9c2ec0cd44c0f0a7305", null ],
+      [ "recordPtrGet", "group___r_m___v_e_e___a_p_i.html#abce79e1f4099758a69f197326e3addc6", null ],
+      [ "refDataWrite", "group___r_m___v_e_e___a_p_i.html#a210b91522eedf6ad3a711ec2d464e081", null ],
+      [ "refDataPtrGet", "group___r_m___v_e_e___a_p_i.html#acffa7be81306c51ebd257a244b053795", null ],
+      [ "statusGet", "group___r_m___v_e_e___a_p_i.html#aeefc1e444f48a4cc0f4e874ee5cec5f7", null ],
+      [ "refresh", "group___r_m___v_e_e___a_p_i.html#a3a0225023667b3f215f28528fa4fe206", null ],
+      [ "format", "group___r_m___v_e_e___a_p_i.html#a8bdcdf6e0a2580fee76a52ab2e9650ea", null ],
+      [ "callbackSet", "group___r_m___v_e_e___a_p_i.html#a1c546abac6073a152e7d51c3c5e1a9b6", null ],
+      [ "close", "group___r_m___v_e_e___a_p_i.html#ae643be4affce9b04b77a044ecebfc330", null ]
     ] ],
     [ "rm_vee_instance_t", "group___r_m___v_e_e___a_p_i.html#structrm__vee__instance__t", [
       [ "p_ctrl", "group___r_m___v_e_e___a_p_i.html#a3e22b4eac4a2d8dd40f753608ca3045a", null ],
       [ "p_cfg", "group___r_m___v_e_e___a_p_i.html#a7655c99f5c43177b5df0a61c86199b94", null ],
       [ "p_api", "group___r_m___v_e_e___a_p_i.html#a3d1e1795fb3a2bebe3d0d32d343b32d5", null ]
     ] ],
-    [ "rm_vee_ctrl_t", "group___r_m___v_e_e___a_p_i.html#gacd1c2d7f2cdb4933944fd00d0350b3b1", null ],
     [ "rm_vee_state_t", "group___r_m___v_e_e___a_p_i.html#gac7515f6fffdfcee3069dd80f584fb64c", [
       [ "RM_VEE_STATE_READY", "group___r_m___v_e_e___a_p_i.html#ggac7515f6fffdfcee3069dd80f584fb64ca3a8f152492c26edb4357a54bb9863e91", null ],
       [ "RM_VEE_STATE_BUSY", "group___r_m___v_e_e___a_p_i.html#ggac7515f6fffdfcee3069dd80f584fb64ca3408fe7f427b972ec53052b701c414d3", null ],

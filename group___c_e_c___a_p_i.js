@@ -1,6 +1,9 @@
 var group___c_e_c___a_p_i =
 [
     [ "cec_message_t", "group___c_e_c___a_p_i.html#unioncec__message__t", [
+      [ "destination", "group___c_e_c___a_p_i.html#a57fee43535c6f5055e8e1cd4ca548788", null ],
+      [ "opcode", "group___c_e_c___a_p_i.html#a2c5486c2b041e3c7fba36695270a7709", null ],
+      [ "data", "group___c_e_c___a_p_i.html#ac43917525b54567c1bbe5690fe7bd238", null ],
       [ "raw_data", "group___c_e_c___a_p_i.html#a13afed663a93260fab99bb2c7d7532e2", null ]
     ] ],
     [ "cec_callback_args_t", "group___c_e_c___a_p_i.html#structcec__callback__args__t", [
@@ -15,7 +18,7 @@ var group___c_e_c___a_p_i =
       [ "bit_timing_cfg", "group___c_e_c___a_p_i.html#a7b222ac92265aa06455398369d344b07", null ],
       [ "rx_data_sample_time", "group___c_e_c___a_p_i.html#ac3a0ef321b06b8c31805f8d8f2a93ef6", null ],
       [ "rx_data_bit_reference_width", "group___c_e_c___a_p_i.html#a7774c17186c6cb826fc767da25b0cf14", null ],
-      [ "p_callback", "group___c_e_c___a_p_i.html#a2248f3add9c2b52839fe13808fb69347", null ],
+      [ "p_callback", "group___c_e_c___a_p_i.html#a0cff833ad39938121a4284730c2990cc", null ],
       [ "p_context", "group___c_e_c___a_p_i.html#a9c4e06dff3424b80fcb0f6a4c69aa6d1", null ],
       [ "ipl", "group___c_e_c___a_p_i.html#a701648d32fc9bab56c0b55d467c5a583", null ],
       [ "error_irq", "group___c_e_c___a_p_i.html#a73ebd2c8d0738a1db09509376239c017", null ],
@@ -24,19 +27,18 @@ var group___c_e_c___a_p_i =
       [ "p_extend", "group___c_e_c___a_p_i.html#a5dea038efc336c8adfaf8929756ad947", null ]
     ] ],
     [ "cec_api_t", "group___c_e_c___a_p_i.html#structcec__api__t", [
-      [ "open", "group___c_e_c___a_p_i.html#a3c11f48185d78a0260aa7c95f41b6c35", null ],
-      [ "mediaInit", "group___c_e_c___a_p_i.html#a7a9f0ffe51f4757405ea889605f8f075", null ],
-      [ "write", "group___c_e_c___a_p_i.html#afa5c48672bb638db3c8f8dd6414afe2b", null ],
-      [ "close", "group___c_e_c___a_p_i.html#a2d2811eb9acc7f489913e90c96f0c6c0", null ],
-      [ "statusGet", "group___c_e_c___a_p_i.html#ae9fc6c0ccb77e343feadabe1bca77d7c", null ],
-      [ "callbackSet", "group___c_e_c___a_p_i.html#a15d3e31252d9eca74a04121a7f48685d", null ]
+      [ "open", "group___c_e_c___a_p_i.html#aab62122d9415a4a5c273dae027113ace", null ],
+      [ "mediaInit", "group___c_e_c___a_p_i.html#a4467675b312db6d267b17e70a36685ce", null ],
+      [ "write", "group___c_e_c___a_p_i.html#aadc3f4f8e1459100be0779b94d6992d5", null ],
+      [ "close", "group___c_e_c___a_p_i.html#a75294087775defe6cf914f2163b0772c", null ],
+      [ "statusGet", "group___c_e_c___a_p_i.html#a13b64f2ba9661450b065b9da1b815686", null ],
+      [ "callbackSet", "group___c_e_c___a_p_i.html#ae9be15f77a745a1f693b2c11710ea211", null ]
     ] ],
     [ "cec_instance_t", "group___c_e_c___a_p_i.html#structcec__instance__t", [
       [ "p_ctrl", "group___c_e_c___a_p_i.html#ac5b27c8e9a04c591e9becae4aa10a934", null ],
       [ "p_cfg", "group___c_e_c___a_p_i.html#a1ce864a510298ee23c815e60ab154b1b", null ],
       [ "p_api", "group___c_e_c___a_p_i.html#acefb3a34b77f748e6f8cbb93ecab7219", null ]
     ] ],
-    [ "cec_ctrl_t", "group___c_e_c___a_p_i.html#gafcf66d2112cc7793726d7869c5a938cf", null ],
     [ "cec_addr_t", "group___c_e_c___a_p_i.html#gaee839bc3eb51afc189efbb1da7684ce7", [
       [ "CEC_ADDR_TV", "group___c_e_c___a_p_i.html#ggaee839bc3eb51afc189efbb1da7684ce7afdf40775c95f4e8a16955cd01432f475", null ],
       [ "CEC_ADDR_RECORDING_DEVICE_1", "group___c_e_c___a_p_i.html#ggaee839bc3eb51afc189efbb1da7684ce7a409601cbc96c55c73df9db7041292853", null ],

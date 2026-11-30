@@ -27,5 +27,6 @@ var group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r =
     [ "RM_MOTOR_SENSE_ENCODER_SpeedSet", "group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#ga19d69547a77cf49e6a06079715c49e13", null ],
     [ "RM_MOTOR_SENSE_ENCODER_FlagPiCtrlSet", "group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#ga990617d4a8f9afc689ec3a2c66f6755c", null ],
     [ "RM_MOTOR_SENSE_ENCODER_EstimatedComponentGet", "group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#gac6288e2d4ee07e4d81d09e79769196ce", null ],
-    [ "RM_MOTOR_SENSE_ENCODER_SensorDataSet", "group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#ga3af6a806c1ff7032c46431e2737385f6", null ]
+    [ "RM_MOTOR_SENSE_ENCODER_SensorDataSet", "group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#ga3af6a806c1ff7032c46431e2737385f6", null ],
+    [ "RM_MOTOR_SENSE_ENCODER_SpeedCyclicProcess", "group___m_o_t_o_r___s_e_n_s_e___e_n_c_o_d_e_r.html#ga75bbbbf7685118c99f8930899d6efe48", null ]
 ];

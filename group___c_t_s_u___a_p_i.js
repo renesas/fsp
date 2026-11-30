@@ -50,7 +50,7 @@ var group___c_t_s_u___a_p_i =
       [ "num_tx", "group___c_t_s_u___a_p_i.html#a542052c1596c2006262e4b2bfb977244", null ],
       [ "num_moving_average", "group___c_t_s_u___a_p_i.html#abfff39da3a865d91b1d6e25e9d6b2933", null ],
       [ "tunning_enable", "group___c_t_s_u___a_p_i.html#a30d5daff3a3330673a7e3b8d306ec16c", null ],
-      [ "p_callback", "group___c_t_s_u___a_p_i.html#a156c5159fbd59f5e29d12d7625f855ee", null ],
+      [ "p_callback", "group___c_t_s_u___a_p_i.html#a7292fbb8f64d5329144213cd896fada5", null ],
       [ "p_transfer_tx", "group___c_t_s_u___a_p_i.html#ac42f999742f1228975263f7b6b1b6d7e", null ],
       [ "p_transfer_rx", "group___c_t_s_u___a_p_i.html#afeb071da4ade7c5148db18ae14e6316c", null ],
       [ "p_adc_instance", "group___c_t_s_u___a_p_i.html#af6d0c0887ba3fa676c7bf4d61eb5a3ea", null ],
@@ -66,24 +66,23 @@ var group___c_t_s_u___a_p_i =
       [ "majority_mode", "group___c_t_s_u___a_p_i.html#a0cf4c3b47515d16195095c6c06d6f649", null ]
     ] ],
     [ "ctsu_api_t", "group___c_t_s_u___a_p_i.html#structctsu__api__t", [
-      [ "open", "group___c_t_s_u___a_p_i.html#ae8f2c7b3cc9e33f0f790f76655d3d723", null ],
-      [ "scanStart", "group___c_t_s_u___a_p_i.html#a1df87278ab5d47fdd093994f53de96a6", null ],
-      [ "dataGet", "group___c_t_s_u___a_p_i.html#aadcc6930b4e9d0ad86b6f607e86c28f5", null ],
-      [ "scanStop", "group___c_t_s_u___a_p_i.html#ac21a98eaa673d72b7da701ba90093f59", null ],
-      [ "diagnosis", "group___c_t_s_u___a_p_i.html#a42a81fef42f2bf61bde59cba4796cc0e", null ],
-      [ "callbackSet", "group___c_t_s_u___a_p_i.html#a95464ec2211af496368b86116be8991a", null ],
-      [ "close", "group___c_t_s_u___a_p_i.html#aeb44bb4a59bad9025f0897cee306a395", null ],
-      [ "specificDataGet", "group___c_t_s_u___a_p_i.html#adf2f74b741c739e9e21b1ce544292872", null ],
-      [ "dataInsert", "group___c_t_s_u___a_p_i.html#a84dfd5dd2ab6b16465cc5c06953c6a9f", null ],
-      [ "autoJudgementDataGet", "group___c_t_s_u___a_p_i.html#a39b1857983379004b97041a9462c07f0", null ],
-      [ "offsetTuning", "group___c_t_s_u___a_p_i.html#a5c1e1ab640eec8358e7ef92de31fcdc8", null ]
+      [ "open", "group___c_t_s_u___a_p_i.html#a68f480935ddba1d66028bb2de373fc1f", null ],
+      [ "scanStart", "group___c_t_s_u___a_p_i.html#a98f791dfd7707aa56e3f81f113ec7de7", null ],
+      [ "dataGet", "group___c_t_s_u___a_p_i.html#a1200a6b4bc3359fbe6c3b7372f35ae6d", null ],
+      [ "scanStop", "group___c_t_s_u___a_p_i.html#aa9231d6fbb386b21fa3e64f557a7cf35", null ],
+      [ "diagnosis", "group___c_t_s_u___a_p_i.html#aca14c141ebba43c85b0311083f68c1c0", null ],
+      [ "callbackSet", "group___c_t_s_u___a_p_i.html#a9826abd51c4947c902749c73fdf1fa99", null ],
+      [ "close", "group___c_t_s_u___a_p_i.html#aa6a2f2150d5566e11d62ad596f0d8543", null ],
+      [ "specificDataGet", "group___c_t_s_u___a_p_i.html#a8b7816ae99034fcd25cf8e2daf7b616a", null ],
+      [ "dataInsert", "group___c_t_s_u___a_p_i.html#a9f2bd58c9e6202251e074525f050347c", null ],
+      [ "autoJudgementDataGet", "group___c_t_s_u___a_p_i.html#a0ff4c1118b0ad62c77c6bda73858ad70", null ],
+      [ "offsetTuning", "group___c_t_s_u___a_p_i.html#a79b4ab2404445668db44cbf9ad356683", null ]
     ] ],
     [ "ctsu_instance_t", "group___c_t_s_u___a_p_i.html#structctsu__instance__t", [
       [ "p_ctrl", "group___c_t_s_u___a_p_i.html#a869c53c171f70f95ed85cbf7109914fc", null ],
       [ "p_cfg", "group___c_t_s_u___a_p_i.html#a208d00886c92bc4c861f72ed490215a1", null ],
       [ "p_api", "group___c_t_s_u___a_p_i.html#a0dcb82bbb13f8051f06893feac7827d5", null ]
     ] ],
-    [ "ctsu_ctrl_t", "group___c_t_s_u___a_p_i.html#gad2634158ab8191a774e7b99eacee5a98", null ],
     [ "ctsu_event_t", "group___c_t_s_u___a_p_i.html#gaf6b0abb6cb3e6996d8435268d5e7c9cf", [
       [ "CTSU_EVENT_SCAN_COMPLETE", "group___c_t_s_u___a_p_i.html#ggaf6b0abb6cb3e6996d8435268d5e7c9cfa110041f0d6a2dcfeac8b0d2ba3d2318b", null ],
       [ "CTSU_EVENT_OVERFLOW", "group___c_t_s_u___a_p_i.html#ggaf6b0abb6cb3e6996d8435268d5e7c9cfa52abbb57786bad4f39161947326279ec", null ],

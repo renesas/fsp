@@ -5,13 +5,12 @@ var group___r_m___l_i_t_t_l_e_f_s___a_p_i =
       [ "p_extend", "group___r_m___l_i_t_t_l_e_f_s___a_p_i.html#a8f8a42dc69584beac3d1d07218ca3058", null ]
     ] ],
     [ "rm_littlefs_api_t", "group___r_m___l_i_t_t_l_e_f_s___a_p_i.html#structrm__littlefs__api__t", [
-      [ "open", "group___r_m___l_i_t_t_l_e_f_s___a_p_i.html#a4031c0c73be211bf2fae77c88c1e2b3e", null ],
-      [ "close", "group___r_m___l_i_t_t_l_e_f_s___a_p_i.html#a2c9719932ae0325a6efd7dd4caf33330", null ]
+      [ "open", "group___r_m___l_i_t_t_l_e_f_s___a_p_i.html#a1d199e618499241d7ada582a1770059f", null ],
+      [ "close", "group___r_m___l_i_t_t_l_e_f_s___a_p_i.html#a8af48919d63701fb56168710a801fdce", null ]
     ] ],
     [ "rm_littlefs_instance_t", "group___r_m___l_i_t_t_l_e_f_s___a_p_i.html#structrm__littlefs__instance__t", [
       [ "p_ctrl", "group___r_m___l_i_t_t_l_e_f_s___a_p_i.html#acf6ebe74bcdf1c7b82928e7f59b885e8", null ],
       [ "p_cfg", "group___r_m___l_i_t_t_l_e_f_s___a_p_i.html#a32e202a41d3e95a83ccb73648551b2f2", null ],
       [ "p_api", "group___r_m___l_i_t_t_l_e_f_s___a_p_i.html#ae15dee1ad7962f17c4deb3db360700d4", null ]
-    ] ],
-    [ "rm_littlefs_ctrl_t", "group___r_m___l_i_t_t_l_e_f_s___a_p_i.html#ga343f6d7a2dffa306f3ab00c0eb9391b2", null ]
+    ] ]
 ];

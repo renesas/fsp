@@ -1,5 +1,6 @@
 var group___r_m___b_l_o_c_k___m_e_d_i_a___s_d_m_m_c =
 [
+    [ "rm_block_media_sdmmc_instance_ctrl_t", "group___r_m___b_l_o_c_k___m_e_d_i_a___s_d_m_m_c.html#structrm__block__media__sdmmc__instance__ctrl__t", null ],
     [ "RM_BLOCK_MEDIA_SDMMC_Open", "group___r_m___b_l_o_c_k___m_e_d_i_a___s_d_m_m_c.html#ga1a4441d532355a2bf38b2f66b023a711", null ],
     [ "RM_BLOCK_MEDIA_SDMMC_MediaInit", "group___r_m___b_l_o_c_k___m_e_d_i_a___s_d_m_m_c.html#ga60210d60a2409bc31072fb70ad967f1f", null ],
     [ "RM_BLOCK_MEDIA_SDMMC_Read", "group___r_m___b_l_o_c_k___m_e_d_i_a___s_d_m_m_c.html#ga1d5bb5db3172ceb8c98c218154db31e5", null ],

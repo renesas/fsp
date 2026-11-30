@@ -22,16 +22,15 @@ var group___i_i_r___a_p_i =
       [ "channel", "group___i_i_r___a_p_i.html#ac92b1a1c4b708dfaa4be07b565fa470f", null ]
     ] ],
     [ "iir_api_t", "group___i_i_r___a_p_i.html#structiir__api__t", [
-      [ "open", "group___i_i_r___a_p_i.html#a059cc52cf245423001dd040b02a7cc22", null ],
-      [ "close", "group___i_i_r___a_p_i.html#abc1ba3c296119b838f0823aa47f91a7e", null ],
-      [ "configure", "group___i_i_r___a_p_i.html#ac55f6e4aac708a8f1e044f4e2bcd8184", null ],
-      [ "filter", "group___i_i_r___a_p_i.html#a1aa76b209a6b975e2d27f5077fdb5196", null ],
-      [ "statusGet", "group___i_i_r___a_p_i.html#abf4ebab377f0529a285d35151becad0e", null ]
+      [ "open", "group___i_i_r___a_p_i.html#aba9637f6005eff1c3a04e8d2fd09915e", null ],
+      [ "close", "group___i_i_r___a_p_i.html#a80cdcf226e8384791724ff14767e0590", null ],
+      [ "configure", "group___i_i_r___a_p_i.html#a52cd269185ae87a3ed5afdbfe6fbdec9", null ],
+      [ "filter", "group___i_i_r___a_p_i.html#a3c37997c164b9e4c7f4de7833690c352", null ],
+      [ "statusGet", "group___i_i_r___a_p_i.html#a1bc5bf01632be83ce8359be5003bfff1", null ]
     ] ],
     [ "iirfa_instance_t", "group___i_i_r___a_p_i.html#structiirfa__instance__t", [
       [ "p_ctrl", "group___i_i_r___a_p_i.html#a15f8fa351aeb559e115b2019c357f336", null ],
       [ "p_cfg", "group___i_i_r___a_p_i.html#ac4faeaca0b71095f1110bdcda2d095e4", null ],
       [ "p_api", "group___i_i_r___a_p_i.html#a9a01025ab390663112ef78f6a00ac30f", null ]
-    ] ],
-    [ "iir_ctrl_t", "group___i_i_r___a_p_i.html#ga80ee408598948c3d154368f55a0752e9", null ]
+    ] ]
 ];

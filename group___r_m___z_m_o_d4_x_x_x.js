@@ -25,8 +25,8 @@ var group___r_m___z_m_o_d4_x_x_x =
       [ "p_zmod4510_raw_data", "group___r_m___z_m_o_d4_x_x_x.html#adf3675f3c0c02df04205eb1fb168fb42", null ],
       [ "p_irq_instance", "group___r_m___z_m_o_d4_x_x_x.html#a993f572e2bc8acef02a151b7e1a38808", null ],
       [ "p_context", "group___r_m___z_m_o_d4_x_x_x.html#a86386963ee85208f6492c398cc60e0fe", null ],
-      [ "p_comms_callback", "group___r_m___z_m_o_d4_x_x_x.html#a57301a9ef64a2317881cdc7d89783fb5", null ],
-      [ "p_irq_callback", "group___r_m___z_m_o_d4_x_x_x.html#a0438d7a16c46e81db655c9627a2e3fac", null ]
+      [ "p_comms_callback", "group___r_m___z_m_o_d4_x_x_x.html#a48e3658fe46881dce18afc5d0368ea7f", null ],
+      [ "p_irq_callback", "group___r_m___z_m_o_d4_x_x_x.html#a9edc119adff22569af07f96b43d7cf1d", null ]
     ] ],
     [ "rm_zmod4xxx_lib_type_t", "group___r_m___z_m_o_d4_x_x_x.html#gacebf611dd2d5d0b091db57023ea373b6", null ],
     [ "RM_ZMOD4XXX_Open", "group___r_m___z_m_o_d4_x_x_x.html#ga2d4f33091a3b32dc0bda323c24a4eb15", null ],

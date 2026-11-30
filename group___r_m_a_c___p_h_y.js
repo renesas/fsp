@@ -7,11 +7,11 @@ var group___r_m_a_c___p_h_y =
       [ "local_advertise", "group___r_m_a_c___p_h_y.html#a182211c13c1f7ae036a41e5d077200cf", null ],
       [ "interface_status", "group___r_m_a_c___p_h_y.html#a3c851497ec69177d33df14fb6b940c60", null ],
       [ "phy_lsi_cfg_index", "group___r_m_a_c___p_h_y.html#a3bd020699dda406d6494889beff2a2f3", null ],
-      [ "p_callback", "group___r_m_a_c___p_h_y.html#a640647be6ece2fe1d169ce461e69f6bc", null ]
+      [ "p_callback", "group___r_m_a_c___p_h_y.html#a8f9c3ab0040988d0970cace7441f48fe", null ]
     ] ],
     [ "rmac_phy_extended_cfg_t", "group___r_m_a_c___p_h_y.html#structrmac__phy__extended__cfg__t", [
-      [ "p_target_init", "group___r_m_a_c___p_h_y.html#ae7886a095d4e292a6ed5c1bb1cb2ead1", null ],
-      [ "p_target_link_partner_ability_get", "group___r_m_a_c___p_h_y.html#a833360b481013fc88c19404c5d87d448", null ],
+      [ "p_target_init", "group___r_m_a_c___p_h_y.html#a710625687e0dc685a356c6085465ae83", null ],
+      [ "p_target_link_partner_ability_get", "group___r_m_a_c___p_h_y.html#aef007411ca513c817eece9be34cf41b4", null ],
       [ "frame_format", "group___r_m_a_c___p_h_y.html#aa56f7523da98fe71100bb1702a5c1f23", null ],
       [ "mdc_clock_rate", "group___r_m_a_c___p_h_y.html#a6258c7a01fbcf6f88c4cd9ebdaaa6246", null ],
       [ "mdio_hold_time", "group___r_m_a_c___p_h_y.html#ab836117887ec4c442a66fade78d84a46", null ],
@@ -21,7 +21,7 @@ var group___r_m_a_c___p_h_y =
       [ "frame_preemption_verification_interval", "group___r_m_a_c___p_h_y.html#a01cbb50d5ca11325d845462b44f6b0e7", null ],
       [ "easi_irq", "group___r_m_a_c___p_h_y.html#aa902b69b17eb9b6c61137c306249c951", null ],
       [ "easi_ipl", "group___r_m_a_c___p_h_y.html#aa6535f211a20b40f49f45d5e89ea758e", null ],
-      [ "p_callback", "group___r_m_a_c___p_h_y.html#afdb671673a5f8f7f17f8291b13afd411", null ],
+      [ "p_callback", "group___r_m_a_c___p_h_y.html#a37abb097f044ef9300f5e1385446bb62", null ],
       [ "p_context", "group___r_m_a_c___p_h_y.html#add393b40429563483161e64b495bed91", null ]
     ] ],
     [ "rmac_phy_interface_status_t", "group___r_m_a_c___p_h_y.html#gae18231839d7b5b411f8a100a8ff00c0a", [

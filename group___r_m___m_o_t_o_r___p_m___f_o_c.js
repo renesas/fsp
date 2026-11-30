@@ -91,9 +91,26 @@ var group___r_m___m_o_t_o_r___p_m___f_o_c =
       [ "p_inner_instance_ctrl", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#ad99a5a83b24ca25cfada8133d61b6de6", null ],
       [ "p_outer_instance_ctrl", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#a3d60b0ee11767fb34238d19c57821b27", null ]
     ] ],
-    [ "MOTOR_PM_FOC_SHARED_BUFFER_COUNT", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#gac1d21ca51e3c69f2d6c50d2f9fc3623a", null ],
-    [ "OuterLoopFunction", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#ga78704498b533820b746dc6c524b59139", null ],
-    [ "motor_error_pm_foc_t", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#gab9c1e1631436408fcf376f899ca979bc", null ],
+    [ "motor_error_pm_foc_t", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#gab9c1e1631436408fcf376f899ca979bc", [
+      [ "MOTOR_PM_FOC_ERROR_NONE", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#ggab9c1e1631436408fcf376f899ca979bcaa9948e445d939bced813676273dd0c6e", null ],
+      [ "MOTOR_PM_FOC_ERROR_OVER_CURRENT_HW", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#ggab9c1e1631436408fcf376f899ca979bca642225240e8944aa436c0aab73ac757c", null ],
+      [ "MOTOR_PM_FOC_ERROR_OVER_VOLTAGE", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#ggab9c1e1631436408fcf376f899ca979bca2dec35fcd9163ae56f0bff0f9109c327", null ],
+      [ "MOTOR_PM_FOC_ERROR_OVER_SPEED", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#ggab9c1e1631436408fcf376f899ca979bcad8ec3d88ea3d1f3f4beb67434aee0c20", null ],
+      [ "MOTOR_PM_FOC_ERROR_HALL_TIMEOUT", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#ggab9c1e1631436408fcf376f899ca979bca8f9b8c68f8f2bf29a1449fb25e0a3e6b", null ],
+      [ "MOTOR_PM_FOC_ERROR_BEMF_TIMEOUT", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#ggab9c1e1631436408fcf376f899ca979bcaeb7bc361bb4007dc69421ed1c82e9ffe", null ],
+      [ "MOTOR_PM_FOC_ERROR_HALL_PATTERN", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#ggab9c1e1631436408fcf376f899ca979bcaba33fe0d78e12943ae73c7fd12f49c2d", null ],
+      [ "MOTOR_PM_FOC_ERROR_BEMF_PATTERN", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#ggab9c1e1631436408fcf376f899ca979bca09c94e27c1c4654522303d7f9a6e11bd", null ],
+      [ "MOTOR_PM_FOC_ERROR_LOW_VOLTAGE", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#ggab9c1e1631436408fcf376f899ca979bca3bf23420b6048dbb04f0debbc1338aa0", null ],
+      [ "MOTOR_PM_FOC_ERROR_OVER_CURRENT_SW", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#ggab9c1e1631436408fcf376f899ca979bca1a770f623b501a5831bccf18f7dc887b", null ],
+      [ "MOTOR_PM_FOC_ERROR_INDUCTION_CORRECT", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#ggab9c1e1631436408fcf376f899ca979bca642ddb02da5653c6f645d747ebdd2784", null ],
+      [ "MOTOR_PM_FOC_ERROR_ABNOMAL_OFFSET_VALUE", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#ggab9c1e1631436408fcf376f899ca979bca28688f8e3127db5da41e1eae319e8bce", null ],
+      [ "MOTOR_PM_FOC_ERROR_PHASE_CONNECTION_FAILURE", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#ggab9c1e1631436408fcf376f899ca979bca21528b30604ad42ee349fbc6f13d6ed4", null ],
+      [ "MOTOR_PM_FOC_ERROR_DISCONNECTION_DETECTION", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#ggab9c1e1631436408fcf376f899ca979bcaac691e5ca7300b42620d5ceddbe9f91f", null ],
+      [ "MOTOR_PM_FOC_ERROR_MTPA_INCORRECT", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#ggab9c1e1631436408fcf376f899ca979bca51ab0225bc0ee5243132be0c9978502d", null ],
+      [ "MOTOR_PM_FOC_ERROR_FLUX_WEAKENING", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#ggab9c1e1631436408fcf376f899ca979bca2cbfb1460f200a06822c7c015a895844", null ],
+      [ "MOTOR_PM_FOC_ERROR_HFI_FAIL", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#ggab9c1e1631436408fcf376f899ca979bcaf25418953cb69f4eeab2ab0f57cee290", null ],
+      [ "MOTOR_PM_FOC_ERROR_UNKNOWN", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#ggab9c1e1631436408fcf376f899ca979bca5e699d92940e6426778e18eefb39ebad", null ]
+    ] ],
     [ "motor_inner_sample_delay_compensation_t", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#ga6a85a2f2d209145fd1d68f9927f84ee2", [
       [ "MOTOR_INNER_SAMPLE_DELAY_COMPENSATION_DISABLE", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#gga6a85a2f2d209145fd1d68f9927f84ee2a0f40e69714901a562d9d0f3869ba3b6c", null ],
       [ "MOTOR_INNER_SAMPLE_DELAY_COMPENSATION_ENABLE", "group___r_m___m_o_t_o_r___p_m___f_o_c.html#gga6a85a2f2d209145fd1d68f9927f84ee2ab24d99d05a7eb16cb7b7635a5b1ed891", null ]

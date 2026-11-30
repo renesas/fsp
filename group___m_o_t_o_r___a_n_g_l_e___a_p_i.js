@@ -22,28 +22,27 @@ var group___m_o_t_o_r___a_n_g_l_e___a_p_i =
       [ "f_openloop_id_ref", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#aa5beb05306be184c3690372f4ddabe89", null ]
     ] ],
     [ "motor_angle_api_t", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#structmotor__angle__api__t", [
-      [ "open", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ada3a5f139312adbeeb69fc594791a883", null ],
-      [ "close", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a858a638ad95923d5b6fa541a7ae24cd6", null ],
-      [ "reset", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#aae4410e4978e4f26ed8a5eb621201d41", null ],
-      [ "currentSet", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ae2f738485245cc7b892dad6a7d1d07fc", null ],
-      [ "speedSet", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a95e98bd293774d7e12058ef204fd00a9", null ],
-      [ "flagPiCtrlSet", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a0de7bb1da46eb37b8dbf2e533452207c", null ],
-      [ "internalCalculate", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a259b2cbfaa01bfffe0ff6ab43b4767a3", null ],
-      [ "angleSpeedGet", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ad3acb6cc95597c3d1b8741cb3fe57fa0", null ],
-      [ "angleAdjust", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a2b294316a2f3f357c4c826a9097cd271", null ],
-      [ "encoderCyclic", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a6f623617d95f398d8e4e00d3be6833a8", null ],
-      [ "cyclicProcess", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ae9b1b64e47f2244ffe8e1618dee5bb44", null ],
-      [ "sensorDataSet", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ab2e079fd53134dd6b186712f53c9d634", null ],
-      [ "estimatedComponentGet", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a02b9994b5d96935df89d463f66dbe5a3", null ],
-      [ "infoGet", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ab9bcf47d0dd2b983b9f76ba3850da432", null ],
-      [ "parameterUpdate", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#af63edfe16658b986a471a15bb7856a1f", null ]
+      [ "open", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ab5bc7fef35a7c9b62acea500e61f4033", null ],
+      [ "close", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a058a6d1b8de21c27b1dccea312d617a3", null ],
+      [ "reset", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a9d9bf4891dcead8cc59e565480577289", null ],
+      [ "currentSet", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a6e82cb3c88eb347768551d27e5ce6100", null ],
+      [ "speedSet", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#aeec64d6ffc670a843b0cf7a500866e71", null ],
+      [ "flagPiCtrlSet", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ad68b211ada7826b0f584a4c8730e26ca", null ],
+      [ "internalCalculate", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a933095c49f62e28b819125a04b9ff8a6", null ],
+      [ "angleSpeedGet", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a4d8796e4090a3b3063f511d601d8797c", null ],
+      [ "angleAdjust", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a27245aac38a2761df72faa7190c7a97e", null ],
+      [ "encoderCyclic", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ab3174884058608021460f92b2286a793", null ],
+      [ "cyclicProcess", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a81adcf0e387618ed485b50747b2d7218", null ],
+      [ "sensorDataSet", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ad2a24921cfd93092ab87ca0bc76cc687", null ],
+      [ "estimatedComponentGet", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a466df4a2179a970caf8f683c5a9af6d1", null ],
+      [ "infoGet", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#af806704dc3c74aed67d16cb7af8345d6", null ],
+      [ "parameterUpdate", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ae0936690619bbb80dc63934fe02e30ab", null ]
     ] ],
     [ "motor_angle_instance_t", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#structmotor__angle__instance__t", [
       [ "p_ctrl", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a5220f113aff9b6e309e8bc60c922a0d0", null ],
       [ "p_cfg", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ad18034c523bf4d3267918c43e205e427", null ],
       [ "p_api", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#a17a31f2d304aa70f110d61f12d690ae7", null ]
     ] ],
-    [ "motor_angle_ctrl_t", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga8961e3efb000814487fb7a9457a2f80e", null ],
     [ "motor_sense_encoder_angle_adjust_t", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ga2eb16cd62372fd50c5d7ad5048f693ce", [
       [ "MOTOR_SENSE_ENCODER_ANGLE_ADJUST_90_DEGREE", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#gga2eb16cd62372fd50c5d7ad5048f693ceabf57ab4f5dd76dd91361a6adaef76e25", null ],
       [ "MOTOR_SENSE_ENCODER_ANGLE_ADJUST_0_DEGREE", "group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#gga2eb16cd62372fd50c5d7ad5048f693ceaf49f3ae5efe392405265ebcf01238a70", null ],

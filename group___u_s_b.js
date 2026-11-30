@@ -1,6 +1,5 @@
 var group___u_s_b =
 [
-    [ "usb_instance_ctrl_t", "group___u_s_b.html#gad5c104adfb44c721d9c664bf7fabddfb", null ],
     [ "R_USB_EventGet", "group___u_s_b.html#gaf882576a8f79312c27fa700d3fb94951", null ],
     [ "R_USB_Callback", "group___u_s_b.html#ga2560b302dca363895820a82ea6a2ba9c", null ],
     [ "R_USB_Open", "group___u_s_b.html#gab9810a1d8e322cb89a9a7f9ca84a368f", null ],

@@ -64,6 +64,7 @@ var group___m_o_t_o_r___s_e_n_s_o_r___h_a_l_l =
     [ "RM_MOTOR_SENSOR_HALL_Open", "group___m_o_t_o_r___s_e_n_s_o_r___h_a_l_l.html#ga118f01736bbe263f979d1c76c54fde6a", null ],
     [ "RM_MOTOR_SENSOR_HALL_Close", "group___m_o_t_o_r___s_e_n_s_o_r___h_a_l_l.html#gaf8a1c062ae7025980251a85a637ec164", null ],
     [ "RM_MOTOR_SENSOR_HALL_Reset", "group___m_o_t_o_r___s_e_n_s_o_r___h_a_l_l.html#ga9ebbefae9176fc52f972f11adeb772e7", null ],
+    [ "RM_MOTOR_SENSOR_HALL_ParameterUpdate", "group___m_o_t_o_r___s_e_n_s_o_r___h_a_l_l.html#ga14fb7206343e20d9b915fffba685639a", null ],
     [ "RM_MOTOR_SENSOR_HALL_AngleSpeedInit", "group___m_o_t_o_r___s_e_n_s_o_r___h_a_l_l.html#ga0492a9a76c0666c944ec08e7d13111e8", null ],
     [ "RM_MOTOR_SENSOR_HALL_AngleSpeedCalc", "group___m_o_t_o_r___s_e_n_s_o_r___h_a_l_l.html#gafe543dd60b7c4d56b476ab0a47df3df8", null ],
     [ "RM_MOTOR_SENSOR_HALL_PositionSpeedGet", "group___m_o_t_o_r___s_e_n_s_o_r___h_a_l_l.html#ga9963adae956243b82ad734fb6fe710cc", null ]

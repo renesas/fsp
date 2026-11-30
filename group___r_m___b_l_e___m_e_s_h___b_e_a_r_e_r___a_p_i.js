@@ -2,10 +2,10 @@ var group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i =
 [
     [ "rm_ble_mesh_bearer_info_t", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#structrm__ble__mesh__bearer__info__t", [
       [ "binfo", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#ac898b7f5f763f86993a8935436476429", null ],
-      [ "bearer_send", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a9f2a7753a5ea587038d713c99838ab25", null ],
-      [ "bearer_recv", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#af7672d26c97b2b6114e8ef6bde2bbd53", null ],
-      [ "bearer_sleep", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a76e1f9810f37322ff159748172dfe39c", null ],
-      [ "bearer_wakeup", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a2c8db67d73dfc77883196990f3b6bf25", null ]
+      [ "bearer_send", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a5468dc0adfe794aff5962776a7068fc6", null ],
+      [ "bearer_recv", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a3347c294128e448d4faff04653f51211", null ],
+      [ "bearer_sleep", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a6b38322c44ffc5c11e12d1be8cf8a667", null ],
+      [ "bearer_wakeup", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a54f8f6a3a454604a5aa8481d90fbf314", null ]
     ] ],
     [ "rm_ble_mesh_bearer_beacon_info_t", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#structrm__ble__mesh__bearer__beacon__info__t", [
       [ "action", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#aceec155db54b06bb7dfca2b2f9b06b88", null ],
@@ -35,31 +35,26 @@ var group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i =
       [ "p_extend", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a17224bc4f82ff4ab841c77e2ec65c734", null ]
     ] ],
     [ "rm_ble_mesh_bearer_api_t", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#structrm__ble__mesh__bearer__api__t", [
-      [ "open", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#ab73fbd2c52f59383bdb34663ff7eab03", null ],
-      [ "close", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#ac6ce42e7a7dc2560688324d3ea645337", null ],
-      [ "registerInterface", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#ae4fae6ade1c5f063ee3ebb82c290b62b", null ],
-      [ "registerBeaconHandler", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a13d237a2c2563cd481b5ab80c838f11f", null ],
-      [ "addBearer", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#ad20607b9cc51d7bc79b2c0233cadc9e5", null ],
-      [ "removeBearer", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a103bc7c23a6d70c5688251c78ac750b6", null ],
-      [ "observeBeacon", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#ad949b075c8e976a73112195746c7ec27", null ],
-      [ "bcastUnprovisionedBeacon", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a3b8ce3f00dea8e3fe823fc030952801e", null ],
-      [ "broadcastBeacon", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a6f1b13356f50f18f2373969fff6e2e62", null ],
-      [ "startProxyAdv", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a75c7688a1f8239ce70b53ca62d40f1f8", null ],
-      [ "sendPdu", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a64cdbeaf5ec4ffc074c9f0370af34795", null ],
-      [ "getPacketRssi", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#aa0562f376dc1d0336e2ba9e049916d18", null ],
-      [ "sleep", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#abc73d4850d501aeca2b8c910d72e7ee5", null ],
-      [ "wakeup", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a21dae7999c7e9109688e74fb22a8733a", null ]
+      [ "open", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#abf39445efbf0b40d7173d74a90f96e1a", null ],
+      [ "close", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a9b3bbce7b08005f411ec9af0c42ebecc", null ],
+      [ "registerInterface", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a69d754f0c49e49317b70b7746760d3a8", null ],
+      [ "registerBeaconHandler", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a92591abf0a1196f918f058f43a89344b", null ],
+      [ "addBearer", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#ada22e2c49ba8d8d494c8157a3bcbaf3b", null ],
+      [ "removeBearer", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a8e1276a41a430c24394dfab17688f260", null ],
+      [ "observeBeacon", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a99e268c7fcfa3dc4088a0ba8dca135e3", null ],
+      [ "bcastUnprovisionedBeacon", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#ab00bf683dc0ce73456f645e6538fb39d", null ],
+      [ "broadcastBeacon", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a6950cd9f88e03c1b3d60babdcba57d12", null ],
+      [ "startProxyAdv", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a059cc8011ec96574933a9386e075a9b0", null ],
+      [ "sendPdu", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a5fd3725ab9e4ac75043baeeaadad7dc9", null ],
+      [ "getPacketRssi", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#aa46c7092494b11022f12beec1550d30c", null ],
+      [ "sleep", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#aa94a0fb3f24db38186ee15d30eeafe4e", null ],
+      [ "wakeup", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#ac1079c773dde35b28a0e6fa0753c7b5a", null ]
     ] ],
     [ "rm_ble_mesh_bearer_instance_t", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#structrm__ble__mesh__bearer__instance__t", [
       [ "p_ctrl", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a1437575b5f7698a22b1cac204e93a640", null ],
       [ "p_cfg", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#a3af8564522e6cea03a0a1e72fb98caba", null ],
       [ "p_api", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#aca231bb3feefc0c8683319657fd06443", null ]
     ] ],
-    [ "RM_BLE_MESH_BEARER_HANDLE_INVALID", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#ga0526efa0a04bf4cb73b7aa14cbe9b235", null ],
-    [ "RM_BLE_MESH_BEARER_MAX_PDU_SIZE", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#ga55714e277b55618038c1e274bdea7a5f", null ],
-    [ "RM_BLE_MESH_BEARER_SUBTYPE_GATT_T_MASK_BIT_OFFSET", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#ga6194fa08c0414fb6720edd2d23a573b5", null ],
-    [ "rm_ble_mesh_bearer_handle_t", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#gab0ea480e3b65c3f6cd755d4887053c54", null ],
-    [ "rm_ble_mesh_bearer_ctrl_t", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#gafb527914bd285ad828d2ac88c940ce61", null ],
     [ "rm_ble_mesh_bearer_interface_event_t", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#gaf5f2bea541a7e746c9508504bdfa5860", [
       [ "RM_BLE_MESH_BEARER_INTERFACE_EVENT_DOWN", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#ggaf5f2bea541a7e746c9508504bdfa5860a2a881cbd019fece358a48fd8cdcf05f5", null ],
       [ "RM_BLE_MESH_BEARER_INTERFACE_EVENT_UP", "group___r_m___b_l_e___m_e_s_h___b_e_a_r_e_r___a_p_i.html#ggaf5f2bea541a7e746c9508504bdfa5860affa9883609ccb9c717a2a07ac23600b8", null ],

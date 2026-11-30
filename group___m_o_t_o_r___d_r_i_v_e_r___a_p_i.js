@@ -24,21 +24,20 @@ var group___m_o_t_o_r___d_r_i_v_e_r___a_p_i =
       [ "p_context", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ac74d4da47c93620ffac18eafe0c2d20d", null ]
     ] ],
     [ "motor_driver_api_t", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#structmotor__driver__api__t", [
-      [ "open", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a8429930c08fa6bdb6222d8ab066c5aa9", null ],
-      [ "close", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a5bfdf8db1c43883461a5e4239b3b2b45", null ],
-      [ "reset", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a504ed01b6321cf200d8401b023039bfd", null ],
-      [ "phaseVoltageSet", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a3ed32f76b4f974931c3387d59b0bde4c", null ],
-      [ "currentGet", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a8b6a7b3b6b6065ff3276632c33f34c07", null ],
-      [ "flagCurrentOffsetGet", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a757b8d7120439ce9903deedbfb73b46c", null ],
-      [ "currentOffsetRestart", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#adae5b042125b32e5a4a5247233ed62be", null ],
-      [ "parameterUpdate", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a95a0311d62025b0b3f92255fe2198e52", null ]
+      [ "open", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#acdcc7244ab77a91e76e5814e98efbfae", null ],
+      [ "close", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a26cd514cd3c8b1cbc811537eba31c263", null ],
+      [ "reset", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a171a52965d68b692e4fa2b0fadbd8904", null ],
+      [ "phaseVoltageSet", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#af69795a4ce72e4009e319996c5ee8dc9", null ],
+      [ "currentGet", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a001133628b96f93e386179f98ad1db6c", null ],
+      [ "flagCurrentOffsetGet", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#aefe643a8fc4cccd5347a60a129d5be5b", null ],
+      [ "currentOffsetRestart", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ad65bfafbcede2d149963f303e721d2c9", null ],
+      [ "parameterUpdate", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a3483a4e1bbdc39a9cadb46da44b5caf8", null ]
     ] ],
     [ "motor_driver_instance_t", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#structmotor__driver__instance__t", [
       [ "p_ctrl", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#aa0affec3216f3b6a38e15564770f4d4e", null ],
       [ "p_cfg", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a15568de698f55b9d517b0e450c1e29c1", null ],
       [ "p_api", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#a695f3c412d58db23e358ef203e8c3974", null ]
     ] ],
-    [ "motor_driver_ctrl_t", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gafa26e3bdab89f248d2798b0d7f6c2e73", null ],
     [ "motor_driver_event_t", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#gaa32b49ecc4b3d6dbcfced0e942b17ae1", [
       [ "MOTOR_DRIVER_EVENT_FORWARD", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ggaa32b49ecc4b3d6dbcfced0e942b17ae1ae8d6cca33ef2d6fc2b69b38b1e0bf219", null ],
       [ "MOTOR_DRIVER_EVENT_CURRENT", "group___m_o_t_o_r___d_r_i_v_e_r___a_p_i.html#ggaa32b49ecc4b3d6dbcfced0e942b17ae1abf35122854395b839fbacb6b76eebf77", null ],

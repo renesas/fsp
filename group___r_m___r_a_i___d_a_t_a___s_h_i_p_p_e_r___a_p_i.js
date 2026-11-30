@@ -16,18 +16,17 @@ var group___r_m___r_a_i___d_a_t_a___s_h_i_p_p_e_r___a_p_i =
       [ "p_crc", "group___r_m___r_a_i___d_a_t_a___s_h_i_p_p_e_r___a_p_i.html#a13938e36ad3ca66fd6090f1fa40e6cbd", null ],
       [ "p_comms", "group___r_m___r_a_i___d_a_t_a___s_h_i_p_p_e_r___a_p_i.html#a2f16538e5e90fb1946f25e8a43f8107b", null ],
       [ "p_context", "group___r_m___r_a_i___d_a_t_a___s_h_i_p_p_e_r___a_p_i.html#af41b1682998e6a6253448e09ea5b4169", null ],
-      [ "p_callback", "group___r_m___r_a_i___d_a_t_a___s_h_i_p_p_e_r___a_p_i.html#aef98aed6dd10f3f4663658de1212e80f", null ]
+      [ "p_callback", "group___r_m___r_a_i___d_a_t_a___s_h_i_p_p_e_r___a_p_i.html#a930ce0d8f09d19802935523504f1bb89", null ]
     ] ],
     [ "rai_data_shipper_api_t", "group___r_m___r_a_i___d_a_t_a___s_h_i_p_p_e_r___a_p_i.html#structrai__data__shipper__api__t", [
-      [ "open", "group___r_m___r_a_i___d_a_t_a___s_h_i_p_p_e_r___a_p_i.html#a3753c77f850cb92447bb10e630fa77b5", null ],
-      [ "read", "group___r_m___r_a_i___d_a_t_a___s_h_i_p_p_e_r___a_p_i.html#acddaa6872b90ef9d8fc1a55008c23ab5", null ],
-      [ "write", "group___r_m___r_a_i___d_a_t_a___s_h_i_p_p_e_r___a_p_i.html#ac156dc33bfc54576cc672d786c5ad92e", null ],
-      [ "close", "group___r_m___r_a_i___d_a_t_a___s_h_i_p_p_e_r___a_p_i.html#aca00c1abd4e0952c92c2b9c9f6d7265b", null ]
+      [ "open", "group___r_m___r_a_i___d_a_t_a___s_h_i_p_p_e_r___a_p_i.html#ae82fc1cb2822b6cd06c30207d3d17e87", null ],
+      [ "read", "group___r_m___r_a_i___d_a_t_a___s_h_i_p_p_e_r___a_p_i.html#ace522ad621a53de27dc1a0b7a6a0e5a4", null ],
+      [ "write", "group___r_m___r_a_i___d_a_t_a___s_h_i_p_p_e_r___a_p_i.html#a1759a8c34375ed7147c584da1c2c3c83", null ],
+      [ "close", "group___r_m___r_a_i___d_a_t_a___s_h_i_p_p_e_r___a_p_i.html#a956c09a611ff2c95c236fa484bc29678", null ]
     ] ],
     [ "rai_data_shipper_instance_t", "group___r_m___r_a_i___d_a_t_a___s_h_i_p_p_e_r___a_p_i.html#structrai__data__shipper__instance__t", [
       [ "p_ctrl", "group___r_m___r_a_i___d_a_t_a___s_h_i_p_p_e_r___a_p_i.html#a3f1f16c5789c04bc2c59e7169254c0a4", null ],
       [ "p_cfg", "group___r_m___r_a_i___d_a_t_a___s_h_i_p_p_e_r___a_p_i.html#a3001427d7a7a81856e5ce422578da2e1", null ],
       [ "p_api", "group___r_m___r_a_i___d_a_t_a___s_h_i_p_p_e_r___a_p_i.html#a3c67d7fa500f777504a12d358097d170", null ]
-    ] ],
-    [ "rai_data_shipper_ctrl_t", "group___r_m___r_a_i___d_a_t_a___s_h_i_p_p_e_r___a_p_i.html#ga3d2cc9c99f7e68a973c2b64adb5d4949", null ]
+    ] ]
 ];

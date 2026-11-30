@@ -2,6 +2,8 @@ var group___l_i_n___a_p_i =
 [
     [ "lin_transfer_params_t", "group___l_i_n___a_p_i.html#structlin__transfer__params__t", [
       [ "id", "group___l_i_n___a_p_i.html#aa24c43c5df396418efba7f93c71c2f6b", null ],
+      [ "p_information", "group___l_i_n___a_p_i.html#a4edd3430e363109754446c79bf646da3", null ],
+      [ "p_data", "group___l_i_n___a_p_i.html#ac9537a4bea8ef88b0a0f31c6f27f7495", null ],
       [ "num_bytes", "group___l_i_n___a_p_i.html#a3f0e298c6c0bca252be729bf1f9bb9e4", null ],
       [ "checksum_type", "group___l_i_n___a_p_i.html#afac4c23e70ff74f53a1247625dbd6940", null ]
     ] ],
@@ -16,31 +18,29 @@ var group___l_i_n___a_p_i =
     [ "lin_cfg_t", "group___l_i_n___a_p_i.html#structlin__cfg__t", [
       [ "channel", "group___l_i_n___a_p_i.html#a238f2f12d37279529b9a99d7278fd8b8", null ],
       [ "mode", "group___l_i_n___a_p_i.html#a61bb86c03d458a8b1173bb1c55603398", null ],
-      [ "p_callback", "group___l_i_n___a_p_i.html#a464087017b51b356e0a520f4c92b1535", null ],
+      [ "p_callback", "group___l_i_n___a_p_i.html#ab7009d9cd496e3f53b9c29821bd7d7be", null ],
       [ "p_context", "group___l_i_n___a_p_i.html#a272f62ce1d1d767102094afda214dd6f", null ],
       [ "p_extend", "group___l_i_n___a_p_i.html#af5988db9d76c7a9357da2e1bb6d57812", null ]
     ] ],
     [ "lin_api_t", "group___l_i_n___a_p_i.html#structlin__api__t", [
-      [ "open", "group___l_i_n___a_p_i.html#a6dd8c405cf45ef0fc3ec162913f5ed1e", null ],
-      [ "write", "group___l_i_n___a_p_i.html#a0a78fe81994f49adfbfc4335e55fc0c6", null ],
-      [ "read", "group___l_i_n___a_p_i.html#a3c86d34c55cdf8f114fda53f372d5fb8", null ],
-      [ "communicationAbort", "group___l_i_n___a_p_i.html#a5595034306ba0b95e664ef4fc4a2ffce", null ],
-      [ "callbackSet", "group___l_i_n___a_p_i.html#a932c1fc139ea379a1fea1fda53b42368", null ],
-      [ "wakeupSend", "group___l_i_n___a_p_i.html#ab98fb75bc7215ada0754ae527fc2b1f1", null ],
-      [ "sleepEnter", "group___l_i_n___a_p_i.html#a84ed4cf6f80344d86973bf89668225bf", null ],
-      [ "sleepExit", "group___l_i_n___a_p_i.html#aadd38030572a3bca23b797a360196e4d", null ],
-      [ "close", "group___l_i_n___a_p_i.html#a362c949cfdf9ce62f5bd90788464b49d", null ],
-      [ "informationFrameRead", "group___l_i_n___a_p_i.html#af38bdf9c3929d5c9010066ec35c32b4e", null ],
-      [ "startFrameWrite", "group___l_i_n___a_p_i.html#aebeb9517b0b7e67c7418a6104f5f7cb1", null ],
-      [ "informationFrameWrite", "group___l_i_n___a_p_i.html#aa1103bd6a75fd2e6f005d3ad3e2dc4e1", null ]
+      [ "open", "group___l_i_n___a_p_i.html#afe79987ada891911371f913025fcae38", null ],
+      [ "write", "group___l_i_n___a_p_i.html#aa443af3531d4c0aca5289f72871357f2", null ],
+      [ "read", "group___l_i_n___a_p_i.html#a6cad83d4d7ca2d1668506b417cf0e465", null ],
+      [ "communicationAbort", "group___l_i_n___a_p_i.html#ad342c0c340a522c2165ae0cc2798ae80", null ],
+      [ "callbackSet", "group___l_i_n___a_p_i.html#a1efff82451796eed66699a016edfed56", null ],
+      [ "wakeupSend", "group___l_i_n___a_p_i.html#aa0f8467a856472ac43a56b1b9aecb608", null ],
+      [ "sleepEnter", "group___l_i_n___a_p_i.html#aa9b7e12838f91063a63258e73bafc832", null ],
+      [ "sleepExit", "group___l_i_n___a_p_i.html#ac603c81a771f4d3c44fa59b81e364d4d", null ],
+      [ "close", "group___l_i_n___a_p_i.html#ae647818a8e260c0c368922b7cee06349", null ],
+      [ "informationFrameRead", "group___l_i_n___a_p_i.html#a002cab707841a5e325ed8e2ad17c0ac6", null ],
+      [ "startFrameWrite", "group___l_i_n___a_p_i.html#a45e208c3facfe8195b60c2531d9f85d6", null ],
+      [ "informationFrameWrite", "group___l_i_n___a_p_i.html#a865731cae6f43ee82935319141d3676d", null ]
     ] ],
     [ "lin_instance_t", "group___l_i_n___a_p_i.html#structlin__instance__t", [
       [ "p_ctrl", "group___l_i_n___a_p_i.html#ad93aefc5c8ff90cd456d05abdc42f9f2", null ],
       [ "p_cfg", "group___l_i_n___a_p_i.html#a1a4c7859d9c992416aa39c173b99d26e", null ],
       [ "p_api", "group___l_i_n___a_p_i.html#ac2089d30410e6101c67600293588fe96", null ]
     ] ],
-    [ "lin_data_length_t", "group___l_i_n___a_p_i.html#ga7c9ec12840b6f786933fa5abec133888", null ],
-    [ "lin_ctrl_t", "group___l_i_n___a_p_i.html#gaf205a9f901ded2429ea55d18117d99b8", null ],
     [ "lin_mode_t", "group___l_i_n___a_p_i.html#ga82f45fff4983671b387f6e0b3ec9e12f", [
       [ "LIN_MODE_SLAVE", "group___l_i_n___a_p_i.html#gga82f45fff4983671b387f6e0b3ec9e12fafaf6c54788c17ab86e6feb0e8933c764", null ],
       [ "LIN_MODE_MASTER", "group___l_i_n___a_p_i.html#gga82f45fff4983671b387f6e0b3ec9e12fa9cbe72f9d2b38dc472b5f70509d0f962", null ]

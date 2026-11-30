@@ -12,6 +12,8 @@ var group___w_i_f_i___a_p_i =
       [ "ucSSID", "group___w_i_f_i___a_p_i.html#ac686b2ee9ec1fe9ce9091b2284f14b27", null ],
       [ "ucSSIDLength", "group___w_i_f_i___a_p_i.html#a1e1281ce26368d300c5ce311dcf380e6", null ],
       [ "xSecurity", "group___w_i_f_i___a_p_i.html#a069e5ebdba235bdc5f7b151175e59c82", null ],
+      [ "xWEP", "group___w_i_f_i___a_p_i.html#a96c0adb9bd41d12a275f4e7dd57458ea", null ],
+      [ "xWPA", "group___w_i_f_i___a_p_i.html#a50224884e4a34c7e3b9bd63df4a8e1e6", null ],
       [ "ucDefaultWEPKeyIndex", "group___w_i_f_i___a_p_i.html#a7522cda3cd8c35c15c3585872a257d8a", null ],
       [ "ucChannel", "group___w_i_f_i___a_p_i.html#a3cbd247faa28474c860d8e9dd31cfab5", null ]
     ] ],
@@ -107,8 +109,6 @@ var group___w_i_f_i___a_p_i =
       [ "ulMaxAggr", "group___w_i_f_i___a_p_i.html#ab7872a0a31115bfc101d4ebf23317318", null ],
       [ "usSupportedFeatures", "group___w_i_f_i___a_p_i.html#aabe37c700048fbab82cee75f9e5b6d16", null ]
     ] ],
-    [ "WIFI_WPS_SUPPORTED", "group___w_i_f_i___a_p_i.html#gac1b515cf831f12fe5bd2cdc60acc01ed", null ],
-    [ "WIFIEventHandler_t", "group___w_i_f_i___a_p_i.html#ga7937777172c300d1a306b5f91b0b7c74", null ],
     [ "WIFIReturnCode_t", "group___w_i_f_i___a_p_i.html#gadfe3543e18f4b10860f77c2654903222", [
       [ "eWiFiSuccess", "group___w_i_f_i___a_p_i.html#ggadfe3543e18f4b10860f77c2654903222a9329b10b8a89e4ef0676b3dec41d3e6f", null ],
       [ "eWiFiFailure", "group___w_i_f_i___a_p_i.html#ggadfe3543e18f4b10860f77c2654903222a658895ff54757e9241d400091ef6d921", null ],

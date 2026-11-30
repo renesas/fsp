@@ -29,9 +29,6 @@ var group___h_t_t_p___o_n_c_h_i_p___d_a16_x_x_x =
       [ "enable", "group___h_t_t_p___o_n_c_h_i_p___d_a16_x_x_x.html#aadc93d9d518a59ad29c6432bddb2fe04", null ],
       [ "p_cfg", "group___h_t_t_p___o_n_c_h_i_p___d_a16_x_x_x.html#af1968637ac708ecf6c9444c728e493c6", null ]
     ] ],
-    [ "HTTP_ONCHIP_DA16XXX_MAX_ALPN", "group___h_t_t_p___o_n_c_h_i_p___d_a16_x_x_x.html#ga19cab16c4d955409eff4d85a5969c8c6", null ],
-    [ "HTTP_ONCHIP_DA16XXX_MAX_SNI_LEN", "group___h_t_t_p___o_n_c_h_i_p___d_a16_x_x_x.html#gad16b232457e9968e70782ff10b8f22aa", null ],
-    [ "HTTP_ONCHIP_DA16XXX_MAX_GET_LEN", "group___h_t_t_p___o_n_c_h_i_p___d_a16_x_x_x.html#ga84f957ac059ec4c81ef0ed9afd0ce8f5", null ],
     [ "http_onchip_da16xxx_method_t", "group___h_t_t_p___o_n_c_h_i_p___d_a16_x_x_x.html#ga789a53419eb80b9c71ad086b36d0e0fd", [
       [ "HTTP_ONCHIP_DA16XXX_GET", "group___h_t_t_p___o_n_c_h_i_p___d_a16_x_x_x.html#gga789a53419eb80b9c71ad086b36d0e0fda81aa22e3c2c0fe61c6c4891ba1a1b324", null ],
       [ "HTTP_ONCHIP_DA16XXX_POST", "group___h_t_t_p___o_n_c_h_i_p___d_a16_x_x_x.html#gga789a53419eb80b9c71ad086b36d0e0fda974689081d6abded6c26fea12c6b52eb", null ],

@@ -3,6 +3,8 @@ var group___a_g_t =
     [ "agt_instance_ctrl_t", "group___a_g_t.html#structagt__instance__ctrl__t", null ],
     [ "agt_extended_cfg_t", "group___a_g_t.html#structagt__extended__cfg__t", [
       [ "count_source", "group___a_g_t.html#ae95824d50fa5abbc1479dbd8939b1df1", null ],
+      [ "agtoa", "group___a_g_t.html#a6f093eebe95729eb6b8c1a37c2d283e3", null ],
+      [ "agtob", "group___a_g_t.html#a38ce80ab049d39875e49f94d1b7570bd", null ],
       [ "agto", "group___a_g_t.html#a5e6fc342837c54c82e8ec84fee2c705a", null ],
       [ "measurement_mode", "group___a_g_t.html#a4e7c2f097b585a98de264c40872b7780", null ],
       [ "agtio_filter", "group___a_g_t.html#a01cf20505a0b410881c7a6ee20cfae9c", null ],

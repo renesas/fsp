@@ -5,7 +5,7 @@ var group___r_m___c_o_m_m_s___s_p_i =
       [ "p_cfg", "group___r_m___c_o_m_m_s___s_p_i.html#ada97cb5938c9c67752b4ba9c94bb149c", null ],
       [ "p_bus", "group___r_m___c_o_m_m_s___s_p_i.html#a4cbb7b2975c4823274aca994d7d75cb9", null ],
       [ "p_device", "group___r_m___c_o_m_m_s___s_p_i.html#a0809e40c2ecd34b3235abe79c025a089", null ],
-      [ "p_callback", "group___r_m___c_o_m_m_s___s_p_i.html#afcf6a61517289ea0cd458be6a4f4e1ce", null ],
+      [ "p_callback", "group___r_m___c_o_m_m_s___s_p_i.html#aba4da82be889087f6210431173d3c426", null ],
       [ "p_context", "group___r_m___c_o_m_m_s___s_p_i.html#a9c1c15454f8c0062f8deb13b087b9f1c", null ]
     ] ],
     [ "RM_COMMS_SPI_Open", "group___r_m___c_o_m_m_s___s_p_i.html#ga4874b5d3481783a29abf948535f48c8e", null ],

@@ -15,23 +15,22 @@ var group___m_o_t_o_r___s_p_e_e_d___a_p_i =
       [ "p_context", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#aa2d06e05d60e0bc0c689243cf00a7b4e", null ]
     ] ],
     [ "motor_speed_api_t", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#structmotor__speed__api__t", [
-      [ "open", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a1e7830aad8760aa3b948d4875e0ce8d2", null ],
-      [ "close", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a87bec827c877711f2d1e4db59f81c453", null ],
-      [ "reset", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a2be1d572cbc8a50b1fac619e63a05ae4", null ],
-      [ "run", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#acde89e8095779fb0ce38ae821f235199", null ],
-      [ "speedReferenceSet", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a38b23b6fc630b2cdf18b460079b2c2cd", null ],
-      [ "positionReferenceSet", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a2918df01f0adbfaccb0ce53b55522cf5", null ],
-      [ "parameterSet", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a70647ddb7f97e09ec29f553e19da9834", null ],
-      [ "speedControl", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a04253a27b4ea9f8e9c8927da5423eab9", null ],
-      [ "parameterGet", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a0f0a5a3e499f8f4d7fdaa02b136f6415", null ],
-      [ "parameterUpdate", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#ab5cfe333f6ef8f0e5bf7349ad90de28e", null ]
+      [ "open", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#ab22d379753d4d95aa90e4e37f71c2666", null ],
+      [ "close", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a53a3043aa37ca80fef57cc8962dfcf75", null ],
+      [ "reset", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a7b92a495ef466097f0b2994f9fe8bb0a", null ],
+      [ "run", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a7f487f5aea53f669c8d09e5920304c72", null ],
+      [ "speedReferenceSet", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a4b71bfb89a5c64f5625845e60feca064", null ],
+      [ "positionReferenceSet", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a5dd984a7599f87092fb5bd55cb0d43d5", null ],
+      [ "parameterSet", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a3844c511a6ac31c39ee9eeedf8e6cae0", null ],
+      [ "speedControl", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a64c5c41a0693939470e362c720afeb23", null ],
+      [ "parameterGet", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a549bcec712032252e8c690134006a13d", null ],
+      [ "parameterUpdate", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a812c6a4b652498d0b33a6ed8f2eb40d8", null ]
     ] ],
     [ "motor_speed_instance_t", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#structmotor__speed__instance__t", [
       [ "p_ctrl", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a2a1b1b737fdc3254b7a26be62e063946", null ],
       [ "p_cfg", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#a9384563a2b31da7da8a3f963ad0cb69a", null ],
       [ "p_api", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#aa8265be1fa13d65fb8591c0ac6cc73f9", null ]
     ] ],
-    [ "motor_speed_ctrl_t", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#ga9220468c1f3885d6c6cf4ddcbfcb796d", null ],
     [ "motor_speed_event_t", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#ga22b1aab70424dcace4bf8b07bfc21c87", [
       [ "MOTOR_SPEED_EVENT_FORWARD", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#gga22b1aab70424dcace4bf8b07bfc21c87aaa2f982f1ff3ac773b902ce6209f45b4", null ],
       [ "MOTOR_SPEED_EVENT_BACKWARD", "group___m_o_t_o_r___s_p_e_e_d___a_p_i.html#gga22b1aab70424dcace4bf8b07bfc21c87a48d3cb02b85592079fd1923f2f8bb77e", null ],

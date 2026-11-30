@@ -15,7 +15,7 @@ var group___r_m___h_s400_x =
       [ "periodic_measurement_stop", "group___r_m___h_s400_x.html#ac470e112ef6556c406bda75049c7f3d6", null ],
       [ "no_hold_measurement_read", "group___r_m___h_s400_x.html#a72f6d28fd2d5889d5733ce5ad5b345db", null ],
       [ "write_buf", "group___r_m___h_s400_x.html#a5ad7e2630eddb4d77b167363ae3e6cfe", null ],
-      [ "p_comms_callback", "group___r_m___h_s400_x.html#a6288740f2724536ce15942ec1e46ee3b", null ]
+      [ "p_comms_callback", "group___r_m___h_s400_x.html#af949f69086fd43a990909f1bf6360e0c", null ]
     ] ],
     [ "RM_HS400X_Open", "group___r_m___h_s400_x.html#gaa263adbe024135888d31e141ce18d52c", null ],
     [ "RM_HS400X_Close", "group___r_m___h_s400_x.html#gadf41bfc87749833ce99276321fabb35c", null ],

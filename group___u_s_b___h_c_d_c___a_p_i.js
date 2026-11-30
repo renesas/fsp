@@ -47,9 +47,9 @@ var group___u_s_b___h_c_d_c___a_p_i =
       [ "subclass", "group___u_s_b___h_c_d_c___a_p_i.html#af3850f3c943ab11958d77f6843ca3270", null ]
     ] ],
     [ "usb_hcdc_api_t", "group___u_s_b___h_c_d_c___a_p_i.html#structusb__hcdc__api__t", [
-      [ "controlDataRead", "group___u_s_b___h_c_d_c___a_p_i.html#ac9b358a4a2b0fc1ba0180222c8c6826a", null ],
-      [ "deviceRegister", "group___u_s_b___h_c_d_c___a_p_i.html#a07d498d43d36cdd4279fe4eb743b373f", null ],
-      [ "infoGet", "group___u_s_b___h_c_d_c___a_p_i.html#a7c50f014d1737dafe67314f3352f156e", null ]
+      [ "controlDataRead", "group___u_s_b___h_c_d_c___a_p_i.html#abdcf92c8fbd1854a1fc485a7c31eaf96", null ],
+      [ "deviceRegister", "group___u_s_b___h_c_d_c___a_p_i.html#a20bae98566d581a4bc6df5a7e857b417", null ],
+      [ "infoGet", "group___u_s_b___h_c_d_c___a_p_i.html#a81641eedec94d3ac9598886944002445", null ]
     ] ],
     [ "usb_hcdc_instance_t", "group___u_s_b___h_c_d_c___a_p_i.html#structusb__hcdc__instance__t", [
       [ "p_ctrl", "group___u_s_b___h_c_d_c___a_p_i.html#a3967985bd55643026820b11c8a3facb5", null ],

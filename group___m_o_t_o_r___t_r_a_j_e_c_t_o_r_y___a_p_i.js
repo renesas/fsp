@@ -6,7 +6,7 @@ var group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i =
       [ "align_value", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#a5adf0ab627f6b6c5f730046a947dc4ed", null ]
     ] ],
     [ "motor_trajectory_cfg_t", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#structmotor__trajectory__cfg__t", [
-      [ "p_user_callback", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#aa7e2aa1b588346b4d6eef6ed1fd11711", null ],
+      [ "p_user_callback", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#acd52f224f352ecc89ac6133b5e79645c", null ],
       [ "p_user_callback_args", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#afa3319262e3d2aa76ed377257eb2d471", null ],
       [ "p_context", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#a6c6c551d0aad4d3cb7b4bb3098189a41", null ],
       [ "p_extend", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#a6e319095c5df7b816efbbddc25961759", null ]
@@ -21,21 +21,19 @@ var group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i =
       [ "p_params", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#aa467c5ea47a5de18715b3f74086aaa23", null ]
     ] ],
     [ "motor_trajectory_api_t", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#structmotor__trajectory__api__t", [
-      [ "open", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#ab15446f7d4792efecc68f19976672151", null ],
-      [ "close", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#affdcec54eee7bdb7e38e2eaa3b8cf9e0", null ],
-      [ "reset", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#adf7d52a51fd26594818d958cae8b15f3", null ],
-      [ "targetSet", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#a69fb4ec3ba812d7378ef446c868437c2", null ],
-      [ "statusGet", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#aeac1eb46f825d999068b5f17be076468", null ],
-      [ "bypassModeSet", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#ac0f96c2b9fd72fcc2ca9a891d6575f2d", null ],
-      [ "callback", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#aca1eee82e33766be4ddeada08c12a9f3", null ]
+      [ "open", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#a3236a0e3dde313f0a84cb446793c5b08", null ],
+      [ "close", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#a59b4c9c60a9f8a6d1c2632ac0f133490", null ],
+      [ "reset", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#a2fda8038dd24e33d8881a8ef5b587424", null ],
+      [ "targetSet", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#a320ec473f3424edf5a5d7cef4db0a382", null ],
+      [ "statusGet", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#aec632724d647ac7b4aa06ca1d3fece66", null ],
+      [ "bypassModeSet", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#acb182569acb992c3801c27e81e729a74", null ],
+      [ "callback", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#a0cbfbc0372cdcf6c2faa9d80f614035b", null ]
     ] ],
     [ "motor_trajectory_instance_t", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#structmotor__trajectory__instance__t", [
       [ "p_ctrl", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#abff60015151c413478960af0e76f084a", null ],
       [ "p_cfg", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#ae6758b4117816b71b26dcbfacbd4961e", null ],
       [ "p_api", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#adac4c9f1b9bc9ad0c7831c46a2140593", null ]
     ] ],
-    [ "motor_trajectory_command_flags_t", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#gab2c2bf85c8dff7023c2d9c7d9a2d9a00", null ],
-    [ "motor_trajectory_ctrl_t", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#gae0a2dd66bd9ef850753c51e95c806bb0", null ],
     [ "motor_trajectory_state_t", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#gaa0ba22da6abcbe283c01b1fca53d14b3", [
       [ "MOTOR_TRAJECTORY_STATE_IDLE", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#ggaa0ba22da6abcbe283c01b1fca53d14b3aa606bb1ed70145eb9d957c8b15ccce23", null ],
       [ "MOTOR_TRAJECTORY_STATE_IN_PROGRESS", "group___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___a_p_i.html#ggaa0ba22da6abcbe283c01b1fca53d14b3a90ec9cd6327cfc7057a3fd5456eff2d9", null ],

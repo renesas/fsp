@@ -108,13 +108,6 @@ var group___g_a_t_t___c_l_i_e_n_t___a_p_i =
       [ "attr_hdl", "group___g_a_t_t___s_e_r_v_e_r___a_p_i.html#ac06ffe0050389ef7c4ffb751c607a81c", null ],
       [ "value", "group___g_a_t_t___s_e_r_v_e_r___a_p_i.html#ae91f5312a35b923fe19e07ee8ddf825e", null ]
     ] ],
-    [ "BLE_GATTC_EXECUTE_WRITE_CANCEL_FLAG", "group___g_a_t_t___c_l_i_e_n_t___a_p_i.html#ga3ee7356741b417d4df6fe0a5c8c6c274", null ],
-    [ "BLE_GATTC_EXECUTE_WRITE_EXEC_FLAG", "group___g_a_t_t___c_l_i_e_n_t___a_p_i.html#ga223cb3b3304dc91e4857590b04ae1a3e", null ],
-    [ "BLE_GATTC_MAX_CB", "group___g_a_t_t___c_l_i_e_n_t___a_p_i.html#gaea7f38eaf9ba83db312d11917a7365dd", null ],
-    [ "BLE_GATTC_EXEC_AUTO", "group___g_a_t_t___c_l_i_e_n_t___a_p_i.html#gaf7c0a8196bf70e8f930d9ad31940c948", null ],
-    [ "BLE_GATTC_EXEC_NOT_AUTO", "group___g_a_t_t___c_l_i_e_n_t___a_p_i.html#gadd68b2913ea1b6bb38345769e4dba22f", null ],
-    [ "BLE_GATTC_RELIABLE_WRITES_MAX_CHAR_PAIR", "group___g_a_t_t___c_l_i_e_n_t___a_p_i.html#ga35f10246deb570b6a635e0ad8e5c24b5", null ],
-    [ "ble_gattc_app_cb_t", "group___g_a_t_t___c_l_i_e_n_t___a_p_i.html#ga7b236d97c7f984ee62215b33b0feab89", null ],
     [ "e_r_ble_gattc_evt_t", "group___g_a_t_t___c_l_i_e_n_t___a_p_i.html#ga93b59d868d4143bbff42881a1e0d420e", [
       [ "BLE_GATTC_EVENT_ERROR_RSP", "group___g_a_t_t___c_l_i_e_n_t___a_p_i.html#gga93b59d868d4143bbff42881a1e0d420eadcea2e45b0814d349ca0fdf8fc1ebb9d", null ],
       [ "BLE_GATTC_EVENT_EX_MTU_RSP", "group___g_a_t_t___c_l_i_e_n_t___a_p_i.html#gga93b59d868d4143bbff42881a1e0d420eabedb4bdae0c4e66cdf58d584173837cf", null ],

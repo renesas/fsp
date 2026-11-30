@@ -16,7 +16,7 @@ var group___r_m___r_r_h47000 =
       [ "p_cfg", "group___r_m___r_r_h47000.html#ab1ebe79dc10c723a36bc500049824d11", null ],
       [ "p_comms_i2c_instance", "group___r_m___r_r_h47000.html#aaabdb6b639d564ccece1de31a804a3b1", null ],
       [ "p_context", "group___r_m___r_r_h47000.html#a0774eb89bfc769694fb0831014629c50", null ],
-      [ "p_comms_callback", "group___r_m___r_r_h47000.html#ae0c807f4a6f2f2b39f8c73e13ac10200", null ]
+      [ "p_comms_callback", "group___r_m___r_r_h47000.html#adc58d592d6ff366c3e097384c679fd13", null ]
     ] ],
     [ "rm_rrh47000_abc_t", "group___r_m___r_r_h47000.html#ga2e77861d29a54958cf2fced9fafee301", [
       [ "RM_RRH47000_ABC_ENABLE_ALL", "group___r_m___r_r_h47000.html#gga2e77861d29a54958cf2fced9fafee301a0a2b95129aa9fa2dddb1a2190fb779d2", null ],

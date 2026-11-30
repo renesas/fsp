@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['_5f_5fattribute_5f_5f',['__attribute__',['../group___u_s_b___h_c_d_c___e_c_m.html#a41f0f1b545544cf12650f50344a4a7b8',1,'usb_hcdc_ecm_instance_ctrl_t']]]
+  ['algorithm_5fdisabled_0',['algorithm_disabled',['../group___r_m___m_o_t_o_r___p_m___f_o_c.html#gaa44178c7b77883da0ab4cb627df0df79',1,'rm_motor_pm_foc_outer_fnc.c']]]
 ];

@@ -9,7 +9,7 @@ var group___m_i_p_i___d_s_i___a_p_i =
       [ "p_rx_buffer", "group___m_i_p_i___d_s_i___a_p_i.html#a96239e549f4bdd4213bdae274e6ae233", null ]
     ] ],
     [ "mipi_dsi_ack_err_status_t", "group___m_i_p_i___d_s_i___a_p_i.html#unionmipi__dsi__ack__err__status__t", [
-      [ "__PACKED_STRUCT", "group___m_i_p_i___d_s_i___a_p_i.html#a3b3297252a8d6428cb2103c1482bd985", null ],
+      [ "error_report", "group___m_i_p_i___d_s_i___a_p_i.html#aa7b599065bf1073d6f264428287b3a47", null ],
       [ "virtual_channel", "group___m_i_p_i___d_s_i___a_p_i.html#a78a39926a9d7b6d6d6a6a5656f155f04", null ]
     ] ],
     [ "mipi_dsi_status_t", "group___m_i_p_i___d_s_i___a_p_i.html#structmipi__dsi__status__t", [
@@ -17,8 +17,26 @@ var group___m_i_p_i___d_s_i___a_p_i =
       [ "ack_err_latest", "group___m_i_p_i___d_s_i___a_p_i.html#a6748ed804e7353995e4692814514c443", null ],
       [ "ack_err_accumulated", "group___m_i_p_i___d_s_i___a_p_i.html#a6f3b9504cffd427fa36167032c3cf6d2", null ]
     ] ],
+    [ "mipi_dsi_receive_result_t", "group___m_i_p_i___d_s_i___a_p_i.html#structmipi__dsi__receive__result__t", [
+      [ "data", "group___m_i_p_i___d_s_i___a_p_i.html#ae7006afa416247c03566ff1906ccb61e", null ],
+      [ "cmd_id", "group___m_i_p_i___d_s_i___a_p_i.html#acfe78abe7fc215c6a1b25d6e86e5f1d3", null ],
+      [ "virtual_channel_id", "group___m_i_p_i___d_s_i___a_p_i.html#a33a03bce8fe5a256f41edad57d29c62f", null ],
+      [ "long_packet", "group___m_i_p_i___d_s_i___a_p_i.html#a77b70432abcfcb687f2ba1ebdbff5881", null ],
+      [ "rx_success", "group___m_i_p_i___d_s_i___a_p_i.html#ac0ba02d68c97d7256b296d9c6907d0cb", null ],
+      [ "timeout", "group___m_i_p_i___d_s_i___a_p_i.html#a88cdfce844d5c010b01f308708ce100e", null ],
+      [ "rx_fail", "group___m_i_p_i___d_s_i___a_p_i.html#ac2741a4e7d7c3edc1524d54c32a89d8b", null ],
+      [ "rx_data_fail", "group___m_i_p_i___d_s_i___a_p_i.html#a762334aa4c45d98d4799730caad17014", null ],
+      [ "rx_correctable_error", "group___m_i_p_i___d_s_i___a_p_i.html#a5299ceb303b9e4c8349bb4a3740d53bc", null ],
+      [ "rx_ack_err", "group___m_i_p_i___d_s_i___a_p_i.html#a5060305be9962d751aa70c16735c7034", null ],
+      [ "info_overwrite", "group___m_i_p_i___d_s_i___a_p_i.html#a7346ca55880759abe5a53e4f49f35c2c", null ]
+    ] ],
     [ "mipi_dsi_callback_args_t", "group___m_i_p_i___d_s_i___a_p_i.html#structmipi__dsi__callback__args__t", [
       [ "event", "group___m_i_p_i___d_s_i___a_p_i.html#acd4f908e602a78ff747cc0bed9f05763", null ],
+      [ "tx_status", "group___m_i_p_i___d_s_i___a_p_i.html#a6cdd358a849727c32ef94f2d6f25222a", null ],
+      [ "rx_status", "group___m_i_p_i___d_s_i___a_p_i.html#acf59f122d824c51ad59a8b2d1b16abf8", null ],
+      [ "fatal_status", "group___m_i_p_i___d_s_i___a_p_i.html#a6a4ac9f41dbc73edc158be673c4257b5", null ],
+      [ "video_status", "group___m_i_p_i___d_s_i___a_p_i.html#a8a17d6d3ba29c505b63b14209c90c3df", null ],
+      [ "phy_status", "group___m_i_p_i___d_s_i___a_p_i.html#a08d127d467512ca484e1e04bfa0f9f3b", null ],
       [ "p_result", "group___m_i_p_i___d_s_i___a_p_i.html#a92d378242562304b84f9425afd361441", null ],
       [ "p_context", "group___m_i_p_i___d_s_i___a_p_i.html#a3786270ddc4dd820fc3e3fc7ca59935d", null ]
     ] ],
@@ -62,27 +80,25 @@ var group___m_i_p_i___d_s_i___a_p_i =
       [ "horizontal_active_lines", "group___m_i_p_i___d_s_i___a_p_i.html#afee1b027fb38e4b510b64548cf660300", null ],
       [ "horizontal_back_porch", "group___m_i_p_i___d_s_i___a_p_i.html#aeb0438da02343625c8c953e837b89a79", null ],
       [ "horizontal_front_porch", "group___m_i_p_i___d_s_i___a_p_i.html#a7cefbfd4e59f7393fcf32d80180ded02", null ],
-      [ "p_callback", "group___m_i_p_i___d_s_i___a_p_i.html#a96007efbaaa0a0ba47a1cb100d33eb01", null ],
+      [ "p_callback", "group___m_i_p_i___d_s_i___a_p_i.html#abf7b3d6eec53913f75c7a2dc7220a993", null ],
       [ "p_context", "group___m_i_p_i___d_s_i___a_p_i.html#a27a41efdafe3ab73c0b2224553723ef8", null ],
       [ "p_extend", "group___m_i_p_i___d_s_i___a_p_i.html#a0c726681ef760d838f7b6b38b971082f", null ]
     ] ],
     [ "mipi_dsi_api_t", "group___m_i_p_i___d_s_i___a_p_i.html#structmipi__dsi__api__t", [
-      [ "open", "group___m_i_p_i___d_s_i___a_p_i.html#ad7a0f8351cafb476f49f37ac758ac145", null ],
-      [ "close", "group___m_i_p_i___d_s_i___a_p_i.html#af2987d30852a73b31453fda74579b35e", null ],
-      [ "start", "group___m_i_p_i___d_s_i___a_p_i.html#a64e965aae80a389b11faf47d4aa80c7f", null ],
-      [ "stop", "group___m_i_p_i___d_s_i___a_p_i.html#ae99723d9a6bbe3114aa1651b2e39c571", null ],
-      [ "ulpsEnter", "group___m_i_p_i___d_s_i___a_p_i.html#ad2046a82f236d2c6ae809b8cb2dfae40", null ],
-      [ "ulpsExit", "group___m_i_p_i___d_s_i___a_p_i.html#aca931b01b8d3b7bca2b21f3cea7cc6a2", null ],
-      [ "command", "group___m_i_p_i___d_s_i___a_p_i.html#a43a2dc2425a68e5456d9aae69cbaa4f6", null ],
-      [ "statusGet", "group___m_i_p_i___d_s_i___a_p_i.html#ade0bec7732237f0614a2181e193981d8", null ]
+      [ "open", "group___m_i_p_i___d_s_i___a_p_i.html#aac8fbb8bb31d2b0df3f37171d9297d1c", null ],
+      [ "close", "group___m_i_p_i___d_s_i___a_p_i.html#af24e9db294da8d705993dd31e16841e2", null ],
+      [ "start", "group___m_i_p_i___d_s_i___a_p_i.html#a1caf31490a626018ec508ecdcc093fbb", null ],
+      [ "stop", "group___m_i_p_i___d_s_i___a_p_i.html#a252270af67a1d491df314658f1541ec8", null ],
+      [ "ulpsEnter", "group___m_i_p_i___d_s_i___a_p_i.html#a7512f44234e6b72120f4fb385d3a8699", null ],
+      [ "ulpsExit", "group___m_i_p_i___d_s_i___a_p_i.html#a46aa7305967c281c3adc1cb9e48fc992", null ],
+      [ "command", "group___m_i_p_i___d_s_i___a_p_i.html#a81d5923d9c77498bab8d0c822e721248", null ],
+      [ "statusGet", "group___m_i_p_i___d_s_i___a_p_i.html#a4bc4eefbb9d9518cb6393a26d6a01dd8", null ]
     ] ],
     [ "mipi_dsi_instance_t", "group___m_i_p_i___d_s_i___a_p_i.html#structmipi__dsi__instance__t", [
       [ "p_ctrl", "group___m_i_p_i___d_s_i___a_p_i.html#a0c06c87f51f5cbf2d7c0753e60403883", null ],
       [ "p_cfg", "group___m_i_p_i___d_s_i___a_p_i.html#af979c552695d64551c9efd1365c7910c", null ],
       [ "p_api", "group___m_i_p_i___d_s_i___a_p_i.html#a59d91e4d3320be3bfd2b6bbddaf36406", null ]
     ] ],
-    [ "st_mipi_dsi_result", "group___m_i_p_i___d_s_i___a_p_i.html#ga00e2dbf62836d3baa956ee7470838eeb", null ],
-    [ "mipi_dsi_ctrl_t", "group___m_i_p_i___d_s_i___a_p_i.html#ga5b34613802c7994c2674c18a77a1d1b6", null ],
     [ "mipi_dsi_cmd_id_t", "group___m_i_p_i___d_s_i___a_p_i.html#ga0c9af0d3591f144aca9637850d11b09e", [
       [ "MIPI_DSI_CMD_ID_V_SYNC_START", "group___m_i_p_i___d_s_i___a_p_i.html#gga0c9af0d3591f144aca9637850d11b09ea1f0f53ee105f08391594a690719e5af7", null ],
       [ "MIPI_DSI_CMD_ID_V_SYNC_END", "group___m_i_p_i___d_s_i___a_p_i.html#gga0c9af0d3591f144aca9637850d11b09eaa0686dc97cbe525777e17ad650e7fa7e", null ],
@@ -338,15 +354,5 @@ var group___m_i_p_i___d_s_i___a_p_i =
     [ "mipi_dsi_lane_t", "group___m_i_p_i___d_s_i___a_p_i.html#gac64221aa26233766a89b534fdd596703", [
       [ "MIPI_DSI_LANE_CLOCK", "group___m_i_p_i___d_s_i___a_p_i.html#ggac64221aa26233766a89b534fdd596703aa460b5f21cef72cc959cf6a7f1a2a840", null ],
       [ "MIPI_DSI_LANE_DATA_ALL", "group___m_i_p_i___d_s_i___a_p_i.html#ggac64221aa26233766a89b534fdd596703ab2abdfdb21f33213982d6f70aeaea662", null ]
-    ] ],
-    [ "cmd_id", "group___m_i_p_i___d_s_i___a_p_i.html#gac73b36784bc7a6dd383ee6384ee78251", null ],
-    [ "virtual_channel_id", "group___m_i_p_i___d_s_i___a_p_i.html#ga6fd53b70f4fe46fc044141ea0914fad7", null ],
-    [ "long_packet", "group___m_i_p_i___d_s_i___a_p_i.html#gabc772ab15154feaf4078c52ed6e669c8", null ],
-    [ "rx_success", "group___m_i_p_i___d_s_i___a_p_i.html#gaf04c5791f1f0caa423ac01df8adbde93", null ],
-    [ "timeout", "group___m_i_p_i___d_s_i___a_p_i.html#gabaf366c6d73ec33baf041915b61b231f", null ],
-    [ "rx_fail", "group___m_i_p_i___d_s_i___a_p_i.html#gad97e605066af146f293f8be239bec5b3", null ],
-    [ "rx_data_fail", "group___m_i_p_i___d_s_i___a_p_i.html#gaa478cbbc6212f02bef42daf00ba9fef7", null ],
-    [ "rx_correctable_error", "group___m_i_p_i___d_s_i___a_p_i.html#gac40dace99f2694abb3c65965bf1cf077", null ],
-    [ "rx_ack_err", "group___m_i_p_i___d_s_i___a_p_i.html#ga1352392f8ca01f5856d60d741e412194", null ],
-    [ "info_overwrite", "group___m_i_p_i___d_s_i___a_p_i.html#ga9cea5f9abece2b77b36f5746b13680f1", null ]
+    ] ]
 ];

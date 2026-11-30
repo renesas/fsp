@@ -23,26 +23,24 @@ var group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i =
     [ "rm_ble_mesh_lower_trans_cfg_t", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#structrm__ble__mesh__lower__trans__cfg__t", [
       [ "channel", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#addb8c377f8ac81a67a565a6a2e04b3af", null ],
       [ "p_mesh_network_instance", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#a99de17a2a579ae66526085f90786c82f", null ],
-      [ "p_callback", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#a05ab27038af08417d2c36284452a068a", null ],
+      [ "p_callback", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#a26955ae2442a63cce231018f2113b230", null ],
       [ "p_context", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#ad3fe0aea7a93e4440596199543f49960", null ],
       [ "p_extend", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#a15260d8a0afe5a8385b6d44309fc74de", null ]
     ] ],
     [ "rm_ble_mesh_lower_trans_api_t", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#structrm__ble__mesh__lower__trans__api__t", [
-      [ "open", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#a2dc72d1d6f25739e389479ef4d21a555", null ],
-      [ "close", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#a2478f469ae8aec876231d29293f5f19a", null ],
-      [ "sendPdu", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#aaa34d8ce167a9547bf4e504502b7d2ab", null ],
-      [ "clearSarContexts", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#a63d8b1613d0022cedfb5e21b61287fe6", null ],
-      [ "clearSubnetSarContexts", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#aab8d96fd52e654c855236133c5d888a8", null ],
-      [ "reinitReplayCache", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#a13ad4955c99b45b330db2bda9f981b12", null ],
-      [ "triggerPendingTransmits", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#a85bb212df840a95899f8bbd82fd82e5c", null ]
+      [ "open", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#a4f6d45c04d40359cb163df835fea33c8", null ],
+      [ "close", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#a02f5a7d5e4d694ca6dea5cfeb813ce2b", null ],
+      [ "sendPdu", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#adbe968fd9283a9d34bb6348ee67d35ed", null ],
+      [ "clearSarContexts", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#a67ed66d092032da0555f525831a578b9", null ],
+      [ "clearSubnetSarContexts", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#a22b918acacc810320f1cfeb33a1a2f4c", null ],
+      [ "reinitReplayCache", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#a504177a72a72fb229a5d1d850b51b1b4", null ],
+      [ "triggerPendingTransmits", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#a83a938baa9aa13c1340fc2a5865d16a9", null ]
     ] ],
     [ "rm_ble_mesh_lower_trans_instance_t", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#structrm__ble__mesh__lower__trans__instance__t", [
       [ "p_ctrl", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#a8e3cca5c6cd0c92fe877128809cde399", null ],
       [ "p_cfg", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#a923e8727f10c7aed151ceed4f61cc778", null ],
       [ "p_api", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#ad517174e491515e5565ef9751d6d7c83", null ]
     ] ],
-    [ "rm_ble_mesh_lower_trans_lpn_handle_t", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#gafc81d7d3f09b7fa14b6c0ded02f7233a", null ],
-    [ "rm_ble_mesh_lower_trans_ctrl_t", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#gae1c5964858acdc709557dd377e7f44ae", null ],
     [ "rm_ble_mesh_lower_trans_message_type_t", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#gada8bf30df0feb5538c8386f7549a02ea", [
       [ "RM_BLE_MESH_LOWER_TRANS_MESSAGE_TYPE_ACCESS", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#ggada8bf30df0feb5538c8386f7549a02eaa83d8ba092d9391150ddc94d0ecbf7e45", null ],
       [ "RM_BLE_MESH_LOWER_TRANS_MESSAGE_TYPE_CTRL", "group___r_m___b_l_e___m_e_s_h___l_o_w_e_r___t_r_a_n_s___a_p_i.html#ggada8bf30df0feb5538c8386f7549a02eaa28ed23dbc95aacf545a3cda625b587ff", null ]

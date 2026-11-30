@@ -16,7 +16,6 @@ var group___o_p_a_m_p =
       [ "minus_input_select_opamp2", "group___o_p_a_m_p.html#ac0f43f0f5a519b22ac931ad4a0b3a359", null ]
     ] ],
     [ "opamp_instance_ctrl_t", "group___o_p_a_m_p.html#structopamp__instance__ctrl__t", null ],
-    [ "OPAMP_MASK_CHANNEL_0", "group___o_p_a_m_p.html#ga08c1536fc7f2476305644d5b2972093d", null ],
     [ "opamp_trigger_t", "group___o_p_a_m_p.html#ga0d3e1efd7c7da420f0c6f86301557472", [
       [ "OPAMP_TRIGGER_SOFTWARE_START_SOFTWARE_STOP", "group___o_p_a_m_p.html#gga0d3e1efd7c7da420f0c6f86301557472a58b02b5ca08496348852fac591d61866", null ],
       [ "OPAMP_TRIGGER_AGT_START_SOFTWARE_STOP", "group___o_p_a_m_p.html#gga0d3e1efd7c7da420f0c6f86301557472ae8aa951c81f4e8156ce92b7749bc9d59", null ],
@@ -62,6 +61,5 @@ var group___o_p_a_m_p =
     [ "R_OPAMP_Stop", "group___o_p_a_m_p.html#gab449713d7790a4e73317211178166c2a", null ],
     [ "R_OPAMP_StatusGet", "group___o_p_a_m_p.html#ga91a580e6f9e7117b2be8c9f07596d373", null ],
     [ "R_OPAMP_Trim", "group___o_p_a_m_p.html#gacfcb03e4ea60b3408e3b88e76f1388ee", null ],
-    [ "R_OPAMP_Close", "group___o_p_a_m_p.html#ga5590bdd0379906ac3c6af341ed41b1f1", null ],
-    [ "g_opamp_on_opamp", "group___o_p_a_m_p.html#ga7dde0adadfb1020d985abd60ebb8c1a6", null ]
+    [ "R_OPAMP_Close", "group___o_p_a_m_p.html#ga5590bdd0379906ac3c6af341ed41b1f1", null ]
 ];

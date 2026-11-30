@@ -18,8 +18,8 @@ var group___r_m___r_r_h46410 =
       [ "p_comms_i2c_instance", "group___r_m___r_r_h46410.html#acb049b255d66e79e84f61ce722ded0e7", null ],
       [ "p_irq_instance", "group___r_m___r_r_h46410.html#ac2d9347702ae227839a19dc55f3ef7c4", null ],
       [ "p_context", "group___r_m___r_r_h46410.html#abbfe1d0dc4bd53484ca375c2674561ed", null ],
-      [ "p_comms_callback", "group___r_m___r_r_h46410.html#a982576576ae65321d703442e982f1b39", null ],
-      [ "p_irq_callback", "group___r_m___r_r_h46410.html#a29e4af48c2187e2e396cd8be5b56e1dc", null ]
+      [ "p_comms_callback", "group___r_m___r_r_h46410.html#af7319e69032995dbf3ca8a74734a698d", null ],
+      [ "p_irq_callback", "group___r_m___r_r_h46410.html#a29cc1b618d37c457e9e0c71a59e0bdef", null ]
     ] ],
     [ "RM_RRH46410_Open", "group___r_m___r_r_h46410.html#ga17179250e171a341acc11febef1dd4b5", null ],
     [ "RM_RRH46410_Close", "group___r_m___r_r_h46410.html#ga72ae1fc1ab406d2667c616b537c8d2c7", null ],

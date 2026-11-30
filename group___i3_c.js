@@ -9,17 +9,15 @@ var group___i3_c =
     ] ],
     [ "i3c_bitrate_settings_t", "group___i3_c.html#structi3c__bitrate__settings__t", [
       [ "stdbr", "group___i3_c.html#aced88be1a62f5447e7eae3c63d5ed688", null ],
-      [ "extbr", "group___i3_c.html#a3731a8178d0facafb466579901cd19e2", null ]
-    ] ],
-    [ "i3c_bitrate_settings_t.__unnamed__", "group___i3_c.html#unioni3c__bitrate__settings__t_8____unnamed____", [
-      [ "scstlctl", "group___i3_c.html#a1b897e125f20d2e789046965ebc6a694", null ],
-      [ "__PACKED_STRUCT", "group___i3_c.html#ab8b9a8f7f746c73a08b47755db78c2b8", null ],
-      [ "assigned_address_phase_enable", "group___i3_c.html#a68a829ba721db26d872d05e0d9b77db5", null ],
-      [ "transition_phase_enable", "group___i3_c.html#ae5cc71575ce57a4876cc2f9190f159e1", null ],
-      [ "parity_phase_enable", "group___i3_c.html#ad83bd006efaed0c05245ced4e6aa7311", null ],
-      [ "ack_phase_enable", "group___i3_c.html#a06b72b8db529f75692fc64497fcb9d16", null ],
-      [ "scstlctl_b", "group___i3_c.html#a63b73a96cd8a997612219bd1ba5c5372", null ],
-      [ "clock_stalling", "group___i3_c.html#a5b5fc75bdae5969ad071e681956a9437", null ]
+      [ "extbr", "group___i3_c.html#a3731a8178d0facafb466579901cd19e2", null ],
+      [ "scstlctl", "group___i3_c.html#a4bb3a6bba8d97fc4187d0db892536712", null ],
+      [ "clock_stalling_time", "group___i3_c.html#a0fa539ec95a6a93547dd7f2ba3fee00f", null ],
+      [ "assigned_address_phase_enable", "group___i3_c.html#aedd247ede69b6a18460b725ac0e15172", null ],
+      [ "transition_phase_enable", "group___i3_c.html#a6118e9697143d612a53a06f2327bed71", null ],
+      [ "parity_phase_enable", "group___i3_c.html#a6fe4c1906a9ac832459497f52402dcc8", null ],
+      [ "ack_phase_enable", "group___i3_c.html#a11ce591be9e5636d1acad0247f280423", null ],
+      [ "scstlctl_b", "group___i3_c.html#a060416de6522983b5e1a5cd1b42366d1", null ],
+      [ "clock_stalling", "group___i3_c.html#a98a55a8fa433bfd37efac64274f116ac", null ]
     ] ],
     [ "i3c_ibi_control_t", "group___i3_c.html#structi3c__ibi__control__t", [
       [ "hot_join_acknowledge", "group___i3_c.html#ad133fd358ad1427198b13d2703f820e6", null ],
@@ -47,13 +45,13 @@ var group___i3_c =
       [ "hdr_tsl_support", "group___i3_c.html#ad4403ad8a076643cb9fb4a5891633c7b", null ]
     ] ],
     [ "i3c_instance_ctrl_t", "group___i3_c.html#structi3c__instance__ctrl__t", [
-      [ "BSP_ALIGN_VARIABLE", "group___i3_c.html#a8b20719eeff0aefd805d0c020af56600", null ],
       [ "open", "group___i3_c.html#af15bec4c57fa1b74725b93ccf4109cfc", null ],
       [ "p_reg", "group___i3_c.html#af2ccfb6776fc1098ec7f50a4d8f26a8e", null ],
       [ "internal_state", "group___i3_c.html#a3713138b3d81b3b06b82bb3adbe4eb6b", null ],
       [ "current_command_code", "group___i3_c.html#a3d011c802e8765fc4a4983fb5ab69499", null ],
       [ "device_index", "group___i3_c.html#a5add23f364ebfabd52f686761665b000", null ],
       [ "device_bitrate_mode", "group___i3_c.html#a99d5e3a2e40140d9fbc84f593ab03d5a", null ],
+      [ "current_slave_info", "group___i3_c.html#ae00a80d3a004600aef661bf656955541", null ],
       [ "next_word", "group___i3_c.html#a38501a67ca15bfad9c900f6d5c083a53", null ],
       [ "ibi_next_word", "group___i3_c.html#a5d561f88bcdcf99bbd9877422170d0dd", null ],
       [ "write_buffer_descriptor", "group___i3_c.html#a73b8a6edd8f71685609071be081241da", null ],
@@ -65,6 +63,7 @@ var group___i3_c =
     ] ],
     [ "i3c_extended_cfg_t", "group___i3_c.html#structi3c__extended__cfg__t", [
       [ "bitrate_settings", "group___i3_c.html#af5af55f3e1cab394ff697857de7400e2", null ],
+      [ "sda_hold_cycle", "group___i3_c.html#ad14e6426f62016ca47fec117436fdf03", null ],
       [ "ibi_control", "group___i3_c.html#aca33d65899fa50447a6bf81ada2d27ff", null ],
       [ "bus_free_detection_time", "group___i3_c.html#a3a670ccad794850cfd702d9b63e9a9fc", null ],
       [ "bus_available_detection_time", "group___i3_c.html#a4be13893424cf10022b808362d19941a", null ],
@@ -80,20 +79,6 @@ var group___i3_c =
       [ "ipl", "group___i3_c.html#a86a139e5f3252fdfe37eaf369be665c2", null ],
       [ "eei_ipl", "group___i3_c.html#a5eb05eb62f67698fb37405d6380dabb4", null ]
     ] ],
-    [ "I3C_ERROR_RECOVERY_VERSION_1", "group___i3_c.html#ga67844f1842e610992efb2557b91f2916", null ],
-    [ "I3C_ERROR_RECOVERY_VERSION_2", "group___i3_c.html#ga7fe9bf59b703822fe10ca9a1282812f3", null ],
-    [ "I3C_ERROR_RECOVERY_VERSION_BOTH", "group___i3_c.html#ga8826d958a50fd2431575b95756869002", null ],
-    [ "I3C_DEVICE_INDEX_EXTENDED_DEVICE", "group___i3_c.html#ga431d3d9f020658bd13e385b1759f2993", null ],
-    [ "I3C_EVENT_STATUS_SUCCESS", "group___i3_c.html#ga959c7b7b56c392d9b4e69dcce92a5062", null ],
-    [ "I3C_EVENT_STATUS_PARITY", "group___i3_c.html#gadb1dc4312f422107a959919f6b81f193", null ],
-    [ "I3C_EVENT_STATUS_FRAME", "group___i3_c.html#gad53d6764eebbbbecca186bb39ad0938c", null ],
-    [ "I3C_EVENT_STATUS_ADDRESS_HEADER", "group___i3_c.html#gaba56ddcb76081eae247cf197fadf17d4", null ],
-    [ "I3C_EVENT_STATUS_NACK", "group___i3_c.html#ga602a813d63235571c5963865a248ee33", null ],
-    [ "I3C_EVENT_STATUS_OVERFLOW", "group___i3_c.html#gade35aa3d56caedbefe6d97d21398e9a9", null ],
-    [ "I3C_EVENT_STATUS_ABORTED_TO_MASTER", "group___i3_c.html#gabbbf477ef29c51286b549a6551d08a3d", null ],
-    [ "I3C_EVENT_STATUS_ABORTED", "group___i3_c.html#gac48371489d64c70b97c5da9c623cc040", null ],
-    [ "I3C_EVENT_STATUS_NOT_SUPPORTED", "group___i3_c.html#ga729af719b829951f684a749ef41a6da0", null ],
-    [ "I3C_EVENT_STATUS_IBI_NACK_DISABLED", "group___i3_c.html#gad6a89512a84497e612e52ba2b0b39921", null ],
     [ "i3c_bitrate_mode_t", "group___i3_c.html#ga593ed75f723650402086aaaa2b814828", [
       [ "I3C_BITRATE_MODE_I2C_STDBR", "group___i3_c.html#gga593ed75f723650402086aaaa2b814828a62d324f06d329cf1720d58732e6c65c7", null ],
       [ "I3C_BITRATE_MODE_I2C_EXTBR", "group___i3_c.html#gga593ed75f723650402086aaaa2b814828ace2706db7a9d79106d6a78ebba10bc2e", null ],

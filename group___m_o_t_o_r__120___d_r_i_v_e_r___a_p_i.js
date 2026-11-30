@@ -14,29 +14,28 @@ var group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i =
       [ "vw", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#a67bf210f84c0ea73daa6d0d7f13ef1ae", null ]
     ] ],
     [ "motor_120_driver_cfg_t", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#structmotor__120__driver__cfg__t", [
-      [ "p_callback", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#a681f1234be6f40ed8d7925bdd5c58ef7", null ],
+      [ "p_callback", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#a0a1f1eaa0e7e8315192b98ce0e8f3188", null ],
       [ "p_context", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#acfeafe55e3b6e5dc3e4ef7616e0017cd", null ],
       [ "p_extend", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#ab4e918f77187f6ac4592fb73839bfdd1", null ]
     ] ],
     [ "motor_120_driver_api_t", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#structmotor__120__driver__api__t", [
-      [ "open", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#a9e73508f2f329d3b30015a0e900a0d81", null ],
-      [ "close", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#a18a629f30838cd020e02ab1fcd2467e4", null ],
-      [ "run", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#ad5baeca214ab3b3c420a16bae3845a24", null ],
-      [ "stop", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#a75e0b223238cbe0f21e105db05356272", null ],
-      [ "reset", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#a85fbedbb9967533a1de35c4b245f1eb1", null ],
-      [ "phaseVoltageSet", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#a391e891e0f803ec3539755f06f9f6914", null ],
-      [ "phasePatternSet", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#a1a913cfba9906a55fada7ba3cb07392e", null ],
-      [ "currentGet", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#a22ec568208ea048979323c3a24f4caf5", null ],
-      [ "currentOffsetCalc", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#a5a23caa17b6486305e4e126684f05955", null ],
-      [ "flagCurrentOffsetGet", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#a15bc111d6b60f8999b05c1505db310d1", null ],
-      [ "parameterUpdate", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#a8898d92e824c0001a7173b494d750580", null ]
+      [ "open", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#a1496120a7104b10d108e58555ff60da8", null ],
+      [ "close", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#aadcbfab8107b95b45038098565304812", null ],
+      [ "run", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#a0d8f8b534b10304db9e64df33dcfdd5c", null ],
+      [ "stop", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#af464bbfddfefb9f92bcb0b0819031520", null ],
+      [ "reset", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#add6cdde25561b53ebada6dcacddc1816", null ],
+      [ "phaseVoltageSet", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#af6f8e9f59a47a2c5ee1d452d74455cf4", null ],
+      [ "phasePatternSet", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#a949f9d74d04556e836213fcf3c980360", null ],
+      [ "currentGet", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#a257f004cccd9f5a8092c1db82dcd98c4", null ],
+      [ "currentOffsetCalc", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#a6e2b0a16c3d78f5faa4bb7a5bb9ed3e0", null ],
+      [ "flagCurrentOffsetGet", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#a72027b4c1afb34ffc701ee8a315dca3e", null ],
+      [ "parameterUpdate", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#aaae0529ad796ed55b3b98bfef55faf91", null ]
     ] ],
     [ "motor_120_driver_instance_t", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#structmotor__120__driver__instance__t", [
       [ "p_ctrl", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#acb03f394594e230ca36ddf006c61ce2b", null ],
       [ "p_cfg", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#a46f64b06ccf32079b2d80b2efbfd7dd6", null ],
       [ "p_api", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#a65c17c98937ef49e89c545b9440ea324", null ]
     ] ],
-    [ "motor_120_driver_ctrl_t", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#gac22e2165fbe216b6ca99369b706ad175", null ],
     [ "motor_120_driver_event_t", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#gae20b0c2189e6dda2744a6cd0a865967d", [
       [ "MOTOR_120_DRIVER_EVENT_FORWARD", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#ggae20b0c2189e6dda2744a6cd0a865967dac0b07ae416ea72b4ba718b02d6c04173", null ],
       [ "MOTOR_120_DRIVER_EVENT_120_CONTROL", "group___m_o_t_o_r__120___d_r_i_v_e_r___a_p_i.html#ggae20b0c2189e6dda2744a6cd0a865967da09aee8e8134d8e21267fa13693e6f72e", null ],

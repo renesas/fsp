@@ -4,7 +4,18 @@ var group___s_d_a_d_c =
       [ "channel", "group___s_d_a_d_c.html#a85c193be51c71d8975b9e9623b351479", null ],
       [ "mode", "group___s_d_a_d_c.html#a34dd19f52c580e9b02bb9677d059e88b", null ]
     ] ],
-    [ "sdadc_channel_cfg_t", "group___s_d_a_d_c.html#structsdadc__channel__cfg__t", null ],
+    [ "sdadc_channel_cfg_t", "group___s_d_a_d_c.html#structsdadc__channel__cfg__t", [
+      [ "stage_2_gain", "group___s_d_a_d_c.html#ad444fe0a29fb74366547e7eb67ee07e8", null ],
+      [ "stage_1_gain", "group___s_d_a_d_c.html#a8165df24677bc97e400447567f620dc0", null ],
+      [ "oversampling", "group___s_d_a_d_c.html#a3bfca5fe05a4a0b437245d245fbf6413", null ],
+      [ "polarity", "group___s_d_a_d_c.html#a9b097549ad416157fc44a5dbc900fd91", null ],
+      [ "input", "group___s_d_a_d_c.html#ac047a8c248fe9efafadca021fd4503b5", null ],
+      [ "coefficient_m", "group___s_d_a_d_c.html#a8ccab401554e6e7c32fd865f0a2240aa", null ],
+      [ "coefficient_n", "group___s_d_a_d_c.html#ab4134a757d22ecac4c69800180bcaac2", null ],
+      [ "average", "group___s_d_a_d_c.html#a82e611425eb68e609864fc7fcf9921e4", null ],
+      [ "invert", "group___s_d_a_d_c.html#a47ec42ad33b4523144ea30ece9549b3a", null ],
+      [ "count_formula", "group___s_d_a_d_c.html#ada101f0014c675ae442aad87a531b9ba", null ]
+    ] ],
     [ "sdadc_scan_cfg_t", "group___s_d_a_d_c.html#structsdadc__scan__cfg__t", [
       [ "scan_mask", "group___s_d_a_d_c.html#a8716474123a86b0a04b8ec640baa3889", null ]
     ] ],

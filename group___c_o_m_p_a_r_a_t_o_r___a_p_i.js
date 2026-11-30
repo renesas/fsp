@@ -20,23 +20,22 @@ var group___c_o_m_p_a_r_a_t_o_r___a_p_i =
       [ "vref_select", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#a38601210035ff385feaf6569868f8196", null ],
       [ "ipl", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#ad4b25e36e77a132105f63d342bc165e1", null ],
       [ "irq", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#a7a576b7b9f5d7c64ecc38c79d99a6250", null ],
-      [ "p_callback", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#ad438e503fb56b89d971b34372f9f1d5a", null ],
+      [ "p_callback", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#a3386f1cc8a8b84ce1c76f36f849f83cf", null ],
       [ "p_context", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#a117c843fd8ab26c366520bb8a2b92b7b", null ],
       [ "p_extend", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#adf5fa6b9ace283b52d161540a25da51c", null ]
     ] ],
     [ "comparator_api_t", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#structcomparator__api__t", [
-      [ "open", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#a6d0ed00f38a8834db9072263a98afb1b", null ],
-      [ "outputEnable", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#a4113c9227ed46dce9804f3a08eb11277", null ],
-      [ "infoGet", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#a125a6a2a99450af562e2c3deec80e7ac", null ],
-      [ "statusGet", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#a9c18633510979192f85835c48cdc8c3d", null ],
-      [ "close", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#a0251d88b11cc33909048f611db2bf688", null ]
+      [ "open", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#a7cfcefddf5399c6112b44a39fa6910bd", null ],
+      [ "outputEnable", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#a0f068453fb7985780bc0ec6c7f1a3283", null ],
+      [ "infoGet", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#a5ad6fd5e8ec761f0fb6043c7aff69192", null ],
+      [ "statusGet", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#ad15ca0710c00bd5474aef7e70f12cd92", null ],
+      [ "close", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#a8d59ce4104e3062ac54aa52232af14e0", null ]
     ] ],
     [ "comparator_instance_t", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#structcomparator__instance__t", [
       [ "p_ctrl", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#ae1f96829cf817b8f6392a525f7c65a37", null ],
       [ "p_cfg", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#a04056d44209a8b6ec58e1f41981bacd7", null ],
       [ "p_api", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#aa21e3a4d37347761a36aa94410c2074d", null ]
     ] ],
-    [ "comparator_ctrl_t", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#gaa8093c248f21f1012385b4c0099a22c9", null ],
     [ "comparator_mode_t", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#gad04a64cdf6b227dd16f9f3c850718e3c", [
       [ "COMPARATOR_MODE_NORMAL", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#ggad04a64cdf6b227dd16f9f3c850718e3ca84f01076935f978b3cf2d70a52c347b9", null ],
       [ "COMPARATOR_MODE_WINDOW", "group___c_o_m_p_a_r_a_t_o_r___a_p_i.html#ggad04a64cdf6b227dd16f9f3c850718e3ca23e5c2bc06a2ad456aca94b257c43538", null ]

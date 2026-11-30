@@ -8,8 +8,8 @@ var group___e_t_h_e_r___p_h_y =
       [ "interface_status", "group___e_t_h_e_r___p_h_y.html#aebd53f8319d49f76eabdb88dbdb3bb37", null ]
     ] ],
     [ "ether_phy_extended_cfg_t", "group___e_t_h_e_r___p_h_y.html#structether__phy__extended__cfg__t", [
-      [ "p_target_init", "group___e_t_h_e_r___p_h_y.html#af0c6ab36f68bd77ecb3e35650c38c7fd", null ],
-      [ "p_target_link_partner_ability_get", "group___e_t_h_e_r___p_h_y.html#a8109750ea2743d96e7939822bd7b2fad", null ],
+      [ "p_target_init", "group___e_t_h_e_r___p_h_y.html#a59d60135cb0d26f7d5b1c20000512206", null ],
+      [ "p_target_link_partner_ability_get", "group___e_t_h_e_r___p_h_y.html#ac74f22b10d6071a9c8813cb2c646d832", null ],
       [ "p_phy_lsi_cfg_list", "group___e_t_h_e_r___p_h_y.html#afcfae31625b8b42ed6a71c73323b96f6", null ],
       [ "default_phy_lsi_cfg_index", "group___e_t_h_e_r___p_h_y.html#ab94067066a16f0770ac030c8f553b857", null ]
     ] ],

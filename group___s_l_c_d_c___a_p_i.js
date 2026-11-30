@@ -11,21 +11,20 @@ var group___s_l_c_d_c___a_p_i =
       [ "ref_volt_sel", "group___s_l_c_d_c___a_p_i.html#a4ef60649506f295c0bfffd41df0d98b2", null ]
     ] ],
     [ "slcdc_api_t", "group___s_l_c_d_c___a_p_i.html#structslcdc__api__t", [
-      [ "open", "group___s_l_c_d_c___a_p_i.html#a9e7ec4cb32af8e522714ab12413df127", null ],
-      [ "write", "group___s_l_c_d_c___a_p_i.html#a8599404301e8315c580fcc3067ee916f", null ],
-      [ "modify", "group___s_l_c_d_c___a_p_i.html#a34dfd8e0465b68b1378cd9cf73cdbc28", null ],
-      [ "start", "group___s_l_c_d_c___a_p_i.html#abb2200d9b5dd579ca19a17d48f78779e", null ],
-      [ "stop", "group___s_l_c_d_c___a_p_i.html#ac1788f1692c76737e4a82e7a543b081a", null ],
-      [ "setContrast", "group___s_l_c_d_c___a_p_i.html#ac6a6848af8883dadbf3facea277d8dbd", null ],
-      [ "setDisplayArea", "group___s_l_c_d_c___a_p_i.html#a2ddfe15b6b8eef5011dd46c851051e48", null ],
-      [ "close", "group___s_l_c_d_c___a_p_i.html#ae3b9edbc5ed25b0ba8ba003155f64e1c", null ]
+      [ "open", "group___s_l_c_d_c___a_p_i.html#ad3c9273a94450345247c2ad13585f4f8", null ],
+      [ "write", "group___s_l_c_d_c___a_p_i.html#a8d253ee06ec2b4a68311dafc565c307e", null ],
+      [ "modify", "group___s_l_c_d_c___a_p_i.html#a248445506693471a6632eda281441b20", null ],
+      [ "start", "group___s_l_c_d_c___a_p_i.html#a8fa3e8d23f3f1f619394639cd6017d30", null ],
+      [ "stop", "group___s_l_c_d_c___a_p_i.html#a00fb3889130713f10714f06be4b9f956", null ],
+      [ "setContrast", "group___s_l_c_d_c___a_p_i.html#a89c53054dbba4d56bbe2ea19e7fac813", null ],
+      [ "setDisplayArea", "group___s_l_c_d_c___a_p_i.html#af6d110aae6f4720f9fd40dcb313eeeca", null ],
+      [ "close", "group___s_l_c_d_c___a_p_i.html#a05a105dfc0f4a2a32860946994209485", null ]
     ] ],
     [ "slcdc_instance_t", "group___s_l_c_d_c___a_p_i.html#structslcdc__instance__t", [
       [ "p_ctrl", "group___s_l_c_d_c___a_p_i.html#a8a8e876757f830ea6c9a3f6838a7cf7b", null ],
       [ "p_cfg", "group___s_l_c_d_c___a_p_i.html#a192e619f8e4f2606b1f48fb6350017b7", null ],
       [ "p_api", "group___s_l_c_d_c___a_p_i.html#a5f8a26305b21679cb114a365d1050c58", null ]
     ] ],
-    [ "slcdc_ctrl_t", "group___s_l_c_d_c___a_p_i.html#gadfafced9e035ee236a1c4aa178cf1351", null ],
     [ "slcdc_bias_method_t", "group___s_l_c_d_c___a_p_i.html#gac2bcd5672ab1b5837e4042a025bb3909", [
       [ "SLCDC_BIAS_2", "group___s_l_c_d_c___a_p_i.html#ggac2bcd5672ab1b5837e4042a025bb3909a50af251f3a842a682ad2014dffe7932d", null ],
       [ "SLCDC_BIAS_3", "group___s_l_c_d_c___a_p_i.html#ggac2bcd5672ab1b5837e4042a025bb3909ad9c6fd5a09301c48423365311c2bddd0", null ],

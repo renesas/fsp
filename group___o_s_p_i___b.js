@@ -49,7 +49,8 @@ var group___o_s_p_i___b =
       [ "p_xspi_command_set", "group___o_s_p_i___b.html#a508364a048f6aeec3f7ba9aa56053da0", null ],
       [ "data_latch_delay_clocks", "group___o_s_p_i___b.html#aa3273ae681e006597303a7c4671673fd", null ],
       [ "p_autocalibration_preamble_pattern_addr", "group___o_s_p_i___b.html#a8562f207c43dc832c1f78ac06f9b522a", null ],
-      [ "p_lower_lvl_transfer", "group___o_s_p_i___b.html#a61141668e0ed6019ecabfaba780f2cf0", null ]
+      [ "p_lower_lvl_transfer", "group___o_s_p_i___b.html#a61141668e0ed6019ecabfaba780f2cf0", null ],
+      [ "p_dotf_cfg", "group___o_s_p_i___b.html#aef2ef7bf2ae61190972722913cb2da82", null ]
     ] ],
     [ "ospi_b_instance_ctrl_t", "group___o_s_p_i___b.html#structospi__b__instance__ctrl__t", [
       [ "p_cfg", "group___o_s_p_i___b.html#a4fa5199637964dc5a2890aa94dd29cb8", null ],
@@ -60,7 +61,6 @@ var group___o_s_p_i___b =
       [ "p_cmd_set", "group___o_s_p_i___b.html#a1bf3034bfe77a6165e54d1ab593bfcdb", null ],
       [ "p_reg", "group___o_s_p_i___b.html#a220f063a15c4b9a60e75ee7c50dfbbfe", null ]
     ] ],
-    [ "OSPI_B_MAX_WRITE_ENABLE_POLLING_LOOPS", "group___o_s_p_i___b.html#ga84d19b0f9d6698d68364b7c4c2bb1126", null ],
     [ "ospi_b_device_number_t", "group___o_s_p_i___b.html#ga76971feb991ff5a55ffdc3e1c6834c1f", [
       [ "OSPI_B_DEVICE_NUMBER_0", "group___o_s_p_i___b.html#gga76971feb991ff5a55ffdc3e1c6834c1fa92f8ffbf2e66985d3809b4e4b538be6b", null ],
       [ "OSPI_B_DEVICE_NUMBER_1", "group___o_s_p_i___b.html#gga76971feb991ff5a55ffdc3e1c6834c1fa0f6cd25fb2ea2323c39f116ea0f60643", null ]

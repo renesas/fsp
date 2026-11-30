@@ -1,12 +1,12 @@
 var group___u_s_b___h_m_s_c___a_p_i =
 [
     [ "usb_hmsc_api_t", "group___u_s_b___h_m_s_c___a_p_i.html#structusb__hmsc__api__t", [
-      [ "storageCommand", "group___u_s_b___h_m_s_c___a_p_i.html#ae4d864cc1a211cd668698e37a3702a4b", null ],
-      [ "driveNumberGet", "group___u_s_b___h_m_s_c___a_p_i.html#ae2305ac56ee9fadbea08b0035f19290b", null ],
-      [ "storageReadSector", "group___u_s_b___h_m_s_c___a_p_i.html#ae20932b0d37c7a0ccc1a21749622b578", null ],
-      [ "storageWriteSector", "group___u_s_b___h_m_s_c___a_p_i.html#af66944380f8a58067ad847c840adda3e", null ],
-      [ "semaphoreGet", "group___u_s_b___h_m_s_c___a_p_i.html#a49a36c9bb87b760437e6b95de40ca428", null ],
-      [ "semaphoreRelease", "group___u_s_b___h_m_s_c___a_p_i.html#a216bd4362becd0e4baa2616a40f72d10", null ]
+      [ "storageCommand", "group___u_s_b___h_m_s_c___a_p_i.html#ae0817db8a890beec658e68904b3cf53a", null ],
+      [ "driveNumberGet", "group___u_s_b___h_m_s_c___a_p_i.html#a1b17543030d2c28b752efcb428b28f7e", null ],
+      [ "storageReadSector", "group___u_s_b___h_m_s_c___a_p_i.html#a407139a78b085106448cf982ecc055d0", null ],
+      [ "storageWriteSector", "group___u_s_b___h_m_s_c___a_p_i.html#a096113847e04578c2fbbad0ca71f6ab4", null ],
+      [ "semaphoreGet", "group___u_s_b___h_m_s_c___a_p_i.html#a3ea5ed65776389e84144e22f836b1804", null ],
+      [ "semaphoreRelease", "group___u_s_b___h_m_s_c___a_p_i.html#af4a34aed6572cb3c4137289ea8432651", null ]
     ] ],
     [ "usb_atapi_t", "group___u_s_b___h_m_s_c___a_p_i.html#gac5b28f1be9ca57fc904f9c93266a594d", [
       [ "USB_ATAPI_TEST_UNIT_READY", "group___u_s_b___h_m_s_c___a_p_i.html#ggac5b28f1be9ca57fc904f9c93266a594da4f505e1e73993a10155a1610bd9ebbf7", null ],

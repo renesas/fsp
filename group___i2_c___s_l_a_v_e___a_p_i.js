@@ -20,23 +20,22 @@ var group___i2_c___s_l_a_v_e___a_p_i =
       [ "clock_stretching_enable", "group___i2_c___s_l_a_v_e___a_p_i.html#aaf45b7d102061452a09f5db26bdd1148", null ],
       [ "p_transfer_tx", "group___i2_c___s_l_a_v_e___a_p_i.html#a396548dfcb29b480fc122a89c42cc9bc", null ],
       [ "p_transfer_rx", "group___i2_c___s_l_a_v_e___a_p_i.html#a16c339fdbe177593d15cfdfdcb645ece", null ],
-      [ "p_callback", "group___i2_c___s_l_a_v_e___a_p_i.html#ac194239c95dc0a5a71e220937295d67c", null ],
+      [ "p_callback", "group___i2_c___s_l_a_v_e___a_p_i.html#a40fbac2132bf1a38da84c4b44715333c", null ],
       [ "p_context", "group___i2_c___s_l_a_v_e___a_p_i.html#af362276c1001b739cd26ba87f3d91331", null ],
       [ "p_extend", "group___i2_c___s_l_a_v_e___a_p_i.html#a6b56336af0eaf92db7006a028876c575", null ]
     ] ],
     [ "i2c_slave_api_t", "group___i2_c___s_l_a_v_e___a_p_i.html#structi2c__slave__api__t", [
-      [ "open", "group___i2_c___s_l_a_v_e___a_p_i.html#a3f978820e80073c05ef95e3b1ef31601", null ],
-      [ "read", "group___i2_c___s_l_a_v_e___a_p_i.html#ad9693d9cbb58cc0abb6e4e85548e4e18", null ],
-      [ "write", "group___i2_c___s_l_a_v_e___a_p_i.html#a8a7c8ec91840338adbabcea5b5400f19", null ],
-      [ "callbackSet", "group___i2_c___s_l_a_v_e___a_p_i.html#a0454066af282fcdb56bb247f8c641714", null ],
-      [ "close", "group___i2_c___s_l_a_v_e___a_p_i.html#a23919938fff411b2275548e6c0dc0c7a", null ]
+      [ "open", "group___i2_c___s_l_a_v_e___a_p_i.html#a7d7d8f0e84de92e3f4cfbc2ef0593395", null ],
+      [ "read", "group___i2_c___s_l_a_v_e___a_p_i.html#ad5fe8d4ad6047db4c3e7f435abe4cfb1", null ],
+      [ "write", "group___i2_c___s_l_a_v_e___a_p_i.html#a66fb9f9a4c65d0c1dc3aecd38c7fe1c0", null ],
+      [ "callbackSet", "group___i2_c___s_l_a_v_e___a_p_i.html#afebf1becf1736534ff36220303b69c69", null ],
+      [ "close", "group___i2_c___s_l_a_v_e___a_p_i.html#a333231eb46bc7c86fe371b6e344dc25e", null ]
     ] ],
     [ "i2c_slave_instance_t", "group___i2_c___s_l_a_v_e___a_p_i.html#structi2c__slave__instance__t", [
       [ "p_ctrl", "group___i2_c___s_l_a_v_e___a_p_i.html#ae2d56c946cfbfae06c21f48be15d32cb", null ],
       [ "p_cfg", "group___i2_c___s_l_a_v_e___a_p_i.html#ab197d0cd3aae178af5cc7add1a40ad44", null ],
       [ "p_api", "group___i2_c___s_l_a_v_e___a_p_i.html#a63e78c999abc0cf1eea4a506bb14b720", null ]
     ] ],
-    [ "i2c_slave_ctrl_t", "group___i2_c___s_l_a_v_e___a_p_i.html#gaf676f2e6f026d5f3c96fcb18fdc71972", null ],
     [ "i2c_slave_rate_t", "group___i2_c___s_l_a_v_e___a_p_i.html#gaa26f7dd0df29bb18d57fa02c7f64588d", [
       [ "I2C_SLAVE_RATE_STANDARD", "group___i2_c___s_l_a_v_e___a_p_i.html#ggaa26f7dd0df29bb18d57fa02c7f64588dafbf6971c770f59039c152748515d3da6", null ],
       [ "I2C_SLAVE_RATE_FAST", "group___i2_c___s_l_a_v_e___a_p_i.html#ggaa26f7dd0df29bb18d57fa02c7f64588da0a93f42422a9c37f9eee450c8e497ab9", null ],

@@ -1,7 +1,15 @@
 var group___s_c_i___b___u_a_r_t =
 [
     [ "sci_b_uart_instance_ctrl_t", "group___s_c_i___b___u_a_r_t.html#structsci__b__uart__instance__ctrl__t", null ],
-    [ "sci_b_baud_setting_t", "group___s_c_i___b___u_a_r_t.html#structsci__b__baud__setting__t", null ],
+    [ "sci_b_baud_setting_t", "group___s_c_i___b___u_a_r_t.html#structsci__b__baud__setting__t", [
+      [ "bgdm", "group___s_c_i___b___u_a_r_t.html#aa5ecb6ac4e0a17c1caea856c8e2e3e8f", null ],
+      [ "abcs", "group___s_c_i___b___u_a_r_t.html#ace75eb07487ed4441d5393a559d2cf38", null ],
+      [ "abcse", "group___s_c_i___b___u_a_r_t.html#a6631f460979672b49cb4a27ad43315a9", null ],
+      [ "brr", "group___s_c_i___b___u_a_r_t.html#a3575843ba052b35f5fbaed95868bf6ca", null ],
+      [ "brme", "group___s_c_i___b___u_a_r_t.html#a8e386c978e98f5a5864335c402512ebe", null ],
+      [ "cks", "group___s_c_i___b___u_a_r_t.html#a7f4b03f7e8e184729a5fee5d2997ded1", null ],
+      [ "mddr", "group___s_c_i___b___u_a_r_t.html#a8675124d53e6059d18c91534e112206d", null ]
+    ] ],
     [ "sci_b_uart_rs485_setting_t", "group___s_c_i___b___u_a_r_t.html#structsci__b__uart__rs485__setting__t", [
       [ "enable", "group___s_c_i___b___u_a_r_t.html#a99de4af724a14ceba347cb317614cc91", null ],
       [ "polarity", "group___s_c_i___b___u_a_r_t.html#a10b4002e82c8ca1eee90e84e3cdff02d", null ],

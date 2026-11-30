@@ -11,7 +11,7 @@ var group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i =
       [ "p_context", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#a925d333afc8edf119d0c03cdd447163e", null ]
     ] ],
     [ "rm_block_media_cfg_t", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#structrm__block__media__cfg__t", [
-      [ "p_callback", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#afcbc27df490a8fc36abd2a12694bf8aa", null ],
+      [ "p_callback", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#a707e7d65e5e0ce0c04b882085ed59ec6", null ],
       [ "p_context", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#a30c88d7f5473a5bf5fdfadb03e71114d", null ],
       [ "p_extend", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#a05aeac48f8dd9b31bdb6d1ca5ddf8600", null ]
     ] ],
@@ -21,22 +21,21 @@ var group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i =
       [ "media_inserted", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#ac25f2f253126a6522ac0147593e719da", null ]
     ] ],
     [ "rm_block_media_api_t", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#structrm__block__media__api__t", [
-      [ "open", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#a525d6c999d2fc7e5e04b186d50423cd1", null ],
-      [ "mediaInit", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#a5aa622a8eca72b3722138b467be0d436", null ],
-      [ "read", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#a5c9c1b20f8ae1d95defa766a757d031a", null ],
-      [ "write", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#a108ef8243422a2ed8b3bea6cb67dbb6a", null ],
-      [ "erase", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#a108bacf3e0522dd84e1121785eaf8f87", null ],
-      [ "callbackSet", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#ad57b54039d47e3f0173ff38809d30591", null ],
-      [ "statusGet", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#a802c5b072fad72944fc03c14a9bbca4e", null ],
-      [ "infoGet", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#a031bb4fa56552052a1c361edfb7072cf", null ],
-      [ "close", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#ad116017606d47877fcc2dae3517f2f6e", null ]
+      [ "open", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#ac4e20c3c2a28027e677733c75b80aa3f", null ],
+      [ "mediaInit", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#a7b750aca5eef2bf7bfb2a22776d9c65b", null ],
+      [ "read", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#a99666c5bfe70b364ec48bb7b37cb128b", null ],
+      [ "write", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#aab72f25a40b06a3e38324d9a96cff896", null ],
+      [ "erase", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#ae561b5b40166b664287e172a83469a4b", null ],
+      [ "callbackSet", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#a18b1f6c8fb5a4f71d5abe4c758150cfd", null ],
+      [ "statusGet", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#a2e91154740824c6c20e293730e603c26", null ],
+      [ "infoGet", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#a9616665caf3c54483048d8c3a509b44f", null ],
+      [ "close", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#a57113fb1acbcdebcfdfcb19e8010d246", null ]
     ] ],
     [ "rm_block_media_instance_t", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#structrm__block__media__instance__t", [
       [ "p_ctrl", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#a2702edebec02b8a06ccf116e3e0e0993", null ],
       [ "p_cfg", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#a742078ddcdd3e028566548fee77204a8", null ],
       [ "p_api", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#a842bb35277df2dfbe5c79d7b146ae230", null ]
     ] ],
-    [ "rm_block_media_ctrl_t", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#ga19bc09de5e45b09066d0bddcc46956b0", null ],
     [ "rm_block_media_event_t", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#gaa3f328da3b53e36f2682f63d0ae1c96c", [
       [ "RM_BLOCK_MEDIA_EVENT_MEDIA_REMOVED", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#ggaa3f328da3b53e36f2682f63d0ae1c96cae1eaef4a8e7225d6ccee904c4e6795df", null ],
       [ "RM_BLOCK_MEDIA_EVENT_MEDIA_INSERTED", "group___r_m___b_l_o_c_k___m_e_d_i_a___a_p_i.html#ggaa3f328da3b53e36f2682f63d0ae1c96ca824ad009871b7f393b49e7a8a63c6ed9", null ],

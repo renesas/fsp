@@ -17,7 +17,7 @@ var group___g_p_t_p =
       [ "open", "group___g_p_t_p.html#a9eb468c171dd83b54cc1f50687b7219f", null ],
       [ "p_cfg", "group___g_p_t_p.html#af2d53598b6c7f9ab7f092af455529d70", null ],
       [ "p_reg_gptp", "group___g_p_t_p.html#a5248332d831a920be7f51086b3b8d547", null ],
-      [ "p_callback", "group___g_p_t_p.html#a37dfd5c6e96341ca4d95ec4ebdbe31aa", null ],
+      [ "p_callback", "group___g_p_t_p.html#a95e005b54324a53ce5ed3619b5869e00", null ],
       [ "p_callback_memory", "group___g_p_t_p.html#a371a091c6559d38804140471d49cd173", null ],
       [ "p_context", "group___g_p_t_p.html#a21a3f0e2c40fc6a537082d94cc73c337", null ]
     ] ],

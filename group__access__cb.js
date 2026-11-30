@@ -9,7 +9,5 @@ var group__access__cb =
       [ "p_context", "group__access__cb.html#aeacb4f7045033af3cffdedb2302bbaa8", null ],
       [ "handle", "group__access__cb.html#a9156fe3129e04a6cdaa353ab59f2a3b1", null ],
       [ "p_blob", "group__access__cb.html#a863c28412b539630fac9f984c32fa5fa", null ]
-    ] ],
-    [ "rm_ble_mesh_access_model_callback_t", "group__access__cb.html#ga124998976a69df2677677f8489598b9e", null ],
-    [ "rm_ble_mesh_access_timeout_callback_t", "group__access__cb.html#ga251e892f4fad4ddbbd9d712ee5e2a105", null ]
+    ] ]
 ];

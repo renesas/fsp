@@ -10,6 +10,13 @@ var group___t_r_a_n_s_f_e_r___a_p_i =
       [ "transfer_length_remaining", "group___t_r_a_n_s_f_e_r___a_p_i.html#afd44a3b34e332d28d7573865c58b00df", null ]
     ] ],
     [ "transfer_info_t", "group___t_r_a_n_s_f_e_r___a_p_i.html#structtransfer__info__t", [
+      [ "dest_addr_mode", "group___t_r_a_n_s_f_e_r___a_p_i.html#a9e39c449b5d1f8a957b833833c7da06b", null ],
+      [ "repeat_area", "group___t_r_a_n_s_f_e_r___a_p_i.html#adbbdf080c94ba66a533fbc14166429a9", null ],
+      [ "irq", "group___t_r_a_n_s_f_e_r___a_p_i.html#aa3a3d16006c0f877323af12e8b4cbe3e", null ],
+      [ "chain_mode", "group___t_r_a_n_s_f_e_r___a_p_i.html#a2fdc841567e7c424336364a8126093b6", null ],
+      [ "src_addr_mode", "group___t_r_a_n_s_f_e_r___a_p_i.html#a1a73c1297d04667da6b2103db34f88ad", null ],
+      [ "size", "group___t_r_a_n_s_f_e_r___a_p_i.html#a77b5c6833d8ff70c5119b45572090960", null ],
+      [ "mode", "group___t_r_a_n_s_f_e_r___a_p_i.html#ae3cc32eab1926d03875e2c9fa4e6190b", null ],
       [ "p_src", "group___t_r_a_n_s_f_e_r___a_p_i.html#ad264d20a1b0afc0100c2e3b1d5a1a1c8", null ],
       [ "p_dest", "group___t_r_a_n_s_f_e_r___a_p_i.html#a176dc2f3d1edfc321fa248a7e4c3b549", null ],
       [ "num_blocks", "group___t_r_a_n_s_f_e_r___a_p_i.html#a9781e58bb7cb2ee40de446936d523814", null ],
@@ -20,24 +27,23 @@ var group___t_r_a_n_s_f_e_r___a_p_i =
       [ "p_extend", "group___t_r_a_n_s_f_e_r___a_p_i.html#a7dcf4353ecf5e5df7024e1a3d5db7c09", null ]
     ] ],
     [ "transfer_api_t", "group___t_r_a_n_s_f_e_r___a_p_i.html#structtransfer__api__t", [
-      [ "open", "group___t_r_a_n_s_f_e_r___a_p_i.html#a84d48960cdfe867ef54fd4635a85ceeb", null ],
-      [ "reconfigure", "group___t_r_a_n_s_f_e_r___a_p_i.html#a1e38b8ef4e4fa3e59efb257102e72b72", null ],
-      [ "reset", "group___t_r_a_n_s_f_e_r___a_p_i.html#a9c096c8d0e78dfbf8b3809a4598b8619", null ],
-      [ "enable", "group___t_r_a_n_s_f_e_r___a_p_i.html#a7fd4d96709c77a309492d13fd43fd048", null ],
-      [ "disable", "group___t_r_a_n_s_f_e_r___a_p_i.html#a3188207ba386da0ec85946e134b4327a", null ],
-      [ "softwareStart", "group___t_r_a_n_s_f_e_r___a_p_i.html#a394ddea028013153254bafa12115dce2", null ],
-      [ "softwareStop", "group___t_r_a_n_s_f_e_r___a_p_i.html#a77207de2ae81eab58858fd28ae88df06", null ],
-      [ "infoGet", "group___t_r_a_n_s_f_e_r___a_p_i.html#ad18824ffdf72b5e6a0c588289620fc84", null ],
-      [ "close", "group___t_r_a_n_s_f_e_r___a_p_i.html#ade5973e7a8e994f9146e0db84bee8bf4", null ],
-      [ "reload", "group___t_r_a_n_s_f_e_r___a_p_i.html#a3af1d98295baf9bd92251f55c95f8868", null ],
-      [ "callbackSet", "group___t_r_a_n_s_f_e_r___a_p_i.html#ae27b0544680f6ef53822b37753f404cb", null ]
+      [ "open", "group___t_r_a_n_s_f_e_r___a_p_i.html#a3c2b969c29c3d06c041556420c9d8537", null ],
+      [ "reconfigure", "group___t_r_a_n_s_f_e_r___a_p_i.html#a38ab0caba6b097aad7257415af2084d0", null ],
+      [ "reset", "group___t_r_a_n_s_f_e_r___a_p_i.html#a752d36f781b1d5fffbf28a522186b50d", null ],
+      [ "enable", "group___t_r_a_n_s_f_e_r___a_p_i.html#a643dea86a79bf44b8a1a42e8642ebdb2", null ],
+      [ "disable", "group___t_r_a_n_s_f_e_r___a_p_i.html#adda01d50c3de8e37830d5ff720f90a8f", null ],
+      [ "softwareStart", "group___t_r_a_n_s_f_e_r___a_p_i.html#ab07ad4b26df4a1602d0db7338c80f0c8", null ],
+      [ "softwareStop", "group___t_r_a_n_s_f_e_r___a_p_i.html#a99b5a19704f08a941e84b0a028745c08", null ],
+      [ "infoGet", "group___t_r_a_n_s_f_e_r___a_p_i.html#ab98e54d5f27cad402685a0264c4f4732", null ],
+      [ "close", "group___t_r_a_n_s_f_e_r___a_p_i.html#a55aaeae7eef48079a78992e422ab663a", null ],
+      [ "reload", "group___t_r_a_n_s_f_e_r___a_p_i.html#afcf3c546de8ffc11bdbda1ce39bb8dd2", null ],
+      [ "callbackSet", "group___t_r_a_n_s_f_e_r___a_p_i.html#a90a25f5a4f0e6d436f177ceecc05a5a3", null ]
     ] ],
     [ "transfer_instance_t", "group___t_r_a_n_s_f_e_r___a_p_i.html#structtransfer__instance__t", [
       [ "p_ctrl", "group___t_r_a_n_s_f_e_r___a_p_i.html#a655547e7bbc2c8be77ac085f3417a389", null ],
       [ "p_cfg", "group___t_r_a_n_s_f_e_r___a_p_i.html#a8ffd253e9be22795d2736d6dc683d710", null ],
       [ "p_api", "group___t_r_a_n_s_f_e_r___a_p_i.html#a12d4ba0d43dd22fda6b1b238d2fa17b6", null ]
     ] ],
-    [ "transfer_ctrl_t", "group___t_r_a_n_s_f_e_r___a_p_i.html#ga665f80fc984ccf7585606be8eeccbb98", null ],
     [ "transfer_mode_t", "group___t_r_a_n_s_f_e_r___a_p_i.html#gadfb7c2a6a73bfdf993e50505aa92992f", [
       [ "TRANSFER_MODE_NORMAL", "group___t_r_a_n_s_f_e_r___a_p_i.html#ggadfb7c2a6a73bfdf993e50505aa92992fada90d8a89f98ff82475383b14141b08d", null ],
       [ "TRANSFER_MODE_REPEAT", "group___t_r_a_n_s_f_e_r___a_p_i.html#ggadfb7c2a6a73bfdf993e50505aa92992fa607c41bfd08797c08a5ee9bd4dfb9c8b", null ],
@@ -45,10 +51,6 @@ var group___t_r_a_n_s_f_e_r___a_p_i =
       [ "TRANSFER_MODE_REPEAT_BLOCK", "group___t_r_a_n_s_f_e_r___a_p_i.html#ggadfb7c2a6a73bfdf993e50505aa92992fafb43c6e62b61f0dbb9a5bcd5575e79e2", null ]
     ] ],
     [ "transfer_size_t", "group___t_r_a_n_s_f_e_r___a_p_i.html#ga6c224e5afb174f3f6ea9eddbb9da8b12", [
-      [ "TRANSFER_SIZE_1_BYTE", "group___t_r_a_n_s_f_e_r___a_p_i.html#gga6c224e5afb174f3f6ea9eddbb9da8b12accfeb24892ec24e42ccf14e4d4896c21", null ],
-      [ "TRANSFER_SIZE_2_BYTE", "group___t_r_a_n_s_f_e_r___a_p_i.html#gga6c224e5afb174f3f6ea9eddbb9da8b12a8b6b33a085b51ea2eeed1ef119de562f", null ],
-      [ "TRANSFER_SIZE_4_BYTE", "group___t_r_a_n_s_f_e_r___a_p_i.html#gga6c224e5afb174f3f6ea9eddbb9da8b12a18482bfa86e737cde78042be4db54412", null ],
-      [ "TRANSFER_SIZE_8_BYTE", "group___t_r_a_n_s_f_e_r___a_p_i.html#gga6c224e5afb174f3f6ea9eddbb9da8b12a5bb02177f10ea6a06f9fdf3d8f353d6f", null ],
       [ "TRANSFER_SIZE_1_BYTE", "group___t_r_a_n_s_f_e_r___a_p_i.html#gga6c224e5afb174f3f6ea9eddbb9da8b12accfeb24892ec24e42ccf14e4d4896c21", null ],
       [ "TRANSFER_SIZE_2_BYTE", "group___t_r_a_n_s_f_e_r___a_p_i.html#gga6c224e5afb174f3f6ea9eddbb9da8b12a8b6b33a085b51ea2eeed1ef119de562f", null ],
       [ "TRANSFER_SIZE_4_BYTE", "group___t_r_a_n_s_f_e_r___a_p_i.html#gga6c224e5afb174f3f6ea9eddbb9da8b12a18482bfa86e737cde78042be4db54412", null ],

@@ -18,22 +18,21 @@ var group___r_m___h_s400_x___a_p_i =
       [ "p_comms_instance", "group___r_m___h_s400_x___a_p_i.html#a36931367054e059ebbebccfda169927d", null ],
       [ "p_context", "group___r_m___h_s400_x___a_p_i.html#ab9f918ac943be7034036490fb9284c94", null ],
       [ "p_extend", "group___r_m___h_s400_x___a_p_i.html#ae6e90a1467d0a6ca0911845360356fc5", null ],
-      [ "p_comms_callback", "group___r_m___h_s400_x___a_p_i.html#a7050fd08733d97f90d0ce05faf6b2848", null ]
+      [ "p_comms_callback", "group___r_m___h_s400_x___a_p_i.html#a6b029750999bf0125fe70274735306b0", null ]
     ] ],
     [ "rm_hs400x_api_t", "group___r_m___h_s400_x___a_p_i.html#structrm__hs400x__api__t", [
-      [ "open", "group___r_m___h_s400_x___a_p_i.html#af60c3ba93861728b92487a5e727381d8", null ],
-      [ "measurementStart", "group___r_m___h_s400_x___a_p_i.html#af43342d596f670dae68958a5011afed6", null ],
-      [ "measurementStop", "group___r_m___h_s400_x___a_p_i.html#ac6a5f8689aeda6f82bbd41d1794a66e3", null ],
-      [ "read", "group___r_m___h_s400_x___a_p_i.html#a66bd54ec8371b1b45b530c455e5d9ea0", null ],
-      [ "dataCalculate", "group___r_m___h_s400_x___a_p_i.html#a16b20fc56880ef23d5b8a4b2f169c50e", null ],
-      [ "close", "group___r_m___h_s400_x___a_p_i.html#a2928df5b91141ebb9aff254547966843", null ]
+      [ "open", "group___r_m___h_s400_x___a_p_i.html#a9822fc93db7f6da6367c79df7f75afa6", null ],
+      [ "measurementStart", "group___r_m___h_s400_x___a_p_i.html#a3178003a56d6db940a6216cbf5ff0e1e", null ],
+      [ "measurementStop", "group___r_m___h_s400_x___a_p_i.html#a5eb39e300615aa8edcebc436f8bc832c", null ],
+      [ "read", "group___r_m___h_s400_x___a_p_i.html#a2d09915389bbf3b1dd5bd68b1678222c", null ],
+      [ "dataCalculate", "group___r_m___h_s400_x___a_p_i.html#abb689ddd137306058f7cbb1c6668dc35", null ],
+      [ "close", "group___r_m___h_s400_x___a_p_i.html#a21aa0a9514c1466db21bb29f8bd6c939", null ]
     ] ],
     [ "rm_hs400x_instance_t", "group___r_m___h_s400_x___a_p_i.html#structrm__hs400x__instance__t", [
       [ "p_ctrl", "group___r_m___h_s400_x___a_p_i.html#a9b456f4ea4caeb04061bca271c5cab66", null ],
       [ "p_cfg", "group___r_m___h_s400_x___a_p_i.html#a9fa007f86deb655f999b5d0b1c4d65cb", null ],
       [ "p_api", "group___r_m___h_s400_x___a_p_i.html#a5ecc1b981019560e1035eb47bb02e52f", null ]
     ] ],
-    [ "rm_hs400x_ctrl_t", "group___r_m___h_s400_x___a_p_i.html#ga2d357850845781daeef921064d664a4b", null ],
     [ "rm_hs400x_event_t", "group___r_m___h_s400_x___a_p_i.html#gadb5e6e3edfdfe9ee37e4ed7941513032", null ],
     [ "rm_hs400x_temperature_resolution_t", "group___r_m___h_s400_x___a_p_i.html#ga5b0c2c5ce80e20f899cce8ac4d85cf84", null ],
     [ "rm_hs400x_humidity_resolution_t", "group___r_m___h_s400_x___a_p_i.html#ga0593682edecc45c93a952cee4da7de1b", null ],

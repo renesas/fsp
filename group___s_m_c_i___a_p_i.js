@@ -28,27 +28,26 @@ var group___s_m_c_i___a_p_i =
       [ "rxi_irq", "group___s_m_c_i___a_p_i.html#a3c92dc00f6c8cdec143ed4c9ee0f40b8", null ],
       [ "txi_irq", "group___s_m_c_i___a_p_i.html#ae99c636d8d049b93792ab815aa96568b", null ],
       [ "eri_irq", "group___s_m_c_i___a_p_i.html#ab4d38c2c589555e5dd4308d02926728b", null ],
-      [ "p_callback", "group___s_m_c_i___a_p_i.html#aeb92e3791bd2c76546164e3511c255a0", null ],
+      [ "p_callback", "group___s_m_c_i___a_p_i.html#a4ffdb74787ed07690861815c1eeb73d5", null ],
       [ "p_context", "group___s_m_c_i___a_p_i.html#ad2bb1cb3a9097eedf29ac941f1841cbf", null ],
       [ "p_extend", "group___s_m_c_i___a_p_i.html#a228c17b22de4c143e589035463930dd5", null ]
     ] ],
     [ "smci_api_t", "group___s_m_c_i___a_p_i.html#structsmci__api__t", [
-      [ "open", "group___s_m_c_i___a_p_i.html#ac847fa0d02bccd62dc798dc43275e208", null ],
-      [ "read", "group___s_m_c_i___a_p_i.html#a1762ea269babbbb1cc92d8b195127b00", null ],
-      [ "write", "group___s_m_c_i___a_p_i.html#a0b49045db38b2e480d8e7c347a5d4cbd", null ],
-      [ "transferModeSet", "group___s_m_c_i___a_p_i.html#a0d6fb54665f8d10237d1bf87488f42b2", null ],
-      [ "baudSet", "group___s_m_c_i___a_p_i.html#a8d5f3d07f5f746a977e8dff3c3ee1d4c", null ],
-      [ "statusGet", "group___s_m_c_i___a_p_i.html#af9ee15358ff516dc2113002475c8768a", null ],
-      [ "clockControl", "group___s_m_c_i___a_p_i.html#ad5770c33d3cd5488a8b80356b03bd4b1", null ],
-      [ "callbackSet", "group___s_m_c_i___a_p_i.html#a6b6ed317a0786bf7ff7c409bde5e5548", null ],
-      [ "close", "group___s_m_c_i___a_p_i.html#ae15c4e9a6bd3cdc5b3d3194ec30bcf93", null ]
+      [ "open", "group___s_m_c_i___a_p_i.html#a8ad35365f589005175b57d19db1593bf", null ],
+      [ "read", "group___s_m_c_i___a_p_i.html#a19ceaedc05dcc921506000b22de4b69d", null ],
+      [ "write", "group___s_m_c_i___a_p_i.html#a5e5bb5d1a275b8d409e894274f3a1e4e", null ],
+      [ "transferModeSet", "group___s_m_c_i___a_p_i.html#a5ae6961df515e0d9e88ab290706caadf", null ],
+      [ "baudSet", "group___s_m_c_i___a_p_i.html#a4259a6908ddce9cb3a07217a003ea5dd", null ],
+      [ "statusGet", "group___s_m_c_i___a_p_i.html#ab8876a55768bce8ae3461bf931d9e427", null ],
+      [ "clockControl", "group___s_m_c_i___a_p_i.html#a8930fc70973c5d1241f4d55050af9d60", null ],
+      [ "callbackSet", "group___s_m_c_i___a_p_i.html#a53b833c0a82ef7be29ecc3344a1d5a1d", null ],
+      [ "close", "group___s_m_c_i___a_p_i.html#a6d156961d7907f3979147bd3f6d7c773", null ]
     ] ],
     [ "smci_instance_t", "group___s_m_c_i___a_p_i.html#structsmci__instance__t", [
       [ "p_ctrl", "group___s_m_c_i___a_p_i.html#a1e3f839a1ac7fb51924b62915aaea96b", null ],
       [ "p_cfg", "group___s_m_c_i___a_p_i.html#abaaaf50ff0d0d15d942bf033872bdeef", null ],
       [ "p_api", "group___s_m_c_i___a_p_i.html#a2b1096f15be5db817073da98cab4975f", null ]
     ] ],
-    [ "smci_ctrl_t", "group___s_m_c_i___a_p_i.html#ga57de10ab58c1265be3227fa2f8cf9fd1", null ],
     [ "smci_state_t", "group___s_m_c_i___a_p_i.html#ga7a61b0b370f0be4ef8bf93731ccbcdec", [
       [ "SMCI_STATE_IDLE_CLOCK_OFF", "group___s_m_c_i___a_p_i.html#gga7a61b0b370f0be4ef8bf93731ccbcdeca8914e3b505feba286c8ac6de0a4e30f4", null ],
       [ "SMCI_STATE_TX_RX_IDLE", "group___s_m_c_i___a_p_i.html#gga7a61b0b370f0be4ef8bf93731ccbcdecaab6c9e1c1d1bbf7d521621555eec8413", null ],

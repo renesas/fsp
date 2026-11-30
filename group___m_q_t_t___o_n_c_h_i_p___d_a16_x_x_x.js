@@ -22,7 +22,7 @@ var group___m_q_t_t___o_n_c_h_i_p___d_a16_x_x_x =
       [ "use_mqtt_v311", "group___m_q_t_t___o_n_c_h_i_p___d_a16_x_x_x.html#af768af49c99c257de9d780f01109a72a", null ],
       [ "rx_timeout", "group___m_q_t_t___o_n_c_h_i_p___d_a16_x_x_x.html#aeb199443575d26df76bb5f49a55da238", null ],
       [ "tx_timeout", "group___m_q_t_t___o_n_c_h_i_p___d_a16_x_x_x.html#a6c94c0e7685a76ef8cbf5f0a1fe19fb0", null ],
-      [ "p_callback", "group___m_q_t_t___o_n_c_h_i_p___d_a16_x_x_x.html#a0f7270ea8ba19975ed5a27ce10994916", null ],
+      [ "p_callback", "group___m_q_t_t___o_n_c_h_i_p___d_a16_x_x_x.html#a506af1539d3113bbb727fd4b41403fb3", null ],
       [ "p_context", "group___m_q_t_t___o_n_c_h_i_p___d_a16_x_x_x.html#ac41f4bcb8c9f0081becf676803585379", null ],
       [ "clean_session", "group___m_q_t_t___o_n_c_h_i_p___d_a16_x_x_x.html#a8cf25023a0f63903a7bf04fe7c2884f8", null ],
       [ "alpn_count", "group___m_q_t_t___o_n_c_h_i_p___d_a16_x_x_x.html#a240549882234ebdf6b890703af5bf161", null ],
@@ -56,14 +56,6 @@ var group___m_q_t_t___o_n_c_h_i_p___d_a16_x_x_x =
       [ "is_mqtt_connected", "group___m_q_t_t___o_n_c_h_i_p___d_a16_x_x_x.html#a7c08be7368c701e91cb721e3a80ce261", null ],
       [ "p_cfg", "group___m_q_t_t___o_n_c_h_i_p___d_a16_x_x_x.html#a48ff49e2e54f3e7a145e71e52acfa600", null ]
     ] ],
-    [ "MQTT_ONCHIP_DA16XXX_MAX_ALPN", "group___m_q_t_t___o_n_c_h_i_p___d_a16_x_x_x.html#gaecc1fdb24035ad90afbfde2d007717c5", null ],
-    [ "MQTT_ONCHIP_DA16XXX_MAX_SNI_LEN", "group___m_q_t_t___o_n_c_h_i_p___d_a16_x_x_x.html#ga6e81511472b22306efa7038a10c2da56", null ],
-    [ "MQTT_ONCHIP_DA16XXX_TLS_CIPHER_SUITE_MAX", "group___m_q_t_t___o_n_c_h_i_p___d_a16_x_x_x.html#ga9d940bb59cd0c81bd8ce1a2345ae0535", null ],
-    [ "MQTT_ONCHIP_DA16XXX_TLS_CIPHER_MAX_CNT", "group___m_q_t_t___o_n_c_h_i_p___d_a16_x_x_x.html#ga55f43ab7494c66500bda60751c249fae", null ],
-    [ "MQTT_ONCHIP_DA16XXX_MAX_TOPIC_LEN", "group___m_q_t_t___o_n_c_h_i_p___d_a16_x_x_x.html#gae7d6adf139fe35a452579d5d3d1a5e66", null ],
-    [ "MQTT_ONCHIP_DA16XXX_MAX_PUBMSG_LEN", "group___m_q_t_t___o_n_c_h_i_p___d_a16_x_x_x.html#gaa44178dbbeefc6648583f9d4f93c6f0b", null ],
-    [ "MQTT_ONCHIP_DA16XXX_MAX_PUBTOPICMSG_LEN", "group___m_q_t_t___o_n_c_h_i_p___d_a16_x_x_x.html#gacb9d797d491d8b7e0554720cd8e64c24", null ],
-    [ "MQTT_ONCHIP_DA16XXX_SUBTOPIC_MAX_CNT", "group___m_q_t_t___o_n_c_h_i_p___d_a16_x_x_x.html#gada689d4ce668525b9ea3bc74f304c0e3", null ],
     [ "mqtt_onchip_da16xxx_qos_t", "group___m_q_t_t___o_n_c_h_i_p___d_a16_x_x_x.html#gacf4d0a83b425273cf518d734b5af9247", [
       [ "MQTT_ONCHIP_DA16XXX_QOS_0", "group___m_q_t_t___o_n_c_h_i_p___d_a16_x_x_x.html#ggacf4d0a83b425273cf518d734b5af9247aa58bc9dc9fbdf8e4518f0113c07da21a", null ],
       [ "MQTT_ONCHIP_DA16XXX_QOS_1", "group___m_q_t_t___o_n_c_h_i_p___d_a16_x_x_x.html#ggacf4d0a83b425273cf518d734b5af9247a1af0136faa1f56a09e1143176910f5ac", null ],

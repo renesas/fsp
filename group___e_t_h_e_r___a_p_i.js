@@ -27,29 +27,28 @@ var group___e_t_h_e_r___a_p_i =
       [ "ether_buffer_size", "group___e_t_h_e_r___a_p_i.html#abe9247fcd1556396eb74c76c899f5256", null ],
       [ "irq", "group___e_t_h_e_r___a_p_i.html#afb3f8870d2b899b581e779dd60b05976", null ],
       [ "interrupt_priority", "group___e_t_h_e_r___a_p_i.html#ab61eca8e923f4bb332f99ebb168fc6b0", null ],
-      [ "p_callback", "group___e_t_h_e_r___a_p_i.html#ace5cc37cc4af9146b146de63b77cf786", null ],
+      [ "p_callback", "group___e_t_h_e_r___a_p_i.html#a31a312089062af5359f73378a45ddb29", null ],
       [ "p_ether_phy_instance", "group___e_t_h_e_r___a_p_i.html#a5ed0d3b67615afba9bfc66fa05d18d72", null ],
       [ "p_context", "group___e_t_h_e_r___a_p_i.html#a89b1e7ee4cf65f5e30454388814d9120", null ],
       [ "p_extend", "group___e_t_h_e_r___a_p_i.html#a2d76a15c4de55427a96f762727816558", null ]
     ] ],
     [ "ether_api_t", "group___e_t_h_e_r___a_p_i.html#structether__api__t", [
-      [ "open", "group___e_t_h_e_r___a_p_i.html#aa0c703be12efe73efdd0d47168239470", null ],
-      [ "close", "group___e_t_h_e_r___a_p_i.html#a84ae3c1816a60c8fc45ccc2084805088", null ],
-      [ "read", "group___e_t_h_e_r___a_p_i.html#a58975a11436cc5980698b6e843eea3f3", null ],
-      [ "bufferRelease", "group___e_t_h_e_r___a_p_i.html#a4f988e111dadbfab48e9eccec8d462b5", null ],
-      [ "rxBufferUpdate", "group___e_t_h_e_r___a_p_i.html#a6d088fd3b1a5326af7bedad146491d74", null ],
-      [ "write", "group___e_t_h_e_r___a_p_i.html#aa61e5ba4dd1de3a50864c0b1970c3b51", null ],
-      [ "linkProcess", "group___e_t_h_e_r___a_p_i.html#ae11e3e3521df4c3efe6e0dafecddee72", null ],
-      [ "wakeOnLANEnable", "group___e_t_h_e_r___a_p_i.html#acde8967c0512722ca73a1596daf654ea", null ],
-      [ "txStatusGet", "group___e_t_h_e_r___a_p_i.html#ad52cabec533efaaef3258caade1e0640", null ],
-      [ "callbackSet", "group___e_t_h_e_r___a_p_i.html#a2d85d35c6eb31690a2c050dffed7a0df", null ]
+      [ "open", "group___e_t_h_e_r___a_p_i.html#a417ea966b7788338d63a8fba4bbc2c95", null ],
+      [ "close", "group___e_t_h_e_r___a_p_i.html#a77d2e239a909262c4094d939e90f5b4a", null ],
+      [ "read", "group___e_t_h_e_r___a_p_i.html#a380de78d52cc642f35386feeff8c0818", null ],
+      [ "bufferRelease", "group___e_t_h_e_r___a_p_i.html#a0d99f152acf0cd030cc46c8a00947276", null ],
+      [ "rxBufferUpdate", "group___e_t_h_e_r___a_p_i.html#ae2441ffbd151e15accc2070e58bfa764", null ],
+      [ "write", "group___e_t_h_e_r___a_p_i.html#a656246928977a32a6b9f98719052140b", null ],
+      [ "linkProcess", "group___e_t_h_e_r___a_p_i.html#a6a502d1cd385c477dfcb558728a0d94e", null ],
+      [ "wakeOnLANEnable", "group___e_t_h_e_r___a_p_i.html#a2603522e50044c2df0e1e85aa39cabe8", null ],
+      [ "txStatusGet", "group___e_t_h_e_r___a_p_i.html#a04e1376012a35d03a080ba9efdb1899e", null ],
+      [ "callbackSet", "group___e_t_h_e_r___a_p_i.html#a134ec79587774aea20cd47e4e489d7c6", null ]
     ] ],
     [ "ether_instance_t", "group___e_t_h_e_r___a_p_i.html#structether__instance__t", [
       [ "p_ctrl", "group___e_t_h_e_r___a_p_i.html#a013ed407826d291e797c6b5eb44eb5ba", null ],
       [ "p_cfg", "group___e_t_h_e_r___a_p_i.html#a129806702bc494171c24c8a222680ef2", null ],
       [ "p_api", "group___e_t_h_e_r___a_p_i.html#ae15b9e610e3fc3a04253ff4c1478a997", null ]
     ] ],
-    [ "ether_ctrl_t", "group___e_t_h_e_r___a_p_i.html#gad9e606976602503ffeb95f3e2c717e6f", null ],
     [ "ether_wake_on_lan_t", "group___e_t_h_e_r___a_p_i.html#ga9bc17e8981b3bb4f3d42d31c1f11bcd7", [
       [ "ETHER_WAKE_ON_LAN_DISABLE", "group___e_t_h_e_r___a_p_i.html#gga9bc17e8981b3bb4f3d42d31c1f11bcd7abd10fd1d451781553f66ff90195509d6", null ],
       [ "ETHER_WAKE_ON_LAN_ENABLE", "group___e_t_h_e_r___a_p_i.html#gga9bc17e8981b3bb4f3d42d31c1f11bcd7ad47e9527c645139d93c916e83d14e129", null ]

@@ -1,5 +1,6 @@
 var group___s_d_h_i =
 [
+    [ "sdhi_instance_ctrl_t", "group___s_d_h_i.html#structsdhi__instance__ctrl__t", null ],
     [ "R_SDHI_Open", "group___s_d_h_i.html#ga37b6d1c11d0f6d92ef6ae985a420ffbb", null ],
     [ "R_SDHI_MediaInit", "group___s_d_h_i.html#gabacaaf35153339d0931c6c0932eca4e3", null ],
     [ "R_SDHI_Read", "group___s_d_h_i.html#ga400250f503190acfb97e58a561feec69", null ],

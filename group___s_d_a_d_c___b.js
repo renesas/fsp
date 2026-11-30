@@ -1,6 +1,8 @@
 var group___s_d_a_d_c___b =
 [
     [ "sdadc_b_scan_cfg_t", "group___s_d_a_d_c___b.html#structsdadc__b__scan__cfg__t", [
+      [ "scan_cfg_mask", "group___s_d_a_d_c___b.html#a784a7f90622ff2adbe4696c0257eee2f", null ],
+      [ "scan_cfg_mask_b", "group___s_d_a_d_c___b.html#a538245f0cabe561269b80dcdac56f52a", null ],
       [ "hpf_cutoff", "group___s_d_a_d_c___b.html#a98f51b8deeda670b34e06e02a2d9d5fb", null ],
       [ "gain_setting", "group___s_d_a_d_c___b.html#a67f4ed1fb8dfc3ce070abe6e7ea7fe0b", null ],
       [ "hpf_setting", "group___s_d_a_d_c___b.html#a8d438efcf7927f1e0ac2780736f9df12", null ],
@@ -16,7 +18,9 @@ var group___s_d_a_d_c___b =
       [ "zc_ipl", "group___s_d_a_d_c___b.html#ab7378a4f017c4b655ef317853e802374", null ],
       [ "zc_irq", "group___s_d_a_d_c___b.html#a24511866efc9571c3b66e166693a19e2", null ],
       [ "zc_ipl2", "group___s_d_a_d_c___b.html#aed2387ba6e886c4c2a68f5aad42bd4b8", null ],
-      [ "zc_irq2", "group___s_d_a_d_c___b.html#adf35076be6d046d1740f7207a1b96ad7", null ]
+      [ "zc_irq2", "group___s_d_a_d_c___b.html#adf35076be6d046d1740f7207a1b96ad7", null ],
+      [ "zc_detection_setting", "group___s_d_a_d_c___b.html#afe162f61d1a8f87cc76f97fff93d0f92", null ],
+      [ "zc_detection_setting_b", "group___s_d_a_d_c___b.html#afbf35369dc427874b7ced1f2aa4fd04b", null ]
     ] ],
     [ "sdadc_b_instance_ctrl_t", "group___s_d_a_d_c___b.html#structsdadc__b__instance__ctrl__t", [
       [ "opened", "group___s_d_a_d_c___b.html#a3d9908b82584e6a6639430134cdf7b13", null ],

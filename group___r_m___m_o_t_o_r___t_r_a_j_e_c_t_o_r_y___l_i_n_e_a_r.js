@@ -20,7 +20,7 @@ var group___r_m___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___l_i_n_e_a_r =
       [ "initial_value", "group___r_m___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___l_i_n_e_a_r.html#ac271f814061d926639ada3cff62863e9", null ],
       [ "last_callback_time", "group___r_m___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___l_i_n_e_a_r.html#a3ae2bf8cb0c37fc117f72c99844b5a33", null ],
       [ "cycle_time_sec", "group___r_m___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___l_i_n_e_a_r.html#a809774417611caddc8b0cf2e6d20608b", null ],
-      [ "p_user_callback", "group___r_m___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___l_i_n_e_a_r.html#a073ca16245d9f620192fa51e4001c7a1", null ],
+      [ "p_user_callback", "group___r_m___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___l_i_n_e_a_r.html#ab7770305bb5450d1089088c05e7bdd9c", null ],
       [ "p_user_callback_args", "group___r_m___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___l_i_n_e_a_r.html#afb5a1b76637d0121e973af67dc22c384", null ],
       [ "bypass_mode", "group___r_m___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___l_i_n_e_a_r.html#a9e11d1d431042f3bb481567484534d10", null ],
       [ "force_align", "group___r_m___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___l_i_n_e_a_r.html#ab6ee792d14558f975282dcbf994d9a1b", null ],
@@ -29,7 +29,6 @@ var group___r_m___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___l_i_n_e_a_r =
       [ "direction", "group___r_m___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___l_i_n_e_a_r.html#a83176890f313c940e770de31734a2f37", null ],
       [ "current_time_ms", "group___r_m___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___l_i_n_e_a_r.html#a0c499819c97e573e6bc64cf71ba6b86b", null ]
     ] ],
-    [ "MOTOR_TRAJECTORY_LINEAR_PARAMS_INIT", "group___r_m___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___l_i_n_e_a_r.html#ga5d320d5c9abf7b56a09db7ad16a2f2fa", null ],
     [ "RM_MOTOR_TRAJECTORY_LINEAR_Open", "group___r_m___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___l_i_n_e_a_r.html#gaefc2909301c6f1c30acf96a2bb2ed8a5", null ],
     [ "RM_MOTOR_TRAJECTORY_LINEAR_Close", "group___r_m___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___l_i_n_e_a_r.html#ga9c37bca317a95f763986eaf7433539e2", null ],
     [ "RM_MOTOR_TRAJECTORY_LINEAR_Reset", "group___r_m___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___l_i_n_e_a_r.html#ga38ac9b7f6bcbfeb6069915650641b632", null ],

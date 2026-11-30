@@ -9,6 +9,9 @@ var group___s_c_i___l_i_n =
     ] ],
     [ "sci_lin_baud_setting_t", "group___s_c_i___l_i_n.html#structsci__lin__baud__setting__t", [
       [ "timer_setting", "group___s_c_i___l_i_n.html#a1bf0aef45518d1d6f4d6559bf21adf68", null ],
+      [ "abcse", "group___s_c_i___l_i_n.html#ac8090495d0e7aaf49b955967b64568d1", null ],
+      [ "abcs", "group___s_c_i___l_i_n.html#af652e96aa3ed9f98ef9396c608a53c34", null ],
+      [ "bgdm", "group___s_c_i___l_i_n.html#a9da5e16064eb5b59caa9a114c36b60f5", null ],
       [ "brr", "group___s_c_i___l_i_n.html#a53fc1788c0e99d76306e7a79c3c7b34d", null ],
       [ "cks", "group___s_c_i___l_i_n.html#a449ce7632d553c778076430d33ea221b", null ]
     ] ],

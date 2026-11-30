@@ -1,7 +1,8 @@
 var group___l_a_y_e_r3___s_w_i_t_c_h =
 [
     [ "layer3_switch_basic_descriptor_t", "group___l_a_y_e_r3___s_w_i_t_c_h.html#structlayer3__switch__basic__descriptor__t", null ],
-    [ "layer3_switch_descriptor_t", "group___l_a_y_e_r3___s_w_i_t_c_h.html#structlayer3__switch__descriptor__t", null ],
+    [ "layer3_switch_rx_descriptor_t", "group___l_a_y_e_r3___s_w_i_t_c_h.html#structlayer3__switch__rx__descriptor__t", null ],
+    [ "layer3_switch_tx_descriptor_t", "group___l_a_y_e_r3___s_w_i_t_c_h.html#structlayer3__switch__tx__descriptor__t", null ],
     [ "layer3_switch_ts_reception_process_descriptor_t", "group___l_a_y_e_r3___s_w_i_t_c_h.html#structlayer3__switch__ts__reception__process__descriptor__t", null ],
     [ "layer3_switch_psfp_msdu_filter_cfg_t", "group___l_a_y_e_r3___s_w_i_t_c_h.html#structlayer3__switch__psfp__msdu__filter__cfg__t", [
       [ "msdu_filter_id", "group___l_a_y_e_r3___s_w_i_t_c_h.html#a7869e7b6523dd8a1170d2125fd1f937f", null ],
@@ -68,7 +69,7 @@ var group___l_a_y_e_r3___s_w_i_t_c_h =
       [ "p_mac_address", "group___l_a_y_e_r3___s_w_i_t_c_h.html#a4addc60cb74071212878fc65b38a1e35", null ],
       [ "forwarding_to_cpu_enable", "group___l_a_y_e_r3___s_w_i_t_c_h.html#ac29cf11b036c76601e05767b0a3313f0", null ],
       [ "p_cbs_cfg", "group___l_a_y_e_r3___s_w_i_t_c_h.html#aa434b97ae5a4ba8b57c861eeede897aa", null ],
-      [ "p_callback", "group___l_a_y_e_r3___s_w_i_t_c_h.html#aa966970f88f620fb5e2865cc972b136f", null ],
+      [ "p_callback", "group___l_a_y_e_r3___s_w_i_t_c_h.html#a289d76706a9d4d123575324a2eb9614a", null ],
       [ "p_callback_memory", "group___l_a_y_e_r3___s_w_i_t_c_h.html#a4516a5e64651c279bc195fa528814bf4", null ],
       [ "p_context", "group___l_a_y_e_r3___s_w_i_t_c_h.html#a2d010f25ca6fde268ec5b70ff6aba1a7", null ]
     ] ],
@@ -127,7 +128,10 @@ var group___l_a_y_e_r3___s_w_i_t_c_h =
       [ "source_ports", "group___l_a_y_e_r3___s_w_i_t_c_h.html#a6fc334dfc9c9199ba78e5549473f5cf0", null ],
       [ "destination_queue_index", "group___l_a_y_e_r3___s_w_i_t_c_h.html#ab4624dbaba71621612168c388d750e69", null ],
       [ "internal_priority_update_enable", "group___l_a_y_e_r3___s_w_i_t_c_h.html#aa2df8fe4f9d9e29adf04da8b02378011", null ],
-      [ "internal_priority_update_value", "group___l_a_y_e_r3___s_w_i_t_c_h.html#ad49a9c36e935dba56058a7b63a6940cf", null ]
+      [ "internal_priority_update_value", "group___l_a_y_e_r3___s_w_i_t_c_h.html#ad49a9c36e935dba56058a7b63a6940cf", null ],
+      [ "dinamic_entry", "group___l_a_y_e_r3___s_w_i_t_c_h.html#a09048585895429a4fc8cce6831167cb2", null ],
+      [ "p_update_configs", "group___l_a_y_e_r3___s_w_i_t_c_h.html#ac91b262c8e3f5a8df711a69c057e7b54", null ],
+      [ "number_of_configs", "group___l_a_y_e_r3___s_w_i_t_c_h.html#a869cbaf33f1c2579ec0b59d40c662991", null ]
     ] ],
     [ "layer3_switch_table_entry_t", "group___l_a_y_e_r3___s_w_i_t_c_h.html#structlayer3__switch__table__entry__t", [
       [ "target_frame", "group___l_a_y_e_r3___s_w_i_t_c_h.html#af6d1ef31a86f3cd5e5b22dea77a86ef5", null ],
@@ -171,7 +175,7 @@ var group___l_a_y_e_r3___s_w_i_t_c_h =
     [ "layer3_switch_extended_cfg_t", "group___l_a_y_e_r3___s_w_i_t_c_h.html#structlayer3__switch__extended__cfg__t", [
       [ "p_ether_phy_instances", "group___l_a_y_e_r3___s_w_i_t_c_h.html#a115f29d9a0dba98d78c5d2f7ad0a5418", null ],
       [ "p_gptp_instance", "group___l_a_y_e_r3___s_w_i_t_c_h.html#acceba339796b50a217ff1d9f1b6fd75e", null ],
-      [ "fowarding_target_port_masks", "group___l_a_y_e_r3___s_w_i_t_c_h.html#ad16d956b9dc1ab6eddd1312eaba240cb", null ],
+      [ "forwarding_target_port_masks", "group___l_a_y_e_r3___s_w_i_t_c_h.html#a51837eb0ebed6f87d476e5076d2d04d0", null ],
       [ "ipv_queue_depth_list", "group___l_a_y_e_r3___s_w_i_t_c_h.html#aa30b618784f5587b312ee65a0a87bf2e", null ],
       [ "ipv_queue_preemptable_bitmask", "group___l_a_y_e_r3___s_w_i_t_c_h.html#a143d3007f22a530b922ae92e4624d302", null ],
       [ "frame_preemption_fragment_size", "group___l_a_y_e_r3___s_w_i_t_c_h.html#a44b356e79b140c3d1e2f4aa185be30ff", null ],
@@ -193,6 +197,7 @@ var group___l_a_y_e_r3___s_w_i_t_c_h =
       [ "p_descriptor_queue_list", "group___l_a_y_e_r3___s_w_i_t_c_h.html#a3573a915b3092ac8df517c10d616eeb5", null ],
       [ "p_queues_status", "group___l_a_y_e_r3___s_w_i_t_c_h.html#aacc4db180865c99ce68006fde435eae0", null ],
       [ "p_port_cfg_list", "group___l_a_y_e_r3___s_w_i_t_c_h.html#a3c3ff5bfebd75f633158622b84b9cf65", null ],
+      [ "cpu_forwarding_enable", "group___l_a_y_e_r3___s_w_i_t_c_h.html#a2185e8ae6936a308a0c1573c2d906584", null ],
       [ "table_status", "group___l_a_y_e_r3___s_w_i_t_c_h.html#a6ce17291fb9031efc375ac5c38b0357e", null ],
       [ "l3_entry_count", "group___l_a_y_e_r3___s_w_i_t_c_h.html#a322984452143b7e30846083586d22d7e", null ],
       [ "l3_routing_number", "group___l_a_y_e_r3___s_w_i_t_c_h.html#ad3888ccc411391ce068c1e5803b891bc", null ],
@@ -205,7 +210,7 @@ var group___l_a_y_e_r3___s_w_i_t_c_h =
       [ "used_frer_sequence_generator_num", "group___l_a_y_e_r3___s_w_i_t_c_h.html#ad49b2dfefb121b00bbffe622872dd910", null ],
       [ "frame_preemption_available", "group___l_a_y_e_r3___s_w_i_t_c_h.html#ac2d75d550a43625c3285f7bf5980e4a4", null ],
       [ "link_status_bitmaps", "group___l_a_y_e_r3___s_w_i_t_c_h.html#a6ce38103550d88fd78f6edd0346158e1", null ],
-      [ "p_callback", "group___l_a_y_e_r3___s_w_i_t_c_h.html#aa252f8417c88002cef8353a56060156a", null ],
+      [ "p_callback", "group___l_a_y_e_r3___s_w_i_t_c_h.html#a6c831a3ec70cfcb92753119d5d683310", null ],
       [ "p_callback_memory", "group___l_a_y_e_r3___s_w_i_t_c_h.html#a15a12fed4bee9a79d56adce303e5cd1c", null ],
       [ "p_context", "group___l_a_y_e_r3___s_w_i_t_c_h.html#a28b4e51a85668041308a749383cbc976", null ]
     ] ],

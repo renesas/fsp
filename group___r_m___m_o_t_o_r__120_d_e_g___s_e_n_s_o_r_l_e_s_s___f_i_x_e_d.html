@@ -1,0 +1,1807 @@
+<!-- HTML header for doxygen 1.14.0-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>RA FSP Documentation: Motor 120deg Sensorless middleware (rm_motor_120deg_sensorless_fixed)</title>
+<link rel="icon" href="favicon.ico" type="image/x-icon" />
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css"/>
+<link href="fsp_sidebar_resize.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript">
+	DoxygenAwesomeDarkModeToggle.init()
+</script>
+<script type="text/javascript" src="fsp_doxygen_overrides.js"></script>
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+<script type="text/javascript" src="search/lunr.js"></script>
+    <script src="search/lunr_index.js"></script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+	<td id="projectlogo">
+	 <img class="fsp-logo-light" alt="Logo" src="renesas_logomark_blue.webp"/>
+	 <img class="fsp-logo-dark" alt="Logo" src="renesas_logomark_white.webp"/>
+	</td>
+  <td id="projectalign">
+	<div id="projectname">RA FSP Documentation<span id="projectnumber">Release v6.7.0</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Search',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('group___r_m___m_o_t_o_r__120_d_e_g___s_e_n_s_o_r_l_e_s_s___f_i_x_e_d.html','',''); });
+</script>
+<div id="container">
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  const highlightSearchTerms = () => {
+    const context = document.querySelector("div.contents");
+    const query = new URLSearchParams(window.location.search).get("highlight");
+    if (!context || !query || context.dataset.searchHighlightState) {
+      // There is no content area or search query, or if highlighting was already done
+      return;
+    }
+    if (typeof Mark === "undefined") {
+      console.warn("Mark.js failed to load");
+      return;
+    }
+    const terms = [...new Set((query.match(/[a-z0-9_]+/gi) || [])
+      .map((term) => term.toLowerCase())
+      .filter((term) => term.length <= 100))].slice(0, 20); // Extract search terms
+    if (!terms.length) {
+      return;
+    }
+    context.dataset.searchHighlightState = "running";
+    const text = context.textContent;
+    const ranges = [];
+    // Limit highlighting to 8 matches to prevent highlighting huge area of page for common terms
+    const expression = new RegExp(terms.sort((a, b) => b.length - a.length)
+      .join("|"), "gi");
+    let match;
+    while (ranges.length < 8 && (match = expression.exec(text)) !== null) {
+      // Record the positions of the match in the text
+      ranges.push({ start: match.index, length: match[0].length });
+      if (match[0].length === 0) expression.lastIndex++;
+    }
+    if (!ranges.length) {
+      delete context.dataset.searchHighlightState;
+      return;
+    }
+    new Mark(context).markRanges(ranges, {
+      className: "search-highlight",
+      done: () => {
+        context.dataset.searchHighlightState = "done";
+        setTimeout(() => {
+          // In case match was in collasible table, expand the relevant rows to make the match/highlight visible
+          const headersToOpen = new Set();
+          for (const mark of context.querySelectorAll("mark.search-highlight")) {
+            const row = mark.closest("tr"); // Closest table row containing the mark
+            // Check if the row has a class indicating its tree level and item number
+            const itemMatch = row && [...row.classList].map((className) =>
+              className.match(/^tree_lvl_([0-9]+)_item$/)
+            ).find((match) => match);
+            if (!itemMatch) {
+              continue;
+            }
+            const headers = [];
+            // Walk backwards through the table to find all parent headers to expand
+            for (let level = Number(itemMatch[1]); level > 0; level--) {
+              let header = row.previousElementSibling;
+              while (header && !header.classList.contains(`tree_lvl_${level}`)) {
+                header = header.previousElementSibling;
+              }
+              if (header) {
+                headers.unshift(header);
+              }
+            }
+            headers.forEach((header) => headersToOpen.add(header));
+          }
+          // Expand all parent headers to make the highlighted matches visible
+          headersToOpen.forEach((header) => {
+            const chevron = header.querySelector(".chevron-collapsed, .chevron-expanded");
+            const isCollapsed = chevron && chevron.classList.contains("chevron-collapsed");
+            if (isCollapsed) {
+              header.click();
+            }
+          });
+          for (const mark of context.querySelectorAll("mark.search-highlight")) {
+            const row = mark.closest("tr");
+            if (row) {
+              row.style.display = ""; // A handler can re-hide the item while opening its parent.
+            }
+          }
+          const firstMark = [...context.querySelectorAll("mark.search-highlight")] // Find the first mark element that is actually visible
+            .find((mark) => mark.getClientRects().length > 0);
+          if (firstMark) {
+            firstMark.scrollIntoView({block: "center"}); // Scroll to the first visible match
+          }
+        }, 0);
+      }
+    });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", highlightSearchTerms);
+  } else {
+    highlightSearchTerms();
+  }
+  window.addEventListener("load", highlightSearchTerms, {once: true});
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Motor 120deg Sensorless middleware (rm_motor_120deg_sensorless_fixed) <div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___m_o_t_o_r___m_o_d_u_l_e_s.html">Motor</a> &raquo; <a class="el" href="group___r_a_p_i_d_l_y___a_d_a_p_t_a_b_l_e___m_o_t_o_r___m_o_d_u_l_e_s.html">RAMP (Rapidly Adaptable Motor Control Platform)</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:gab56abb49627eb32ca66823139f9f9823" id="r_gab56abb49627eb32ca66823139f9f9823"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gab56abb49627eb32ca66823139f9f9823">RM_MOTOR_120DEG_SENSORLESS_FIXED_Open</a> (<a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#gaf61a0f93747ec53648bcefb4ce86c31e">motor_algorithm_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#structmotor__algorithm__cfg__t">motor_algorithm_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="memdesc:gab56abb49627eb32ca66823139f9f9823"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens and configures the 120-degree sensorless motor module. Implements <a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#a434d03e998e84f83ab8040a6f9c439d6">motor_algorithm_api_t::open</a>.  <br /></td></tr>
+<tr class="memitem:ga4d41e6df5a050c877621ec9a38905964" id="r_ga4d41e6df5a050c877621ec9a38905964"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4d41e6df5a050c877621ec9a38905964">RM_MOTOR_120DEG_SENSORLESS_FIXED_Close</a> (<a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#gaf61a0f93747ec53648bcefb4ce86c31e">motor_algorithm_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:ga4d41e6df5a050c877621ec9a38905964"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes the 120-degree sensorless motor module. Implements <a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#a2aad40417396f4c7256137a9ce4dd864">motor_algorithm_api_t::close</a>.  <br /></td></tr>
+<tr class="memitem:gaa159996c9fe3b0449b37fc72f2682a99" id="r_gaa159996c9fe3b0449b37fc72f2682a99"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaa159996c9fe3b0449b37fc72f2682a99">RM_MOTOR_120DEG_SENSORLESS_FIXED_Run</a> (<a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#gaf61a0f93747ec53648bcefb4ce86c31e">motor_algorithm_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:gaa159996c9fe3b0449b37fc72f2682a99"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run motor (Start motor rotation). Implements <a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#a7b03a2207c88100ba17f784f57ed5124">motor_algorithm_api_t::run</a>.  <br /></td></tr>
+<tr class="memitem:ga9d01f555105fb3748f49aab18d4549ad" id="r_ga9d01f555105fb3748f49aab18d4549ad"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga9d01f555105fb3748f49aab18d4549ad">RM_MOTOR_120DEG_SENSORLESS_FIXED_Stop</a> (<a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#gaf61a0f93747ec53648bcefb4ce86c31e">motor_algorithm_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:ga9d01f555105fb3748f49aab18d4549ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop motor (Stop motor rotation). Implements <a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#a00400f0c6052658466dc04921befc97e">motor_algorithm_api_t::stop</a>.  <br /></td></tr>
+<tr class="memitem:ga47258ca928062ebcad99c99ab27aaed4" id="r_ga47258ca928062ebcad99c99ab27aaed4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga47258ca928062ebcad99c99ab27aaed4">RM_MOTOR_120DEG_SENSORLESS_FIXED_Reset</a> (<a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#gaf61a0f93747ec53648bcefb4ce86c31e">motor_algorithm_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:ga47258ca928062ebcad99c99ab27aaed4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset variables of motor sensorless 120 detection module. Implements <a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#af53bcfb8a63b5d84792a8c6e3cd31ba3">motor_algorithm_api_t::reset</a>.  <br /></td></tr>
+<tr class="memitem:ga3d41861b6c0b90feef22882579d3013c" id="r_ga3d41861b6c0b90feef22882579d3013c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga3d41861b6c0b90feef22882579d3013c">RM_MOTOR_120DEG_SENSORLESS_FIXED_WaitStopFlagGet</a> (<a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#gaf61a0f93747ec53648bcefb4ce86c31e">motor_algorithm_ctrl_t</a> *const p_ctrl, uint8_t *const p_flag)</td></tr>
+<tr class="memdesc:ga3d41861b6c0b90feef22882579d3013c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get wait stop flag. This API is specific to this module and is not part of <a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#structmotor__algorithm__api__t">motor_algorithm_api_t</a>.  <br /></td></tr>
+<tr class="memitem:ga07e8d0786e0ef12151b772c3e17667c7" id="r_ga07e8d0786e0ef12151b772c3e17667c7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga07e8d0786e0ef12151b772c3e17667c7">RM_MOTOR_120DEG_SENSORLESS_FIXED_ControlModeGet</a> (<a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#gaf61a0f93747ec53648bcefb4ce86c31e">motor_algorithm_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#ga8c52c3212282d11bdc4e0919737382c3">motor_algorithm_control_mode_t</a> *p_control_mode)</td></tr>
+<tr class="memdesc:ga07e8d0786e0ef12151b772c3e17667c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the motor control mode.  <br /></td></tr>
+<tr class="memitem:ga4b013f47c170e5a3a0950c2d55d64124" id="r_ga4b013f47c170e5a3a0950c2d55d64124"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4b013f47c170e5a3a0950c2d55d64124">RM_MOTOR_120DEG_SENSORLESS_FIXED_ControlModeSet</a> (<a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#gaf61a0f93747ec53648bcefb4ce86c31e">motor_algorithm_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#ga8c52c3212282d11bdc4e0919737382c3">motor_algorithm_control_mode_t</a> control_mode)</td></tr>
+<tr class="memdesc:ga4b013f47c170e5a3a0950c2d55d64124"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the motor control mode.  <br /></td></tr>
+<tr class="memitem:ga8df12588156541a67a613b9b150edcc3" id="r_ga8df12588156541a67a613b9b150edcc3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga8df12588156541a67a613b9b150edcc3">RM_MOTOR_120DEG_SENSORLESS_FIXED_StatusGet</a> (<a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#gaf61a0f93747ec53648bcefb4ce86c31e">motor_algorithm_ctrl_t</a> *const p_ctrl, uint8_t *const p_status)</td></tr>
+<tr class="memdesc:ga8df12588156541a67a613b9b150edcc3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the motor status.  <br /></td></tr>
+<tr class="memitem:ga243e3b02ef3d52a7a4fc47a6a2ca0914" id="r_ga243e3b02ef3d52a7a4fc47a6a2ca0914"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga243e3b02ef3d52a7a4fc47a6a2ca0914">RM_MOTOR_120DEG_SENSORLESS_FIXED_ParameterUpdate</a> (<a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#gaf61a0f93747ec53648bcefb4ce86c31e">motor_algorithm_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#structmotor__algorithm__cfg__t">motor_algorithm_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="memdesc:ga243e3b02ef3d52a7a4fc47a6a2ca0914"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update the parameters of sensorless 120 detection module. Implements <a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#a265ddabf1816057429dabc375fa1c6d7">motor_algorithm_api_t::parameterUpdate</a>.  <br /></td></tr>
+<tr class="memitem:gae6d660dd88b9bad93e5ef9e0e62c6152" id="r_gae6d660dd88b9bad93e5ef9e0e62c6152"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae6d660dd88b9bad93e5ef9e0e62c6152">RM_MOTOR_120DEG_SENSORLESS_FIXED_ErrorGet</a> (<a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#gaf61a0f93747ec53648bcefb4ce86c31e">motor_algorithm_ctrl_t</a> *const p_ctrl, uint32_t *p_error_flags)</td></tr>
+<tr class="memdesc:gae6d660dd88b9bad93e5ef9e0e62c6152"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the motor error flags.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<p>120-degree commutation control of PM motors without position sensors, using fixed-point arithmetic, on RA MCUs. This module implements the <a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html">Motor Interface</a>. </p>
+<h1 class="doxsection"><a class="anchor" id="rm_motor_120deg_sensorless_fixed-overview"></a>
+Overview</h1>
+<p>The Motor 120deg Sensorless module drives a PM motor with 120-degree (six-step) commutation. The rotor position is not read from a sensor. Instead, the module detects the zero crossings of the back electromotive force (BEMF) on the floating phase, and uses them to decide when to switch to the next commutation pattern and to calculate the motor speed.</p>
+<p>This module is in the same layer as <a class="el" href="group___r_m___m_o_t_o_r___p_m___f_o_c.html">Motor PM FOC middleware (rm_motor_pm_foc)</a> (the algorithm layer). Unlike the PM FOC module, no sensor module (such as the BEMF or Hall sensor module) is connected to it: the BEMF detection and the speed calculation are part of this module. It only depends on:</p>
+<ul>
+<li>the Motor HAL driver module, which outputs the commutation pattern and provides the sampled phase voltages and currents</li>
+<li>a timer that calls the speed control cyclically (speed cyclic timer)</li>
+<li>a free-running timer used to measure the interval between two BEMF zero crossings (speed calculation timer)</li>
+</ul>
+<p>All calculations use 32-bit fixed-point values: voltage and current in Q28 (relative to the voltage and current reference of the HAL driver), and speed in Q15 (relative to the maximum speed).</p>
+<h2 class="doxsection"><a class="anchor" id="rm_motor_120deg_sensorless_fixed-features"></a>
+Features</h2>
+<p>The Motor 120deg Sensorless module has the following key features:</p>
+<ul>
+<li>120-degree commutation control of PM motors without position sensors</li>
+<li>Two PWM conduction types: First 60 degree PWM and Complementary First 60 degree PWM</li>
+<li>Open-loop start-up: rotor draw-in followed by three open-loop stages with a voltage and speed ramp</li>
+<li>Smooth hand-over from open loop to closed-loop speed control with a PI controller</li>
+<li>Speed calculation from the BEMF zero-crossing interval (moving average of six 60-degree intervals)</li>
+<li>Rotation direction change (CW / CCW) while the motor is running</li>
+<li>Error detection: hardware and software over-current, over-voltage, low voltage, over-speed, BEMF timeout and BEMF pattern error</li>
+<li>Parameter update while the module is open</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="rm_motor_120deg_sensorless_fixed-configuration"></a>
+Configuration</h1>
+<h2 class="doxsection" id="build-time-configurations-for-rm_motor_120deg_sensorless_fixed">Build Time Configurations for rm_motor_120deg_sensorless_fixed</h2>
+<p>The following build time configurations are defined in fsp_cfg/rm_motor_120deg_sensorless_fixed_cfg.h:</p>
+<p><br  />
+</p><table class="doxtable fsp-collapsible-table">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description</th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>If selected code for parameter checking is included in the build.</td></tr>
+</table>
+<h2 class="doxsection" id="configurations-for-module_middleware_motor_algorithm_on_motor_120deg_sensorless">Configurations for Motor &gt; RAMP (Rapidly Adaptable Motor Control Platform) &gt; Motor 120-deg conduction control sensorless (rm_motor_120deg_sensorless_fixed)</h2>
+<p>This module can be added to the Stacks tab via New Stack &gt; Motor &gt; RAMP (Rapidly Adaptable Motor Control Platform) &gt; Motor 120-deg conduction control sensorless (rm_motor_120deg_sensorless_fixed).</p>
+<p><br  />
+</p><table class="doxtable fsp-collapsible-table">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description</th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_motor0_120deg_sensorless </td><td>Module name.</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Conduction type</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+First 60 degree PWM</li>
+<li>
+Complementary First 60 degree PWM</li>
+</ul>
+</td><td>First 60 degree PWM </td><td>Select conduction type</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Timeout counts</td><td>Must be an integer between 0 and 4294967295.</td><td>200 </td><td>Counts to judge rotor unrotate</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Current reference (A)</td><td>Must be a valid positive value</td><td>1.67 </td><td>Base current used for Q28 conversion.</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Maximum voltage (V)</td><td>Must be a valid non-negative value. A value without a decimal point must be less than 8.</td><td>20.0 </td><td>Maximum output voltage (V)</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Minimum voltage (V)</td><td>Must be a valid non-negative value. A value without a decimal point must be less than 8.</td><td>3.0 </td><td>Minimum output voltage (V)</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Maximum speed (rpm)</td><td>Must be an integer between 1 and 65535.</td><td>3000 </td><td>Speed base used for Q15 pu conversion.</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Speed PI decimation</td><td>Must be an integer between 0 and 4294967295.</td><td>0 </td><td>Speed PI control decimation count</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Freerun timer frequency (MHz)</td><td>Must be an integer between 1 and 2147.</td><td>120 </td><td>Freerun timer frequency (MHz)</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Step of speed reference change</td><td>Must be a valid non-negative value. A value without a decimal point must be less than 65536.</td><td>0.2 </td><td>Speed ref change step</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">PI control KP</td><td>Must be a valid non-negative value less than 8.0 (Q28 range).</td><td>0.02 </td><td>PI control gain of proportional term</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">PI control KI</td><td>Must be a valid non-negative value less than 8.0 (Q28 range).</td><td>0.0005 </td><td>PI control gain of integral term</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">PI control limit</td><td>Must be a valid non-negative value. A value without a decimal point must be less than 8.</td><td>24.0 </td><td>PI control limit of integral term</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Stop BEMF</td><td>Must be a valid non-negative value. A value without a decimal point must be less than 8.</td><td>0.5 </td><td>Value of stop motor BEMF (U+V+W)</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Maximum voltage for BOOT (V)</td><td>Must be a valid non-negative value. A value without a decimal point must be less than 8.</td><td>8.0 </td><td>Maximum output voltage for boot mode (V)</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">PWM Carrier Period (Microseconds)</td><td>Must be an integer between 1 and 4294967295.</td><td>50 </td><td>Inverter carrier period</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Adjusting angle</td><td>Must be an integer between 0 and 2147483647.</td><td>0 </td><td>Adjusting angle</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Boot reference voltage (V)</td><td>Must be a valid non-negative value. A value without a decimal point must be less than 8.</td><td>3.0 </td><td>Voltage reference for boot mode</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Voltage lamping time</td><td>Must be an integer between 1 and 2147483647.</td><td>128 </td><td>Voltage lamping time</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Voltage constant adjust time</td><td>Must be an integer between 0 and 4294967295.</td><td>64 </td><td>Voltage constant adjust time value (msec)</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Min commutation count</td><td>Must be an integer between 0 and 4294967295.</td><td>14 </td><td>Minimum commutation interval in carrier interrupt counts. Zero-cross detection is ignored until this count has passed since the previous commutation. Must be shorter than the 60 degree electrical interval at the maximum speed (10^7 / (max speed [rpm] * motor pole pairs * PWM carrier period [usec]) counts).</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Reverse brake count</td><td>Must be an integer between 0 and 4294967295.</td><td>250 </td><td>Extra draw-in hold in speed control cycle counts (same unit as the voltage constant adjust time), added to the voltage constant adjust time when restarting after a direction reversal while running.</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Open loop start speed (rpm)</td><td>Must be an integer between 0 and 65535.</td><td>150 </td><td>Open loop start speed (rpm)</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Open loop mode2 speed (rpm)</td><td>Must be an integer between 0 and 65535.</td><td>185 </td><td>to mode2 change speed (rpm)</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Open loop mode3 speed (rpm)</td><td>Must be an integer between 0 and 65535.</td><td>1000 </td><td>to mode3 change speed (rpm)</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Open loop start voltage (V)</td><td>Must be a valid non-negative value. A value without a decimal point must be less than 8.</td><td>3.0 </td><td>start reference voltage (V)</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Open loop mode1 speed rate</td><td>Must be a valid non-negative value. A value without a decimal point must be less than 65536.</td><td>0.25 </td><td>increase rate of reference speed (rpm/control period)</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Open loop mode2 voltage rate</td><td>Must be a valid non-negative value. A value without a decimal point must be less than 8.</td><td>0.00285 </td><td>increase rate of reference voltage (v/control period)</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Open loop mode2 speed rate</td><td>Must be a valid non-negative value. A value without a decimal point must be less than 65536.</td><td>0.71 </td><td>increase rate of reference speed (rpm/control period)</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Open loop mode3 voltage rate</td><td>Must be a valid non-negative value. A value without a decimal point must be less than 8.</td><td>0.002 </td><td>increase rate of reference voltage (v/control period)</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Open loop maximum voltage (V)</td><td>Must be a valid non-negative value. A value without a decimal point must be less than 8.</td><td>6.5 </td><td>openloop maximum voltage (V)</td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Protection </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Limit of over current (A)</td><td>Must be a valid non-negative value. A value without a decimal point must be less than 8.</td><td>3.54F </td><td>Limit of over current.(Detection threshold)</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Limit of over voltage (V)</td><td>Must be a valid non-negative value. A value without a decimal point must be less than 8.</td><td>28.0F </td><td>Limit of over voltage.(Detection threshold)</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Limit of over speed (rpm)</td><td>Must be a valid non-negative value. A value without a decimal point must be less than 65536.</td><td>3000.0 </td><td>Limit of over speed.(Detection threshold)</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Limit of low voltage (V)</td><td>Must be a valid non-negative value. A value without a decimal point must be less than 8.</td><td>14.0 </td><td>Limit of low voltage.(Detection threshold)</td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Motor Parameter </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pole pairs</td><td>Must be an integer between 1 and 65535.</td><td>2 </td><td>Pole pairs</td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Interrupts </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Callback</td><td>Name must be a valid C symbol</td><td>NULL </td><td>Callback function</td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="rm_motor_120deg_sensorless_fixed-build-time-configurations"></a>
+Build Time Configurations</h2>
+<p>Parameter checking can be enabled or disabled with <span class="tt">MOTOR_120DEG_SENSORLESS_FIXED_CFG_PARAM_CHECKING_ENABLE</span>. The default follows <span class="tt">BSP_CFG_PARAM_CHECKING_ENABLE</span>.</p>
+<p>This module uses the fixed-point motor control library (<span class="tt">fixed32</span>). The project must be built with <span class="tt">CCAL_QINT</span>. This module cannot be mixed with the floating-point modules (such as <a class="el" href="group___r_m___m_o_t_o_r___p_m___f_o_c.html">Motor PM FOC middleware (rm_motor_pm_foc)</a>) in the same project.</p>
+<h2 class="doxsection"><a class="anchor" id="rm_motor_120deg_sensorless_fixed-clock-configuration"></a>
+Clock Configuration</h2>
+<p>The module uses two timers:</p>
+<ul>
+<li><b>Speed cyclic timer</b>: periodic timer that calls <span class="tt">rm_motor_120deg_sensorless_speed_cyclic</span>. It drives the state machine and the speed control. The "Reverse brake count" and the "Voltage ramping time" are counted in periods of this timer.</li>
+<li><b>Speed calculation timer</b>: free-running timer, which is read at every BEMF zero crossing. Set "Freerun timer frequency (MHz)" to the count clock of this timer. The count direction (up or down) is detected automatically when the module is opened.</li>
+</ul>
+<p>"PWM Carrier Period (Microseconds)" must match the carrier period of the HAL driver, because it is the time base of the open-loop commutation.</p>
+<h2 class="doxsection"><a class="anchor" id="rm_motor_120deg_sensorless_fixed-pin-configuration"></a>
+Pin Configuration</h2>
+<p>This module does not use I/O pins directly. Pin configuration is handled by the Motor HAL driver module.</p>
+<h1 class="doxsection"><a class="anchor" id="rm_motor_120deg_sensorless_fixed-usage_notes"></a>
+Usage Notes</h1>
+<h2 class="doxsection"><a class="anchor" id="rm_motor_120deg_sensorless_fixed-dependencies"></a>
+Module Dependencies</h2>
+<p>Add the following modules to the stack of this module:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Requirement  </th><th class="markdownTableHeadNone">Notes  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Motor HAL driver  </td><td class="markdownTableBodyNone">Set the control type of the HAL driver to "120 sensorless". The HAL driver callback of this module (<span class="tt">rm_motor_120deg_sensorless_driver_callback</span>) is set automatically.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Speed cyclic timer  </td><td class="markdownTableBodyNone">Periodic mode. The callback (<span class="tt">rm_motor_120deg_sensorless_speed_cyclic</span>) is set automatically.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Speed calculation timer  </td><td class="markdownTableBodyNone">Periodic mode, no callback.  </td></tr>
+</table>
+<p>The motor sensor modules are not used by this module.</p>
+<h2 class="doxsection"><a class="anchor" id="rm_motor_120deg_sensorless_fixed-sequence"></a>
+Operating Sequence</h2>
+<ol type="1">
+<li>Call <a class="el" href="#gab56abb49627eb32ca66823139f9f9823">RM_MOTOR_120DEG_SENSORLESS_FIXED_Open</a>. It opens the HAL driver and the timers, and starts the timers.</li>
+<li>Optionally set the control mode with <a class="el" href="#ga4b013f47c170e5a3a0950c2d55d64124">RM_MOTOR_120DEG_SENSORLESS_FIXED_ControlModeSet</a>.</li>
+<li>Call <a class="el" href="#gaa159996c9fe3b0449b37fc72f2682a99">RM_MOTOR_120DEG_SENSORLESS_FIXED_Run</a> to start the motor.</li>
+<li>Set the speed reference from the callback event <span class="tt">MOTOR_ALGORITHM_EVENT_TRAJECTORY</span> (for example with the trajectory module).</li>
+<li>Call <a class="el" href="#ga9d01f555105fb3748f49aab18d4549ad">RM_MOTOR_120DEG_SENSORLESS_FIXED_Stop</a> to stop the motor. Wait for the motor to stop with <a class="el" href="#ga3d41861b6c0b90feef22882579d3013c">RM_MOTOR_120DEG_SENSORLESS_FIXED_WaitStopFlagGet</a> before the next start.</li>
+<li>Call <a class="el" href="#ga4d41e6df5a050c877621ec9a38905964">RM_MOTOR_120DEG_SENSORLESS_FIXED_Close</a> when the module is no longer needed.</li>
+</ol>
+<h2 class="doxsection"><a class="anchor" id="rm_motor_120deg_sensorless_fixed-run-modes"></a>
+Run Modes</h2>
+<p>After <a class="el" href="#gaa159996c9fe3b0449b37fc72f2682a99">RM_MOTOR_120DEG_SENSORLESS_FIXED_Run</a>, the module goes through the following modes:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Mode  </th><th class="markdownTableHeadNone">Description  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">INIT  </td><td class="markdownTableBodyNone">Waits for the current offset calibration of the HAL driver to finish.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">BOOT  </td><td class="markdownTableBodyNone">Draws the rotor into an initial position (in two steps), and then ramps the voltage and speed reference in three open-loop stages.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">DRIVE  </td><td class="markdownTableBodyNone">Switches the commutation pattern at the BEMF zero crossings. When the open-loop voltage is reached, the output voltage is given by the speed PI controller (closed loop).  </td></tr>
+</table>
+<p><a class="el" href="#ga9d01f555105fb3748f49aab18d4549ad">RM_MOTOR_120DEG_SENSORLESS_FIXED_Stop</a> and <a class="el" href="#ga47258ca928062ebcad99c99ab27aaed4">RM_MOTOR_120DEG_SENSORLESS_FIXED_Reset</a> return the module to INIT.</p>
+<h2 class="doxsection"><a class="anchor" id="rm_motor_120deg_sensorless_fixed-stopping"></a>
+Stopping the Motor</h2>
+<p><a class="el" href="#ga9d01f555105fb3748f49aab18d4549ad">RM_MOTOR_120DEG_SENSORLESS_FIXED_Stop</a> deactivates the HAL driver and sets the wait stop flag. The motor still rotates by inertia after the outputs are switched off, so the flag is cleared by the module only when the neutral point voltage falls below the "Stop BEMF" threshold. Read the flag with <a class="el" href="#ga3d41861b6c0b90feef22882579d3013c">RM_MOTOR_120DEG_SENSORLESS_FIXED_WaitStopFlagGet</a> and do not restart the motor while it is set.</p>
+<h2 class="doxsection"><a class="anchor" id="rm_motor_120deg_sensorless_fixed-callback"></a>
+Callback</h2>
+<p>The optional callback is called with the following events:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Event  </th><th class="markdownTableHeadNone">Description  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">MOTOR_ALGORITHM_EVENT_INNER</span>  </td><td class="markdownTableBodyNone">Sampling of the phase voltage and current was completed (ADC interrupt).  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">MOTOR_ALGORITHM_EVENT_OUTER</span>  </td><td class="markdownTableBodyNone">The speed control cycle was completed (speed cyclic timer interrupt).  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">MOTOR_ALGORITHM_EVENT_TRAJECTORY</span>  </td><td class="markdownTableBodyNone">Set the speed reference. The module passes the pointer of the speed reference.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">MOTOR_ALGORITHM_EVENT_ERROR</span>  </td><td class="markdownTableBodyNone">An error was detected. The error flags are in <span class="tt">error_info</span>.  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="rm_motor_120deg_sensorless_fixed-error-handling"></a>
+Error Handling</h2>
+<p>The detected errors are returned by <a class="el" href="#gae6d660dd88b9bad93e5ef9e0e62c6152">RM_MOTOR_120DEG_SENSORLESS_FIXED_ErrorGet</a> as bit flags (see <span class="tt"><a class="el" href="#ga9131479d892136e4deb2387a1a125924">motor_120deg_sensorless_fixed_error_t</a></span>):</p>
+<ul>
+<li><b>Over-current</b> (hardware or software): the phase current exceeds the limit</li>
+<li><b>Over-voltage / Low voltage</b>: the DC bus voltage is outside of the configured limits</li>
+<li><b>Over-speed</b>: the speed exceeds the limit (checked only in closed-loop operation)</li>
+<li><b>BEMF timeout</b>: no BEMF zero crossing was detected within the timeout counts</li>
+<li><b>BEMF pattern</b>: the detected BEMF pattern is different from the expected one</li>
+</ul>
+<p><a class="el" href="#gae6d660dd88b9bad93e5ef9e0e62c6152">RM_MOTOR_120DEG_SENSORLESS_FIXED_ErrorGet</a> ORs the detected errors into the variable of the caller. Clear the variable before the call. After the error is handled, call <a class="el" href="#ga9d01f555105fb3748f49aab18d4549ad">RM_MOTOR_120DEG_SENSORLESS_FIXED_Stop</a> and <a class="el" href="#ga47258ca928062ebcad99c99ab27aaed4">RM_MOTOR_120DEG_SENSORLESS_FIXED_Reset</a>, which clears the error information, before <a class="el" href="#gaa159996c9fe3b0449b37fc72f2682a99">RM_MOTOR_120DEG_SENSORLESS_FIXED_Run</a>.</p>
+<h2 class="doxsection"><a class="anchor" id="rm_motor_120deg_sensorless_fixed-parameter-update"></a>
+Parameter Update</h2>
+<p><a class="el" href="#ga243e3b02ef3d52a7a4fc47a6a2ca0914">RM_MOTOR_120DEG_SENSORLESS_FIXED_ParameterUpdate</a> replaces the configuration used by the module and recalculates the values derived from the carrier period and the free run timer frequency. It does not reopen the HAL driver or the timers. Update the parameters while the motor is stopped.</p>
+<h2 class="doxsection"><a class="anchor" id="rm_motor_120deg_sensorless_fixed-limitations"></a>
+Limitations</h2>
+<p>Developers should be aware of the following limitations when using the Motor 120deg Sensorless module:</p>
+<ul>
+<li>The module must be opened using <a class="el" href="#gab56abb49627eb32ca66823139f9f9823">RM_MOTOR_120DEG_SENSORLESS_FIXED_Open</a> before any other API call.</li>
+<li>The pole pair count and the free run timer frequency must not be zero, otherwise <a class="el" href="#gab56abb49627eb32ca66823139f9f9823">RM_MOTOR_120DEG_SENSORLESS_FIXED_Open</a> and <a class="el" href="#ga243e3b02ef3d52a7a4fc47a6a2ca0914">RM_MOTOR_120DEG_SENSORLESS_FIXED_ParameterUpdate</a> return <span class="tt">FSP_ERR_INVALID_ARGUMENT</span>.</li>
+<li>The module uses the state that is updated by both the speed cyclic timer interrupt and the ADC interrupt. Both interrupts must run on the same core.</li>
+<li>The speed cyclic timer and the ADC interrupt must have an interrupt priority that allows the sampling to finish within the carrier period.</li>
+<li>Only the functions/types/macros exposed via rm_motor_120deg_sensorless_fixed.h and rm_motor_algorithm_api.h should be accessed by user code and that the contents of the other headers is subject to change.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="rm_motor_120deg_sensorless_fixed-examples"></a>
+Examples</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1237"></a>
+Motor 120deg Sensorless Basic Example</h2>
+<p>This is a basic example of minimal use of the Motor 120deg Sensorless module in an application.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> rm_motor_120deg_sensorless_fixed_basic_example (<span class="keywordtype">void</span>)</div>
+<div class="line">{</div>
+<div class="line">    <a class="code hl_enumeration" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> err = FSP_SUCCESS;</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">/* Initializes the motor 120deg sensorless module. This also opens the motor hal driver and starts the speed</span></div>
+<div class="line"><span class="comment">     * cyclic timer and the speed calculation timer. */</span></div>
+<div class="line">    err = <a class="code hl_function" href="#gab56abb49627eb32ca66823139f9f9823">RM_MOTOR_120DEG_SENSORLESS_FIXED_Open</a>(&amp;g_motor_120deg_sensorless_ctrl, &amp;g_motor_120deg_sensorless_cfg);</div>
+<div class="line">    handle_error(err);</div>
+<div class="line"></div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">/* Start the motor rotation. */</span></div>
+<div class="line">    err = <a class="code hl_function" href="#gaa159996c9fe3b0449b37fc72f2682a99">RM_MOTOR_120DEG_SENSORLESS_FIXED_Run</a>(&amp;g_motor_120deg_sensorless_ctrl);</div>
+<div class="line">    handle_error(err);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">while</span> (<span class="keyword">true</span>)</div>
+<div class="line">    {</div>
+<div class="line">        <span class="comment">/* Application work here. */</span></div>
+<div class="line">    }</div>
+<div class="line">}</div>
+<div class="line"> </div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1238"></a>
+Motor 120deg Sensorless Advanced Example</h2>
+<p>This example demonstrates status monitoring, control mode management, error handling and stopping the motor.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> rm_motor_120deg_sensorless_fixed_advanced_example (<span class="keywordtype">void</span>)</div>
+<div class="line">{</div>
+<div class="line">    <a class="code hl_enumeration" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> err         = FSP_SUCCESS;</div>
+<div class="line">    uint8_t   status      = 0U;</div>
+<div class="line">    uint8_t   wait_stop   = 0U;</div>
+<div class="line">    uint32_t  error_flags = 0U;</div>
+<div class="line">    <a class="code hl_enumeration" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#ga8c52c3212282d11bdc4e0919737382c3">motor_algorithm_control_mode_t</a> control_mode = <a class="code hl_enumvalue" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#gga8c52c3212282d11bdc4e0919737382c3a5223177c007d3ba071e5adf28fdf7b4e">MOTOR_ALGORITHM_CONTROL_MODE_NONE</a>;</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">/* Open the motor 120deg sensorless module. */</span></div>
+<div class="line">    err = <a class="code hl_function" href="#gab56abb49627eb32ca66823139f9f9823">RM_MOTOR_120DEG_SENSORLESS_FIXED_Open</a>(&amp;g_motor_120deg_sensorless_ctrl, &amp;g_motor_120deg_sensorless_cfg);</div>
+<div class="line">    handle_error(err);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">/* Select the speed control mode. */</span></div>
+<div class="line">    err =</div>
+<div class="line">        <a class="code hl_function" href="#ga4b013f47c170e5a3a0950c2d55d64124">RM_MOTOR_120DEG_SENSORLESS_FIXED_ControlModeSet</a>(&amp;g_motor_120deg_sensorless_ctrl,</div>
+<div class="line">                                                        <a class="code hl_enumvalue" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#gga8c52c3212282d11bdc4e0919737382c3ad213d7c331daa2e68529df137bc3a7bf">MOTOR_ALGORITHM_CONTROL_MODE_SPEED</a>);</div>
+<div class="line">    handle_error(err);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">/* Start the motor rotation. */</span></div>
+<div class="line">    err = <a class="code hl_function" href="#gaa159996c9fe3b0449b37fc72f2682a99">RM_MOTOR_120DEG_SENSORLESS_FIXED_Run</a>(&amp;g_motor_120deg_sensorless_ctrl);</div>
+<div class="line">    handle_error(err);</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">while</span> (<span class="keyword">true</span>)</div>
+<div class="line">    {</div>
+<div class="line"> </div>
+<div class="line">        <span class="comment">/* Get the motor status. */</span></div>
+<div class="line">        err = <a class="code hl_function" href="#ga8df12588156541a67a613b9b150edcc3">RM_MOTOR_120DEG_SENSORLESS_FIXED_StatusGet</a>(&amp;g_motor_120deg_sensorless_ctrl, &amp;status);</div>
+<div class="line">        handle_error(err);</div>
+<div class="line"></div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">        <span class="comment">/* Get the current control mode. */</span></div>
+<div class="line">        err = <a class="code hl_function" href="#ga07e8d0786e0ef12151b772c3e17667c7">RM_MOTOR_120DEG_SENSORLESS_FIXED_ControlModeGet</a>(&amp;g_motor_120deg_sensorless_ctrl, &amp;control_mode);</div>
+<div class="line">        handle_error(err);</div>
+<div class="line"></div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">        <span class="comment">/* Check for errors. The detected errors are ORed into error_flags, so clear it before the call. */</span></div>
+<div class="line">        error_flags = 0U;</div>
+<div class="line">        err         = <a class="code hl_function" href="#gae6d660dd88b9bad93e5ef9e0e62c6152">RM_MOTOR_120DEG_SENSORLESS_FIXED_ErrorGet</a>(&amp;g_motor_120deg_sensorless_ctrl, &amp;error_flags);</div>
+<div class="line">        handle_error(err);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">        <span class="keywordflow">if</span> (error_flags != (uint32_t) MOTOR_120DEG_SENSORLESS_FIXED_ERROR_NONE)</div>
+<div class="line">        {</div>
+<div class="line"> </div>
+<div class="line">            <span class="comment">/* Stop the motor on error. */</span></div>
+<div class="line">            err = <a class="code hl_function" href="#ga9d01f555105fb3748f49aab18d4549ad">RM_MOTOR_120DEG_SENSORLESS_FIXED_Stop</a>(&amp;g_motor_120deg_sensorless_ctrl);</div>
+<div class="line">            handle_error(err);</div>
+<div class="line"></div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">            <span class="comment">/* Wait until the motor has stopped. The module clears the flag when the neutral point voltage falls</span></div>
+<div class="line"><span class="comment">             * below the configured stop BEMF level. */</span></div>
+<div class="line">            <span class="keywordflow">do</span></div>
+<div class="line">            {</div>
+<div class="line">                err = <a class="code hl_function" href="#ga3d41861b6c0b90feef22882579d3013c">RM_MOTOR_120DEG_SENSORLESS_FIXED_WaitStopFlagGet</a>(&amp;g_motor_120deg_sensorless_ctrl, &amp;wait_stop);</div>
+<div class="line">                handle_error(err);</div>
+<div class="line">            } <span class="keywordflow">while</span> (MOTOR_FUNDLIB_FLAG_SET == wait_stop);</div>
+<div class="line"></div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">            <span class="comment">/* Clear the error information and the control state. */</span></div>
+<div class="line">            err = <a class="code hl_function" href="#ga47258ca928062ebcad99c99ab27aaed4">RM_MOTOR_120DEG_SENSORLESS_FIXED_Reset</a>(&amp;g_motor_120deg_sensorless_ctrl);</div>
+<div class="line">            handle_error(err);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">            <span class="keywordflow">break</span>;</div>
+<div class="line">        }</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">        <span class="comment">/* Apply a changed configuration (for example a new carrier period or free run timer frequency). */</span></div>
+<div class="line">        err =</div>
+<div class="line">            <a class="code hl_function" href="#ga243e3b02ef3d52a7a4fc47a6a2ca0914">RM_MOTOR_120DEG_SENSORLESS_FIXED_ParameterUpdate</a>(&amp;g_motor_120deg_sensorless_ctrl,</div>
+<div class="line">                                                             &amp;g_motor_120deg_sensorless_cfg);</div>
+<div class="line">        handle_error(err);</div>
+<div class="line"></div>
+<div class="line">    }</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">/* Close the motor 120deg sensorless module. This also closes the hal driver and the timers. */</span></div>
+<div class="line">    err = <a class="code hl_function" href="#ga4d41e6df5a050c877621ec9a38905964">RM_MOTOR_120DEG_SENSORLESS_FIXED_Close</a>(&amp;g_motor_120deg_sensorless_ctrl);</div>
+<div class="line">    handle_error(err);</div>
+<div class="line"></div>
+<div class="line">}</div>
+<div class="line"> </div>
+</div><!-- fragment --><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:motor_5F120deg_5Fsensorless_5Ffixed_5Finterface_5Fcfg_5Ft_5Fstructmotor_5F_5F120deg_5F_5Fsensorless_5F_5Ffixed_5F_5Finterface_5F_5Fcfg_5F_5Ft" id="r_motor_5F120deg_5Fsensorless_5Ffixed_5Finterface_5Fcfg_5Ft_5Fstructmotor_5F_5F120deg_5F_5Fsensorless_5F_5Ffixed_5F_5Finterface_5F_5Fcfg_5F_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#structmotor__120deg__sensorless__fixed__interface__cfg__t">motor_120deg_sensorless_fixed_interface_cfg_t</a></td></tr>
+<tr class="memitem:motor_5F120deg_5Fsensorless_5Ffixed_5Fsignals_5Fctrl_5Ft_5Fstructmotor_5F_5F120deg_5F_5Fsensorless_5F_5Ffixed_5F_5Fsignals_5F_5Fctrl_5F_5Ft" id="r_motor_5F120deg_5Fsensorless_5Ffixed_5Fsignals_5Fctrl_5Ft_5Fstructmotor_5F_5F120deg_5F_5Fsensorless_5F_5Ffixed_5F_5Fsignals_5F_5Fctrl_5F_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#structmotor__120deg__sensorless__fixed__signals__ctrl__t">motor_120deg_sensorless_fixed_signals_ctrl_t</a></td></tr>
+<tr class="memitem:motor_5F120deg_5Fsensorless_5Ffixed_5Fextended_5Fdata_5Fcfg_5Ft_5Fstructmotor_5F_5F120deg_5F_5Fsensorless_5F_5Ffixed_5F_5Fextended_5F_5Fdata_5F_5Fcfg_5F_5Ft" id="r_motor_5F120deg_5Fsensorless_5Ffixed_5Fextended_5Fdata_5Fcfg_5Ft_5Fstructmotor_5F_5F120deg_5F_5Fsensorless_5F_5Ffixed_5F_5Fextended_5F_5Fdata_5F_5Fcfg_5F_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#structmotor__120deg__sensorless__fixed__extended__data__cfg__t">motor_120deg_sensorless_fixed_extended_data_cfg_t</a></td></tr>
+<tr class="memitem:motor_5F120deg_5Fsensorless_5Ffixed_5Fextended_5Fcfg_5Ft_5Fstructmotor_5F_5F120deg_5F_5Fsensorless_5F_5Ffixed_5F_5Fextended_5F_5Fcfg_5F_5Ft" id="r_motor_5F120deg_5Fsensorless_5Ffixed_5Fextended_5Fcfg_5Ft_5Fstructmotor_5F_5F120deg_5F_5Fsensorless_5F_5Ffixed_5F_5Fextended_5F_5Fcfg_5F_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#structmotor__120deg__sensorless__fixed__extended__cfg__t">motor_120deg_sensorless_fixed_extended_cfg_t</a></td></tr>
+<tr class="memitem:motor_5F120deg_5Fsensorless_5Ffixed_5Finstance_5Fctrl_5Ft_5Fstructmotor_5F_5F120deg_5F_5Fsensorless_5F_5Ffixed_5F_5Finstance_5F_5Fctrl_5F_5Ft" id="r_motor_5F120deg_5Fsensorless_5Ffixed_5Finstance_5Fctrl_5Ft_5Fstructmotor_5F_5F120deg_5F_5Fsensorless_5F_5Ffixed_5F_5Finstance_5F_5Fctrl_5F_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#structmotor__120deg__sensorless__fixed__instance__ctrl__t">motor_120deg_sensorless_fixed_instance_ctrl_t</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga3cb6ba8592947269d0eb7a24441f4073" id="r_ga3cb6ba8592947269d0eb7a24441f4073"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga3cb6ba8592947269d0eb7a24441f4073">motor_120deg_sensorless_fixed_draw_in_position_t</a> </td></tr>
+<tr class="memitem:ga9131479d892136e4deb2387a1a125924" id="r_ga9131479d892136e4deb2387a1a125924"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga9131479d892136e4deb2387a1a125924">motor_120deg_sensorless_fixed_error_t</a> </td></tr>
+<tr class="memitem:gae01c334d037a373bf45a1761c26c80a9" id="r_gae01c334d037a373bf45a1761c26c80a9"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae01c334d037a373bf45a1761c26c80a9">motor_120deg_sensorless_fixed_conduction_type_t</a> </td></tr>
+<tr class="memitem:ga70e6f4a0322ccc061372f3727102cc72" id="r_ga70e6f4a0322ccc061372f3727102cc72"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga70e6f4a0322ccc061372f3727102cc72">motor_120deg_sensorless_fixed_status_t</a> </td></tr>
+<tr class="memitem:ga05cc1c4298f6d98195ff3384342ddd79" id="r_ga05cc1c4298f6d98195ff3384342ddd79"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga05cc1c4298f6d98195ff3384342ddd79">motor_120deg_sensorless_fixed_run_mode_t</a> </td></tr>
+<tr class="memitem:ga4485051a8e33f251cd1ed18332975087" id="r_ga4485051a8e33f251cd1ed18332975087"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4485051a8e33f251cd1ed18332975087">motor_120deg_sensorless_fixed_rotation_direction_t</a> </td></tr>
+<tr class="memitem:gaff2969366052f2a685a503eb586ffd71" id="r_gaff2969366052f2a685a503eb586ffd71"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaff2969366052f2a685a503eb586ffd71">motor_120deg_sensorless_fixed_speed_ref_t</a> </td></tr>
+<tr class="memitem:gaae82bd8e7a077a33943488926f7d90ec" id="r_gaae82bd8e7a077a33943488926f7d90ec"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaae82bd8e7a077a33943488926f7d90ec">motor_120deg_sensorless_fixed_voltage_ref_t</a> </td></tr>
+<tr class="memitem:gababa86f0b965a5b0e3737a45d15b5b8e" id="r_gababa86f0b965a5b0e3737a45d15b5b8e"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gababa86f0b965a5b0e3737a45d15b5b8e">motor_120deg_sensorless_fixed_pattern_change_flag_t</a> </td></tr>
+</table>
+<hr/><h2 id="header-inline_5Fclasses" class="groupheader">Data Structure Documentation</h2>
+<a name="structmotor__120deg__sensorless__fixed__interface__cfg__t" id="structmotor__120deg__sensorless__fixed__interface__cfg__t"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmotor__120deg__sensorless__fixed__interface__cfg__t">&#9670;&#160;</a></span>motor_120deg_sensorless_fixed_interface_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct motor_120deg_sensorless_fixed_interface_cfg_t</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Configuration parameters. </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:ae9def78d7c79b9b479e215ff3fd42636" id="r_ae9def78d7c79b9b479e215ff3fd42636"><td class="memItemLeft" align="right" valign="top"><a id="ae9def78d7c79b9b479e215ff3fd42636" name="ae9def78d7c79b9b479e215ff3fd42636"></a>
+void const  *&#160;</td><td class="memItemRight" valign="bottom"><b>p_context</b></td></tr>
+<tr class="memdesc:ae9def78d7c79b9b479e215ff3fd42636"><td class="mdescLeft">&#160;</td><td class="mdescRight">Placeholder for user data. <br /></td></tr>
+<tr class="memitem:af161d0973bc1a81247da1498be6c64cc" id="r_af161d0973bc1a81247da1498be6c64cc"><td class="memItemLeft" align="right" valign="top"><a id="af161d0973bc1a81247da1498be6c64cc" name="af161d0973bc1a81247da1498be6c64cc"></a>
+void const  *&#160;</td><td class="memItemRight" valign="bottom"><b>p_extend</b></td></tr>
+<tr class="memdesc:af161d0973bc1a81247da1498be6c64cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to extended configuration. <br /></td></tr>
+</table>
+
+</div>
+</div>
+<a name="structmotor__120deg__sensorless__fixed__signals__ctrl__t" id="structmotor__120deg__sensorless__fixed__signals__ctrl__t"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmotor__120deg__sensorless__fixed__signals__ctrl__t">&#9670;&#160;</a></span>motor_120deg_sensorless_fixed_signals_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct motor_120deg_sensorless_fixed_signals_ctrl_t</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Signals control structure </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a511919117822f76c8c1c80d767428673" id="r_a511919117822f76c8c1c80d767428673"><td class="memItemLeft" align="right" valign="top"><a id="a511919117822f76c8c1c80d767428673" name="a511919117822f76c8c1c80d767428673"></a>
+<a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#ga8c52c3212282d11bdc4e0919737382c3">motor_algorithm_control_mode_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>control_mode</b></td></tr>
+<tr class="memdesc:a511919117822f76c8c1c80d767428673"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current control mode. <br /></td></tr>
+<tr class="memitem:af06839cf6c76d8d92c68f3cde03b85d6" id="r_af06839cf6c76d8d92c68f3cde03b85d6"><td class="memItemLeft" align="right" valign="top"><a id="af06839cf6c76d8d92c68f3cde03b85d6" name="af06839cf6c76d8d92c68f3cde03b85d6"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>error_info</b></td></tr>
+<tr class="memdesc:af06839cf6c76d8d92c68f3cde03b85d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Error flags detected during control execution. <br /></td></tr>
+<tr class="memitem:a5d49ad077761032ba6447a34a674ad9d" id="r_a5d49ad077761032ba6447a34a674ad9d"><td class="memItemLeft" align="right" valign="top"><a id="a5d49ad077761032ba6447a34a674ad9d" name="a5d49ad077761032ba6447a34a674ad9d"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>active</b></td></tr>
+<tr class="memdesc:a5d49ad077761032ba6447a34a674ad9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flag to set active/inactive the speed control. <br /></td></tr>
+<tr class="memitem:afcc28d58d8d237632cf39fda20dad2b5" id="r_afcc28d58d8d237632cf39fda20dad2b5"><td class="memItemLeft" align="right" valign="top"><a id="afcc28d58d8d237632cf39fda20dad2b5" name="afcc28d58d8d237632cf39fda20dad2b5"></a>
+<a class="el" href="#ga05cc1c4298f6d98195ff3384342ddd79">motor_120deg_sensorless_fixed_run_mode_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>run_mode</b></td></tr>
+<tr class="memdesc:afcc28d58d8d237632cf39fda20dad2b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drive mode (INIT/BOOT/DRIVE) <br /></td></tr>
+<tr class="memitem:ab7f420870e1a728465a409da7b30134a" id="r_ab7f420870e1a728465a409da7b30134a"><td class="memItemLeft" align="right" valign="top"><a id="ab7f420870e1a728465a409da7b30134a" name="ab7f420870e1a728465a409da7b30134a"></a>
+<a class="el" href="#ga4485051a8e33f251cd1ed18332975087">motor_120deg_sensorless_fixed_rotation_direction_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>direction</b></td></tr>
+<tr class="memdesc:ab7f420870e1a728465a409da7b30134a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rotational direction (CW/CCW) <br /></td></tr>
+<tr class="memitem:a403e7bfc0d5673ac664ee7244d7dc217" id="r_a403e7bfc0d5673ac664ee7244d7dc217"><td class="memItemLeft" align="right" valign="top"><a id="a403e7bfc0d5673ac664ee7244d7dc217" name="a403e7bfc0d5673ac664ee7244d7dc217"></a>
+<a class="el" href="#ga4485051a8e33f251cd1ed18332975087">motor_120deg_sensorless_fixed_rotation_direction_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>direction_prev</b></td></tr>
+<tr class="memdesc:a403e7bfc0d5673ac664ee7244d7dc217"><td class="mdescLeft">&#160;</td><td class="mdescRight">Direction in use on the previous speed cycle. <br /></td></tr>
+<tr class="memitem:a595813d536dc9b6555f22e312cc13158" id="r_a595813d536dc9b6555f22e312cc13158"><td class="memItemLeft" align="right" valign="top"><a id="a595813d536dc9b6555f22e312cc13158" name="a595813d536dc9b6555f22e312cc13158"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>timeout_error_flag</b></td></tr>
+<tr class="memdesc:a595813d536dc9b6555f22e312cc13158"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timeout error status. <br /></td></tr>
+<tr class="memitem:a8f0e38bc562b01fdc91785821b4c4dbb" id="r_a8f0e38bc562b01fdc91785821b4c4dbb"><td class="memItemLeft" align="right" valign="top"><a id="a8f0e38bc562b01fdc91785821b4c4dbb" name="a8f0e38bc562b01fdc91785821b4c4dbb"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>pattern_error_flag</b></td></tr>
+<tr class="memdesc:a8f0e38bc562b01fdc91785821b4c4dbb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hall pattern error status. <br /></td></tr>
+<tr class="memitem:a6049208e2af1ff2f521b42b7b9d3c5b1" id="r_a6049208e2af1ff2f521b42b7b9d3c5b1"><td class="memItemLeft" align="right" valign="top"><a id="a6049208e2af1ff2f521b42b7b9d3c5b1" name="a6049208e2af1ff2f521b42b7b9d3c5b1"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>flag_wait_stop</b></td></tr>
+<tr class="memdesc:a6049208e2af1ff2f521b42b7b9d3c5b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flag for waiting for motor stop. <br /></td></tr>
+<tr class="memitem:a94b8fef826f177986571d09d83145ff6" id="r_a94b8fef826f177986571d09d83145ff6"><td class="memItemLeft" align="right" valign="top"><a id="a94b8fef826f177986571d09d83145ff6" name="a94b8fef826f177986571d09d83145ff6"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>speed_mech_ref</b></td></tr>
+<tr class="memdesc:a94b8fef826f177986571d09d83145ff6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Speed reference value [Q15 pu]. <br /></td></tr>
+<tr class="memitem:a3940c3082fde286f7ac85925150e26f9" id="r_a3940c3082fde286f7ac85925150e26f9"><td class="memItemLeft" align="right" valign="top"><a id="a3940c3082fde286f7ac85925150e26f9" name="a3940c3082fde286f7ac85925150e26f9"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>speed_mech</b></td></tr>
+<tr class="memdesc:a3940c3082fde286f7ac85925150e26f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mechanical speed used by outer control loop [Q15 pu]. <br /></td></tr>
+<tr class="memitem:a6a19475c1f59167427b9a5e83effc73f" id="r_a6a19475c1f59167427b9a5e83effc73f"><td class="memItemLeft" align="right" valign="top"><a id="a6a19475c1f59167427b9a5e83effc73f" name="a6a19475c1f59167427b9a5e83effc73f"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>ref_speed_ctrl</b></td></tr>
+<tr class="memdesc:a6a19475c1f59167427b9a5e83effc73f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Motor speed reference for PI control [Q15 pu]. <br /></td></tr>
+<tr class="memitem:a19803cfdd8e9e6cab90d8ff60af80267" id="r_a19803cfdd8e9e6cab90d8ff60af80267"><td class="memItemLeft" align="right" valign="top"><a id="a19803cfdd8e9e6cab90d8ff60af80267" name="a19803cfdd8e9e6cab90d8ff60af80267"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>v_ref</b></td></tr>
+<tr class="memdesc:a19803cfdd8e9e6cab90d8ff60af80267"><td class="mdescLeft">&#160;</td><td class="mdescRight">Voltage reference (output of speed PI control) [Q28]. <br /></td></tr>
+<tr class="memitem:a6b49f21cdb8d7fcf07a2d4042c5c5f33" id="r_a6b49f21cdb8d7fcf07a2d4042c5c5f33"><td class="memItemLeft" align="right" valign="top"><a id="a6b49f21cdb8d7fcf07a2d4042c5c5f33" name="a6b49f21cdb8d7fcf07a2d4042c5c5f33"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>pi_speed_err</b></td></tr>
+<tr class="memdesc:a6b49f21cdb8d7fcf07a2d4042c5c5f33"><td class="mdescLeft">&#160;</td><td class="mdescRight">PI control error [Q28 pu]. <br /></td></tr>
+<tr class="memitem:a0b4a0215b700df88ea9a359ed3d84f11" id="r_a0b4a0215b700df88ea9a359ed3d84f11"><td class="memItemLeft" align="right" valign="top"><a id="a0b4a0215b700df88ea9a359ed3d84f11" name="a0b4a0215b700df88ea9a359ed3d84f11"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>pi_i_term</b></td></tr>
+<tr class="memdesc:a0b4a0215b700df88ea9a359ed3d84f11"><td class="mdescLeft">&#160;</td><td class="mdescRight">PI control integral term [Q28 pu]. <br /></td></tr>
+<tr class="memitem:acf98c70029623e38982ff723ed788f04" id="r_acf98c70029623e38982ff723ed788f04"><td class="memItemLeft" align="right" valign="top"><a id="acf98c70029623e38982ff723ed788f04" name="acf98c70029623e38982ff723ed788f04"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>v_n_ad</b></td></tr>
+<tr class="memdesc:acf98c70029623e38982ff723ed788f04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Neutral voltage (V_U+V_V+V_W)/3. <br /></td></tr>
+<tr class="memitem:a27c4506b6f8b17d701f238fe0d4e4977" id="r_a27c4506b6f8b17d701f238fe0d4e4977"><td class="memItemLeft" align="right" valign="top"><a id="a27c4506b6f8b17d701f238fe0d4e4977" name="a27c4506b6f8b17d701f238fe0d4e4977"></a>
+<a class="el" href="#gaff2969366052f2a685a503eb586ffd71">motor_120deg_sensorless_fixed_speed_ref_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>flag_speed_ref</b></td></tr>
+<tr class="memdesc:a27c4506b6f8b17d701f238fe0d4e4977"><td class="mdescLeft">&#160;</td><td class="mdescRight">Speed reference flag. <br /></td></tr>
+<tr class="memitem:a560a4eac792cb8c0583e8d9c94f0d06f" id="r_a560a4eac792cb8c0583e8d9c94f0d06f"><td class="memItemLeft" align="right" valign="top"><a id="a560a4eac792cb8c0583e8d9c94f0d06f" name="a560a4eac792cb8c0583e8d9c94f0d06f"></a>
+<a class="el" href="#gaae82bd8e7a077a33943488926f7d90ec">motor_120deg_sensorless_fixed_voltage_ref_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>flag_voltage_ref</b></td></tr>
+<tr class="memdesc:a560a4eac792cb8c0583e8d9c94f0d06f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Voltage reference flag. <br /></td></tr>
+<tr class="memitem:a78cfd842a92accf3800b6c17a3625444" id="r_a78cfd842a92accf3800b6c17a3625444"><td class="memItemLeft" align="right" valign="top"><a id="a78cfd842a92accf3800b6c17a3625444" name="a78cfd842a92accf3800b6c17a3625444"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>cnt_speed_pi</b></td></tr>
+<tr class="memdesc:a78cfd842a92accf3800b6c17a3625444"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counter for period of speed PI control. <br /></td></tr>
+<tr class="memitem:aeb2b25b61bfc440bd90bf77d781e6b3b" id="r_aeb2b25b61bfc440bd90bf77d781e6b3b"><td class="memItemLeft" align="right" valign="top"><a id="aeb2b25b61bfc440bd90bf77d781e6b3b" name="aeb2b25b61bfc440bd90bf77d781e6b3b"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>cnt_timeout</b></td></tr>
+<tr class="memdesc:aeb2b25b61bfc440bd90bf77d781e6b3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counter for timeout error. <br /></td></tr>
+<tr class="memitem:a8de347378ce94d5e095cfdbae80a4fdd" id="r_a8de347378ce94d5e095cfdbae80a4fdd"><td class="memItemLeft" align="right" valign="top"><a id="a8de347378ce94d5e095cfdbae80a4fdd" name="a8de347378ce94d5e095cfdbae80a4fdd"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>bemf_timer_cnt</b></td></tr>
+<tr class="memdesc:a8de347378ce94d5e095cfdbae80a4fdd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Value of timer counter for BEMF speed calc. <br /></td></tr>
+<tr class="memitem:a137ca53c190735194ba36743f8942574" id="r_a137ca53c190735194ba36743f8942574"><td class="memItemLeft" align="right" valign="top"><a id="a137ca53c190735194ba36743f8942574" name="a137ca53c190735194ba36743f8942574"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>pre_bemf_timer_cnt</b></td></tr>
+<tr class="memdesc:a137ca53c190735194ba36743f8942574"><td class="mdescLeft">&#160;</td><td class="mdescRight">Previous value of timer counter for BEMF. <br /></td></tr>
+<tr class="memitem:ad3a0023aca87f826e8f8e338579411a2" id="r_ad3a0023aca87f826e8f8e338579411a2"><td class="memItemLeft" align="right" valign="top"><a id="ad3a0023aca87f826e8f8e338579411a2" name="ad3a0023aca87f826e8f8e338579411a2"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>cnt_carrier</b></td></tr>
+<tr class="memdesc:ad3a0023aca87f826e8f8e338579411a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carrier interrupt counter. <br /></td></tr>
+<tr class="memitem:afe38f6d1a1f89e3a485cd7df096bd187" id="r_afe38f6d1a1f89e3a485cd7df096bd187"><td class="memItemLeft" align="right" valign="top"><a id="afe38f6d1a1f89e3a485cd7df096bd187" name="afe38f6d1a1f89e3a485cd7df096bd187"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>angle_shift_cnt</b></td></tr>
+<tr class="memdesc:afe38f6d1a1f89e3a485cd7df096bd187"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carrier count for angle shift timing. <br /></td></tr>
+<tr class="memitem:a80798a233a65f64de0b25c53abd7008b" id="r_a80798a233a65f64de0b25c53abd7008b"><td class="memItemLeft" align="right" valign="top"><a id="a80798a233a65f64de0b25c53abd7008b" name="a80798a233a65f64de0b25c53abd7008b"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>bemf_blank_cnt</b></td></tr>
+<tr class="memdesc:a80798a233a65f64de0b25c53abd7008b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Post-commutation BEMF detection blanking countdown. <br /></td></tr>
+<tr class="memitem:acfc668f88606873c833782302c9e80ca" id="r_acfc668f88606873c833782302c9e80ca"><td class="memItemLeft" align="right" valign="top"><a id="acfc668f88606873c833782302c9e80ca" name="acfc668f88606873c833782302c9e80ca"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>bemf_blank_ref</b></td></tr>
+<tr class="memdesc:acfc668f88606873c833782302c9e80ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reference commutation interval for the blank. <br /></td></tr>
+<tr class="memitem:a60b6b528d1f9ca687149511146a5f2ca" id="r_a60b6b528d1f9ca687149511146a5f2ca"><td class="memItemLeft" align="right" valign="top"><a id="a60b6b528d1f9ca687149511146a5f2ca" name="a60b6b528d1f9ca687149511146a5f2ca"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>pre_cnt_carrier</b></td></tr>
+<tr class="memdesc:a60b6b528d1f9ca687149511146a5f2ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Previous carrier count. <br /></td></tr>
+<tr class="memitem:a874bbcea0a5cb1de2e594219d4682bae" id="r_a874bbcea0a5cb1de2e594219d4682bae"><td class="memItemLeft" align="right" valign="top"><a id="a874bbcea0a5cb1de2e594219d4682bae" name="a874bbcea0a5cb1de2e594219d4682bae"></a>
+<a class="el" href="group___m_o_t_o_r___h_a_l___d_r_i_v_e_r___a_p_i.html#gae85dc34f28be79d7259dc3848c082436">motor_hal_driver_phase_pattern_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>v_pattern</b></td></tr>
+<tr class="memdesc:a874bbcea0a5cb1de2e594219d4682bae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Voltage pattern. <br /></td></tr>
+<tr class="memitem:a5ed31c54ea7b479c640fd7f0ef5e17ab" id="r_a5ed31c54ea7b479c640fd7f0ef5e17ab"><td class="memItemLeft" align="right" valign="top"><a id="a5ed31c54ea7b479c640fd7f0ef5e17ab" name="a5ed31c54ea7b479c640fd7f0ef5e17ab"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>pwm_duty</b></td></tr>
+<tr class="memdesc:a5ed31c54ea7b479c640fd7f0ef5e17ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">PWM duty. <br /></td></tr>
+<tr class="memitem:a978be088c041a1b6816b327b885c4497" id="r_a978be088c041a1b6816b327b885c4497"><td class="memItemLeft" align="right" valign="top"><a id="a978be088c041a1b6816b327b885c4497" name="a978be088c041a1b6816b327b885c4497"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>cnt_adj_v</b></td></tr>
+<tr class="memdesc:a978be088c041a1b6816b327b885c4497"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counter for adjusting voltage reference. <br /></td></tr>
+<tr class="memitem:aeba4814dcfaf4f85c4264fb5611af964" id="r_aeba4814dcfaf4f85c4264fb5611af964"><td class="memItemLeft" align="right" valign="top"><a id="aeba4814dcfaf4f85c4264fb5611af964" name="aeba4814dcfaf4f85c4264fb5611af964"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>v_pattern_num</b></td></tr>
+<tr class="memdesc:aeba4814dcfaf4f85c4264fb5611af964"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number for voltage pattern change. <br /></td></tr>
+<tr class="memitem:a0fb441907fa1851ec0e0a84deec91752" id="r_a0fb441907fa1851ec0e0a84deec91752"><td class="memItemLeft" align="right" valign="top"><a id="a0fb441907fa1851ec0e0a84deec91752" name="a0fb441907fa1851ec0e0a84deec91752"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>bemf_signal</b></td></tr>
+<tr class="memdesc:a0fb441907fa1851ec0e0a84deec91752"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pattern of BEMF. <br /></td></tr>
+<tr class="memitem:ae4982f241a4d216f309f9100b7e9fdf6" id="r_ae4982f241a4d216f309f9100b7e9fdf6"><td class="memItemLeft" align="right" valign="top"><a id="ae4982f241a4d216f309f9100b7e9fdf6" name="ae4982f241a4d216f309f9100b7e9fdf6"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>pre_bemf_signal</b></td></tr>
+<tr class="memdesc:ae4982f241a4d216f309f9100b7e9fdf6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Previous pattern of BEMF. <br /></td></tr>
+<tr class="memitem:a0558023bb8087f0ac4840afac7dce799" id="r_a0558023bb8087f0ac4840afac7dce799"><td class="memItemLeft" align="right" valign="top"><a id="a0558023bb8087f0ac4840afac7dce799" name="a0558023bb8087f0ac4840afac7dce799"></a>
+<a class="el" href="#ga3cb6ba8592947269d0eb7a24441f4073">motor_120deg_sensorless_fixed_draw_in_position_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>flag_draw_in</b></td></tr>
+<tr class="memdesc:a0558023bb8087f0ac4840afac7dce799"><td class="mdescLeft">&#160;</td><td class="mdescRight">Status of draw in a initial position. <br /></td></tr>
+<tr class="memitem:ab1d05e5b33337b583d0378e950531410" id="r_ab1d05e5b33337b583d0378e950531410"><td class="memItemLeft" align="right" valign="top"><a id="ab1d05e5b33337b583d0378e950531410" name="ab1d05e5b33337b583d0378e950531410"></a>
+<a class="el" href="#gababa86f0b965a5b0e3737a45d15b5b8e">motor_120deg_sensorless_fixed_pattern_change_flag_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>flag_pattern_change</b></td></tr>
+<tr class="memdesc:ab1d05e5b33337b583d0378e950531410"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pattern change flag. <br /></td></tr>
+<tr class="memitem:a2e3908ed46b6681644cb1ba13327731d" id="r_a2e3908ed46b6681644cb1ba13327731d"><td class="memItemLeft" align="right" valign="top"><a id="a2e3908ed46b6681644cb1ba13327731d" name="a2e3908ed46b6681644cb1ba13327731d"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>adc_interrupt_cnt</b></td></tr>
+<tr class="memdesc:a2e3908ed46b6681644cb1ba13327731d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of ADC interrupt processing. <br /></td></tr>
+<tr class="memitem:abb74ca45896d30b984946c90c6e3c324" id="r_abb74ca45896d30b984946c90c6e3c324"><td class="memItemLeft" align="right" valign="top"><a id="abb74ca45896d30b984946c90c6e3c324" name="abb74ca45896d30b984946c90c6e3c324"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>timer_cnt_ave</b></td></tr>
+<tr class="memdesc:abb74ca45896d30b984946c90c6e3c324"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counts for 360 degrees. <br /></td></tr>
+<tr class="memitem:a3d300af2946749841deba6f0d5b48913" id="r_a3d300af2946749841deba6f0d5b48913"><td class="memItemLeft" align="right" valign="top"><a id="a3d300af2946749841deba6f0d5b48913" name="a3d300af2946749841deba6f0d5b48913"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>timer_cnt_buf</b> [<a class="el" href="#gae8d2b93478295cf6258f20c30e5add66">MOTOR_120DEG_SENSORLESS_TIMES</a>]</td></tr>
+<tr class="memdesc:a3d300af2946749841deba6f0d5b48913"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counts for 60 degrees. <br /></td></tr>
+<tr class="memitem:a0f00cd128a7559243d8d1c5d2cc0245c" id="r_a0f00cd128a7559243d8d1c5d2cc0245c"><td class="memItemLeft" align="right" valign="top"><a id="a0f00cd128a7559243d8d1c5d2cc0245c" name="a0f00cd128a7559243d8d1c5d2cc0245c"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>timer_cnt_num</b></td></tr>
+<tr class="memdesc:a0f00cd128a7559243d8d1c5d2cc0245c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Array element number before 360 degrees. <br /></td></tr>
+<tr class="memitem:ae31f00f63e612846ec02f575b8c3648c" id="r_ae31f00f63e612846ec02f575b8c3648c"><td class="memItemLeft" align="right" valign="top"><a id="ae31f00f63e612846ec02f575b8c3648c" name="ae31f00f63e612846ec02f575b8c3648c"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>speed_calc_mask_num</b></td></tr>
+<tr class="memdesc:ae31f00f63e612846ec02f575b8c3648c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Speed calc mask number. <br /></td></tr>
+<tr class="memitem:ad0bf0d03c1fbb7b4977ad250028cec3d" id="r_ad0bf0d03c1fbb7b4977ad250028cec3d"><td class="memItemLeft" align="right" valign="top"><a id="ad0bf0d03c1fbb7b4977ad250028cec3d" name="ad0bf0d03c1fbb7b4977ad250028cec3d"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>ol_signal</b></td></tr>
+<tr class="memdesc:ad0bf0d03c1fbb7b4977ad250028cec3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pattern of BEMF in openloop. <br /></td></tr>
+<tr class="memitem:a3e77b582dbea3ea1e32eb8f5d29de8b8" id="r_a3e77b582dbea3ea1e32eb8f5d29de8b8"><td class="memItemLeft" align="right" valign="top"><a id="a3e77b582dbea3ea1e32eb8f5d29de8b8" name="a3e77b582dbea3ea1e32eb8f5d29de8b8"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>ol_pattern_set</b></td></tr>
+<tr class="memdesc:a3e77b582dbea3ea1e32eb8f5d29de8b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Openloop pattern frequency. <br /></td></tr>
+<tr class="memitem:a5a9b9b7f549e6c3d2f18693eb9844aa3" id="r_a5a9b9b7f549e6c3d2f18693eb9844aa3"><td class="memItemLeft" align="right" valign="top"><a id="a5a9b9b7f549e6c3d2f18693eb9844aa3" name="a5a9b9b7f549e6c3d2f18693eb9844aa3"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>cnt_ol_pattern_set</b></td></tr>
+<tr class="memdesc:a5a9b9b7f549e6c3d2f18693eb9844aa3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counter for openloop pattern change. <br /></td></tr>
+<tr class="memitem:a61bc731adcd7415c9da444e884c7a16d" id="r_a61bc731adcd7415c9da444e884c7a16d"><td class="memItemLeft" align="right" valign="top"><a id="a61bc731adcd7415c9da444e884c7a16d" name="a61bc731adcd7415c9da444e884c7a16d"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>ol_pattern_set_calc</b></td></tr>
+<tr class="memdesc:a61bc731adcd7415c9da444e884c7a16d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counts to change timing of open loop pattern. <br /></td></tr>
+<tr class="memitem:a8e526d90704f760f0164503cf339eead" id="r_a8e526d90704f760f0164503cf339eead"><td class="memItemLeft" align="right" valign="top"><a id="a8e526d90704f760f0164503cf339eead" name="a8e526d90704f760f0164503cf339eead"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>cur_pattern_code</b></td></tr>
+<tr class="memdesc:a8e526d90704f760f0164503cf339eead"><td class="mdescLeft">&#160;</td><td class="mdescRight">Currently-applied commutation code (1..6) <br /></td></tr>
+<tr class="memitem:ae222c773bbdceba9f0f9ebed8282681b" id="r_ae222c773bbdceba9f0f9ebed8282681b"><td class="memItemLeft" align="right" valign="top"><a id="ae222c773bbdceba9f0f9ebed8282681b" name="ae222c773bbdceba9f0f9ebed8282681b"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>reverse_brake_extra</b></td></tr>
+<tr class="memdesc:ae222c773bbdceba9f0f9ebed8282681b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extra draw-in hold cycles for reversal restart. <br /></td></tr>
+</table>
+
+</div>
+</div>
+<a name="structmotor__120deg__sensorless__fixed__extended__data__cfg__t" id="structmotor__120deg__sensorless__fixed__extended__data__cfg__t"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmotor__120deg__sensorless__fixed__extended__data__cfg__t">&#9670;&#160;</a></span>motor_120deg_sensorless_fixed_extended_data_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct motor_120deg_sensorless_fixed_extended_data_cfg_t</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Extended data configuration for motor 120 control sensorless </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a8296923d7cb2bad7ebc9f740c7ee5788" id="r_a8296923d7cb2bad7ebc9f740c7ee5788"><td class="memItemLeft" align="right" valign="top"><a id="a8296923d7cb2bad7ebc9f740c7ee5788" name="a8296923d7cb2bad7ebc9f740c7ee5788"></a>
+uint16_t&#160;</td><td class="memItemRight" valign="bottom"><b>motor_pole_pairs</b></td></tr>
+<tr class="memdesc:a8296923d7cb2bad7ebc9f740c7ee5788"><td class="mdescLeft">&#160;</td><td class="mdescRight">Motor pole pairs count. <br /></td></tr>
+<tr class="memitem:a08c8660e9a1ef46eb11494b44454d3e7" id="r_a08c8660e9a1ef46eb11494b44454d3e7"><td class="memItemLeft" align="right" valign="top"><a id="a08c8660e9a1ef46eb11494b44454d3e7" name="a08c8660e9a1ef46eb11494b44454d3e7"></a>
+<a class="el" href="#gae01c334d037a373bf45a1761c26c80a9">motor_120deg_sensorless_fixed_conduction_type_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>conduction_type</b></td></tr>
+<tr class="memdesc:a08c8660e9a1ef46eb11494b44454d3e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Conduction type (First 60 / Complementary) <br /></td></tr>
+<tr class="memitem:a90d34523f355f3b55d1eeada838be724" id="r_a90d34523f355f3b55d1eeada838be724"><td class="memItemLeft" align="right" valign="top"><a id="a90d34523f355f3b55d1eeada838be724" name="a90d34523f355f3b55d1eeada838be724"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>timeout_cnt</b></td></tr>
+<tr class="memdesc:a90d34523f355f3b55d1eeada838be724"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timeout counter. <br /></td></tr>
+<tr class="memitem:a5cc5df130026be2262d8346d452bb2d9" id="r_a5cc5df130026be2262d8346d452bb2d9"><td class="memItemLeft" align="right" valign="top"><a id="a5cc5df130026be2262d8346d452bb2d9" name="a5cc5df130026be2262d8346d452bb2d9"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>start_v_ref</b></td></tr>
+<tr class="memdesc:a5cc5df130026be2262d8346d452bb2d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start reference voltage [Q28]. <br /></td></tr>
+<tr class="memitem:abdc91f73f71a12a77479b30d31f91137" id="r_abdc91f73f71a12a77479b30d31f91137"><td class="memItemLeft" align="right" valign="top"><a id="abdc91f73f71a12a77479b30d31f91137" name="abdc91f73f71a12a77479b30d31f91137"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>drive_v_ref_max</b></td></tr>
+<tr class="memdesc:abdc91f73f71a12a77479b30d31f91137"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum drive voltage [Q28]. <br /></td></tr>
+<tr class="memitem:a801115854c04997d55c4a815db8a3965" id="r_a801115854c04997d55c4a815db8a3965"><td class="memItemLeft" align="right" valign="top"><a id="a801115854c04997d55c4a815db8a3965" name="a801115854c04997d55c4a815db8a3965"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>drive_v_ref_min</b></td></tr>
+<tr class="memdesc:a801115854c04997d55c4a815db8a3965"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minimum drive voltage [Q28]. <br /></td></tr>
+<tr class="memitem:ab72da77116c60965a0375c411608ba2f" id="r_ab72da77116c60965a0375c411608ba2f"><td class="memItemLeft" align="right" valign="top"><a id="ab72da77116c60965a0375c411608ba2f" name="ab72da77116c60965a0375c411608ba2f"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>max_speed</b></td></tr>
+<tr class="memdesc:ab72da77116c60965a0375c411608ba2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum speed [rpm]. <br /></td></tr>
+<tr class="memitem:a41ad62b3023e228c33d1e4e42f6f2806" id="r_a41ad62b3023e228c33d1e4e42f6f2806"><td class="memItemLeft" align="right" valign="top"><a id="a41ad62b3023e228c33d1e4e42f6f2806" name="a41ad62b3023e228c33d1e4e42f6f2806"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>speed_pi_decimation</b></td></tr>
+<tr class="memdesc:a41ad62b3023e228c33d1e4e42f6f2806"><td class="mdescLeft">&#160;</td><td class="mdescRight">Speed PI decimation counter. <br /></td></tr>
+<tr class="memitem:add0ae0e26aebe1658d0c367e4f609d98" id="r_add0ae0e26aebe1658d0c367e4f609d98"><td class="memItemLeft" align="right" valign="top"><a id="add0ae0e26aebe1658d0c367e4f609d98" name="add0ae0e26aebe1658d0c367e4f609d98"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>free_run_timer_freq</b></td></tr>
+<tr class="memdesc:add0ae0e26aebe1658d0c367e4f609d98"><td class="mdescLeft">&#160;</td><td class="mdescRight">Free run timer frequency [MHz]. <br /></td></tr>
+<tr class="memitem:a38050784f90f5f8add6c63d318c51436" id="r_a38050784f90f5f8add6c63d318c51436"><td class="memItemLeft" align="right" valign="top"><a id="a38050784f90f5f8add6c63d318c51436" name="a38050784f90f5f8add6c63d318c51436"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>speed_mech_change_limit</b></td></tr>
+<tr class="memdesc:a38050784f90f5f8add6c63d318c51436"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mechanical speed change limit [Q15 pu]. <br /></td></tr>
+<tr class="memitem:a5dd4dc3e35dfca2e27fec0ba0440a3f7" id="r_a5dd4dc3e35dfca2e27fec0ba0440a3f7"><td class="memItemLeft" align="right" valign="top"><a id="a5dd4dc3e35dfca2e27fec0ba0440a3f7" name="a5dd4dc3e35dfca2e27fec0ba0440a3f7"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>pi_ctrl_kp</b></td></tr>
+<tr class="memdesc:a5dd4dc3e35dfca2e27fec0ba0440a3f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">PI control proportional gain [Q28]. <br /></td></tr>
+<tr class="memitem:a0731b3acccfe6cf24e5606e8668e6587" id="r_a0731b3acccfe6cf24e5606e8668e6587"><td class="memItemLeft" align="right" valign="top"><a id="a0731b3acccfe6cf24e5606e8668e6587" name="a0731b3acccfe6cf24e5606e8668e6587"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>pi_ctrl_ki</b></td></tr>
+<tr class="memdesc:a0731b3acccfe6cf24e5606e8668e6587"><td class="mdescLeft">&#160;</td><td class="mdescRight">PI control integral gain [Q28]. <br /></td></tr>
+<tr class="memitem:a25920120cd18c6a9eafb42164543170d" id="r_a25920120cd18c6a9eafb42164543170d"><td class="memItemLeft" align="right" valign="top"><a id="a25920120cd18c6a9eafb42164543170d" name="a25920120cd18c6a9eafb42164543170d"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>pi_ctrl_ilimit</b></td></tr>
+<tr class="memdesc:a25920120cd18c6a9eafb42164543170d"><td class="mdescLeft">&#160;</td><td class="mdescRight">PI control integral limit [Q28]. <br /></td></tr>
+<tr class="memitem:aeb1e4bf0633e331242d00a429d692432" id="r_aeb1e4bf0633e331242d00a429d692432"><td class="memItemLeft" align="right" valign="top"><a id="aeb1e4bf0633e331242d00a429d692432" name="aeb1e4bf0633e331242d00a429d692432"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>overcurrent_limit</b></td></tr>
+<tr class="memdesc:aeb1e4bf0633e331242d00a429d692432"><td class="mdescLeft">&#160;</td><td class="mdescRight">Over-current detection limit [Q28]. <br /></td></tr>
+<tr class="memitem:ac29514746554a0c2d5ca0fc0389926d6" id="r_ac29514746554a0c2d5ca0fc0389926d6"><td class="memItemLeft" align="right" valign="top"><a id="ac29514746554a0c2d5ca0fc0389926d6" name="ac29514746554a0c2d5ca0fc0389926d6"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>overvoltage_limit</b></td></tr>
+<tr class="memdesc:ac29514746554a0c2d5ca0fc0389926d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Over-voltage detection limit [Q28]. <br /></td></tr>
+<tr class="memitem:a000865e82eaaf858e126819620295d41" id="r_a000865e82eaaf858e126819620295d41"><td class="memItemLeft" align="right" valign="top"><a id="a000865e82eaaf858e126819620295d41" name="a000865e82eaaf858e126819620295d41"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>lowvoltage_limit</b></td></tr>
+<tr class="memdesc:a000865e82eaaf858e126819620295d41"><td class="mdescLeft">&#160;</td><td class="mdescRight">Low-voltage detection limit [Q28]. <br /></td></tr>
+<tr class="memitem:ac9699b99b09fb9dfde9f51bb967a230b" id="r_ac9699b99b09fb9dfde9f51bb967a230b"><td class="memItemLeft" align="right" valign="top"><a id="ac9699b99b09fb9dfde9f51bb967a230b" name="ac9699b99b09fb9dfde9f51bb967a230b"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>overspeed_limit</b></td></tr>
+<tr class="memdesc:ac9699b99b09fb9dfde9f51bb967a230b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Over-speed detection limit [Q15]. <br /></td></tr>
+<tr class="memitem:aedb0542820e91664e910e60228054fc3" id="r_aedb0542820e91664e910e60228054fc3"><td class="memItemLeft" align="right" valign="top"><a id="aedb0542820e91664e910e60228054fc3" name="aedb0542820e91664e910e60228054fc3"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>stop_bemf</b></td></tr>
+<tr class="memdesc:aedb0542820e91664e910e60228054fc3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Value of stop motor BEMF (U+V+W) [Q28]. <br /></td></tr>
+<tr class="memitem:a9fa23fca45b77b6583b5cefeb9ad346d" id="r_a9fa23fca45b77b6583b5cefeb9ad346d"><td class="memItemLeft" align="right" valign="top"><a id="a9fa23fca45b77b6583b5cefeb9ad346d" name="a9fa23fca45b77b6583b5cefeb9ad346d"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>max_boot_v</b></td></tr>
+<tr class="memdesc:a9fa23fca45b77b6583b5cefeb9ad346d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Max output voltage for boot mode [Q28]. <br /></td></tr>
+<tr class="memitem:a1afd18120dbc565db8a00c2ba9b5afd0" id="r_a1afd18120dbc565db8a00c2ba9b5afd0"><td class="memItemLeft" align="right" valign="top"><a id="a1afd18120dbc565db8a00c2ba9b5afd0" name="a1afd18120dbc565db8a00c2ba9b5afd0"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>inner_control_period</b></td></tr>
+<tr class="memdesc:a1afd18120dbc565db8a00c2ba9b5afd0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carrier wave frequency (usec) <br /></td></tr>
+<tr class="memitem:af06312a9caa503c02f898fc299f1abfa" id="r_af06312a9caa503c02f898fc299f1abfa"><td class="memItemLeft" align="right" valign="top"><a id="af06312a9caa503c02f898fc299f1abfa" name="af06312a9caa503c02f898fc299f1abfa"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>angle_shift_adjust</b></td></tr>
+<tr class="memdesc:af06312a9caa503c02f898fc299f1abfa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adjusting angle. <br /></td></tr>
+<tr class="memitem:a2d6c29c94cdad2ffea6d8e8e10626f14" id="r_a2d6c29c94cdad2ffea6d8e8e10626f14"><td class="memItemLeft" align="right" valign="top"><a id="a2d6c29c94cdad2ffea6d8e8e10626f14" name="a2d6c29c94cdad2ffea6d8e8e10626f14"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>v_up_time</b></td></tr>
+<tr class="memdesc:a2d6c29c94cdad2ffea6d8e8e10626f14"><td class="mdescLeft">&#160;</td><td class="mdescRight">Voltage ramping time. <br /></td></tr>
+<tr class="memitem:a30e24200889f8a2b019cebfc1930b130" id="r_a30e24200889f8a2b019cebfc1930b130"><td class="memItemLeft" align="right" valign="top"><a id="a30e24200889f8a2b019cebfc1930b130" name="a30e24200889f8a2b019cebfc1930b130"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>v_const_time</b></td></tr>
+<tr class="memdesc:a30e24200889f8a2b019cebfc1930b130"><td class="mdescLeft">&#160;</td><td class="mdescRight">Voltage constant adjust time value (ms) <br /></td></tr>
+<tr class="memitem:ab21264b777e96c3df6245c859177c81f" id="r_ab21264b777e96c3df6245c859177c81f"><td class="memItemLeft" align="right" valign="top"><a id="ab21264b777e96c3df6245c859177c81f" name="ab21264b777e96c3df6245c859177c81f"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>min_commutation_cnt</b></td></tr>
+<tr class="memdesc:ab21264b777e96c3df6245c859177c81f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minimum commutation interval (carrier interrupt counts) <br /></td></tr>
+<tr class="memitem:a45f61032b5b204d2d98bda60dcb28c70" id="r_a45f61032b5b204d2d98bda60dcb28c70"><td class="memItemLeft" align="right" valign="top"><a id="a45f61032b5b204d2d98bda60dcb28c70" name="a45f61032b5b204d2d98bda60dcb28c70"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>reverse_brake_cnt</b></td></tr>
+<tr class="memdesc:a45f61032b5b204d2d98bda60dcb28c70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extra draw-in hold for reversal restart (speed control cycle counts) <br /></td></tr>
+<tr class="memitem:aeab70d909c5d92bf07e76c2de612187e" id="r_aeab70d909c5d92bf07e76c2de612187e"><td class="memItemLeft" align="right" valign="top"><a id="aeab70d909c5d92bf07e76c2de612187e" name="aeab70d909c5d92bf07e76c2de612187e"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>ol_start_rpm</b></td></tr>
+<tr class="memdesc:aeab70d909c5d92bf07e76c2de612187e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start speed (rpm) <br /></td></tr>
+<tr class="memitem:a595967bd28ef53ced9fdc314ac384844" id="r_a595967bd28ef53ced9fdc314ac384844"><td class="memItemLeft" align="right" valign="top"><a id="a595967bd28ef53ced9fdc314ac384844" name="a595967bd28ef53ced9fdc314ac384844"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>ol_mode1_change_rpm</b></td></tr>
+<tr class="memdesc:a595967bd28ef53ced9fdc314ac384844"><td class="mdescLeft">&#160;</td><td class="mdescRight">To mode2 change speed (rpm) <br /></td></tr>
+<tr class="memitem:ab06ca049b2012bec7b75d6f81ffc15e3" id="r_ab06ca049b2012bec7b75d6f81ffc15e3"><td class="memItemLeft" align="right" valign="top"><a id="ab06ca049b2012bec7b75d6f81ffc15e3" name="ab06ca049b2012bec7b75d6f81ffc15e3"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>ol_mode2_change_rpm</b></td></tr>
+<tr class="memdesc:ab06ca049b2012bec7b75d6f81ffc15e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">To mode3 change speed (rpm) <br /></td></tr>
+<tr class="memitem:ab885aaea795721321dc195c01fa00c82" id="r_ab885aaea795721321dc195c01fa00c82"><td class="memItemLeft" align="right" valign="top"><a id="ab885aaea795721321dc195c01fa00c82" name="ab885aaea795721321dc195c01fa00c82"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>ol_start_refv</b></td></tr>
+<tr class="memdesc:ab885aaea795721321dc195c01fa00c82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start reference voltage [Q28]. <br /></td></tr>
+<tr class="memitem:a85fc4d458f9125df02e04782b457e810" id="r_a85fc4d458f9125df02e04782b457e810"><td class="memItemLeft" align="right" valign="top"><a id="a85fc4d458f9125df02e04782b457e810" name="a85fc4d458f9125df02e04782b457e810"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>ol_mode1_rate_rpm</b></td></tr>
+<tr class="memdesc:a85fc4d458f9125df02e04782b457e810"><td class="mdescLeft">&#160;</td><td class="mdescRight">Increase rate of reference speed (rpm/control period) <br /></td></tr>
+<tr class="memitem:a04ff4891246b4622e6829aa6b8d8db23" id="r_a04ff4891246b4622e6829aa6b8d8db23"><td class="memItemLeft" align="right" valign="top"><a id="a04ff4891246b4622e6829aa6b8d8db23" name="a04ff4891246b4622e6829aa6b8d8db23"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>ol_mode2_rate_refv</b></td></tr>
+<tr class="memdesc:a04ff4891246b4622e6829aa6b8d8db23"><td class="mdescLeft">&#160;</td><td class="mdescRight">Increase rate of reference voltage [Q28]. <br /></td></tr>
+<tr class="memitem:acb57f7fcc80a70269c0a18ae605ad020" id="r_acb57f7fcc80a70269c0a18ae605ad020"><td class="memItemLeft" align="right" valign="top"><a id="acb57f7fcc80a70269c0a18ae605ad020" name="acb57f7fcc80a70269c0a18ae605ad020"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>ol_mode2_rate_rpm</b></td></tr>
+<tr class="memdesc:acb57f7fcc80a70269c0a18ae605ad020"><td class="mdescLeft">&#160;</td><td class="mdescRight">Increase rate of reference speed (rpm/control period) <br /></td></tr>
+<tr class="memitem:a5e043bc3273f5b5600cc8419f8af9b52" id="r_a5e043bc3273f5b5600cc8419f8af9b52"><td class="memItemLeft" align="right" valign="top"><a id="a5e043bc3273f5b5600cc8419f8af9b52" name="a5e043bc3273f5b5600cc8419f8af9b52"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>ol_mode3_rate_refv</b></td></tr>
+<tr class="memdesc:a5e043bc3273f5b5600cc8419f8af9b52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Increase rate of reference voltage [Q28]. <br /></td></tr>
+<tr class="memitem:a39a2ff75e7db635639146521ca2bc02a" id="r_a39a2ff75e7db635639146521ca2bc02a"><td class="memItemLeft" align="right" valign="top"><a id="a39a2ff75e7db635639146521ca2bc02a" name="a39a2ff75e7db635639146521ca2bc02a"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>ol_mode3_max_refv</b></td></tr>
+<tr class="memdesc:a39a2ff75e7db635639146521ca2bc02a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Openloop max voltage [Q28]. <br /></td></tr>
+</table>
+
+</div>
+</div>
+<a name="structmotor__120deg__sensorless__fixed__extended__cfg__t" id="structmotor__120deg__sensorless__fixed__extended__cfg__t"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmotor__120deg__sensorless__fixed__extended__cfg__t">&#9670;&#160;</a></span>motor_120deg_sensorless_fixed_extended_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct motor_120deg_sensorless_fixed_extended_cfg_t</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Extended configurations for motor 120 control sensorless </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a20d5e64e2ad1d38787b2fabc84b372ce" id="r_a20d5e64e2ad1d38787b2fabc84b372ce"><td class="memItemLeft" align="right" valign="top"><a id="a20d5e64e2ad1d38787b2fabc84b372ce" name="a20d5e64e2ad1d38787b2fabc84b372ce"></a>
+<a class="el" href="#structmotor__120deg__sensorless__fixed__extended__data__cfg__t">motor_120deg_sensorless_fixed_extended_data_cfg_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>data</b></td></tr>
+<tr class="memdesc:a20d5e64e2ad1d38787b2fabc84b372ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configuration data parameters. <br /></td></tr>
+<tr class="memitem:ac4ce716fb4fa957a2a4eecdc150eeae7" id="r_ac4ce716fb4fa957a2a4eecdc150eeae7"><td class="memItemLeft" align="right" valign="top"><a id="ac4ce716fb4fa957a2a4eecdc150eeae7" name="ac4ce716fb4fa957a2a4eecdc150eeae7"></a>
+<a class="el" href="#structmotor__120deg__sensorless__fixed__interface__cfg__t">motor_120deg_sensorless_fixed_interface_cfg_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><b>p_motor_interface_cfg</b></td></tr>
+<tr class="memdesc:ac4ce716fb4fa957a2a4eecdc150eeae7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Outer loop configuration. <br /></td></tr>
+<tr class="memitem:ae03cf1b2d6bc97abf546cfc4777c8282" id="r_ae03cf1b2d6bc97abf546cfc4777c8282"><td class="memItemLeft" align="right" valign="top"><a id="ae03cf1b2d6bc97abf546cfc4777c8282" name="ae03cf1b2d6bc97abf546cfc4777c8282"></a>
+<a class="el" href="group___t_i_m_e_r___a_p_i.html#structtimer__instance__t">timer_instance_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><b>p_timer_instance_speed_calc</b></td></tr>
+<tr class="memdesc:ae03cf1b2d6bc97abf546cfc4777c8282"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timer instance for speed calculation. <br /></td></tr>
+<tr class="memitem:aed07869a1d145e01712942796b2b4b7b" id="r_aed07869a1d145e01712942796b2b4b7b"><td class="memItemLeft" align="right" valign="top"><a id="aed07869a1d145e01712942796b2b4b7b" name="aed07869a1d145e01712942796b2b4b7b"></a>
+<a class="el" href="group___m_o_t_o_r___h_a_l___d_r_i_v_e_r___a_p_i.html#structmotor__hal__driver__instance__t">motor_hal_driver_instance_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><b>p_hal_driver_instance</b></td></tr>
+<tr class="memdesc:aed07869a1d145e01712942796b2b4b7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Motor driver instance. <br /></td></tr>
+<tr class="memitem:a2f1512e82dad067043e42a927eaa2c3d" id="r_a2f1512e82dad067043e42a927eaa2c3d"><td class="memItemLeft" align="right" valign="top"><a id="a2f1512e82dad067043e42a927eaa2c3d" name="a2f1512e82dad067043e42a927eaa2c3d"></a>
+void(*&#160;</td><td class="memItemRight" valign="bottom"><b>p_callback</b> )(motor_algorithm_callback_args_t *p_args)</td></tr>
+<tr class="memdesc:a2f1512e82dad067043e42a927eaa2c3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">User callback function. <br /></td></tr>
+</table>
+
+</div>
+</div>
+<a name="structmotor__120deg__sensorless__fixed__instance__ctrl__t" id="structmotor__120deg__sensorless__fixed__instance__ctrl__t"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmotor__120deg__sensorless__fixed__instance__ctrl__t">&#9670;&#160;</a></span>motor_120deg_sensorless_fixed_instance_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct motor_120deg_sensorless_fixed_instance_ctrl_t</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>120 control sensorless instance control block </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a8868ea0a9ed1bd4f1c5fa4a596edb193" id="r_a8868ea0a9ed1bd4f1c5fa4a596edb193"><td class="memItemLeft" align="right" valign="top"><a id="a8868ea0a9ed1bd4f1c5fa4a596edb193" name="a8868ea0a9ed1bd4f1c5fa4a596edb193"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>open</b></td></tr>
+<tr class="memdesc:a8868ea0a9ed1bd4f1c5fa4a596edb193"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vector control open flag. <br /></td></tr>
+<tr class="memitem:ac3dc41923a1d8ea945a69ef4c0654c61" id="r_ac3dc41923a1d8ea945a69ef4c0654c61"><td class="memItemLeft" align="right" valign="top"><a id="ac3dc41923a1d8ea945a69ef4c0654c61" name="ac3dc41923a1d8ea945a69ef4c0654c61"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>motor_status</b></td></tr>
+<tr class="memdesc:ac3dc41923a1d8ea945a69ef4c0654c61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Motor Status. <br /></td></tr>
+<tr class="memitem:a39c1cfe3d476215df8b93885375767f1" id="r_a39c1cfe3d476215df8b93885375767f1"><td class="memItemLeft" align="right" valign="top"><a id="a39c1cfe3d476215df8b93885375767f1" name="a39c1cfe3d476215df8b93885375767f1"></a>
+<a class="el" href="#structmotor__120deg__sensorless__fixed__signals__ctrl__t">motor_120deg_sensorless_fixed_signals_ctrl_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>signals</b></td></tr>
+<tr class="memdesc:a39c1cfe3d476215df8b93885375767f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Motor control instance signals. <br /></td></tr>
+<tr class="memitem:aaa0306d2b8856cb0743dfb364fbc1e52" id="r_aaa0306d2b8856cb0743dfb364fbc1e52"><td class="memItemLeft" align="right" valign="top"><a id="aaa0306d2b8856cb0743dfb364fbc1e52" name="aaa0306d2b8856cb0743dfb364fbc1e52"></a>
+<a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#structmotor__algorithm__cfg__t">motor_algorithm_cfg_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><b>p_cfg</b></td></tr>
+<tr class="memdesc:aaa0306d2b8856cb0743dfb364fbc1e52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer of configuration structure. <br /></td></tr>
+<tr class="memitem:aae5e362ae4120206833b11967aa9d1e9" id="r_aae5e362ae4120206833b11967aa9d1e9"><td class="memItemLeft" align="right" valign="top"><a id="aae5e362ae4120206833b11967aa9d1e9" name="aae5e362ae4120206833b11967aa9d1e9"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>speed_calc_base_hz</b></td></tr>
+<tr class="memdesc:aae5e362ae4120206833b11967aa9d1e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Free run timer frequency for speed calculation (Hz) <br /></td></tr>
+<tr class="memitem:a3d9a317c0312075a3184c2bae24f7807" id="r_a3d9a317c0312075a3184c2bae24f7807"><td class="memItemLeft" align="right" valign="top"><a id="a3d9a317c0312075a3184c2bae24f7807" name="a3d9a317c0312075a3184c2bae24f7807"></a>
+<a class="el" href="group___t_i_m_e_r___a_p_i.html#ga8d600bb7885c5490bb7e8f989aa2ff83">timer_direction_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>timer_direction</b></td></tr>
+<tr class="memdesc:a3d9a317c0312075a3184c2bae24f7807"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hold timer direction. <br /></td></tr>
+</table>
+
+</div>
+</div>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga3cb6ba8592947269d0eb7a24441f4073" name="ga3cb6ba8592947269d0eb7a24441f4073"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3cb6ba8592947269d0eb7a24441f4073">&#9670;&#160;</a></span>motor_120deg_sensorless_fixed_draw_in_position_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#ga3cb6ba8592947269d0eb7a24441f4073">motor_120deg_sensorless_fixed_draw_in_position_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Draw in a initial position </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga3cb6ba8592947269d0eb7a24441f4073a318afd250676bce31a768f0e048216d5" name="gga3cb6ba8592947269d0eb7a24441f4073a318afd250676bce31a768f0e048216d5"></a>MOTOR_120DEG_SENSORLESS_FIXED_DRAW_IN_POSITION_INIT&#160;</td><td class="fielddoc"><p>Initial parameter. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cb6ba8592947269d0eb7a24441f4073a6f0eb01b1b60956b60d0d0cbf461bfac" name="gga3cb6ba8592947269d0eb7a24441f4073a6f0eb01b1b60956b60d0d0cbf461bfac"></a>MOTOR_120DEG_SENSORLESS_FIXED_DRAW_IN_POSITION_1ST_TIME&#160;</td><td class="fielddoc"><p>Draw in a initial position of the 1st time. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga3cb6ba8592947269d0eb7a24441f4073afb0fdbd5bcb05411576782a2ded6d17e" name="gga3cb6ba8592947269d0eb7a24441f4073afb0fdbd5bcb05411576782a2ded6d17e"></a>MOTOR_120DEG_SENSORLESS_FIXED_DRAW_IN_POSITION_2ND_TIME&#160;</td><td class="fielddoc"><p>Draw in a initial position of the 2nd time. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga9131479d892136e4deb2387a1a125924" name="ga9131479d892136e4deb2387a1a125924"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9131479d892136e4deb2387a1a125924">&#9670;&#160;</a></span>motor_120deg_sensorless_fixed_error_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#ga9131479d892136e4deb2387a1a125924">motor_120deg_sensorless_fixed_error_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Error information </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga9131479d892136e4deb2387a1a125924add4bc1fb0d33a42857e9b625966de08e" name="gga9131479d892136e4deb2387a1a125924add4bc1fb0d33a42857e9b625966de08e"></a>MOTOR_120DEG_SENSORLESS_FIXED_ERROR_OVER_CURRENT_HW&#160;</td><td class="fielddoc"><p>Hardware Detection entered. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9131479d892136e4deb2387a1a125924a3d5249f18070c914c03542646bfd244a" name="gga9131479d892136e4deb2387a1a125924a3d5249f18070c914c03542646bfd244a"></a>MOTOR_120DEG_SENSORLESS_FIXED_ERROR_OVER_VOLTAGE&#160;</td><td class="fielddoc"><p>vdc High voltage </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9131479d892136e4deb2387a1a125924adc9dab4e9000743bd62dbc22c4e59060" name="gga9131479d892136e4deb2387a1a125924adc9dab4e9000743bd62dbc22c4e59060"></a>MOTOR_120DEG_SENSORLESS_FIXED_ERROR_OVER_SPEED&#160;</td><td class="fielddoc"><p>The motor's speed limit has been exceeded. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9131479d892136e4deb2387a1a125924a5d022340f90643bf988423120cbceda1" name="gga9131479d892136e4deb2387a1a125924a5d022340f90643bf988423120cbceda1"></a>MOTOR_120DEG_SENSORLESS_FIXED_ERROR_HALL_TIMEOUT&#160;</td><td class="fielddoc"><p>Unable to get value from hall sensor. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9131479d892136e4deb2387a1a125924ad9920e47c9735e71a7bdb63988f3b85c" name="gga9131479d892136e4deb2387a1a125924ad9920e47c9735e71a7bdb63988f3b85c"></a>MOTOR_120DEG_SENSORLESS_FIXED_ERROR_BEMF_TIMEOUT&#160;</td><td class="fielddoc"><p>Back electromotive force cannot be obtained from the sensor. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9131479d892136e4deb2387a1a125924aa9a994f806427827d33611ac680eb61f" name="gga9131479d892136e4deb2387a1a125924aa9a994f806427827d33611ac680eb61f"></a>MOTOR_120DEG_SENSORLESS_FIXED_ERROR_HALL_PATTERN&#160;</td><td class="fielddoc"><p>The hall pattern is different from what was expected. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9131479d892136e4deb2387a1a125924ad3dfcbf318323ae14d7e55be55751cfa" name="gga9131479d892136e4deb2387a1a125924ad3dfcbf318323ae14d7e55be55751cfa"></a>MOTOR_120DEG_SENSORLESS_FIXED_ERROR_BEMF_PATTERN&#160;</td><td class="fielddoc"><p>The back electromotive force reception pattern is different from what was expected. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9131479d892136e4deb2387a1a125924acb7c2bd2ddd3676982f1f970f7dd7f67" name="gga9131479d892136e4deb2387a1a125924acb7c2bd2ddd3676982f1f970f7dd7f67"></a>MOTOR_120DEG_SENSORLESS_FIXED_ERROR_LOW_VOLTAGE&#160;</td><td class="fielddoc"><p>vdc low voltage </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9131479d892136e4deb2387a1a125924ad92647c9c08ddbfbb292986d6d530bce" name="gga9131479d892136e4deb2387a1a125924ad92647c9c08ddbfbb292986d6d530bce"></a>MOTOR_120DEG_SENSORLESS_FIXED_ERROR_OVER_CURRENT_SW&#160;</td><td class="fielddoc"><p>u,v,w, Which one is over limit </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9131479d892136e4deb2387a1a125924ac9b928b78104e668e18c2ce1144220d7" name="gga9131479d892136e4deb2387a1a125924ac9b928b78104e668e18c2ce1144220d7"></a>MOTOR_120DEG_SENSORLESS_FIXED_ERROR_INDUCTION_CORRECT&#160;</td><td class="fielddoc"><p>The motor inductance setting is incorrect. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9131479d892136e4deb2387a1a125924a9a0109d6d59249e6f01ff275409109ce" name="gga9131479d892136e4deb2387a1a125924a9a0109d6d59249e6f01ff275409109ce"></a>MOTOR_120DEG_SENSORLESS_FIXED_ERROR_ABNOMAL_OFFSET_VALUE&#160;</td><td class="fielddoc"><p>Current offset value (result) is exceeding n% or more. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9131479d892136e4deb2387a1a125924ac66f77f70a5a146e2c9a1643787c6181" name="gga9131479d892136e4deb2387a1a125924ac66f77f70a5a146e2c9a1643787c6181"></a>MOTOR_120DEG_SENSORLESS_FIXED_ERROR_PHASE_CONNECTION_FAILURE&#160;</td><td class="fielddoc"><p>Detects the difference of Duty waveform and current waveform. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9131479d892136e4deb2387a1a125924ad22ce66ddc351e8b2b96b502862f9d37" name="gga9131479d892136e4deb2387a1a125924ad22ce66ddc351e8b2b96b502862f9d37"></a>MOTOR_120DEG_SENSORLESS_FIXED_ERROR_DISCONNECTION_DETECTION&#160;</td><td class="fielddoc"><p>Current value always 0A when duty outputs. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9131479d892136e4deb2387a1a125924a4f98f5a43b2b790da4904fac3bf720ee" name="gga9131479d892136e4deb2387a1a125924a4f98f5a43b2b790da4904fac3bf720ee"></a>MOTOR_120DEG_SENSORLESS_FIXED_ERROR_MTPA_INCORRECT&#160;</td><td class="fielddoc"><p>MTPA Parameters incorrect error. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9131479d892136e4deb2387a1a125924a9abcea4731511d56d5a3fdd16e6a95de" name="gga9131479d892136e4deb2387a1a125924a9abcea4731511d56d5a3fdd16e6a95de"></a>MOTOR_120DEG_SENSORLESS_FIXED_ERROR_FLUX_WEAKENING&#160;</td><td class="fielddoc"><p>Flux weakening error. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9131479d892136e4deb2387a1a125924a60b3f25f6ee7dda463498ecc886da0f7" name="gga9131479d892136e4deb2387a1a125924a60b3f25f6ee7dda463498ecc886da0f7"></a>MOTOR_120DEG_SENSORLESS_FIXED_ERROR_UNKNOWN&#160;</td><td class="fielddoc"><p>Does not exist error. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gae01c334d037a373bf45a1761c26c80a9" name="gae01c334d037a373bf45a1761c26c80a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae01c334d037a373bf45a1761c26c80a9">&#9670;&#160;</a></span>motor_120deg_sensorless_fixed_conduction_type_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#gae01c334d037a373bf45a1761c26c80a9">motor_120deg_sensorless_fixed_conduction_type_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggae01c334d037a373bf45a1761c26c80a9a50ac227c71710e8b6707cbcb731e625a" name="ggae01c334d037a373bf45a1761c26c80a9a50ac227c71710e8b6707cbcb731e625a"></a>MOTOR_120DEG_SENSORLESS_FIXED_CONDUCTION_TYPE_FIRST60&#160;</td><td class="fielddoc"><p>First 60 degree PWM. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae01c334d037a373bf45a1761c26c80a9a0c9315bac8111d6d3948f33978db3c8e" name="ggae01c334d037a373bf45a1761c26c80a9a0c9315bac8111d6d3948f33978db3c8e"></a>MOTOR_120DEG_SENSORLESS_FIXED_CONDUCTION_TYPE_COMPLEMENTARY&#160;</td><td class="fielddoc"><p>Complementary first 60 degree PWM. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga70e6f4a0322ccc061372f3727102cc72" name="ga70e6f4a0322ccc061372f3727102cc72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga70e6f4a0322ccc061372f3727102cc72">&#9670;&#160;</a></span>motor_120deg_sensorless_fixed_status_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#ga70e6f4a0322ccc061372f3727102cc72">motor_120deg_sensorless_fixed_status_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>120 control status </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga70e6f4a0322ccc061372f3727102cc72a454e00bfb7b9bbb5c392e6de23865fe8" name="gga70e6f4a0322ccc061372f3727102cc72a454e00bfb7b9bbb5c392e6de23865fe8"></a>MOTOR_120DEG_SENSORLESS_FIXED_STATUS_INACTIVE&#160;</td><td class="fielddoc"><p>120 control status inactive </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga70e6f4a0322ccc061372f3727102cc72ada1e7c6f47a71c1b6c496e4543b4b281" name="gga70e6f4a0322ccc061372f3727102cc72ada1e7c6f47a71c1b6c496e4543b4b281"></a>MOTOR_120DEG_SENSORLESS_FIXED_STATUS_ACTIVE&#160;</td><td class="fielddoc"><p>120 control status active </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga05cc1c4298f6d98195ff3384342ddd79" name="ga05cc1c4298f6d98195ff3384342ddd79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga05cc1c4298f6d98195ff3384342ddd79">&#9670;&#160;</a></span>motor_120deg_sensorless_fixed_run_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#ga05cc1c4298f6d98195ff3384342ddd79">motor_120deg_sensorless_fixed_run_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Run mode </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga05cc1c4298f6d98195ff3384342ddd79a74650af1ca94c5c44566cbab6a12f8c2" name="gga05cc1c4298f6d98195ff3384342ddd79a74650af1ca94c5c44566cbab6a12f8c2"></a>MOTOR_120DEG_SENSORLESS_FIXED_RUN_MODE_INIT&#160;</td><td class="fielddoc"><p>Run mode init. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga05cc1c4298f6d98195ff3384342ddd79a142fb10af5144431ab7077e40d774e84" name="gga05cc1c4298f6d98195ff3384342ddd79a142fb10af5144431ab7077e40d774e84"></a>MOTOR_120DEG_SENSORLESS_FIXED_RUN_MODE_BOOT&#160;</td><td class="fielddoc"><p>Run mode boot. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga05cc1c4298f6d98195ff3384342ddd79a92c7fe4746945f70104afdd0659e4c68" name="gga05cc1c4298f6d98195ff3384342ddd79a92c7fe4746945f70104afdd0659e4c68"></a>MOTOR_120DEG_SENSORLESS_FIXED_RUN_MODE_DRIVE&#160;</td><td class="fielddoc"><p>Run mode drive. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga4485051a8e33f251cd1ed18332975087" name="ga4485051a8e33f251cd1ed18332975087"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4485051a8e33f251cd1ed18332975087">&#9670;&#160;</a></span>motor_120deg_sensorless_fixed_rotation_direction_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#ga4485051a8e33f251cd1ed18332975087">motor_120deg_sensorless_fixed_rotation_direction_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Rotation direction </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga4485051a8e33f251cd1ed18332975087a1b76f56061c23665613ec1c83b212112" name="gga4485051a8e33f251cd1ed18332975087a1b76f56061c23665613ec1c83b212112"></a>MOTOR_120DEG_SENSORLESS_FIXED_ROTATION_DIRECTION_CW&#160;</td><td class="fielddoc"><p>Clockwise. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4485051a8e33f251cd1ed18332975087ab5896c327c4f26430ee022d047399dd7" name="gga4485051a8e33f251cd1ed18332975087ab5896c327c4f26430ee022d047399dd7"></a>MOTOR_120DEG_SENSORLESS_FIXED_ROTATION_DIRECTION_CCW&#160;</td><td class="fielddoc"><p>Counter clockwise. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4485051a8e33f251cd1ed18332975087aeadfb11fa54e83b2e7199ffc5b4c073c" name="gga4485051a8e33f251cd1ed18332975087aeadfb11fa54e83b2e7199ffc5b4c073c"></a>MOTOR_120DEG_SENSORLESS_FIXED_ROTATION_DIRECTION_MAX&#160;</td><td class="fielddoc"><p>Maximum value. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gaff2969366052f2a685a503eb586ffd71" name="gaff2969366052f2a685a503eb586ffd71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaff2969366052f2a685a503eb586ffd71">&#9670;&#160;</a></span>motor_120deg_sensorless_fixed_speed_ref_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#gaff2969366052f2a685a503eb586ffd71">motor_120deg_sensorless_fixed_speed_ref_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Speed reference status </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaff2969366052f2a685a503eb586ffd71a52888dfbeeca78ae90d7648c02b50bff" name="ggaff2969366052f2a685a503eb586ffd71a52888dfbeeca78ae90d7648c02b50bff"></a>MOTOR_120DEG_SENSORLESS_FIXED_SPEED_REF_ZERO_CONST&#160;</td><td class="fielddoc"><p>Speed reference zero const. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaff2969366052f2a685a503eb586ffd71aacbfe9732d64b9cb16c479ac8f9591be" name="ggaff2969366052f2a685a503eb586ffd71aacbfe9732d64b9cb16c479ac8f9591be"></a>MOTOR_120DEG_SENSORLESS_FIXED_SPEED_REF_OPENLOOP_1&#160;</td><td class="fielddoc"><p>Speed reference openloop 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaff2969366052f2a685a503eb586ffd71a345e4597c7db8ca92723c00c19944e6d" name="ggaff2969366052f2a685a503eb586ffd71a345e4597c7db8ca92723c00c19944e6d"></a>MOTOR_120DEG_SENSORLESS_FIXED_SPEED_REF_OPENLOOP_2&#160;</td><td class="fielddoc"><p>Speed reference openloop 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaff2969366052f2a685a503eb586ffd71a92967400888eb5c50f6a17608486330c" name="ggaff2969366052f2a685a503eb586ffd71a92967400888eb5c50f6a17608486330c"></a>MOTOR_120DEG_SENSORLESS_FIXED_SPEED_REF_OPENLOOP_3&#160;</td><td class="fielddoc"><p>Speed reference openloop 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaff2969366052f2a685a503eb586ffd71ab578cc8fab98b9e2c8308bb829b309dd" name="ggaff2969366052f2a685a503eb586ffd71ab578cc8fab98b9e2c8308bb829b309dd"></a>MOTOR_120DEG_SENSORLESS_FIXED_SPEED_REF_CHANGE&#160;</td><td class="fielddoc"><p>Speed reference change. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gaae82bd8e7a077a33943488926f7d90ec" name="gaae82bd8e7a077a33943488926f7d90ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaae82bd8e7a077a33943488926f7d90ec">&#9670;&#160;</a></span>motor_120deg_sensorless_fixed_voltage_ref_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#gaae82bd8e7a077a33943488926f7d90ec">motor_120deg_sensorless_fixed_voltage_ref_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Voltage reference status </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaae82bd8e7a077a33943488926f7d90eca35dbfb27c3359b251486b38968ade94d" name="ggaae82bd8e7a077a33943488926f7d90eca35dbfb27c3359b251486b38968ade94d"></a>MOTOR_120DEG_SENSORLESS_FIXED_VOLTAGE_REF_ZERO_CONST&#160;</td><td class="fielddoc"><p>Voltage reference zero const. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaae82bd8e7a077a33943488926f7d90ecacbfe4a427d595774d6cd0c87612c11c3" name="ggaae82bd8e7a077a33943488926f7d90ecacbfe4a427d595774d6cd0c87612c11c3"></a>MOTOR_120DEG_SENSORLESS_FIXED_VOLTAGE_REF_UP&#160;</td><td class="fielddoc"><p>Voltage reference up. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaae82bd8e7a077a33943488926f7d90eca15ed88d9730da834bdd06ec9c5c7d056" name="ggaae82bd8e7a077a33943488926f7d90eca15ed88d9730da834bdd06ec9c5c7d056"></a>MOTOR_120DEG_SENSORLESS_FIXED_VOLTAGE_REF_CONST&#160;</td><td class="fielddoc"><p>Voltage reference const. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaae82bd8e7a077a33943488926f7d90eca078aff2059cf12a57a5e32165d7138bb" name="ggaae82bd8e7a077a33943488926f7d90eca078aff2059cf12a57a5e32165d7138bb"></a>MOTOR_120DEG_SENSORLESS_FIXED_VOLTAGE_REF_OPENLOOP&#160;</td><td class="fielddoc"><p>Voltage reference opneloop. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaae82bd8e7a077a33943488926f7d90eca8a1acdeda25f538774421077d5e2d522" name="ggaae82bd8e7a077a33943488926f7d90eca8a1acdeda25f538774421077d5e2d522"></a>MOTOR_120DEG_SENSORLESS_FIXED_VOLTAGE_REF_PI_OUTPUT&#160;</td><td class="fielddoc"><p>Voltage reference pi output. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gababa86f0b965a5b0e3737a45d15b5b8e" name="gababa86f0b965a5b0e3737a45d15b5b8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gababa86f0b965a5b0e3737a45d15b5b8e">&#9670;&#160;</a></span>motor_120deg_sensorless_fixed_pattern_change_flag_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#gababa86f0b965a5b0e3737a45d15b5b8e">motor_120deg_sensorless_fixed_pattern_change_flag_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Pattern change </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggababa86f0b965a5b0e3737a45d15b5b8eaeb28f9cf977c92b7ee2b738682940ecf" name="ggababa86f0b965a5b0e3737a45d15b5b8eaeb28f9cf977c92b7ee2b738682940ecf"></a>MOTOR_120DEG_SENSORLESS_FIXED_PATTERN_CHANGE_FLAG_CLEAR&#160;</td><td class="fielddoc"><p>Initial parameter. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggababa86f0b965a5b0e3737a45d15b5b8eac599ae2cdf935560c5d76c74ffc3d16e" name="ggababa86f0b965a5b0e3737a45d15b5b8eac599ae2cdf935560c5d76c74ffc3d16e"></a>MOTOR_120DEG_SENSORLESS_FIXED_PATTERN_CHANGE_FLAG_SET&#160;</td><td class="fielddoc"><p>Voltage pattern change. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="gab56abb49627eb32ca66823139f9f9823" name="gab56abb49627eb32ca66823139f9f9823"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab56abb49627eb32ca66823139f9f9823">&#9670;&#160;</a></span>RM_MOTOR_120DEG_SENSORLESS_FIXED_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_120DEG_SENSORLESS_FIXED_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#gaf61a0f93747ec53648bcefb4ce86c31e">motor_algorithm_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#structmotor__algorithm__cfg__t">motor_algorithm_cfg_t</a> const *const</td>          <td class="paramname"><span class="paramname"><em>p_cfg</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Opens and configures the 120-degree sensorless motor module. Implements <a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#a434d03e998e84f83ab8040a6f9c439d6">motor_algorithm_api_t::open</a>. </p>
+<p>Example: </p><div class="fragment"><div class="line"> </div>
+<div class="line">    <span class="comment">/* Initializes the motor 120deg sensorless module. This also opens the motor hal driver and starts the speed</span></div>
+<div class="line"><span class="comment">     * cyclic timer and the speed calculation timer. */</span></div>
+<div class="line">    err = <a class="code hl_function" href="#gab56abb49627eb32ca66823139f9f9823">RM_MOTOR_120DEG_SENSORLESS_FIXED_Open</a>(&amp;g_motor_120deg_sensorless_ctrl, &amp;g_motor_120deg_sensorless_cfg);</div>
+<div class="line">    handle_error(err);</div>
+<div class="line"> </div>
+</div><!-- fragment --><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to the configuration.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Motor 120 driver successfully configured. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer, or one or more configuration options is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>Module is already open. This module can only be opened once. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Input parameter error. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga4d41e6df5a050c877621ec9a38905964" name="ga4d41e6df5a050c877621ec9a38905964"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4d41e6df5a050c877621ec9a38905964">&#9670;&#160;</a></span>RM_MOTOR_120DEG_SENSORLESS_FIXED_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_120DEG_SENSORLESS_FIXED_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#gaf61a0f93747ec53648bcefb4ce86c31e">motor_algorithm_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Closes the 120-degree sensorless motor module. Implements <a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#a2aad40417396f4c7256137a9ce4dd864">motor_algorithm_api_t::close</a>. </p>
+<p>Example: </p><div class="fragment"><div class="line"> </div>
+<div class="line">    <span class="comment">/* Close the motor 120deg sensorless module. This also closes the hal driver and the timers. */</span></div>
+<div class="line">    err = <a class="code hl_function" href="#ga4d41e6df5a050c877621ec9a38905964">RM_MOTOR_120DEG_SENSORLESS_FIXED_Close</a>(&amp;g_motor_120deg_sensorless_ctrl);</div>
+<div class="line">    handle_error(err);</div>
+<div class="line"> </div>
+</div><!-- fragment --><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the control block.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully closed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaa159996c9fe3b0449b37fc72f2682a99" name="gaa159996c9fe3b0449b37fc72f2682a99"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa159996c9fe3b0449b37fc72f2682a99">&#9670;&#160;</a></span>RM_MOTOR_120DEG_SENSORLESS_FIXED_Run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_120DEG_SENSORLESS_FIXED_Run </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#gaf61a0f93747ec53648bcefb4ce86c31e">motor_algorithm_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Run motor (Start motor rotation). Implements <a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#a7b03a2207c88100ba17f784f57ed5124">motor_algorithm_api_t::run</a>. </p>
+<p>Example: </p><div class="fragment"><div class="line"> </div>
+<div class="line">    <span class="comment">/* Start the motor rotation. */</span></div>
+<div class="line">    err = <a class="code hl_function" href="#gaa159996c9fe3b0449b37fc72f2682a99">RM_MOTOR_120DEG_SENSORLESS_FIXED_Run</a>(&amp;g_motor_120deg_sensorless_ctrl);</div>
+<div class="line">    handle_error(err);</div>
+<div class="line"> </div>
+</div><!-- fragment --><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the control block.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Motor rotation started successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga9d01f555105fb3748f49aab18d4549ad" name="ga9d01f555105fb3748f49aab18d4549ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9d01f555105fb3748f49aab18d4549ad">&#9670;&#160;</a></span>RM_MOTOR_120DEG_SENSORLESS_FIXED_Stop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_120DEG_SENSORLESS_FIXED_Stop </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#gaf61a0f93747ec53648bcefb4ce86c31e">motor_algorithm_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Stop motor (Stop motor rotation). Implements <a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#a00400f0c6052658466dc04921befc97e">motor_algorithm_api_t::stop</a>. </p>
+<p>Example: </p><div class="fragment"><div class="line"> </div>
+<div class="line">            <span class="comment">/* Stop the motor on error. */</span></div>
+<div class="line">            err = <a class="code hl_function" href="#ga9d01f555105fb3748f49aab18d4549ad">RM_MOTOR_120DEG_SENSORLESS_FIXED_Stop</a>(&amp;g_motor_120deg_sensorless_ctrl);</div>
+<div class="line">            handle_error(err);</div>
+<div class="line"> </div>
+</div><!-- fragment --><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the control block.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Motor rotation stopped successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga47258ca928062ebcad99c99ab27aaed4" name="ga47258ca928062ebcad99c99ab27aaed4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga47258ca928062ebcad99c99ab27aaed4">&#9670;&#160;</a></span>RM_MOTOR_120DEG_SENSORLESS_FIXED_Reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_120DEG_SENSORLESS_FIXED_Reset </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#gaf61a0f93747ec53648bcefb4ce86c31e">motor_algorithm_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reset variables of motor sensorless 120 detection module. Implements <a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#af53bcfb8a63b5d84792a8c6e3cd31ba3">motor_algorithm_api_t::reset</a>. </p>
+<p>Example: </p><div class="fragment"><div class="line"> </div>
+<div class="line">            <span class="comment">/* Clear the error information and the control state. */</span></div>
+<div class="line">            err = <a class="code hl_function" href="#ga47258ca928062ebcad99c99ab27aaed4">RM_MOTOR_120DEG_SENSORLESS_FIXED_Reset</a>(&amp;g_motor_120deg_sensorless_ctrl);</div>
+<div class="line">            handle_error(err);</div>
+<div class="line"> </div>
+</div><!-- fragment --><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the control block.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully reset. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga3d41861b6c0b90feef22882579d3013c" name="ga3d41861b6c0b90feef22882579d3013c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3d41861b6c0b90feef22882579d3013c">&#9670;&#160;</a></span>RM_MOTOR_120DEG_SENSORLESS_FIXED_WaitStopFlagGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_120DEG_SENSORLESS_FIXED_WaitStopFlagGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#gaf61a0f93747ec53648bcefb4ce86c31e">motor_algorithm_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *const</td>          <td class="paramname"><span class="paramname"><em>p_flag</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get wait stop flag. This API is specific to this module and is not part of <a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#structmotor__algorithm__api__t">motor_algorithm_api_t</a>. </p>
+<p>Example: </p><div class="fragment"><div class="line"> </div>
+<div class="line">            <span class="comment">/* Wait until the motor has stopped. The module clears the flag when the neutral point voltage falls</span></div>
+<div class="line"><span class="comment">             * below the configured stop BEMF level. */</span></div>
+<div class="line">            <span class="keywordflow">do</span></div>
+<div class="line">            {</div>
+<div class="line">                err = <a class="code hl_function" href="#ga3d41861b6c0b90feef22882579d3013c">RM_MOTOR_120DEG_SENSORLESS_FIXED_WaitStopFlagGet</a>(&amp;g_motor_120deg_sensorless_ctrl, &amp;wait_stop);</div>
+<div class="line">                handle_error(err);</div>
+<div class="line">            } <span class="keywordflow">while</span> (MOTOR_FUNDLIB_FLAG_SET == wait_stop);</div>
+<div class="line"> </div>
+</div><!-- fragment --><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the control block. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_flag</td><td>Pointer to the wait-stop flag.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Wait-stop flag retrieved successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Input parameter error. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga07e8d0786e0ef12151b772c3e17667c7" name="ga07e8d0786e0ef12151b772c3e17667c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga07e8d0786e0ef12151b772c3e17667c7">&#9670;&#160;</a></span>RM_MOTOR_120DEG_SENSORLESS_FIXED_ControlModeGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_120DEG_SENSORLESS_FIXED_ControlModeGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#gaf61a0f93747ec53648bcefb4ce86c31e">motor_algorithm_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#ga8c52c3212282d11bdc4e0919737382c3">motor_algorithm_control_mode_t</a> *</td>          <td class="paramname"><span class="paramname"><em>p_control_mode</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gets the motor control mode. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the control block. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_control_mode</td><td>Pointer to receive the control mode.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga4b013f47c170e5a3a0950c2d55d64124" name="ga4b013f47c170e5a3a0950c2d55d64124"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4b013f47c170e5a3a0950c2d55d64124">&#9670;&#160;</a></span>RM_MOTOR_120DEG_SENSORLESS_FIXED_ControlModeSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_120DEG_SENSORLESS_FIXED_ControlModeSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#gaf61a0f93747ec53648bcefb4ce86c31e">motor_algorithm_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#ga8c52c3212282d11bdc4e0919737382c3">motor_algorithm_control_mode_t</a></td>          <td class="paramname"><span class="paramname"><em>control_mode</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the motor control mode. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">control_mode</td><td>Motor control mode to set.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga8df12588156541a67a613b9b150edcc3" name="ga8df12588156541a67a613b9b150edcc3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8df12588156541a67a613b9b150edcc3">&#9670;&#160;</a></span>RM_MOTOR_120DEG_SENSORLESS_FIXED_StatusGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_120DEG_SENSORLESS_FIXED_StatusGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#gaf61a0f93747ec53648bcefb4ce86c31e">motor_algorithm_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *const</td>          <td class="paramname"><span class="paramname"><em>p_status</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gets the motor status. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the control block. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_status</td><td>Pointer to receive the motor status.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga243e3b02ef3d52a7a4fc47a6a2ca0914" name="ga243e3b02ef3d52a7a4fc47a6a2ca0914"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga243e3b02ef3d52a7a4fc47a6a2ca0914">&#9670;&#160;</a></span>RM_MOTOR_120DEG_SENSORLESS_FIXED_ParameterUpdate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_120DEG_SENSORLESS_FIXED_ParameterUpdate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#gaf61a0f93747ec53648bcefb4ce86c31e">motor_algorithm_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#structmotor__algorithm__cfg__t">motor_algorithm_cfg_t</a> const *const</td>          <td class="paramname"><span class="paramname"><em>p_cfg</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Update the parameters of sensorless 120 detection module. Implements <a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#a265ddabf1816057429dabc375fa1c6d7">motor_algorithm_api_t::parameterUpdate</a>. </p>
+<p>Example: </p><div class="fragment"><div class="line"> </div>
+<div class="line">        <span class="comment">/* Apply a changed configuration (for example a new carrier period or free run timer frequency). */</span></div>
+<div class="line">        err =</div>
+<div class="line">            <a class="code hl_function" href="#ga243e3b02ef3d52a7a4fc47a6a2ca0914">RM_MOTOR_120DEG_SENSORLESS_FIXED_ParameterUpdate</a>(&amp;g_motor_120deg_sensorless_ctrl,</div>
+<div class="line">                                                             &amp;g_motor_120deg_sensorless_cfg);</div>
+<div class="line">        handle_error(err);</div>
+<div class="line"> </div>
+</div><!-- fragment --><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the control block. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_cfg</td><td>Pointer to the updated configuration.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully data was updated. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Input parameter error. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gae6d660dd88b9bad93e5ef9e0e62c6152" name="gae6d660dd88b9bad93e5ef9e0e62c6152"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae6d660dd88b9bad93e5ef9e0e62c6152">&#9670;&#160;</a></span>RM_MOTOR_120DEG_SENSORLESS_FIXED_ErrorGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_120DEG_SENSORLESS_FIXED_ErrorGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___a_l_g_o_r_i_t_h_m___a_p_i.html#gaf61a0f93747ec53648bcefb4ce86c31e">motor_algorithm_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t *</td>          <td class="paramname"><span class="paramname"><em>p_error_flags</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gets the motor error flags. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the control block. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_error_flags</td><td>Pointer to the error flags to update.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_POINTER</td><td>Null error flag pointer. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents"><ul class="page-outline" data-fsp-custom-page-outline>
+<li id="nav-header-func-members"><div class="item"><span class="arrow" style="padding-left: 0px"></span><a href="#header-func-members">Functions</a></div></li>
+<li id="nav-header-details"><div class="item"><span class="arrow" style="padding-left: 0px"></span><a href="#header-details">Detailed Description</a></div></li>
+<li id="nav-rm_motor_120deg_sensorless_fixed-overview"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#rm_motor_120deg_sensorless_fixed-overview">Overview</a></div></li>
+<li id="nav-rm_motor_120deg_sensorless_fixed-features"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#rm_motor_120deg_sensorless_fixed-features">Features</a></div></li>
+<li id="nav-rm_motor_120deg_sensorless_fixed-configuration"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#rm_motor_120deg_sensorless_fixed-configuration">Configuration</a></div></li>
+<li id="nav-build-time-configurations-for-rm_motor_120deg_sensorless_fixed"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#build-time-configurations-for-rm_motor_120deg_sensorless_fixed">Build Time Configurations for rm_motor_120deg_sensorless_fixed</a></div></li>
+<li id="nav-configurations-for-module_middleware_motor_algorithm_on_motor_120deg_sensorless"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#configurations-for-module_middleware_motor_algorithm_on_motor_120deg_sensorless">Configurations for Motor &gt; RAMP (Rapidly Adaptable Motor Control Platform) &gt; Motor 120-deg conduction control sensorless (rm_motor_120deg_sensorless_fixed)</a></div></li>
+<li id="nav-rm_motor_120deg_sensorless_fixed-build-time-configurations"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#rm_motor_120deg_sensorless_fixed-build-time-configurations">Build Time Configurations</a></div></li>
+<li id="nav-rm_motor_120deg_sensorless_fixed-clock-configuration"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#rm_motor_120deg_sensorless_fixed-clock-configuration">Clock Configuration</a></div></li>
+<li id="nav-rm_motor_120deg_sensorless_fixed-pin-configuration"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#rm_motor_120deg_sensorless_fixed-pin-configuration">Pin Configuration</a></div></li>
+<li id="nav-rm_motor_120deg_sensorless_fixed-usage_notes"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#rm_motor_120deg_sensorless_fixed-usage_notes">Usage Notes</a></div></li>
+<li id="nav-rm_motor_120deg_sensorless_fixed-dependencies"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#rm_motor_120deg_sensorless_fixed-dependencies">Module Dependencies</a></div></li>
+<li id="nav-rm_motor_120deg_sensorless_fixed-sequence"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#rm_motor_120deg_sensorless_fixed-sequence">Operating Sequence</a></div></li>
+<li id="nav-rm_motor_120deg_sensorless_fixed-run-modes"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#rm_motor_120deg_sensorless_fixed-run-modes">Run Modes</a></div></li>
+<li id="nav-rm_motor_120deg_sensorless_fixed-stopping"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#rm_motor_120deg_sensorless_fixed-stopping">Stopping the Motor</a></div></li>
+<li id="nav-rm_motor_120deg_sensorless_fixed-callback"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#rm_motor_120deg_sensorless_fixed-callback">Callback</a></div></li>
+<li id="nav-rm_motor_120deg_sensorless_fixed-error-handling"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#rm_motor_120deg_sensorless_fixed-error-handling">Error Handling</a></div></li>
+<li id="nav-rm_motor_120deg_sensorless_fixed-parameter-update"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#rm_motor_120deg_sensorless_fixed-parameter-update">Parameter Update</a></div></li>
+<li id="nav-rm_motor_120deg_sensorless_fixed-limitations"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#rm_motor_120deg_sensorless_fixed-limitations">Limitations</a></div></li>
+<li id="nav-rm_motor_120deg_sensorless_fixed-examples"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#rm_motor_120deg_sensorless_fixed-examples">Examples</a></div></li>
+<li id="nav-autotoc_md1237"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#autotoc_md1237">Motor 120deg Sensorless Basic Example</a></div></li>
+<li id="nav-autotoc_md1238"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#autotoc_md1238">Motor 120deg Sensorless Advanced Example</a></div></li>
+<li id="nav-header-nested-classes"><div class="item"><span class="arrow" style="padding-left: 0px"></span><a href="#header-nested-classes">Data Structures</a></div></li>
+<li id="nav-header-enum-members"><div class="item"><span class="arrow" style="padding-left: 0px"></span><a href="#header-enum-members">Enumerations</a></div></li>
+<li id="nav-header-inline_5Fclasses"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#header-inline_5Fclasses">Data Structure Documentation</a></div></li>
+<li id="nav-structmotor__120deg__sensorless__fixed__interface__cfg__t"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#structmotor__120deg__sensorless__fixed__interface__cfg__t">motor_120deg_sensorless_fixed_interface_cfg_t</a></div></li>
+<li id="nav-structmotor__120deg__sensorless__fixed__signals__ctrl__t"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#structmotor__120deg__sensorless__fixed__signals__ctrl__t">motor_120deg_sensorless_fixed_signals_ctrl_t</a></div></li>
+<li id="nav-structmotor__120deg__sensorless__fixed__extended__data__cfg__t"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#structmotor__120deg__sensorless__fixed__extended__data__cfg__t">motor_120deg_sensorless_fixed_extended_data_cfg_t</a></div></li>
+<li id="nav-structmotor__120deg__sensorless__fixed__extended__cfg__t"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#structmotor__120deg__sensorless__fixed__extended__cfg__t">motor_120deg_sensorless_fixed_extended_cfg_t</a></div></li>
+<li id="nav-structmotor__120deg__sensorless__fixed__instance__ctrl__t"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#structmotor__120deg__sensorless__fixed__instance__ctrl__t">motor_120deg_sensorless_fixed_instance_ctrl_t</a></div></li>
+<li id="nav-header-doc-enum-members"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#header-doc-enum-members">Enumeration Type Documentation</a></div></li>
+<li id="nav-ga3cb6ba8592947269d0eb7a24441f4073"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga3cb6ba8592947269d0eb7a24441f4073">motor_120deg_sensorless_fixed_draw_in_position_t</a></div></li>
+<li id="nav-ga9131479d892136e4deb2387a1a125924"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga9131479d892136e4deb2387a1a125924">motor_120deg_sensorless_fixed_error_t</a></div></li>
+<li id="nav-gae01c334d037a373bf45a1761c26c80a9"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#gae01c334d037a373bf45a1761c26c80a9">motor_120deg_sensorless_fixed_conduction_type_t</a></div></li>
+<li id="nav-ga70e6f4a0322ccc061372f3727102cc72"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga70e6f4a0322ccc061372f3727102cc72">motor_120deg_sensorless_fixed_status_t</a></div></li>
+<li id="nav-ga05cc1c4298f6d98195ff3384342ddd79"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga05cc1c4298f6d98195ff3384342ddd79">motor_120deg_sensorless_fixed_run_mode_t</a></div></li>
+<li id="nav-ga4485051a8e33f251cd1ed18332975087"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga4485051a8e33f251cd1ed18332975087">motor_120deg_sensorless_fixed_rotation_direction_t</a></div></li>
+<li id="nav-gaff2969366052f2a685a503eb586ffd71"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#gaff2969366052f2a685a503eb586ffd71">motor_120deg_sensorless_fixed_speed_ref_t</a></div></li>
+<li id="nav-gaae82bd8e7a077a33943488926f7d90ec"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#gaae82bd8e7a077a33943488926f7d90ec">motor_120deg_sensorless_fixed_voltage_ref_t</a></div></li>
+<li id="nav-gababa86f0b965a5b0e3737a45d15b5b8e"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#gababa86f0b965a5b0e3737a45d15b5b8e">motor_120deg_sensorless_fixed_pattern_change_flag_t</a></div></li>
+<li id="nav-header-doc-func-members"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#header-doc-func-members">Function Documentation</a></div></li>
+<li id="nav-gab56abb49627eb32ca66823139f9f9823"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#gab56abb49627eb32ca66823139f9f9823">RM_MOTOR_120DEG_SENSORLESS_FIXED_Open()</a></div></li>
+<li id="nav-ga4d41e6df5a050c877621ec9a38905964"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga4d41e6df5a050c877621ec9a38905964">RM_MOTOR_120DEG_SENSORLESS_FIXED_Close()</a></div></li>
+<li id="nav-gaa159996c9fe3b0449b37fc72f2682a99"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#gaa159996c9fe3b0449b37fc72f2682a99">RM_MOTOR_120DEG_SENSORLESS_FIXED_Run()</a></div></li>
+<li id="nav-ga9d01f555105fb3748f49aab18d4549ad"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga9d01f555105fb3748f49aab18d4549ad">RM_MOTOR_120DEG_SENSORLESS_FIXED_Stop()</a></div></li>
+<li id="nav-ga47258ca928062ebcad99c99ab27aaed4"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga47258ca928062ebcad99c99ab27aaed4">RM_MOTOR_120DEG_SENSORLESS_FIXED_Reset()</a></div></li>
+<li id="nav-ga3d41861b6c0b90feef22882579d3013c"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga3d41861b6c0b90feef22882579d3013c">RM_MOTOR_120DEG_SENSORLESS_FIXED_WaitStopFlagGet()</a></div></li>
+<li id="nav-ga07e8d0786e0ef12151b772c3e17667c7"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga07e8d0786e0ef12151b772c3e17667c7">RM_MOTOR_120DEG_SENSORLESS_FIXED_ControlModeGet()</a></div></li>
+<li id="nav-ga4b013f47c170e5a3a0950c2d55d64124"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga4b013f47c170e5a3a0950c2d55d64124">RM_MOTOR_120DEG_SENSORLESS_FIXED_ControlModeSet()</a></div></li>
+<li id="nav-ga8df12588156541a67a613b9b150edcc3"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga8df12588156541a67a613b9b150edcc3">RM_MOTOR_120DEG_SENSORLESS_FIXED_StatusGet()</a></div></li>
+<li id="nav-ga243e3b02ef3d52a7a4fc47a6a2ca0914"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga243e3b02ef3d52a7a4fc47a6a2ca0914">RM_MOTOR_120DEG_SENSORLESS_FIXED_ParameterUpdate()</a></div></li>
+<li id="nav-gae6d660dd88b9bad93e5ef9e0e62c6152"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#gae6d660dd88b9bad93e5ef9e0e62c6152">RM_MOTOR_120DEG_SENSORLESS_FIXED_ErrorGet()</a></div></li>
+</ul></div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.14.0-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+      <li class="footer">FSP Release v6.7.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+<script src="search/lunrclient.js"></script>
+</body>
+</html>

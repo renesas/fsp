@@ -11,23 +11,22 @@ var group___e_x_t_e_r_n_a_l___i_r_q___a_p_i =
       [ "trigger", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#ac9c027f165cdd6273959c0338cfb212d", null ],
       [ "clock_source_div", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#ada84d3b2cc9231ba2c74852da2723482", null ],
       [ "filter_enable", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#aa77181dcffe927e006c2ed112c1a62ad", null ],
-      [ "p_callback", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#ac8dadd8ef06c625a7b02c2eb06da7959", null ],
+      [ "p_callback", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#a8e59d5f37de73c54627db48b546f176f", null ],
       [ "p_context", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#abaa82577e1da25392f0c527661100263", null ],
       [ "p_extend", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#abce89fd1740fefc7c2d179ca751df78f", null ]
     ] ],
     [ "external_irq_api_t", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#structexternal__irq__api__t", [
-      [ "open", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#a639337eee77555b934cbf8238e0f8449", null ],
-      [ "enable", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#a9cb81e4b2d313458c747cdc401179a66", null ],
-      [ "disable", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#a6ecb5664f627d1b731a4fd0a74e5f2bc", null ],
-      [ "callbackSet", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#ae632875adf1c82d7344e212cd1fbb67a", null ],
-      [ "close", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#ad0c4d6063af093a3a19a63924aae61ac", null ]
+      [ "open", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#a65f4c838945387d5ecbd967facf125aa", null ],
+      [ "enable", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#a893c58e70366e023226370b51672040b", null ],
+      [ "disable", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#a4990a8577af29fa9ab7098be3de0864b", null ],
+      [ "callbackSet", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#a05fef49d8773bc10d747a90281477cc6", null ],
+      [ "close", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#a6da8831405ddb4e567f591418b698861", null ]
     ] ],
     [ "external_irq_instance_t", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#structexternal__irq__instance__t", [
       [ "p_ctrl", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#a7bf006f685a26836095b1660bf2eb263", null ],
       [ "p_cfg", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#ab32ad9ad3e7627390225d731f2834fd7", null ],
       [ "p_api", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#a1c64bba3bbf9346831933b4d70b3ae9c", null ]
     ] ],
-    [ "external_irq_ctrl_t", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#ga3dc909b21d5ebe0d1d671221e4190246", null ],
     [ "external_irq_trigger_t", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#ga2d1960d763da14da209e16fbb972d57c", [
       [ "EXTERNAL_IRQ_TRIGGER_FALLING", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#gga2d1960d763da14da209e16fbb972d57ca844b8e1d71f072e3851ae09cb35f4446", null ],
       [ "EXTERNAL_IRQ_TRIGGER_RISING", "group___e_x_t_e_r_n_a_l___i_r_q___a_p_i.html#gga2d1960d763da14da209e16fbb972d57ca2807fd02e94df49de80d4a98d377294b", null ],

@@ -8,20 +8,19 @@ var group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i =
       [ "p_extend", "group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i.html#afb05e465697d8b795369cdee6c87efb4", null ]
     ] ],
     [ "rm_mesh_bearer_platform_api_t", "group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i.html#structrm__mesh__bearer__platform__api__t", [
-      [ "open", "group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i.html#ae0aa6cb94cad1d617ba80167ff930383", null ],
-      [ "close", "group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i.html#a72f908befd0373c4c8bb02f07ae21254", null ],
-      [ "setScanResponseData", "group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i.html#afc12c1bd4cbfee4577b5578a3d8fe4b7", null ],
-      [ "connect", "group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i.html#a2740da1a184d102491145d162d55f1e4", null ],
-      [ "discoverService", "group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i.html#a8e773ea958a9c8353715150035de275e", null ],
-      [ "configureNotification", "group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i.html#aa2d366d2f37011bc9bb84cdff78a2fac", null ],
-      [ "disconnect", "group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i.html#a3108cae8f1ff11e1e44ee1d21427d2a1", null ]
+      [ "open", "group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i.html#ad27fd182e076c87f3e1b76e1682dd070", null ],
+      [ "close", "group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i.html#a6e085331f4211363bd3e65324eb0e6a0", null ],
+      [ "setScanResponseData", "group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i.html#ab2c96b06e263cbbb5eca03dcf1e65c11", null ],
+      [ "connect", "group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i.html#a9ee3ad18d55a62c7537df7b9aa0ee834", null ],
+      [ "discoverService", "group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i.html#ab38af92417251a92f97b2f5a8a42b73b", null ],
+      [ "configureNotification", "group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i.html#a429cafc7f1ca2b82b17b61022d120b5d", null ],
+      [ "disconnect", "group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i.html#a31c87042438c8a3050a9590ef23a0758", null ]
     ] ],
     [ "rm_mesh_bearer_platform_instance_t", "group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i.html#structrm__mesh__bearer__platform__instance__t", [
       [ "p_ctrl", "group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i.html#acf80c636b94cc095267332992f282247", null ],
       [ "p_cfg", "group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i.html#a8e579b836fbb64fab2df8c87ae016442", null ],
       [ "p_api", "group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i.html#aa932b20071cd832a1e42b456eab72437", null ]
     ] ],
-    [ "rm_mesh_bearer_platform_ctrl_t", "group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i.html#ga7a4b03d5f35d181261705b8cef38b971", null ],
     [ "rm_mesh_bearer_platform_device_address_type_t", "group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i.html#ga3fec278ae2e38fcc1149fb83c342e739", [
       [ "RM_MESH_BEARER_PLATFORM_DEVICE_ADDRESS_TYPE_PUBLIC", "group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i.html#gga3fec278ae2e38fcc1149fb83c342e739a069802d11fe69ff2a154e97838a4a30d", null ],
       [ "RM_MESH_BEARER_PLATFORM_DEVICE_ADDRESS_TYPE_RANDOM", "group___r_m___m_e_s_h___b_e_a_r_e_r___p_l_a_t_f_o_r_m___a_p_i.html#gga3fec278ae2e38fcc1149fb83c342e739a3ced5ad0534b1f5089fcf4a15f1dc4c7", null ]

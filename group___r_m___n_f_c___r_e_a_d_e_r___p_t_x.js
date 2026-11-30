@@ -1,10 +1,46 @@
 var group___r_m___n_f_c___r_e_a_d_e_r___p_t_x =
 [
-    [ "nfc_reader_ptx_native_tag_read_params_t", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#unionnfc__reader__ptx__native__tag__read__params__t", null ],
-    [ "nfc_reader_ptx_native_tag_write_params_t", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#unionnfc__reader__ptx__native__tag__write__params__t", null ],
-    [ "nfc_reader_ptx_native_tag_select_params_t", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#unionnfc__reader__ptx__native__tag__select__params__t", null ],
-    [ "nfc_reader_ptx_native_tag_lock_params_t", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#unionnfc__reader__ptx__native__tag__lock__params__t", null ],
-    [ "nfc_reader_ptx_native_tag_sleep_params_t", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#unionnfc__reader__ptx__native__tag__sleep__params__t", null ],
+    [ "nfc_reader_ptx_native_tag_read_params_t", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#unionnfc__reader__ptx__native__tag__read__params__t", [
+      [ "t2t_block_number", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#a2f3b136f13914ee8e703bb60d12e839a", null ],
+      [ "t3t_service_info", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#ab9317163e64af9fead911cca97ad9bbd", null ],
+      [ "t3t_block_info", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#af4815fa115d8f32c9649acf1df36e232", null ],
+      [ "t3t_nfcid2", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#ad0f2571eb4db5757068e40332d810dc5", null ],
+      [ "t3t_nfcid2_len", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#a9a63b7d272968a736ea99913f7b25b79", null ],
+      [ "t4t_file_offset", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#a08924409254f271e3f35bbb9819ee707", null ],
+      [ "t4t_data_num_bytes", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#a030fcba8eb3d8307454d3867365a9f5d", null ],
+      [ "t5t_option_flag", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#ae89621e8fcd6c68abe34f2a5873ebb91", null ],
+      [ "t5t_block_number", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#aa994673272ee3ea335edc7e7a70ebf13", null ],
+      [ "t5t_num_blocks", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#ab7dcbc0b5bfc6abf4c82ffb0ab31e888", null ]
+    ] ],
+    [ "nfc_reader_ptx_native_tag_write_params_t", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#unionnfc__reader__ptx__native__tag__write__params__t", [
+      [ "t2t_block_number", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#af2ca015af156c6ce33f9c7dad63ac63d", null ],
+      [ "t3t_service_info", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#afcd9932675bfdf48f7abd33a0d31e0b1", null ],
+      [ "t3t_block_info", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#af0b2a6d26497a8541615a2c83f533552", null ],
+      [ "t3t_nfcid2", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#a97ea585fe18a7bc53989fa07b97f2775", null ],
+      [ "t3t_nfcid2_len", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#ad5a296e776e32d490b1bccc3b9c46c4a", null ],
+      [ "t4t_file_offset", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#a5a4e3b8ce7540b505789094a9ab6c1f5", null ],
+      [ "t5t_block_number", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#a72522d39d6fefacbf0d43de7209651a0", null ],
+      [ "t5t_option_flag", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#afb20ffd2103c90860b8e2ce92062f598", null ]
+    ] ],
+    [ "nfc_reader_ptx_native_tag_select_params_t", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#unionnfc__reader__ptx__native__tag__select__params__t", [
+      [ "t2t_sector_number", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#a0a8b208a4ea555cc5dcfbf31207e7636", null ],
+      [ "t4t_file_offset", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#a93f60632864f40f1cd8461188ef21700", null ],
+      [ "t4t_apdu_byte_1", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#af05b7b24818b5954b9c78ab9f714ebb8", null ],
+      [ "t4t_apdu_byte_2", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#ae8671a2ef24c675ee75fb863f63aabb8", null ],
+      [ "t4t_expected_len", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#a9f41af9cbfa440f0babd3b25c521139c", null ],
+      [ "t5t_option_flag", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#a8137cdb1938db9d84978b0b9d5c13a19", null ],
+      [ "t5t_uid", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#af49d3b8aad64c869b21c36d7c8e08c9f", null ],
+      [ "t5t_uid_len", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#af870d8132ab0a487fd172e951f322567", null ]
+    ] ],
+    [ "nfc_reader_ptx_native_tag_lock_params_t", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#unionnfc__reader__ptx__native__tag__lock__params__t", [
+      [ "t5t_option_flag", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#aaaf50b2bde532b64a784dabb56ba1f03", null ],
+      [ "t5t_block_number", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#a495630a59312be6854b1dafdf94bc918", null ]
+    ] ],
+    [ "nfc_reader_ptx_native_tag_sleep_params_t", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#unionnfc__reader__ptx__native__tag__sleep__params__t", [
+      [ "t5t_option_flag", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#a6e69c4bdb7cc9d7cc82577c47acb0208", null ],
+      [ "t5t_uid", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#a2fa1d6f0861d370f9ff959c5bcfeef95", null ],
+      [ "t5t_uid_len", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#a79b151cf52a494a09d4183b065ffe5b1", null ]
+    ] ],
     [ "nfc_reader_ptx_data_info_t", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#structnfc__reader__ptx__data__info__t", [
       [ "p_tx_buf", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#a388504e284623a46e963bd7a81b0acee", null ],
       [ "tx_length", "group___r_m___n_f_c___r_e_a_d_e_r___p_t_x.html#a0f2131e513e9887ad1e7bfc1e5ccd7b6", null ],

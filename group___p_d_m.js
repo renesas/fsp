@@ -26,9 +26,6 @@ var group___p_d_m =
       [ "overvoltage_detection_lower_limit", "group___p_d_m.html#afd360fdbe979a72620ce845f137a4390", null ],
       [ "overvoltage_detection_upper_limit", "group___p_d_m.html#ab9e18bf68240ab5a3ddf4cc59a1fafb2", null ]
     ] ],
-    [ "PDM_NUM_HPF_COEFFICIENT_H", "group___p_d_m.html#gad8832e264190f14e85f9e853da1f6880", null ],
-    [ "PDM_NUM_COMPENSATION_FILTER_COEFFICIENT_H", "group___p_d_m.html#ga8f01406148d312d413280b8ef071188e", null ],
-    [ "PDM_NUM_LPF_FILTER_COEFFICIENT_H1", "group___p_d_m.html#ga62eeb36bfda104c7d1fdf247663e19ba", null ],
     [ "pdm_clk_div_t", "group___p_d_m.html#ga2666e0193f3d484391172283f9532c71", [
       [ "PDM_CLOCK_DIV_2", "group___p_d_m.html#gga2666e0193f3d484391172283f9532c71a54c68c8a370a4d7e1a1a1e8c1f88bbf7", null ],
       [ "PDM_CLOCK_DIV_4", "group___p_d_m.html#gga2666e0193f3d484391172283f9532c71ac892e5ea2e5d37f3d7b04a8bf21a0fb1", null ],

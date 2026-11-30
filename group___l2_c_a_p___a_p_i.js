@@ -45,14 +45,6 @@ var group___l2_c_a_p___a_p_i =
       [ "param_len", "group___l2_c_a_p___a_p_i.html#a3e70719801a950ed03331458098a91fb", null ],
       [ "p_param", "group___l2_c_a_p___a_p_i.html#a7fff4af3cd9d7d4d118de9dc874b6b18", null ]
     ] ],
-    [ "BLE_L2CAP_MAX_CBFC_PSM", "group___l2_c_a_p___a_p_i.html#gad3b0d4bbee131214ad719860fc794347", null ],
-    [ "BLE_L2CAP_CF_RSP_SUCCESS", "group___l2_c_a_p___a_p_i.html#gae119bc5bca790d98e8894ee2acba89e9", null ],
-    [ "BLE_L2CAP_CF_RSP_RFSD_INSF_AUTH", "group___l2_c_a_p___a_p_i.html#gad0bfa8e38263d5e76ced5ac0ede0f4e2", null ],
-    [ "BLE_L2CAP_CF_RSP_RFSD_INSF_AUTRZ", "group___l2_c_a_p___a_p_i.html#gabef53fab2b679c82071ef78f0f332533", null ],
-    [ "BLE_L2CAP_CF_RSP_RFSD_INSF_ENC_KEY", "group___l2_c_a_p___a_p_i.html#ga3d68554738dc2eecf1b5b329b317b4c9", null ],
-    [ "BLE_L2CAP_CF_RSP_RFSD_INSF_ENC", "group___l2_c_a_p___a_p_i.html#gacf4ce2ea98f690bdaa53ada7b8e6a421", null ],
-    [ "BLE_L2CAP_CF_RSP_RFSD_UNAC_PARAM", "group___l2_c_a_p___a_p_i.html#gacb98c02de67e4484759886fb72001f5e", null ],
-    [ "ble_l2cap_cf_app_cb_t", "group___l2_c_a_p___a_p_i.html#gacf0bb80f1c897a2c7096ae83ca675dcf", null ],
     [ "e_r_ble_l2cap_cf_evt_t", "group___l2_c_a_p___a_p_i.html#ga762881ed36bad0a9982d324af15fe7b6", [
       [ "BLE_L2CAP_EVENT_CF_CONN_CNF", "group___l2_c_a_p___a_p_i.html#gga762881ed36bad0a9982d324af15fe7b6a88499e612b708478f1ee144a440addd0", null ],
       [ "BLE_L2CAP_EVENT_CF_CONN_IND", "group___l2_c_a_p___a_p_i.html#gga762881ed36bad0a9982d324af15fe7b6a1127d83bac403e345027ae010b4b5b7e", null ],

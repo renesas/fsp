@@ -13,19 +13,18 @@ var group___c_r_c___a_p_i =
       [ "p_extend", "group___c_r_c___a_p_i.html#aa38d898bb2b40f121ce3ec1b54bf921f", null ]
     ] ],
     [ "crc_api_t", "group___c_r_c___a_p_i.html#structcrc__api__t", [
-      [ "open", "group___c_r_c___a_p_i.html#ad1c70317b3a73fc3cb102e6c673111be", null ],
-      [ "close", "group___c_r_c___a_p_i.html#a7783105d71a3cf701d7928cba9585e6d", null ],
-      [ "crcResultGet", "group___c_r_c___a_p_i.html#a0c748a9f3b2eb21585c97e3493f285ac", null ],
-      [ "snoopEnable", "group___c_r_c___a_p_i.html#a4d4efcfb06b59c92801320f31e8f2eb7", null ],
-      [ "snoopDisable", "group___c_r_c___a_p_i.html#ab171c85217e275bda7426309bd832b02", null ],
-      [ "calculate", "group___c_r_c___a_p_i.html#ababb93aa2ede5ba3d5750bd3203ce7e3", null ]
+      [ "open", "group___c_r_c___a_p_i.html#a30958e06403e7a43dd5e91484dbbcfd8", null ],
+      [ "close", "group___c_r_c___a_p_i.html#a15b582c10e2bf9805fc895b72478f2f0", null ],
+      [ "crcResultGet", "group___c_r_c___a_p_i.html#ad1fdee0adace663760d9dce911cf2a4f", null ],
+      [ "snoopEnable", "group___c_r_c___a_p_i.html#aada7dca0b3338ef0d2054eed710e2f81", null ],
+      [ "snoopDisable", "group___c_r_c___a_p_i.html#ad2935eb60e31d43fd58dc1c281bd3673", null ],
+      [ "calculate", "group___c_r_c___a_p_i.html#afbe11af9f00254ed68d206abb6f9cdfe", null ]
     ] ],
     [ "crc_instance_t", "group___c_r_c___a_p_i.html#structcrc__instance__t", [
       [ "p_ctrl", "group___c_r_c___a_p_i.html#a43ca783a75a91815659195f46717b4ca", null ],
       [ "p_cfg", "group___c_r_c___a_p_i.html#aba878011b00301dd2d99582eda689dcd", null ],
       [ "p_api", "group___c_r_c___a_p_i.html#afbbb090a3e9cfa08f51cdd89a3389fac", null ]
     ] ],
-    [ "crc_ctrl_t", "group___c_r_c___a_p_i.html#ga4c9c5ebe6bb4522f76618993434459e0", null ],
     [ "crc_polynomial_t", "group___c_r_c___a_p_i.html#ga7daa8fa0df9f42a98afcf766a63d931d", [
       [ "CRC_POLYNOMIAL_CRC_8", "group___c_r_c___a_p_i.html#gga7daa8fa0df9f42a98afcf766a63d931da3743dfb69b7a6127e74de34390f3a55c", null ],
       [ "CRC_POLYNOMIAL_CRC_16", "group___c_r_c___a_p_i.html#gga7daa8fa0df9f42a98afcf766a63d931da6b5637781ae91033928a2e082c823465", null ],

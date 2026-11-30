@@ -15,7 +15,7 @@ var group___i2_s___a_p_i =
       [ "operating_mode", "group___i2_s___a_p_i.html#a1c7df5a6da68d0674188cdebab718154", null ],
       [ "p_transfer_tx", "group___i2_s___a_p_i.html#a80736c3738d04c17963b0e4f9c3c78be", null ],
       [ "p_transfer_rx", "group___i2_s___a_p_i.html#a873e09ad16ab7964557d2bf8300a596a", null ],
-      [ "p_callback", "group___i2_s___a_p_i.html#a2cd9890dd78c940bd0f8d3c172294f32", null ],
+      [ "p_callback", "group___i2_s___a_p_i.html#a69e222489c342006bdbf92531372a44b", null ],
       [ "p_context", "group___i2_s___a_p_i.html#a4240288c34f05c3d43d4eda6e5d78d89", null ],
       [ "p_extend", "group___i2_s___a_p_i.html#a049697580959c027b67cf167cd8e4cb8", null ],
       [ "rxi_ipl", "group___i2_s___a_p_i.html#ab3b0064e4f28e0f354b59e0a9fb6da9b", null ],
@@ -26,22 +26,21 @@ var group___i2_s___a_p_i =
       [ "int_irq", "group___i2_s___a_p_i.html#a0e0f9e4893c775c1317b19c01fb59cd0", null ]
     ] ],
     [ "i2s_api_t", "group___i2_s___a_p_i.html#structi2s__api__t", [
-      [ "open", "group___i2_s___a_p_i.html#a126cf17d3f087c894b25e519583e3c7a", null ],
-      [ "stop", "group___i2_s___a_p_i.html#a3a101cfd39c85cca163c5daf6bf29e34", null ],
-      [ "mute", "group___i2_s___a_p_i.html#ade8bbdbcd534fb6c85d54f770b851d5f", null ],
-      [ "write", "group___i2_s___a_p_i.html#a686e36c470790ae87da1ec6d3aee1058", null ],
-      [ "read", "group___i2_s___a_p_i.html#ae4d0afd7d33ccf206e4dc3ca5227ecd9", null ],
-      [ "writeRead", "group___i2_s___a_p_i.html#a0268adf9536947ac5cd8ac2795416a18", null ],
-      [ "statusGet", "group___i2_s___a_p_i.html#a1f88823bc677660a18881e9a348e6af0", null ],
-      [ "close", "group___i2_s___a_p_i.html#a8c2a70075e8e8b976cf1664f034cc68e", null ],
-      [ "callbackSet", "group___i2_s___a_p_i.html#abfa80234b4d0d03cc916ac431aa49527", null ]
+      [ "open", "group___i2_s___a_p_i.html#a47cf7f113edf1842798ca6a9803fabc5", null ],
+      [ "stop", "group___i2_s___a_p_i.html#a5e32076d5be798bcbbac2ad48ab8a02d", null ],
+      [ "mute", "group___i2_s___a_p_i.html#ac2042bfe5a9c8b2607fc31db91bd519d", null ],
+      [ "write", "group___i2_s___a_p_i.html#ab8918d608948c0c57c36a4b2102b6e01", null ],
+      [ "read", "group___i2_s___a_p_i.html#ac99c741e798a9cbca4b63c05e7eab0a2", null ],
+      [ "writeRead", "group___i2_s___a_p_i.html#a0c5435bd2f54b4b77a330ecb3f983396", null ],
+      [ "statusGet", "group___i2_s___a_p_i.html#aeca1cde723eaf37f0b71358cb44f0855", null ],
+      [ "close", "group___i2_s___a_p_i.html#ab9f7741a528422260d5e6397a3cf2e16", null ],
+      [ "callbackSet", "group___i2_s___a_p_i.html#ab33e8fdc4e3f69f5078a82004095ece7", null ]
     ] ],
     [ "i2s_instance_t", "group___i2_s___a_p_i.html#structi2s__instance__t", [
       [ "p_ctrl", "group___i2_s___a_p_i.html#a9128c9b63ece058379865192381d3324", null ],
       [ "p_cfg", "group___i2_s___a_p_i.html#a50a610c8f78c0a2e352e2a28eaff7c97", null ],
       [ "p_api", "group___i2_s___a_p_i.html#ad9909de3475a55565f042c3d44b9b72e", null ]
     ] ],
-    [ "i2s_ctrl_t", "group___i2_s___a_p_i.html#ga0fa2b29e32a127c3151b9da8b91e67d6", null ],
     [ "i2s_pcm_width_t", "group___i2_s___a_p_i.html#ga622c7c1c7f4e11569cedea578a839550", [
       [ "I2S_PCM_WIDTH_8_BITS", "group___i2_s___a_p_i.html#gga622c7c1c7f4e11569cedea578a839550ac918a2422a4c5c6f76c6cbe300897afe", null ],
       [ "I2S_PCM_WIDTH_16_BITS", "group___i2_s___a_p_i.html#gga622c7c1c7f4e11569cedea578a839550ad1babab280fd27fdc4d0d9b0e0303931", null ],

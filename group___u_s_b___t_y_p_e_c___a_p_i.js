@@ -21,17 +21,16 @@ var group___u_s_b___t_y_p_e_c___a_p_i =
       [ "p_extend", "group___u_s_b___t_y_p_e_c___a_p_i.html#a084556b39c79f4437f1c3803800eb5c4", null ]
     ] ],
     [ "usb_typec_api_t", "group___u_s_b___t_y_p_e_c___a_p_i.html#structusb__typec__api__t", [
-      [ "open", "group___u_s_b___t_y_p_e_c___a_p_i.html#a4cb190098c40134a75845ad0e2a16a47", null ],
-      [ "close", "group___u_s_b___t_y_p_e_c___a_p_i.html#a6c3b054ec4dedf015584fdb0a2fb26c9", null ],
-      [ "infoGet", "group___u_s_b___t_y_p_e_c___a_p_i.html#a503cdfe2eb44ba99be68a08f618114e9", null ],
-      [ "lowPowerModeSet", "group___u_s_b___t_y_p_e_c___a_p_i.html#a39399f29a2b8c6c307d6905fbdb3d309", null ]
+      [ "open", "group___u_s_b___t_y_p_e_c___a_p_i.html#a60acf65b3f068f55e410542f4f26605b", null ],
+      [ "close", "group___u_s_b___t_y_p_e_c___a_p_i.html#a1002901315eeb6028510582c885c04c4", null ],
+      [ "infoGet", "group___u_s_b___t_y_p_e_c___a_p_i.html#a45eec0b26210d0e34f80424d6483560f", null ],
+      [ "lowPowerModeSet", "group___u_s_b___t_y_p_e_c___a_p_i.html#a8ffd782fd2279969d057b0ea7715a43f", null ]
     ] ],
     [ "usb_typec_instance_t", "group___u_s_b___t_y_p_e_c___a_p_i.html#structusb__typec__instance__t", [
       [ "p_ctrl", "group___u_s_b___t_y_p_e_c___a_p_i.html#a96a84c1e19c6f4e082cb7f7f79b15ab7", null ],
       [ "p_cfg", "group___u_s_b___t_y_p_e_c___a_p_i.html#aa655018cdef840bcd700cd3563114905", null ],
       [ "p_api", "group___u_s_b___t_y_p_e_c___a_p_i.html#a26adbef51c7168e7c35fbea2d0dbda0f", null ]
     ] ],
-    [ "usb_typec_ctrl_t", "group___u_s_b___t_y_p_e_c___a_p_i.html#gad88f6369920ad2164f1816cd81ddbc34", null ],
     [ "usb_typec_mode_t", "group___u_s_b___t_y_p_e_c___a_p_i.html#gaa0c54c3c911dd9238e39549c9337fa4b", [
       [ "USB_TYPEC_MODE_SINK", "group___u_s_b___t_y_p_e_c___a_p_i.html#ggaa0c54c3c911dd9238e39549c9337fa4baa9db4fef282988bf513cd3903ee396cc", null ],
       [ "USB_TYPEC_MODE_USB20_ONLY_SINK", "group___u_s_b___t_y_p_e_c___a_p_i.html#ggaa0c54c3c911dd9238e39549c9337fa4ba4dca9677da99fdb506ec34a08389562d", null ]

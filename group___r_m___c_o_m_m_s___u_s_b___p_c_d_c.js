@@ -7,7 +7,7 @@ var group___r_m___c_o_m_m_s___u_s_b___p_c_d_c =
       [ "p_usb_args", "group___r_m___c_o_m_m_s___u_s_b___p_c_d_c.html#a109756d538b2f8712c797cfc680da856", null ],
       [ "ctrl_line_state", "group___r_m___c_o_m_m_s___u_s_b___p_c_d_c.html#a9487bd392e61587199c9b497d4dd655a", null ],
       [ "line_coding", "group___r_m___c_o_m_m_s___u_s_b___p_c_d_c.html#a52afbc0da68d67be4c7676d53abf37da", null ],
-      [ "p_callback", "group___r_m___c_o_m_m_s___u_s_b___p_c_d_c.html#a2eae5f84d89185b9e27484525f0b1703", null ],
+      [ "p_callback", "group___r_m___c_o_m_m_s___u_s_b___p_c_d_c.html#abf0bbc1d0a3a55ff6615ff629c83868a", null ],
       [ "p_context", "group___r_m___c_o_m_m_s___u_s_b___p_c_d_c.html#a4f78138f98a2433dea6f2d8855663b3b", null ]
     ] ],
     [ "RM_COMMS_USB_PCDC_Open", "group___r_m___c_o_m_m_s___u_s_b___p_c_d_c.html#gaad67d7010999cb88626b67a64fa0400c", null ],

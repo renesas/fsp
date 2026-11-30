@@ -26,13 +26,15 @@ var group___c_a_n___a_p_i =
       [ "channel", "group___c_a_n___a_p_i.html#a08080bddad2f04a8074b995da354f259", null ],
       [ "event", "group___c_a_n___a_p_i.html#a48fa3cf4c8c7e608c25ac8b907450096", null ],
       [ "error", "group___c_a_n___a_p_i.html#a39e131d3f8e8d6d8a14e9f248c1ac1e1", null ],
+      [ "mailbox", "group___c_a_n___a_p_i.html#a92b2bae44686b544b24fb9f05647ad01", null ],
+      [ "buffer", "group___c_a_n___a_p_i.html#afcdf519ec64cb3d4ce3603ec09b134db", null ],
       [ "p_context", "group___c_a_n___a_p_i.html#a65d574836e756cdd04577173d871816c", null ],
       [ "frame", "group___c_a_n___a_p_i.html#aa8706fd62e652e6582d3c9eb155fb610", null ]
     ] ],
     [ "can_cfg_t", "group___c_a_n___a_p_i.html#structcan__cfg__t", [
       [ "channel", "group___c_a_n___a_p_i.html#a12f266c39b851a037b4d30ae5661e46b", null ],
       [ "p_bit_timing", "group___c_a_n___a_p_i.html#a751918f74effc746b381a75c971af879", null ],
-      [ "p_callback", "group___c_a_n___a_p_i.html#a8e79eb818c5aca4f925f2323f52d08f1", null ],
+      [ "p_callback", "group___c_a_n___a_p_i.html#a1e3d2471e1fa720d809ae466d8f56a01", null ],
       [ "p_context", "group___c_a_n___a_p_i.html#a588b90f85a53d2ed50cd3ca0a637895d", null ],
       [ "p_extend", "group___c_a_n___a_p_i.html#a0715ca299b94eea0ef2843b99e0d32e5", null ],
       [ "ipl", "group___c_a_n___a_p_i.html#a31ab501a9df967965b8085592b4d2ba1", null ],
@@ -41,20 +43,19 @@ var group___c_a_n___a_p_i =
       [ "tx_irq", "group___c_a_n___a_p_i.html#ac495ac44fdee552f013eea5ba0e86b06", null ]
     ] ],
     [ "can_api_t", "group___c_a_n___a_p_i.html#structcan__api__t", [
-      [ "open", "group___c_a_n___a_p_i.html#a44ef1a1a3726114b30f228c54b0d44ce", null ],
-      [ "write", "group___c_a_n___a_p_i.html#a0dcc61e0202ace6d5b91665464415adc", null ],
-      [ "read", "group___c_a_n___a_p_i.html#af6c0a7c4a078f852e7c332369f8de9e2", null ],
-      [ "close", "group___c_a_n___a_p_i.html#a32ec8d31d80a709bae881f2e28d36d6c", null ],
-      [ "modeTransition", "group___c_a_n___a_p_i.html#a2271560e45069383ec6da7fdf738e5a8", null ],
-      [ "infoGet", "group___c_a_n___a_p_i.html#aba27908c89442250d365d4a44304e3c1", null ],
-      [ "callbackSet", "group___c_a_n___a_p_i.html#afad28fdec27d562eddb711773373eb03", null ]
+      [ "open", "group___c_a_n___a_p_i.html#a54fe898427e991259ebc610ab368c44b", null ],
+      [ "write", "group___c_a_n___a_p_i.html#adb06d1ed27b35d80ccc18bac12c6aa70", null ],
+      [ "read", "group___c_a_n___a_p_i.html#ad795bbbf64f1c4a6aad78f5a52125b47", null ],
+      [ "close", "group___c_a_n___a_p_i.html#a1f52c8e7583268faf24ccdb5b2c7223c", null ],
+      [ "modeTransition", "group___c_a_n___a_p_i.html#a8b1461b745d78c17cee57f9643e4de63", null ],
+      [ "infoGet", "group___c_a_n___a_p_i.html#af21bda00721b9c6bff0423ad29bb28b8", null ],
+      [ "callbackSet", "group___c_a_n___a_p_i.html#a79923dd1f2d15450d38b98c67124a030", null ]
     ] ],
     [ "can_instance_t", "group___c_a_n___a_p_i.html#structcan__instance__t", [
       [ "p_ctrl", "group___c_a_n___a_p_i.html#ae4d4d032f3e4f0688879027286ae4dbe", null ],
       [ "p_cfg", "group___c_a_n___a_p_i.html#a064fa2cd7b88461619693b1e2cad9530", null ],
       [ "p_api", "group___c_a_n___a_p_i.html#a7630cfae3a82f8ecd7bbce599ef992ee", null ]
     ] ],
-    [ "can_ctrl_t", "group___c_a_n___a_p_i.html#ga6e2484e96eefbe59327b13e2589a0049", null ],
     [ "can_event_t", "group___c_a_n___a_p_i.html#gacc2e5bc68e8b707c069ca27f521695db", [
       [ "CAN_EVENT_ERR_WARNING", "group___c_a_n___a_p_i.html#ggacc2e5bc68e8b707c069ca27f521695dba4cf2031ec5e169907edd2bd5d0caee00", null ],
       [ "CAN_EVENT_ERR_PASSIVE", "group___c_a_n___a_p_i.html#ggacc2e5bc68e8b707c069ca27f521695dbafd0c186a8462372ff19061f8ff97160f", null ],

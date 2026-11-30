@@ -33,7 +33,8 @@ var group___t_o_u_c_h =
       [ "p_max_touch", "group___t_o_u_c_h.html#ad2ba2cafdc49cb35a043d9b109a57256", null ],
       [ "p_drift_buf", "group___t_o_u_c_h.html#a1ab4a862e70d8554f38a905f0f9b64bf", null ],
       [ "p_drift_count", "group___t_o_u_c_h.html#a79c9744ae120f7b651f087342ad276d4", null ],
-      [ "num_drift", "group___t_o_u_c_h.html#acd17408d550a2e1594615e815104e341", null ]
+      [ "num_drift", "group___t_o_u_c_h.html#acd17408d550a2e1594615e815104e341", null ],
+      [ "p_base_set_flag", "group___t_o_u_c_h.html#a93a90cd73f5f53da233c69be2cd2ae48", null ]
     ] ],
     [ "touch_mm_info_t", "group___t_o_u_c_h.html#structtouch__mm__info__t", null ],
     [ "touch_instance_ctrl_t", "group___t_o_u_c_h.html#structtouch__instance__ctrl__t", [
@@ -41,7 +42,6 @@ var group___t_o_u_c_h =
       [ "binfo", "group___t_o_u_c_h.html#a6de5b5906a2eb2bf98ea1446b183318c", null ],
       [ "sinfo", "group___t_o_u_c_h.html#a7e235611f808982b1d092adc3f074cdb", null ],
       [ "winfo", "group___t_o_u_c_h.html#a14b3b61451692ffd4513d3bf8654c898", null ],
-      [ "serial_tuning_enable", "group___t_o_u_c_h.html#ab9f4c382d2955349297dcba204c05940", null ],
       [ "pinfo", "group___t_o_u_c_h.html#a475ddefbfaefb1625070f4989594041e", null ],
       [ "p_touch_cfg", "group___t_o_u_c_h.html#a375f7cc4a3dea84f06a892f95fc1da34", null ],
       [ "p_ctsu_instance", "group___t_o_u_c_h.html#a0e9be579ea8c2bdfa9deec70b7a4bcbf", null ],
@@ -50,12 +50,13 @@ var group___t_o_u_c_h =
     [ "RM_TOUCH_Open", "group___t_o_u_c_h.html#gafa9a9e5c3000e3daedd1050fa0d942fd", null ],
     [ "RM_TOUCH_ScanStart", "group___t_o_u_c_h.html#gad399083eda1add2a5f1e133df1089b82", null ],
     [ "RM_TOUCH_DataGet", "group___t_o_u_c_h.html#ga17fbc878cd5f90062565187686358ad1", null ],
+    [ "RM_TOUCH_AutoJudgementDataGet", "group___t_o_u_c_h.html#gad5decddd263cfe4115b28f41ff6f4330", null ],
+    [ "RM_TOUCH_OffsetTuning", "group___t_o_u_c_h.html#ga7a9bbebd2c4a805f705d689725a1f0b1", null ],
     [ "RM_TOUCH_PadDataGet", "group___t_o_u_c_h.html#ga4dcf4a1abe539e74de7c1c7b8387df5f", null ],
     [ "RM_TOUCH_ScanStop", "group___t_o_u_c_h.html#ga6f542117daebc83e6b81412660c15673", null ],
     [ "RM_TOUCH_CallbackSet", "group___t_o_u_c_h.html#ga8af15da6d0f8ae567ecf07b941668db1", null ],
     [ "RM_TOUCH_Close", "group___t_o_u_c_h.html#ga0dd11aec558632e59df46765cfb546c5", null ],
     [ "RM_TOUCH_SensitivityRatioGet", "group___t_o_u_c_h.html#ga6fd2d2e83cdb935ae921b3a9191f8dbe", null ],
     [ "RM_TOUCH_ThresholdAdjust", "group___t_o_u_c_h.html#ga0671201fe00bee74d2801c13ba9c5b68", null ],
-    [ "RM_TOUCH_DriftControl", "group___t_o_u_c_h.html#ga38994c1e8d1e874cdd34f79c0fa0b87b", null ],
-    [ "RM_TOUCH_MonitorAddressGet", "group___t_o_u_c_h.html#gadfe2663bc4ab9535fdbac82c8c4b2dad", null ]
+    [ "RM_TOUCH_DriftControl", "group___t_o_u_c_h.html#ga38994c1e8d1e874cdd34f79c0fa0b87b", null ]
 ];

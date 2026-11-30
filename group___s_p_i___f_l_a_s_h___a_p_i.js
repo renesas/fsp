@@ -5,6 +5,8 @@ var group___s_p_i___f_l_a_s_h___a_p_i =
       [ "size", "group___s_p_i___f_l_a_s_h___a_p_i.html#afb42b93f396ec30b863646150e9bb91d", null ]
     ] ],
     [ "spi_flash_direct_transfer_t", "group___s_p_i___f_l_a_s_h___a_p_i.html#structspi__flash__direct__transfer__t", [
+      [ "data_u64", "group___s_p_i___f_l_a_s_h___a_p_i.html#a8e4de17feda2572ed28dc4ddca83dbe2", null ],
+      [ "data", "group___s_p_i___f_l_a_s_h___a_p_i.html#a52ae9ed9880e98f7a02107c2b31b673b", null ],
       [ "address", "group___s_p_i___f_l_a_s_h___a_p_i.html#a5120cdb55dcd4ce8da04eb8baa69254d", null ],
       [ "command", "group___s_p_i___f_l_a_s_h___a_p_i.html#ab20fca5fa35e25becd87abc7539a4246", null ],
       [ "dummy_cycles", "group___s_p_i___f_l_a_s_h___a_p_i.html#ad4a653cf90fd97dc9d0a5f8fce3c3795", null ],
@@ -35,26 +37,25 @@ var group___s_p_i___f_l_a_s_h___a_p_i =
       [ "write_in_progress", "group___s_p_i___f_l_a_s_h___a_p_i.html#ae20d4bed523ca4e802f5da6fdec4ca43", null ]
     ] ],
     [ "spi_flash_api_t", "group___s_p_i___f_l_a_s_h___a_p_i.html#structspi__flash__api__t", [
-      [ "open", "group___s_p_i___f_l_a_s_h___a_p_i.html#a75a4468493abb92f6bf484ed93718f6f", null ],
-      [ "directWrite", "group___s_p_i___f_l_a_s_h___a_p_i.html#aebfa0317034f04f53b6b788da0debe80", null ],
-      [ "directRead", "group___s_p_i___f_l_a_s_h___a_p_i.html#a4b3bfefb3b1ff0580fe1cce97b81c56f", null ],
-      [ "directTransfer", "group___s_p_i___f_l_a_s_h___a_p_i.html#a875857cdb3d6ebf0971115737b9e2989", null ],
-      [ "spiProtocolSet", "group___s_p_i___f_l_a_s_h___a_p_i.html#a423e63cd15ce3984410c2f5cdf717e35", null ],
-      [ "write", "group___s_p_i___f_l_a_s_h___a_p_i.html#a35480fe077054fff8bd41c67dbce88fb", null ],
-      [ "erase", "group___s_p_i___f_l_a_s_h___a_p_i.html#a4fb48ee9af80243cf7f8f966b4c6c56e", null ],
-      [ "statusGet", "group___s_p_i___f_l_a_s_h___a_p_i.html#a36600006109effd5c9d47283a7760ce6", null ],
-      [ "xipEnter", "group___s_p_i___f_l_a_s_h___a_p_i.html#a48a9a0db1f5bcb24acc9cc1cea14f0ab", null ],
-      [ "xipExit", "group___s_p_i___f_l_a_s_h___a_p_i.html#a00317079cf31b5311592d0845caa4d8a", null ],
-      [ "bankSet", "group___s_p_i___f_l_a_s_h___a_p_i.html#ae581e587fb514ab784257d07a77d6b32", null ],
-      [ "autoCalibrate", "group___s_p_i___f_l_a_s_h___a_p_i.html#ac78c55ffe2b7d99681612ce796a384c5", null ],
-      [ "close", "group___s_p_i___f_l_a_s_h___a_p_i.html#a28bdae798428b85222739a0b9fd43a15", null ]
+      [ "open", "group___s_p_i___f_l_a_s_h___a_p_i.html#af93ced6cd04c76094dc7a50b4df022ad", null ],
+      [ "directWrite", "group___s_p_i___f_l_a_s_h___a_p_i.html#adc4b5c0ddc2a08ea10be226765d477be", null ],
+      [ "directRead", "group___s_p_i___f_l_a_s_h___a_p_i.html#a0286c35e3f094c8abb784b319aecfef2", null ],
+      [ "directTransfer", "group___s_p_i___f_l_a_s_h___a_p_i.html#abf6d3b7d1aa70e3b4ef6d00470fb51ff", null ],
+      [ "spiProtocolSet", "group___s_p_i___f_l_a_s_h___a_p_i.html#abc00597635889054b8699b623fe36e9c", null ],
+      [ "write", "group___s_p_i___f_l_a_s_h___a_p_i.html#a063b1d13e0f429778333aad31c3279d5", null ],
+      [ "erase", "group___s_p_i___f_l_a_s_h___a_p_i.html#aacbfe56c2262579ba9ac9816e123bd68", null ],
+      [ "statusGet", "group___s_p_i___f_l_a_s_h___a_p_i.html#a0db5fa0b5cddd7210d3b8c36a74f49ae", null ],
+      [ "xipEnter", "group___s_p_i___f_l_a_s_h___a_p_i.html#aeb261aa747ef4bb55cb70cc46b171329", null ],
+      [ "xipExit", "group___s_p_i___f_l_a_s_h___a_p_i.html#a43734fd2a9b9425551d58de8951dbf98", null ],
+      [ "bankSet", "group___s_p_i___f_l_a_s_h___a_p_i.html#a77f0c0bc4cd9229769e7a512fed734ab", null ],
+      [ "autoCalibrate", "group___s_p_i___f_l_a_s_h___a_p_i.html#a39aa9a36bc8e99a6635961475383baec", null ],
+      [ "close", "group___s_p_i___f_l_a_s_h___a_p_i.html#a66e3ede43c551d38a7e647c27511a57a", null ]
     ] ],
     [ "spi_flash_instance_t", "group___s_p_i___f_l_a_s_h___a_p_i.html#structspi__flash__instance__t", [
       [ "p_ctrl", "group___s_p_i___f_l_a_s_h___a_p_i.html#ab7cca7ee8e821effe8d7e8902e6a7514", null ],
       [ "p_cfg", "group___s_p_i___f_l_a_s_h___a_p_i.html#a74f26946c33e77fda5b6e2d26b2c9fee", null ],
       [ "p_api", "group___s_p_i___f_l_a_s_h___a_p_i.html#aa393a0e23c69a916e8c30e9dc4e5513b", null ]
     ] ],
-    [ "spi_flash_ctrl_t", "group___s_p_i___f_l_a_s_h___a_p_i.html#ga0f14c8b55d2948c30b99ab157e16488f", null ],
     [ "spi_flash_read_mode_t", "group___s_p_i___f_l_a_s_h___a_p_i.html#gae289e2a797dab4712dfc07986f6a3544", [
       [ "SPI_FLASH_READ_MODE_STANDARD", "group___s_p_i___f_l_a_s_h___a_p_i.html#ggae289e2a797dab4712dfc07986f6a3544a912b5c3ede07dc88c2241c7abb92fb52", null ],
       [ "SPI_FLASH_READ_MODE_FAST_READ", "group___s_p_i___f_l_a_s_h___a_p_i.html#ggae289e2a797dab4712dfc07986f6a3544afb88c529acf619eb6e3d0ffb752f8386", null ],
@@ -124,5 +125,8 @@ var group___s_p_i___f_l_a_s_h___a_p_i =
       [ "SPI_FLASH_DUMMY_CLOCKS_30", "group___s_p_i___f_l_a_s_h___a_p_i.html#ggaa1e03cbf0d565f4ae7ad2e41d85802fea047f2b71267ffaee5a6912d58854302b", null ],
       [ "SPI_FLASH_DUMMY_CLOCKS_31", "group___s_p_i___f_l_a_s_h___a_p_i.html#ggaa1e03cbf0d565f4ae7ad2e41d85802feafaa464bb01a99230e64495288b7592c1", null ]
     ] ],
-    [ "spi_flash_direct_transfer_dir_t", "group___s_p_i___f_l_a_s_h___a_p_i.html#ga80ecf65e658f5b36bfe0bf2d88dd3ca5", null ]
+    [ "spi_flash_direct_transfer_dir_t", "group___s_p_i___f_l_a_s_h___a_p_i.html#ga80ecf65e658f5b36bfe0bf2d88dd3ca5", [
+      [ "SPI_FLASH_DIRECT_TRANSFER_DIR_READ", "group___s_p_i___f_l_a_s_h___a_p_i.html#gga80ecf65e658f5b36bfe0bf2d88dd3ca5a58b6091f3cbe4b1bddce69ae1b3ad740", null ],
+      [ "SPI_FLASH_DIRECT_TRANSFER_DIR_WRITE", "group___s_p_i___f_l_a_s_h___a_p_i.html#gga80ecf65e658f5b36bfe0bf2d88dd3ca5aff5ed46e82fdd8904d5c1d2649d5c6be", null ]
+    ] ]
 ];

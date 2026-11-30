@@ -1,7 +1,11 @@
 var group___b_l_e___a_b_s =
 [
     [ "abs_advertising_parameter_t", "group___b_l_e___a_b_s.html#structabs__advertising__parameter__t", [
-      [ "advertising_parameter", "group___b_l_e___a_b_s.html#a87890123f9e208be0b409ac7e3dcb2d3", null ],
+      [ "legacy_advertising_parameter", "group___b_l_e___a_b_s.html#a781974ce5df2965ed7bfb1387c54e7dc", null ],
+      [ "extend_advertising_parameter", "group___b_l_e___a_b_s.html#adfc8d816c871ddfb71e6bad1e6a77f46", null ],
+      [ "non_connectable_advertising_parameter", "group___b_l_e___a_b_s.html#aba97d5f877e17e84cfc92c2506d4f5c1", null ],
+      [ "periodic_advertising_parameter", "group___b_l_e___a_b_s.html#a303f0e190634f22566abf65ec92f41f6", null ],
+      [ "advertising_parameter", "group___b_l_e___a_b_s.html#aa4f921715a49056a2ab0c72b2b579ce2", null ],
       [ "advertising_status", "group___b_l_e___a_b_s.html#a405afac397b8a3595f073dde8e334bb3", null ],
       [ "remote_device_address", "group___b_l_e___a_b_s.html#a699d72b43a98e57d2bbd666390db824f", null ]
     ] ],
@@ -28,7 +32,6 @@ var group___b_l_e___a_b_s =
       [ "elapsed_timeout_ms", "group___b_l_e___a_b_s.html#aee1aa1e6596594a3e6e59750bd32a9fc", null ],
       [ "p_cfg", "group___b_l_e___a_b_s.html#a138c96348a47e31183b564336995902a", null ]
     ] ],
-    [ "ble_abs_timer_cb_t", "group___b_l_e___a_b_s.html#ga8768f046a3e7483970d6924283d100d0", null ],
     [ "e_ble_timer_type_t", "group___b_l_e___a_b_s.html#ga0e5e4f38584f2573ac3a550ddfbc8845", [
       [ "BLE_TIMER_ONE_SHOT", "group___b_l_e___a_b_s.html#gga0e5e4f38584f2573ac3a550ddfbc8845a8500edadaabfe0046434878734e1310e", null ],
       [ "BLE_TIMER_PERIODIC", "group___b_l_e___a_b_s.html#gga0e5e4f38584f2573ac3a550ddfbc8845a87bd7518fbf8e062b823a0b692730a03", null ]

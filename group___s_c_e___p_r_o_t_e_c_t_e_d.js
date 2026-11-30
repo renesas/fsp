@@ -139,5 +139,8 @@ var group___s_c_e___p_r_o_t_e_c_t_e_d =
     [ "R_SCE_TLS_SessionKeyGenerate", "group___s_c_e___p_r_o_t_e_c_t_e_d.html#ga6697169cdb168d8f657a434fb7e7cee4", null ],
     [ "R_SCE_TLS_VerifyDataGenerate", "group___s_c_e___p_r_o_t_e_c_t_e_d.html#gaedcd5170a5638e1a75bfd956768eaf6c", null ],
     [ "R_SCE_TLS_ServerKeyExchangeVerify", "group___s_c_e___p_r_o_t_e_c_t_e_d.html#ga8cffc8647c54f6c5e2bddd93c261a549", null ],
-    [ "R_SCE_TLS_PreMasterSecretGenerateForECC_secp256r1", "group___s_c_e___p_r_o_t_e_c_t_e_d.html#ga84b4a725b5025d446ea5241d922f72e4", null ]
+    [ "R_SCE_TLS_PreMasterSecretGenerateForECC_secp256r1", "group___s_c_e___p_r_o_t_e_c_t_e_d.html#ga84b4a725b5025d446ea5241d922f72e4", null ],
+    [ "R_SCE_MLDSA_SignatureVerifyInit", "group___s_c_e___p_r_o_t_e_c_t_e_d.html#ga2f778282ad0cab1f022f75bb2305556e", null ],
+    [ "R_SCE_MLDSA_SignatureVerifyUpdate", "group___s_c_e___p_r_o_t_e_c_t_e_d.html#gaf3ec5165d40331a355bcee8c27a3c23f", null ],
+    [ "R_SCE_MLDSA_SignatureVerifyFinal", "group___s_c_e___p_r_o_t_e_c_t_e_d.html#gad447738ba576338b58f7eba23c2c3155", null ]
 ];

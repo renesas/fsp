@@ -25,24 +25,23 @@ var group___c_a_c___a_p_i =
       [ "mendi_ipl", "group___c_a_c___a_p_i.html#ac22dc55641d5ad032d9472b969f62aec", null ],
       [ "ovfi_ipl", "group___c_a_c___a_p_i.html#a5033977f8f57e6f79145196d35fef492", null ],
       [ "ferri_ipl", "group___c_a_c___a_p_i.html#acef89ea28d5150476d76a714be8d497a", null ],
-      [ "p_callback", "group___c_a_c___a_p_i.html#a34dcc64c380ef99d0b0d9cf68b37c8b2", null ],
+      [ "p_callback", "group___c_a_c___a_p_i.html#af26d4f207707f58850bf432cb240d66b", null ],
       [ "p_context", "group___c_a_c___a_p_i.html#a2356d7c5c1baa3d03f558971838036c4", null ],
       [ "p_extend", "group___c_a_c___a_p_i.html#a8f4186237976b6b7acfc89c5f55b125b", null ]
     ] ],
     [ "cac_api_t", "group___c_a_c___a_p_i.html#structcac__api__t", [
-      [ "open", "group___c_a_c___a_p_i.html#abdbdc14966f569783485d5058fc2338a", null ],
-      [ "startMeasurement", "group___c_a_c___a_p_i.html#a0127958a35cee5c81d568f22a5aae493", null ],
-      [ "stopMeasurement", "group___c_a_c___a_p_i.html#ad536fdf0808d540e48dc31c4291dd5fb", null ],
-      [ "read", "group___c_a_c___a_p_i.html#ab6d120c2fa73011a153e05dbfe62571d", null ],
-      [ "callbackSet", "group___c_a_c___a_p_i.html#a4216d3665bdca8211e5748452c3820ba", null ],
-      [ "close", "group___c_a_c___a_p_i.html#a60344482e6c3f0086e96fbf860e626be", null ]
+      [ "open", "group___c_a_c___a_p_i.html#a2f40a959ead3b54a3ef686a50c0e35ae", null ],
+      [ "startMeasurement", "group___c_a_c___a_p_i.html#a9c3ba2d1b827a0aeced238a0d38df84c", null ],
+      [ "stopMeasurement", "group___c_a_c___a_p_i.html#a3db06f571143fcfc318b31c491a5798b", null ],
+      [ "read", "group___c_a_c___a_p_i.html#a25b48bca109b2f1d95b0645952cdd3cf", null ],
+      [ "callbackSet", "group___c_a_c___a_p_i.html#a1a6ac07f550ab8c8a1c838c2785f874c", null ],
+      [ "close", "group___c_a_c___a_p_i.html#aca18b85cd2157c440a1fc5b0cb3903d8", null ]
     ] ],
     [ "cac_instance_t", "group___c_a_c___a_p_i.html#structcac__instance__t", [
       [ "p_ctrl", "group___c_a_c___a_p_i.html#a980e998b04943ffecb7827ffd93f33e2", null ],
       [ "p_cfg", "group___c_a_c___a_p_i.html#a17ac7196d12b4fa51cfc56693dea30df", null ],
       [ "p_api", "group___c_a_c___a_p_i.html#ae421c5b81d11bacc2465126cc0e4830a", null ]
     ] ],
-    [ "cac_ctrl_t", "group___c_a_c___a_p_i.html#gaaf1442f7ef6645e475d4d53e8fc01ef1", null ],
     [ "cac_event_t", "group___c_a_c___a_p_i.html#gabd94bb52c9df9b335173008fb5094f52", [
       [ "CAC_EVENT_FREQUENCY_ERROR", "group___c_a_c___a_p_i.html#ggabd94bb52c9df9b335173008fb5094f52a796c43b9f634b9a174867400ef48159c", null ],
       [ "CAC_EVENT_MEASUREMENT_COMPLETE", "group___c_a_c___a_p_i.html#ggabd94bb52c9df9b335173008fb5094f52a3d06755039a255ba6bc044ef922e2935", null ],

@@ -40,23 +40,22 @@ var group___r_m___a_i_r___s_e_n_s_o_r___a_p_i =
       [ "p_comms_instance", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#af31c38dda95ce59d3d57b71dbcc32caa", null ],
       [ "p_context", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#af179c798344618e18e9cfbdd8beeb531", null ],
       [ "p_extend", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#adddd57b72b9db8b650c09bfe9330ecce", null ],
-      [ "p_comms_callback", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#a1b4ca670fd3e9bfc5bcba847fa7f7a3a", null ]
+      [ "p_comms_callback", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#a0f92ac6fac38fc9f4d6ff4772b64ab72", null ]
     ] ],
     [ "rm_air_sensor_api_t", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#structrm__air__sensor__api__t", [
-      [ "open", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#a7a4605590665007004ae6a4500cc8942", null ],
-      [ "statusCheck", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#aeb4ede589729816df54d16e587cba2db", null ],
-      [ "read", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#a9ed9740ca8bc4a9f378d44c62e96ae04", null ],
-      [ "dataCalculate", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#ad848e87f4d6030e944f11b699110bf6d", null ],
-      [ "firmwareVersionGet", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#a2001a28349cca6b0e57da4b5d3bfe567", null ],
-      [ "algorithmVersionGet", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#ad143847a953dca9115516823db0e04a2", null ],
-      [ "close", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#ae0d32afd8243c19a649a46e529c3e6c9", null ]
+      [ "open", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#a5bd01360ddc640dcde6dc628c5c2f946", null ],
+      [ "statusCheck", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#ad8c86a89e91236575138b1ce0243427d", null ],
+      [ "read", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#a9e237ab01f9a9f2210e20686b4e29231", null ],
+      [ "dataCalculate", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#a773c965e647edd8e189b9d203c8837b5", null ],
+      [ "firmwareVersionGet", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#ac433a7ba24facb4f784b4dd6f153597a", null ],
+      [ "algorithmVersionGet", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#ae77fd4f5e95f3fa2be218a572002ac63", null ],
+      [ "close", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#a3c29154000be5c40d64b94d3461399ae", null ]
     ] ],
     [ "rm_air_sensor_instance_t", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#structrm__air__sensor__instance__t", [
       [ "p_ctrl", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#a7868bde614b145882a19b3ff30aa5aee", null ],
       [ "p_cfg", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#af433faed51e22296babd61103c9106d1", null ],
       [ "p_api", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#af29d432ef31e74a1197ab6c1167f04cd", null ]
     ] ],
-    [ "rm_air_sensor_ctrl_t", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#ga2be38d3a427c43dde1033acc572f6798", null ],
     [ "rm_air_sensor_event_t", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#ga23f745a0dafb0f0a5e96246d90d3ecfd", [
       [ "RM_AIR_SENSOR_EVENT_SUCCESS", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#gga23f745a0dafb0f0a5e96246d90d3ecfdae93f70127137ad836541cb92f1eb0a38", null ],
       [ "RM_AIR_SENSOR_EVENT_MEASUREMENT_COMPLETE", "group___r_m___a_i_r___s_e_n_s_o_r___a_p_i.html#gga23f745a0dafb0f0a5e96246d90d3ecfda8a5ba8f8785c42f1bb87be397bdd82e9", null ],

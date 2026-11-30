@@ -4,7 +4,22 @@ var group___g_p_t =
       [ "output_enabled", "group___g_p_t.html#a5f0b69cc2d3cfe89baefcf348563df21", null ],
       [ "stop_level", "group___g_p_t.html#a5805853871548d015520f71f3ab00e93", null ]
     ] ],
-    [ "gpt_gtior_setting_t", "group___g_p_t.html#structgpt__gtior__setting__t", null ],
+    [ "gpt_gtior_setting_t", "group___g_p_t.html#structgpt__gtior__setting__t", [
+      [ "gtioa", "group___g_p_t.html#a3b35a64aeda2cc11ae05236738c2f164", null ],
+      [ "oadflt", "group___g_p_t.html#ac32df2ae825220ec2dd0c7c4668b0af3", null ],
+      [ "oahld", "group___g_p_t.html#a9300c3978aa0a38f84d691bf0ef4447c", null ],
+      [ "oae", "group___g_p_t.html#ad8823b09ba6673ea001e10b468f063c9", null ],
+      [ "oadf", "group___g_p_t.html#a97b92bc65987b468a8fb554d86c8a2be", null ],
+      [ "nfaen", "group___g_p_t.html#a7ea80b9f6ed3377085cc3511ed38fb49", null ],
+      [ "nfcsa", "group___g_p_t.html#a9e17988b45f2dcb1e6312310756da0ec", null ],
+      [ "gtiob", "group___g_p_t.html#aa5a7a207c1a94221faa31e7fa1c3283c", null ],
+      [ "obdflt", "group___g_p_t.html#aa349db021639c290703f4d02080ad80f", null ],
+      [ "obhld", "group___g_p_t.html#aa8fd7c55ff4331aa8512e2462e6181c0", null ],
+      [ "obe", "group___g_p_t.html#abf75aa9e7b564df5e6c910917e98b418", null ],
+      [ "obdf", "group___g_p_t.html#a5ff67e7d531da28086b2ab1996b10337", null ],
+      [ "nfben", "group___g_p_t.html#a238665c9c60dc34a4171468d6f03c161", null ],
+      [ "nfcsb", "group___g_p_t.html#a4bc77bb63b4660028b3a96fd2f9adba5", null ]
+    ] ],
     [ "gpt_instance_ctrl_t", "group___g_p_t.html#structgpt__instance__ctrl__t", null ],
     [ "gpt_extended_pwm_cfg_t", "group___g_p_t.html#structgpt__extended__pwm__cfg__t", [
       [ "trough_ipl", "group___g_p_t.html#ad908895a31952a884009f3a63fdac8d0", null ],

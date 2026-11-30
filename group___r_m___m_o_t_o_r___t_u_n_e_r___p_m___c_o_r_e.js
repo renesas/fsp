@@ -1,6 +1,5 @@
 var group___r_m___m_o_t_o_r___t_u_n_e_r___p_m___c_o_r_e =
 [
-    [ "TUNER_PM_CORE_DUTY_MARGIN_MULT", "group___r_m___m_o_t_o_r___t_u_n_e_r___p_m___c_o_r_e.html#ga1bc147ee91e6fe26a6ed6e92dba30a07", null ],
     [ "tuner_pm_core_assert_fail", "group___r_m___m_o_t_o_r___t_u_n_e_r___p_m___c_o_r_e.html#ga83cd9d637755112c413485d7da7822c4", null ],
     [ "tuner_pm_core_throw_error", "group___r_m___m_o_t_o_r___t_u_n_e_r___p_m___c_o_r_e.html#ga0f6449471a49e830ebe9824f8071a428", null ],
     [ "tuner_pm_core_set_startup_params", "group___r_m___m_o_t_o_r___t_u_n_e_r___p_m___c_o_r_e.html#ga5771c185d822a3f048828af94d5b48ce", null ],

@@ -7,7 +7,10 @@ var group___u_l_p_t =
       [ "enable_function", "group___u_l_p_t.html#a4795970fab9a7a5a4c54d2ebe0972c57", null ],
       [ "trigger_edge", "group___u_l_p_t.html#a308ebc2a6acebcf8500ae3aae6dfecaa", null ],
       [ "event_pin", "group___u_l_p_t.html#ad6a9bf60651b1efb852ecadbafe0c6e5", null ],
-      [ "ulpto", "group___u_l_p_t.html#a37a1a6c6e325df837b962ca97d70eee7", null ]
+      [ "ulpto", "group___u_l_p_t.html#a37a1a6c6e325df837b962ca97d70eee7", null ],
+      [ "ulptoab_settings", "group___u_l_p_t.html#a3a90ebe083859dad852fd1159928c91a", null ],
+      [ "ulptoa", "group___u_l_p_t.html#a9580a3c9e0c5dbb70512d297fec985ec", null ],
+      [ "ulptob", "group___u_l_p_t.html#ae08e61bca94ed4185c68f64a99c753ca", null ]
     ] ],
     [ "ulpt_clock_t", "group___u_l_p_t.html#ga1fc0f4ee0861af8dada1b28cc3b3f33b", [
       [ "ULPT_CLOCK_LOCO", "group___u_l_p_t.html#gga1fc0f4ee0861af8dada1b28cc3b3f33ba273d8ab2f3a47a59201f4a85d01ad682", null ],

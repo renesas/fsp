@@ -1,9 +1,5 @@
 var group___s_p_i___b =
 [
-    [ "rspck_div_setting_t", "group___s_p_i.html#structrspck__div__setting__t", [
-      [ "spbr", "group___s_p_i.html#a67df9d0b11ff15890c138596faaa6c03", null ],
-      [ "brdv", "group___s_p_i.html#a6bc3a03629a2f20e5b468f6ca7f54697", null ]
-    ] ],
     [ "spi_b_extended_cfg_t", "group___s_p_i___b.html#structspi__b__extended__cfg__t", [
       [ "spi_clksyn", "group___s_p_i___b.html#a399719eab6e46125db42de61d7fffe9d", null ],
       [ "spi_comm", "group___s_p_i___b.html#a7e337db8e24ef889f9a1ccfec9d5a9e9", null ],

@@ -8,26 +8,25 @@ var group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i =
       [ "p_context", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#acd25d060609a2a2519d42f41d4bfce34", null ]
     ] ],
     [ "motor_position_api_t", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#structmotor__position__api__t", [
-      [ "open", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a423c1db54ffe74c41558f18dbb1806b0", null ],
-      [ "close", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ab4a90e32516bf56f5f789e84506ff984", null ],
-      [ "reset", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#abf0669bbc19b0275e2784c5ec8829e7f", null ],
-      [ "positionGet", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a90753a1375d4a5b5c119a20ab2d88821", null ],
-      [ "positionSet", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ab085e38cfcd23f1287c7bf8c5d503223", null ],
-      [ "positionReferenceSet", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ac383ceb6dbfbcebf3db4fe0f69804425", null ],
-      [ "controlModeSet", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ab990c3535764dcaf81a1f3b337c0e247", null ],
-      [ "positionControl", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a92bcb94fb4750226b3604564d94df628", null ],
-      [ "ipdSpeedPControl", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a8579959c3be4f6e4ba56311d38437b89", null ],
-      [ "speedReferencePControlGet", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a685afcf9651a21f4b0d3e9184366844f", null ],
-      [ "speedReferenceIpdControlGet", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#abbf4901eb0af5f453618460b67f3d876", null ],
-      [ "speedReferenceFeedforwardGet", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a8d7391a9c6fe97908aa43b92d135b1ca", null ],
-      [ "infoGet", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a62159043c35ed28f42052c1e2104ebad", null ],
-      [ "parameterUpdate", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a87bc994d6018b82c71bd34ce4055a55b", null ]
+      [ "open", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a2b00fe81f2b661747183b68b281a4979", null ],
+      [ "close", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a4c659adce503ab8d0b339a7c841f4428", null ],
+      [ "reset", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a017d21d837fc921225b6b80924da3bf8", null ],
+      [ "positionGet", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a1cfcd5a46c1470ee3d54cf3f89d33727", null ],
+      [ "positionSet", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a1a6bf995c9741dc908a2a693bdbb764f", null ],
+      [ "positionReferenceSet", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#accd2c3a85fb6a551c9d406710784196e", null ],
+      [ "controlModeSet", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#abae121ca614a701350855febd0be8102", null ],
+      [ "positionControl", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#aee3b767887a69b76c1b66c078515b5e0", null ],
+      [ "ipdSpeedPControl", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a7d6b62bfedb9a655a3ef8722dbde44b6", null ],
+      [ "speedReferencePControlGet", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a4b2d64feb059c689bb5d45e24741b213", null ],
+      [ "speedReferenceIpdControlGet", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a669b4ffe8bdef06f74ac6726c166e9c9", null ],
+      [ "speedReferenceFeedforwardGet", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ae2f0d35dd116094fdf616c81f002f7fa", null ],
+      [ "infoGet", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a7b44bca7a9a8f7d0378c3a43a35f51fb", null ],
+      [ "parameterUpdate", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a0d4c17d9721f8f8f2d86fc7c502c8780", null ]
     ] ],
     [ "motor_position_instance_t", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#structmotor__position__instance__t", [
       [ "p_ctrl", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#aeec1f74df8b1782c22d7afb3a3167800", null ],
       [ "p_cfg", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#aa669b7acf95d4c60c1975de5fc975f1f", null ],
       [ "p_api", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#a4db445af5f39808153fa60416ba75e5b", null ]
     ] ],
-    [ "motor_position_ctrl_t", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#ga60795718f3f7f3d44938aa6079186576", null ],
     [ "motor_position_ctrl_mode_t", "group___m_o_t_o_r___p_o_s_i_t_i_o_n___a_p_i.html#gac587def649947014173cac649a4b73e0", null ]
 ];

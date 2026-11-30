@@ -1,5 +1,14 @@
 var group___r_m___b_l_o_c_k___m_e_d_i_a___s_p_i =
 [
+    [ "rm_block_media_spi_instance_ctrl_t", "group___r_m___b_l_o_c_k___m_e_d_i_a___s_p_i.html#structrm__block__media__spi__instance__ctrl__t", [
+      [ "p_spi_flash", "group___r_m___b_l_o_c_k___m_e_d_i_a___s_p_i.html#a6c9c412d3aa1c370ae4a338fd6c997b2", null ],
+      [ "p_cfg", "group___r_m___b_l_o_c_k___m_e_d_i_a___s_p_i.html#aff92d881c1921aaf068acdc5d176a4af", null ],
+      [ "open", "group___r_m___b_l_o_c_k___m_e_d_i_a___s_p_i.html#afe29de79e3ba4fbcdb109230545e8e6f", null ],
+      [ "initialized", "group___r_m___b_l_o_c_k___m_e_d_i_a___s_p_i.html#aeb0442b7f46820122f83be266362a63c", null ],
+      [ "erase_in_progress", "group___r_m___b_l_o_c_k___m_e_d_i_a___s_p_i.html#a792c36a641b785b9423d02799dcb3f8f", null ],
+      [ "read_in_progress", "group___r_m___b_l_o_c_k___m_e_d_i_a___s_p_i.html#a2ec9de5c75d60d85551b27872e3ed7fd", null ],
+      [ "write_in_progress", "group___r_m___b_l_o_c_k___m_e_d_i_a___s_p_i.html#a4aacddde8432b4c89d163c69f9a02255", null ]
+    ] ],
     [ "RM_BLOCK_MEDIA_SPI_Open", "group___r_m___b_l_o_c_k___m_e_d_i_a___s_p_i.html#ga86e40e6a8ecc691e21a79bc75ddf3dda", null ],
     [ "RM_BLOCK_MEDIA_SPI_InfoGet", "group___r_m___b_l_o_c_k___m_e_d_i_a___s_p_i.html#ga4ab44ba79ac09ebc46362e1f3f463424", null ],
     [ "RM_BLOCK_MEDIA_SPI_MediaInit", "group___r_m___b_l_o_c_k___m_e_d_i_a___s_p_i.html#gaa7b8596789a2241257680fada1a754ae", null ],

@@ -1,0 +1,402 @@
+<!-- HTML header for doxygen 1.14.0-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>RA FSP Documentation: Backward Compatibility Change for Ethernet on Dual-Core RA8 MCUs</title>
+<link rel="icon" href="favicon.ico" type="image/x-icon" />
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css"/>
+<link href="fsp_sidebar_resize.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript">
+	DoxygenAwesomeDarkModeToggle.init()
+</script>
+<script type="text/javascript" src="fsp_doxygen_overrides.js"></script>
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+<script type="text/javascript" src="search/lunr.js"></script>
+    <script src="search/lunr_index.js"></script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+	<td id="projectlogo">
+	 <img class="fsp-logo-light" alt="Logo" src="renesas_logomark_blue.webp"/>
+	 <img class="fsp-logo-dark" alt="Logo" src="renesas_logomark_white.webp"/>
+	</td>
+  <td id="projectalign">
+	<div id="projectname">RA FSP Documentation<span id="projectnumber">Release v6.7.0</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Search',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('_b_a_c_k_w_a_r_d__c_o_m_p_a_t_i_b_i_l_i_t_y__e_t_h_e_r_n_e_t.html','',''); });
+</script>
+<div id="container">
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  const highlightSearchTerms = () => {
+    const context = document.querySelector("div.contents");
+    const query = new URLSearchParams(window.location.search).get("highlight");
+    if (!context || !query || context.dataset.searchHighlightState) {
+      // There is no content area or search query, or if highlighting was already done
+      return;
+    }
+    if (typeof Mark === "undefined") {
+      console.warn("Mark.js failed to load");
+      return;
+    }
+    const terms = [...new Set((query.match(/[a-z0-9_]+/gi) || [])
+      .map((term) => term.toLowerCase())
+      .filter((term) => term.length <= 100))].slice(0, 20); // Extract search terms
+    if (!terms.length) {
+      return;
+    }
+    context.dataset.searchHighlightState = "running";
+    const text = context.textContent;
+    const ranges = [];
+    // Limit highlighting to 8 matches to prevent highlighting huge area of page for common terms
+    const expression = new RegExp(terms.sort((a, b) => b.length - a.length)
+      .join("|"), "gi");
+    let match;
+    while (ranges.length < 8 && (match = expression.exec(text)) !== null) {
+      // Record the positions of the match in the text
+      ranges.push({ start: match.index, length: match[0].length });
+      if (match[0].length === 0) expression.lastIndex++;
+    }
+    if (!ranges.length) {
+      delete context.dataset.searchHighlightState;
+      return;
+    }
+    new Mark(context).markRanges(ranges, {
+      className: "search-highlight",
+      done: () => {
+        context.dataset.searchHighlightState = "done";
+        setTimeout(() => {
+          // In case match was in collasible table, expand the relevant rows to make the match/highlight visible
+          const headersToOpen = new Set();
+          for (const mark of context.querySelectorAll("mark.search-highlight")) {
+            const row = mark.closest("tr"); // Closest table row containing the mark
+            // Check if the row has a class indicating its tree level and item number
+            const itemMatch = row && [...row.classList].map((className) =>
+              className.match(/^tree_lvl_([0-9]+)_item$/)
+            ).find((match) => match);
+            if (!itemMatch) {
+              continue;
+            }
+            const headers = [];
+            // Walk backwards through the table to find all parent headers to expand
+            for (let level = Number(itemMatch[1]); level > 0; level--) {
+              let header = row.previousElementSibling;
+              while (header && !header.classList.contains(`tree_lvl_${level}`)) {
+                header = header.previousElementSibling;
+              }
+              if (header) {
+                headers.unshift(header);
+              }
+            }
+            headers.forEach((header) => headersToOpen.add(header));
+          }
+          // Expand all parent headers to make the highlighted matches visible
+          headersToOpen.forEach((header) => {
+            const chevron = header.querySelector(".chevron-collapsed, .chevron-expanded");
+            const isCollapsed = chevron && chevron.classList.contains("chevron-collapsed");
+            if (isCollapsed) {
+              header.click();
+            }
+          });
+          for (const mark of context.querySelectorAll("mark.search-highlight")) {
+            const row = mark.closest("tr");
+            if (row) {
+              row.style.display = ""; // A handler can re-hide the item while opening its parent.
+            }
+          }
+          const firstMark = [...context.querySelectorAll("mark.search-highlight")] // Find the first mark element that is actually visible
+            .find((mark) => mark.getClientRects().length > 0);
+          if (firstMark) {
+            firstMark.scrollIntoView({block: "center"}); // Scroll to the first visible match
+          }
+        }, 0);
+      }
+    });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", highlightSearchTerms);
+  } else {
+    highlightSearchTerms();
+  }
+  window.addEventListener("load", highlightSearchTerms, {once: true});
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Backward Compatibility Change for Ethernet on Dual-Core RA8 MCUs </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="BACKWARD_COMPATIBILITY_ETHERNET-changes"></a>
+Changes</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">FSP Version  </th><th class="markdownTableHeadNone">Changes  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">6.7.0  </td><td class="markdownTableBodyNone">Initial version.  </td></tr>
+</table>
+<h1 class="doxsection"><a class="anchor" id="BACKWARD_COMPATIBILITY_ETHERNET-overview"></a>
+Overview</h1>
+<p>FSP v6.7.0 introduces changes to the <span class="tt">r_rmac</span> and <span class="tt">r_layer3_switch</span> modules to address Ethernet packet loss issues on Dual-Core RA8 MCUs.</p>
+<p>As part of this change, Ethernet descriptor handling has been updated to use separate TX and RX descriptor structures. This introduces a backward compatibility impact for applications that directly access the <span class="tt">r_rmac</span> or <span class="tt">r_layer3_switch</span> configuration/control structures or <span class="tt"><a class="el" href="group___l_a_y_e_r3___s_w_i_t_c_h.html#gab85d5ec4defe3b7c2748eddaafc00304">layer3_switch_descriptor_t</a></span>.</p>
+<p><b>Applications may require changes when migrating from FSP v6.6.0 or earlier to FSP v6.7.0 if they directly use these structures.</b></p>
+<h1 class="doxsection"><a class="anchor" id="BACKWARD_COMPATIBILITY_ETHERNET-applicable-application"></a>
+Applications that may require changes</h1>
+<ul>
+<li>Applications that directly use <span class="tt"><a class="el" href="group___l_a_y_e_r3___s_w_i_t_c_h.html#gab85d5ec4defe3b7c2748eddaafc00304">layer3_switch_descriptor_t</a></span> must be updated to use the appropriate TX or RX descriptor structure provided in FSP v6.7.0.</li>
+<li>Applications that directly access configuration or control structures of <span class="tt">r_rmac</span> or <span class="tt">r_layer3_switch</span> should review and update their code according to the FSP v6.7.0 definitions.</li>
+<li>Applications using lwIP, FreeRTOS+TCP, or NetX Duo through FSP-generated API structures are not expected to require application code changes as a result of this descriptor change.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="BACKWARD_COMPATIBILITY_ETHERNET-example"></a>
+Example: Descriptor migration</h1>
+<p>An application using the common descriptor type in FSP v6.6.0 or earlier:</p>
+<div class="fragment"><div class="line"><a class="code hl_typedef" href="group___l_a_y_e_r3___s_w_i_t_c_h.html#gab85d5ec4defe3b7c2748eddaafc00304">layer3_switch_descriptor_t</a> descriptor;</div>
+<div class="ttc" id="agroup___l_a_y_e_r3___s_w_i_t_c_h_html_gab85d5ec4defe3b7c2748eddaafc00304"><div class="ttname"><a href="group___l_a_y_e_r3___s_w_i_t_c_h.html#gab85d5ec4defe3b7c2748eddaafc00304">layer3_switch_descriptor_t</a></div><div class="ttdeci">void layer3_switch_descriptor_t</div><div class="ttdef"><b>Definition</b> r_layer3_switch.h:34</div></div>
+</div><!-- fragment --><p>must use the appropriate descriptor type for the queue direction in FSP v6.7.0.</p>
+<p>For a TX descriptor:</p>
+<div class="fragment"><div class="line"><a class="code hl_struct" href="group___l_a_y_e_r3___s_w_i_t_c_h.html#structlayer3__switch__tx__descriptor__t">layer3_switch_tx_descriptor_t</a> tx_descriptor;</div>
+<div class="ttc" id="agroup___l_a_y_e_r3___s_w_i_t_c_h_html_structlayer3__switch__tx__descriptor__t"><div class="ttname"><a href="group___l_a_y_e_r3___s_w_i_t_c_h.html#structlayer3__switch__tx__descriptor__t">layer3_switch_tx_descriptor_t</a></div><div class="ttdef"><b>Definition</b> r_layer3_switch.h:118</div></div>
+</div><!-- fragment --><p>For an RX descriptor:</p>
+<div class="fragment"><div class="line"><a class="code hl_struct" href="group___l_a_y_e_r3___s_w_i_t_c_h.html#structlayer3__switch__rx__descriptor__t">layer3_switch_rx_descriptor_t</a> rx_descriptor;</div>
+<div class="ttc" id="agroup___l_a_y_e_r3___s_w_i_t_c_h_html_structlayer3__switch__rx__descriptor__t"><div class="ttname"><a href="group___l_a_y_e_r3___s_w_i_t_c_h.html#structlayer3__switch__rx__descriptor__t">layer3_switch_rx_descriptor_t</a></div><div class="ttdef"><b>Definition</b> r_layer3_switch.h:56</div></div>
+</div><!-- fragment --><p>Applications that directly access members of the previous <span class="tt"><a class="el" href="group___l_a_y_e_r3___s_w_i_t_c_h.html#gab85d5ec4defe3b7c2748eddaafc00304">layer3_switch_descriptor_t</a></span> must also update those member accesses to the corresponding members of the new TX or RX descriptor structure.</p>
+<p>In FSP v6.7.0, <span class="tt"><a class="el" href="group___l_a_y_e_r3___s_w_i_t_c_h.html#gab85d5ec4defe3b7c2748eddaafc00304">layer3_switch_descriptor_t</a></span> is an alias of <span class="tt">void</span>. It remains only to express a descriptor whose direction is not known at compile time, such as the argument type of <span class="tt"><a class="el" href="group___l_a_y_e_r3___s_w_i_t_c_h.html#ga591564b96d8309b49c31b2ed2f19965a" title="Set descriptor data to a target descriptor.">R_LAYER3_SWITCH_SetDescriptor()</a></span> and <span class="tt"><a class="el" href="group___l_a_y_e_r3___s_w_i_t_c_h.html#ga4d4d3d661e020ca06ddb863b16f756de" title="Get descriptor data from a target descriptor.">R_LAYER3_SWITCH_GetDescriptor()</a></span>. Declaring an array or a variable of this type causes a compile error.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone"><span class="tt">LAYER3_SWITCH_CFG_GPTP_ENABLE</span>  </th><th class="markdownTableHeadNone">FSP v6.6.0 or earlier <span class="tt"><a class="el" href="group___l_a_y_e_r3___s_w_i_t_c_h.html#gab85d5ec4defe3b7c2748eddaafc00304">layer3_switch_descriptor_t</a></span>  </th><th class="markdownTableHeadNone">FSP v6.7.0 RX descriptor  </th><th class="markdownTableHeadNone">FSP v6.7.0 TX descriptor  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">0  </td><td class="markdownTableBodyNone">16 bytes  </td><td class="markdownTableBodyNone">16 bytes  </td><td class="markdownTableBodyNone">16 bytes  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone">24 bytes  </td><td class="markdownTableBodyNone">24 bytes  </td><td class="markdownTableBodyNone">16 bytes  </td></tr>
+</table>
+<h1 class="doxsection"><a class="anchor" id="BACKWARD_COMPATIBILITY_ETHERNET-migration-rmac"></a>
+Migrating applications that use <span class="tt">r_rmac</span> directly</h1>
+<p>If the descriptor arrays and queue settings of <span class="tt">r_rmac</span> are written by hand, change the following.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Item  </th><th class="markdownTableHeadNone">Change  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Descriptor arrays  </td><td class="markdownTableBodyNone">Use <span class="tt"><a class="el" href="group___l_a_y_e_r3___s_w_i_t_c_h.html#structlayer3__switch__tx__descriptor__t">layer3_switch_tx_descriptor_t</a></span> for the TX queue and <span class="tt"><a class="el" href="group___l_a_y_e_r3___s_w_i_t_c_h.html#structlayer3__switch__rx__descriptor__t">layer3_switch_rx_descriptor_t</a></span> for the RX queue.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">p_rx_queue_list</span>, <span class="tt">p_tx_queue_list</span>  </td><td class="markdownTableBodyNone">Each list now has one element. Use <span class="tt">p_rx_queue_list[0]</span> and <span class="tt">p_tx_queue_list[0]</span>.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">rx_queue_num</span>, <span class="tt">tx_queue_num</span> (FSP Configurator)  </td><td class="markdownTableBodyNone">Fixed to 1. Any other value is reported as an error.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group___r_m_a_c.html#a419c1c2863415c2180aebb8ec9b532ca" title="Deprecated. Whether a RX queue is running or not.">rmac_instance_ctrl_t::rx_running_queue_index</a></span> and related members  </td><td class="markdownTableBodyNone">Deprecated. The queue is no longer switched, so do not use them.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Forwarding table entries whose destination is the RX queue of <span class="tt">r_rmac</span>  </td><td class="markdownTableBodyNone">Use <span class="tt">p_rx_queue_list[0].index</span> as <span class="tt">destination_queue_index</span>.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Number of RX buffers  </td><td class="markdownTableBodyNone">Must be larger than (number of RX queues × RX queue length). The same value is no longer accepted.  </td></tr>
+</table>
+<p>Each descriptor array includes one terminating (LINKFIX) descriptor. The number of buffers used by the driver is the array length minus one.</p>
+<p>Default values of the <span class="tt">r_rmac</span> stack properties (queue length, number of RX buffers, number of nodes) have changed for newly added instances. Settings of existing projects are not changed; review them after migration.</p>
+<h1 class="doxsection"><a class="anchor" id="BACKWARD_COMPATIBILITY_ETHERNET-migration-layer3-switch"></a>
+Migrating applications that use <span class="tt">r_layer3_switch</span> directly</h1>
+<ul>
+<li>Declare the descriptor arrays and variables with the type that matches the queue direction. An array shared by RX and TX must be separated, because the types and sizes are different.</li>
+<li>The pointers given to <span class="tt"><a class="el" href="group___l_a_y_e_r3___s_w_i_t_c_h.html#ga591564b96d8309b49c31b2ed2f19965a" title="Set descriptor data to a target descriptor.">R_LAYER3_SWITCH_SetDescriptor()</a></span> and <span class="tt"><a class="el" href="group___l_a_y_e_r3___s_w_i_t_c_h.html#ga4d4d3d661e020ca06ddb863b16f756de" title="Get descriptor data from a target descriptor.">R_LAYER3_SWITCH_GetDescriptor()</a></span> must point to the type that matches the queue. <span class="tt"><a class="el" href="group___l_a_y_e_r3___s_w_i_t_c_h.html#a41547671737fdd412141c0c017c9591d" title="Descriptor array that use to create queue.">layer3_switch_descriptor_queue_cfg_t::p_descriptor_array</a></span> accepts <span class="tt">void *</span>, so the compiler does not detect a wrong type. Check this by review.</li>
+<li>INFO1 is no longer a union. Use <span class="tt">info1_rx</span> for an RX descriptor and <span class="tt">info1_tx</span> for a TX descriptor. Code that wrote the INFO1 of an RX descriptor through <span class="tt">info1_tx</span> no longer compiles.</li>
+<li>The destination port of an RX descriptor is specified by <span class="tt">reception_direct_descriptor.dv</span>, which is available only when <span class="tt">LAYER3_SWITCH_CFG_GPTP_ENABLE</span> is 1.</li>
+<li>Two misspelled names were corrected: <span class="tt">layer3_switch_extended_cfg_t::fowarding_target_port_masks</span> is now <span class="tt">forwarding_target_port_masks</span>, and the FSP Configurator property IDs <span class="tt">port_fowarding_port0</span> / <span class="tt">port_fowarding_port1</span> are now <span class="tt">port_forwarding_port0</span> / <span class="tt">port_forwarding_port1</span>.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="BACKWARD_COMPATIBILITY_ETHERNET-trustzone"></a>
+Applications using TrustZone</h1>
+<p>The secure-side guard functions generated by the FSP Configurator for <span class="tt">r_layer3_switch</span> (<span class="tt">*_set_descriptor_guard</span>, <span class="tt">*_get_descriptor_guard</span>) check the area of the descriptor passed from the non-secure side. Because <span class="tt"><a class="el" href="group___l_a_y_e_r3___s_w_i_t_c_h.html#gab85d5ec4defe3b7c2748eddaafc00304">layer3_switch_descriptor_t</a></span> is now an alias of <span class="tt">void</span>, the guard functions use the larger of <span class="tt">sizeof(layer3_switch_tx_descriptor_t)</span> and <span class="tt">sizeof(layer3_switch_rx_descriptor_t)</span> as the size to check, regardless of the queue type.</p>
+<ul>
+<li>When <span class="tt">LAYER3_SWITCH_CFG_GPTP_ENABLE</span> is 1, the checked size is 24 bytes even for a TX queue, whose descriptor is 16 bytes. Place the descriptor variable passed from the non-secure side so that at least 24 bytes starting from its address are in non-secure memory.</li>
+<li>The guard functions do not check whether <span class="tt">p_descriptor_array</span> and <span class="tt">p_ts_descriptor_array</span> of the queue configuration point to non-secure memory. Add the check required by the application where the generated code says <span class="tt">TODO: add your own security checks here</span>.</li>
+</ul>
+<p>Regenerate the secure-side project with the FSP Configurator after updating to FSP v6.7.0 so that the updated guard functions are generated.</p>
+<h1 class="doxsection"><a class="anchor" id="BACKWARD_COMPATIBILITY_ETHERNET-checklist"></a>
+Migration checklist</h1>
+<ul>
+<li>No array or variable is declared with <span class="tt"><a class="el" href="group___l_a_y_e_r3___s_w_i_t_c_h.html#gab85d5ec4defe3b7c2748eddaafc00304">layer3_switch_descriptor_t</a></span>.</li>
+<li><span class="tt"><a class="el" href="group___l_a_y_e_r3___s_w_i_t_c_h.html#gab85d5ec4defe3b7c2748eddaafc00304">layer3_switch_descriptor_t</a> *</span> is used only for arguments of <span class="tt"><a class="el" href="group___l_a_y_e_r3___s_w_i_t_c_h.html#ga591564b96d8309b49c31b2ed2f19965a" title="Set descriptor data to a target descriptor.">R_LAYER3_SWITCH_SetDescriptor()</a></span> and <span class="tt"><a class="el" href="group___l_a_y_e_r3___s_w_i_t_c_h.html#ga4d4d3d661e020ca06ddb863b16f756de" title="Get descriptor data from a target descriptor.">R_LAYER3_SWITCH_GetDescriptor()</a></span>.</li>
+<li>The RX queue uses <span class="tt"><a class="el" href="group___l_a_y_e_r3___s_w_i_t_c_h.html#structlayer3__switch__rx__descriptor__t">layer3_switch_rx_descriptor_t</a></span> arrays, and the TX queue uses <span class="tt"><a class="el" href="group___l_a_y_e_r3___s_w_i_t_c_h.html#structlayer3__switch__tx__descriptor__t">layer3_switch_tx_descriptor_t</a></span> arrays.</li>
+<li>RX and TX do not share a descriptor array.</li>
+<li>The RX and TX queue lists of <span class="tt">r_rmac</span> have one element each.</li>
+<li>Deprecated members such as <span class="tt">rx_running_queue_index</span> are not used.</li>
+<li>When <span class="tt">LAYER3_SWITCH_CFG_GPTP_ENABLE</span> is 1, no code depends on a TX descriptor being 24 bytes (for example, section placement or <span class="tt">sizeof</span>-based calculation of the TX array).</li>
+<li>For TrustZone projects, the secure-side project has been regenerated.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="BACKWARD_COMPATIBILITY_ETHERNET-high-level"></a>
+Applications using higher-level network stacks</h1>
+<p>Applications that use lwIP, FreeRTOS+TCP, or NetX Duo through the FSP-generated interfaces do not normally access these low-level descriptor structures directly. Therefore, no application code change is expected solely as a result of this descriptor change.</p>
+<p>This architecture change is required to address the Ethernet packet loss issue on Dual-Core RA8 MCUs while supporting the updated Ring Queue descriptor implementation.</p>
+<p><b>Users migrating existing Ethernet applications on Dual-Core RA8 MCUs to FSP v6.7.0 should review any direct use of <span class="tt">r_rmac</span>, <span class="tt">r_layer3_switch</span>, and <span class="tt"><a class="el" href="group___l_a_y_e_r3___s_w_i_t_c_h.html#gab85d5ec4defe3b7c2748eddaafc00304">layer3_switch_descriptor_t</a></span> before updating the project.</b> </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.14.0-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="_r_e_f__m_a_t_e_r_i_a_l_s.html">Reference Materials</a></li>
+      <li class="footer">FSP Release v6.7.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+<script src="search/lunrclient.js"></script>
+</body>
+</html>

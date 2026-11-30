@@ -192,20 +192,6 @@ var group___i_s_o___a_p_i =
     [ "st_ble_iso_group_hdl_evt_t", "group___i_s_o___a_p_i.html#structst__ble__iso__group__hdl__evt__t", [
       [ "group_hdl", "group___i_s_o___a_p_i.html#a3e4a1f726f105856b663e35d2568bbc4", null ]
     ] ],
-    [ "BLE_ISO_PACKING_SEQUENTIAL", "group___i_s_o___a_p_i.html#gafe9c2ed8063aeb31ae3bf0073bc4d88e", null ],
-    [ "BLE_ISO_PACKING_INTERLEAVED", "group___i_s_o___a_p_i.html#ga3cb34ec0e9cb724cc18711194afc201e", null ],
-    [ "BLE_ISO_FRAMING_UNFRAMED", "group___i_s_o___a_p_i.html#ga9c188e145bfd29421f243bab099d9cb2", null ],
-    [ "BLE_ISO_FRAMING_FRAMED", "group___i_s_o___a_p_i.html#gab7d704a20f7e19add3cf5e366faa40aa", null ],
-    [ "BLE_ISO_BROADCAST_CODE_SIZE", "group___i_s_o___a_p_i.html#gaaff7e992bb41cc03a7d9b5851f5eeef1", null ],
-    [ "BLE_ISO_TIMESTAMP_NONE", "group___i_s_o___a_p_i.html#ga3d322db0636ccca167d21232d6990a71", null ],
-    [ "BLE_ISO_SYNC_MSE_AUTO", "group___i_s_o___a_p_i.html#ga3aa23cdcb465779491c6b981203cdf95", null ],
-    [ "BLE_ISO_CIS_ACCEPT", "group___i_s_o___a_p_i.html#ga899e177a9c1fbf509952fd9e2264e111", null ],
-    [ "BLE_ISO_CIS_REJECT", "group___i_s_o___a_p_i.html#ga094f618aaa5270a6e655cbf9fad37ff4", null ],
-    [ "BLE_ISO_DATA_PATH_HCI", "group___i_s_o___a_p_i.html#ga9b02c1bb2b299e8a9a19a8b83185882f", null ],
-    [ "BLE_ISO_DATA_PATH_DIR_INPUT", "group___i_s_o___a_p_i.html#ga161e01f4004db057f7be2294e1086bec", null ],
-    [ "BLE_ISO_DATA_PATH_DIR_OUTPUT", "group___i_s_o___a_p_i.html#gad09e6704ad94089050be664cbb89724d", null ],
-    [ "BLE_ISO_DATA_MAX_PDU", "group___i_s_o___a_p_i.html#ga91a4ae96e09483fb8efc0fe171c343c9", null ],
-    [ "BLE_ISO_DATA_MAX_SDU", "group___i_s_o___a_p_i.html#ga9908607143e04d56dbb8c92e632a95a6", null ],
     [ "e_ble_iso_evt_t", "group___i_s_o___a_p_i.html#ga38cfc9b28ef377abe7773a7ad6c0fb17", [
       [ "BLE_ISO_EVENT_CREATE_BIG_COMP", "group___i_s_o___a_p_i.html#gga38cfc9b28ef377abe7773a7ad6c0fb17afbef1bdf6069eecc08b01940f82fed2a", null ],
       [ "BLE_ISO_EVENT_BIGINFO_REPT", "group___i_s_o___a_p_i.html#gga38cfc9b28ef377abe7773a7ad6c0fb17a8ffbf1713d896517a52059dcd64ed081", null ],
@@ -250,5 +236,6 @@ var group___i_s_o___a_p_i =
     [ "R_BLE_ISO_ReadTestCounters", "group___i_s_o___a_p_i.html#gabe02d686f07dd812e482a93fd18628fb", null ],
     [ "R_BLE_ISO_TestEnd", "group___i_s_o___a_p_i.html#ga98108bf64b81a1e4a0e1afa9027ec91e", null ],
     [ "R_BLE_ISO_ReadLinkQuality", "group___i_s_o___a_p_i.html#ga30db32efbae01f58007f3f1ca7760050", null ],
-    [ "R_BLE_ISO_RemoveDataPath", "group___i_s_o___a_p_i.html#ga69c5c878f9bf3eaa75f1103acd460795", null ]
+    [ "R_BLE_ISO_RemoveDataPath", "group___i_s_o___a_p_i.html#ga69c5c878f9bf3eaa75f1103acd460795", null ],
+    [ "R_BLE_GAP_SetPerAdvRecvEnable", "group___i_s_o___a_p_i.html#ga1566fd58ed499a06d242456209da5027", null ]
 ];

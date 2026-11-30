@@ -2,6 +2,8 @@ var group___s_c_i___s_m_c_i =
 [
     [ "sci_smci_instance_ctrl_t", "group___s_c_i___s_m_c_i.html#structsci__smci__instance__ctrl__t", null ],
     [ "smci_baud_setting_t", "group___s_c_i___s_m_c_i.html#structsmci__baud__setting__t", [
+      [ "cks", "group___s_c_i___s_m_c_i.html#ae482d2dbd4fba018d9da95e5d3cf168a", null ],
+      [ "bcp01", "group___s_c_i___s_m_c_i.html#a6d70a4d25c827b06c29885865dbb7b39", null ],
       [ "scmr_bcp2", "group___s_c_i___s_m_c_i.html#a54015b14162dd619b8cf66eb593da0ae", null ],
       [ "brr", "group___s_c_i___s_m_c_i.html#a6c71b9459d823f344735ff959861be98", null ]
     ] ],

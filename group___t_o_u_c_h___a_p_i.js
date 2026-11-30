@@ -50,24 +50,22 @@ var group___t_o_u_c_h___a_p_i =
       [ "new_hysteresis_ratio", "group___t_o_u_c_h___a_p_i.html#a428f2406d03b5145e58c6e20441281cd", null ]
     ] ],
     [ "touch_api_t", "group___t_o_u_c_h___a_p_i.html#structtouch__api__t", [
-      [ "open", "group___t_o_u_c_h___a_p_i.html#a229c13bc7250c5977054d981680e41ad", null ],
-      [ "scanStart", "group___t_o_u_c_h___a_p_i.html#a8064118d8b22b24a63cd18fc8db9c072", null ],
-      [ "dataGet", "group___t_o_u_c_h___a_p_i.html#a275464ffc43790ae8a787e7f2f3544d0", null ],
-      [ "scanStop", "group___t_o_u_c_h___a_p_i.html#ade680c82b506312e6d81580424f61d14", null ],
-      [ "padDataGet", "group___t_o_u_c_h___a_p_i.html#a6b3e8ea61183b1546611b46c2f6200e3", null ],
-      [ "callbackSet", "group___t_o_u_c_h___a_p_i.html#a40af91e0c720ff76ecfbd8760ee32221", null ],
-      [ "close", "group___t_o_u_c_h___a_p_i.html#ad36949e5d56501bb67dd06a47b4049c0", null ],
-      [ "sensitivityRatioGet", "group___t_o_u_c_h___a_p_i.html#a57dde5098486678e08ee43e053788f99", null ],
-      [ "thresholdAdjust", "group___t_o_u_c_h___a_p_i.html#a376608281395fb8733761e54e1682c03", null ],
-      [ "driftControl", "group___t_o_u_c_h___a_p_i.html#a704e6a7fc1d35f09c7d95503ae404f57", null ]
+      [ "open", "group___t_o_u_c_h___a_p_i.html#a1a3bffcb7e19967a261e9888bf675995", null ],
+      [ "scanStart", "group___t_o_u_c_h___a_p_i.html#aaf471f34608bbc25762f22b6567500e7", null ],
+      [ "dataGet", "group___t_o_u_c_h___a_p_i.html#a78957e6b79523e6bb938d0a33fc5f25f", null ],
+      [ "scanStop", "group___t_o_u_c_h___a_p_i.html#ab517661b91ffe28faabc053742d2c63f", null ],
+      [ "padDataGet", "group___t_o_u_c_h___a_p_i.html#a86ae86764f22fb0df5df778fd88750e4", null ],
+      [ "callbackSet", "group___t_o_u_c_h___a_p_i.html#a1a0f9f8b86839e400b551652ab235a80", null ],
+      [ "close", "group___t_o_u_c_h___a_p_i.html#ad7791b156abd503f9945c0ec66015968", null ],
+      [ "sensitivityRatioGet", "group___t_o_u_c_h___a_p_i.html#a47558b478f72c4be47913478bfb1d9c2", null ],
+      [ "thresholdAdjust", "group___t_o_u_c_h___a_p_i.html#ab502011e502827365e2fb39eb16b8eeb", null ],
+      [ "driftControl", "group___t_o_u_c_h___a_p_i.html#a2333beeaaa63a9898af68ba38aeddd2c", null ],
+      [ "autoJudgementDataGet", "group___t_o_u_c_h___a_p_i.html#ab80516890b06d971f111066fbf941da6", null ],
+      [ "offsetTuning", "group___t_o_u_c_h___a_p_i.html#a6e7daf627b0b27a31a2da4449408adde", null ]
     ] ],
     [ "touch_instance_t", "group___t_o_u_c_h___a_p_i.html#structtouch__instance__t", [
       [ "p_ctrl", "group___t_o_u_c_h___a_p_i.html#a6061528bc8f1880b0ed52e05a63b0c68", null ],
       [ "p_cfg", "group___t_o_u_c_h___a_p_i.html#ac4cf31171420fbb2876f505b0fcae8c1", null ],
       [ "p_api", "group___t_o_u_c_h___a_p_i.html#a9a515a9bdf24440f52242a8f16a477e0", null ]
-    ] ],
-    [ "TOUCH_COUNT_MAX", "group___t_o_u_c_h___a_p_i.html#ga8b4edf3cef442120333747ca550f6f0e", null ],
-    [ "TOUCH_OFF_VALUE", "group___t_o_u_c_h___a_p_i.html#ga059630d15afbefe6b652acb38949c02c", null ],
-    [ "touch_ctrl_t", "group___t_o_u_c_h___a_p_i.html#ga2c561c31be5889b86a8a984a1384920d", null ],
-    [ "touch_callback_args_t", "group___t_o_u_c_h___a_p_i.html#ga7cf9cee405c6ee7d3a1b88b18e70db72", null ]
+    ] ]
 ];

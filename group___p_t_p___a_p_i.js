@@ -12,7 +12,20 @@ var group___p_t_p___a_p_i =
       [ "seconds_lower", "group___p_t_p___a_p_i.html#ab4fe3125f0ac05f6956438cb0cc348a1", null ],
       [ "nanoseconds", "group___p_t_p___a_p_i.html#a1b51aaa1cc5d99d8721c53e96d611ec9", null ]
     ] ],
-    [ "ptp_message_flags_t", "group___p_t_p___a_p_i.html#structptp__message__flags__t", null ],
+    [ "ptp_message_flags_t", "group___p_t_p___a_p_i.html#structptp__message__flags__t", [
+      [ "leap61", "group___p_t_p___a_p_i.html#af11b8d985d1b6d2569b4bb82682897c6", null ],
+      [ "leap59", "group___p_t_p___a_p_i.html#ac1aa989ed61adb6b562f214ac859233b", null ],
+      [ "currentUtcOffsetValid", "group___p_t_p___a_p_i.html#ad1aca559b60878286c05a81e87b4ba15", null ],
+      [ "ptpTimescale", "group___p_t_p___a_p_i.html#a9a99731abe9fe39024e5acca57d39481", null ],
+      [ "timeTraceable", "group___p_t_p___a_p_i.html#ac93a6ac60b5a7bbe02b08334511c89e1", null ],
+      [ "frequencyTraceable", "group___p_t_p___a_p_i.html#a7d170739fc919e0439d3dc8b223cf6f5", null ],
+      [ "alternateMasterFlag", "group___p_t_p___a_p_i.html#a8e49c70e7a0b05545ef70138592291ea", null ],
+      [ "twoStep", "group___p_t_p___a_p_i.html#aacc97ac729e82f2cef5443a6e0d0fc17", null ],
+      [ "unicast", "group___p_t_p___a_p_i.html#af6f4079f23f5d026546c071f80d7386e", null ],
+      [ "profileSpecific1", "group___p_t_p___a_p_i.html#ac262731057b42d922b5495a9fd7f071f", null ],
+      [ "profileSpecific2", "group___p_t_p___a_p_i.html#aa5d1543fbc34c2f07e56383a1a25d626", null ],
+      [ "value_b", "group___p_t_p___a_p_i.html#a7190fc85ccb32118870289e933caecb0", null ]
+    ] ],
     [ "ptp_message_header_t", "group___p_t_p___a_p_i.html#structptp__message__header__t", [
       [ "message_type", "group___p_t_p___a_p_i.html#aec1dad61d1dcce0e13690e7f3c70615b", null ],
       [ "sdoid_major", "group___p_t_p___a_p_i.html#a26a982f4668004afbbe3d039b8e5bdf1", null ],
@@ -59,7 +72,17 @@ var group___p_t_p___a_p_i =
       [ "action", "group___p_t_p___a_p_i.html#a75ee5f506bede0d9060eddbc2d78be82", null ]
     ] ],
     [ "ptp_message_t", "group___p_t_p___a_p_i.html#structptp__message__t", [
-      [ "header", "group___p_t_p___a_p_i.html#a9fc56e8a4c02e45355b28387b6f4f8d7", null ]
+      [ "header", "group___p_t_p___a_p_i.html#a9fc56e8a4c02e45355b28387b6f4f8d7", null ],
+      [ "announce", "group___p_t_p___a_p_i.html#a19707b1be713ca9ca0346a4c41d44377", null ],
+      [ "sync", "group___p_t_p___a_p_i.html#ae8e674ddea2ddff7edf1de81b14fa15b", null ],
+      [ "follow_up", "group___p_t_p___a_p_i.html#afdf4334ae3cf60e3596c11e88d72a5a8", null ],
+      [ "delay_req", "group___p_t_p___a_p_i.html#a9f9ddff317b67494ecd9f7ad6c997712", null ],
+      [ "delay_resp", "group___p_t_p___a_p_i.html#ac1148d96aadabc395f70a9ac9c81fe6f", null ],
+      [ "pdelay_req", "group___p_t_p___a_p_i.html#aff25b0e5b9053c023225b3235ea81488", null ],
+      [ "pdelay_resp", "group___p_t_p___a_p_i.html#a9f6860a5e39bffaf98ef720c44a1cc69", null ],
+      [ "pdelay_resp_followup", "group___p_t_p___a_p_i.html#a6bafe42a9371e26b4db3c511cb58a956", null ],
+      [ "signaling", "group___p_t_p___a_p_i.html#a3d4bc18985578ec5e429cabc009e1c8a", null ],
+      [ "management", "group___p_t_p___a_p_i.html#ada1e2d9839d7ad03f24d8e118a35a8c8", null ]
     ] ],
     [ "ptp_callback_args_t", "group___p_t_p___a_p_i.html#structptp__callback__args__t", [
       [ "event", "group___p_t_p___a_p_i.html#a85b99f7657cc3c6be615f6aab23a990a", null ],
@@ -103,22 +126,18 @@ var group___p_t_p___a_p_i =
       [ "clock_properties", "group___p_t_p___a_p_i.html#a61b7009af3a05be4961d55f5c7fc40a1", null ],
       [ "timesource", "group___p_t_p___a_p_i.html#abb8328bc2ec847755c59d9508152c455", null ],
       [ "p_multicast_addr_filter", "group___p_t_p___a_p_i.html#a80d387b424e8e014e168acbfccad06e4", null ],
-      [ "ether", "group___p_t_p___a_p_i.html#a9231176faf103b91e410154ff6b232c6", null ],
-      [ "ipv4", "group___p_t_p___a_p_i.html#ac87689824d2de70b88b4cd6e442779e5", null ]
-    ] ],
-    [ "ptp_synfp_cfg_t.ether", "group___p_t_p___a_p_i.html#structptp__synfp__cfg__t_8ether", [
-      [ "p_primary_mac_addr", "group___p_t_p___a_p_i.html#a0f927a373824bd7c043a987878931431", null ],
-      [ "p_pdelay_mac_addr", "group___p_t_p___a_p_i.html#a4ba8379e5d7d136e7b1ec8c230a13ff9", null ]
-    ] ],
-    [ "ptp_synfp_cfg_t.ipv4", "group___p_t_p___a_p_i.html#structptp__synfp__cfg__t_8ipv4", [
-      [ "primary_ip_addr", "group___p_t_p___a_p_i.html#ae8f88b9e33d50edadce7bfd49213f83b", null ],
-      [ "pdelay_ip_addr", "group___p_t_p___a_p_i.html#aab1135dd7468dffdef07c3970be6d748", null ],
-      [ "event_tos", "group___p_t_p___a_p_i.html#a586b79d65f450846df46cc1bc5156b2b", null ],
-      [ "general_tos", "group___p_t_p___a_p_i.html#a1b36379c7fd9b2846dc3f49ce03e4ef7", null ],
-      [ "primary_ttl", "group___p_t_p___a_p_i.html#aa2815f8357258fd20f763d62b08286d9", null ],
-      [ "pdelay_ttl", "group___p_t_p___a_p_i.html#af139cd2c8105e5df026e08aa6d71abb6", null ],
-      [ "event_udp_port", "group___p_t_p___a_p_i.html#a74653199001bc57f05fb1dd2b67bec99", null ],
-      [ "general_udp_port", "group___p_t_p___a_p_i.html#aacd7ad6ef510d15ca81a58edad9c15f0", null ]
+      [ "p_primary_mac_addr", "group___p_t_p___a_p_i.html#a299b656e6157bf2b63c418643bce8ba2", null ],
+      [ "p_pdelay_mac_addr", "group___p_t_p___a_p_i.html#a233c5cf17e6ab33697c6110d7590683e", null ],
+      [ "ether", "group___p_t_p___a_p_i.html#aea1bf86d41566fd70ae78fabc7e32253", null ],
+      [ "primary_ip_addr", "group___p_t_p___a_p_i.html#a04fa67c8336bc8d61e4aeceb5a3b6d82", null ],
+      [ "pdelay_ip_addr", "group___p_t_p___a_p_i.html#aa53749edd75afa5839c758a71fbe0672", null ],
+      [ "event_tos", "group___p_t_p___a_p_i.html#ad7866cd805cb0d838a9bb92189cd5677", null ],
+      [ "general_tos", "group___p_t_p___a_p_i.html#a2438e763e580e7109bf404cbcb425b52", null ],
+      [ "primary_ttl", "group___p_t_p___a_p_i.html#a0dc9a4139db4de7414083164a01a8e71", null ],
+      [ "pdelay_ttl", "group___p_t_p___a_p_i.html#ad0b45776ed0ea5f4d5f08fba662967a7", null ],
+      [ "event_udp_port", "group___p_t_p___a_p_i.html#a2cf03d942468940e2ef2c560b21ef5f6", null ],
+      [ "general_udp_port", "group___p_t_p___a_p_i.html#a63744537b9e90623b9111d988fd19ad9", null ],
+      [ "ipv4", "group___p_t_p___a_p_i.html#a9be74276a0803f908907b5f776489f8f", null ]
     ] ],
     [ "ptp_stca_cfg_t", "group___p_t_p___a_p_i.html#structptp__stca__cfg__t", [
       [ "clock_freq", "group___p_t_p___a_p_i.html#aa68e323afb8835572c2430432a09f6f5", null ],
@@ -139,35 +158,30 @@ var group___p_t_p___a_p_i =
       [ "ipls_irq", "group___p_t_p___a_p_i.html#ab94a111d491b1614960c7c1b7bcd0e5a", null ],
       [ "mint_ipl", "group___p_t_p___a_p_i.html#a5beed4e4bba8e7b152024f4bee0c84a9", null ],
       [ "ipls_ipl", "group___p_t_p___a_p_i.html#a10c5fe366e891a5b93608867c0bc1c62", null ],
-      [ "p_callback", "group___p_t_p___a_p_i.html#a7f2e9b56803f1cb3d2fb06997537532b", null ]
+      [ "p_callback", "group___p_t_p___a_p_i.html#a15a1c259f3056ae4cdb23bde3b9ffebb", null ]
     ] ],
     [ "ptp_api_t", "group___p_t_p___a_p_i.html#structptp__api__t", [
-      [ "open", "group___p_t_p___a_p_i.html#ab5c5a3285336842f7c44a8e8954a6382", null ],
-      [ "macAddrSet", "group___p_t_p___a_p_i.html#a807b189c7987b1f2d972f4f1fb5af55b", null ],
-      [ "ipAddrSet", "group___p_t_p___a_p_i.html#ad5f07a92c3563dd682ee13f548f2bb76", null ],
-      [ "localClockIdSet", "group___p_t_p___a_p_i.html#a06e922d35f8c477b1d929a1847d2d273", null ],
-      [ "masterClockIdSet", "group___p_t_p___a_p_i.html#a412c4ca0c0f16a2c447bac098cd07184", null ],
-      [ "messageFlagsSet", "group___p_t_p___a_p_i.html#abe50284d5ff38e62e2702c135f0674d2", null ],
-      [ "currentUtcOffsetSet", "group___p_t_p___a_p_i.html#ac56ac84b683491b29b92e5fd33e3c70e", null ],
-      [ "portStateSet", "group___p_t_p___a_p_i.html#a55d6e455b502644258e4bfb55152dea1", null ],
-      [ "messageSend", "group___p_t_p___a_p_i.html#a3e765c401379982e08ef2c5786343280", null ],
-      [ "localClockValueSet", "group___p_t_p___a_p_i.html#a98d7e44f46454c96d43831ee7e66455e", null ],
-      [ "localClockValueGet", "group___p_t_p___a_p_i.html#a72ba77657f891c2253678b87526cb206", null ],
-      [ "pulseTimerCommonConfig", "group___p_t_p___a_p_i.html#a3a4f87618ed1e25abe7d61a569d7dac3", null ],
-      [ "pulseTimerEnable", "group___p_t_p___a_p_i.html#a28a8fdf928bb7595d3f5b131bdfe1d8d", null ],
-      [ "pulseTimerDisable", "group___p_t_p___a_p_i.html#a1f6219692e39e4fdda71100ab92dba9e", null ],
-      [ "close", "group___p_t_p___a_p_i.html#affa30a9c253e0a32d42e35a90fddc1e8", null ]
+      [ "open", "group___p_t_p___a_p_i.html#a2d9d1f389093738019ca54af9f9b6130", null ],
+      [ "macAddrSet", "group___p_t_p___a_p_i.html#a4cef497fcccc545dc4f587ac455baf24", null ],
+      [ "ipAddrSet", "group___p_t_p___a_p_i.html#a4f4f665fdce5179dac84904f00e11cb2", null ],
+      [ "localClockIdSet", "group___p_t_p___a_p_i.html#a89d176787d6e2dfeece950103109da2a", null ],
+      [ "masterClockIdSet", "group___p_t_p___a_p_i.html#a338515bdaf1ec2977d30b687e223305d", null ],
+      [ "messageFlagsSet", "group___p_t_p___a_p_i.html#abf49eb81b74fac070d795159da855844", null ],
+      [ "currentUtcOffsetSet", "group___p_t_p___a_p_i.html#aca008f36c6a9fb17c94632ace2dd1dec", null ],
+      [ "portStateSet", "group___p_t_p___a_p_i.html#abfbac23b5bb8d5ab347ae75bf438b0b3", null ],
+      [ "messageSend", "group___p_t_p___a_p_i.html#add85e65bbfd86d2ba21170813afd7297", null ],
+      [ "localClockValueSet", "group___p_t_p___a_p_i.html#a397cdafd08390f10f5afee7c3247031e", null ],
+      [ "localClockValueGet", "group___p_t_p___a_p_i.html#a30751f0534becf75b8b63156a3d296db", null ],
+      [ "pulseTimerCommonConfig", "group___p_t_p___a_p_i.html#ab282cab4874dc9802a4c279e18f4fc48", null ],
+      [ "pulseTimerEnable", "group___p_t_p___a_p_i.html#af75d3791a36d39eed239b1f538e871be", null ],
+      [ "pulseTimerDisable", "group___p_t_p___a_p_i.html#a877549d7bba16d19ab489b13a2cb9e05", null ],
+      [ "close", "group___p_t_p___a_p_i.html#af65cd5dd523a97d292a718027d8b26b3", null ]
     ] ],
     [ "ptp_instance_t", "group___p_t_p___a_p_i.html#structptp__instance__t", [
       [ "p_ctrl", "group___p_t_p___a_p_i.html#a9133bdac2e7390cd18c7eb7d4c45766c", null ],
       [ "p_cfg", "group___p_t_p___a_p_i.html#af7915b2813899a8c9753d5bdcda0f53c", null ],
       [ "p_api", "group___p_t_p___a_p_i.html#a9586ac3de39ea3c8e4aa9183572f1d15", null ]
     ] ],
-    [ "ptp_ctrl_field_t", "group___p_t_p___a_p_i.html#ga302d95067285fb7c391e30a4f9294154", null ],
-    [ "ptp_message_delay_req_t", "group___p_t_p___a_p_i.html#gab820cbbb006af92f1979a7d6b3a5668b", null ],
-    [ "ptp_message_follow_up_t", "group___p_t_p___a_p_i.html#ga9b79b3b86a834490cde859d556b1b86e", null ],
-    [ "ptp_message_delay_resp_t", "group___p_t_p___a_p_i.html#gadcf5ca10235d0caf05f44726719b11f9", null ],
-    [ "ptp_message_pdelay_resp_follow_up_t", "group___p_t_p___a_p_i.html#ga238f188f1535add576ae1ece2087fe39", null ],
     [ "ptp_message_type_t", "group___p_t_p___a_p_i.html#gad488af97304ef1466637952ecb35ea37", [
       [ "PTP_MESSAGE_TYPE_SYNC", "group___p_t_p___a_p_i.html#ggad488af97304ef1466637952ecb35ea37ada5fbad390f28196dee5c8e0260cb182", null ],
       [ "PTP_MESSAGE_TYPE_DELAY_REQ", "group___p_t_p___a_p_i.html#ggad488af97304ef1466637952ecb35ea37a96994166624c427d11e04e2e3bddb2fe", null ],
@@ -226,6 +240,7 @@ var group___p_t_p___a_p_i =
       [ "PTP_FRAME_FILTER_MODE_UNICAST_MULTICAST_FILTERED", "group___p_t_p___a_p_i.html#gga2934142038c79d935eaeda6b9e47fac3ad8e1e648a176df0e05608dd6e1190e6e", null ],
       [ "PTP_FRAME_FILTER_MODE_UNICAST", "group___p_t_p___a_p_i.html#gga2934142038c79d935eaeda6b9e47fac3a4878be37510427193990ea4da1c7e2c9", null ]
     ] ],
+    [ "ptp_ctrl_field_t", "group___p_t_p___a_p_i.html#ga2f869bcc40edfa55484de8e908af64c3", null ],
     [ "ptp_stca_clock_freq_t", "group___p_t_p___a_p_i.html#ga1e783497c1170cb2f37547d91dd2838c", [
       [ "PTP_STCA_CLOCK_FREQ_20MHZ", "group___p_t_p___a_p_i.html#gga1e783497c1170cb2f37547d91dd2838cad26487bdad38df472d3ee250bd56349c", null ],
       [ "PTP_STCA_CLOCK_FREQ_25MHZ", "group___p_t_p___a_p_i.html#gga1e783497c1170cb2f37547d91dd2838cabd6ad061463ece71fb6ec8493a0cb7d8", null ],
@@ -284,6 +299,5 @@ var group___p_t_p___a_p_i =
     [ "ptp_ethernet_phy_interface_t", "group___p_t_p___a_p_i.html#gaec209fe84b18e38b2475e3c4f7c18e2f", [
       [ "PTP_ETHERNET_PHY_INTERFACE_MII", "group___p_t_p___a_p_i.html#ggaec209fe84b18e38b2475e3c4f7c18e2fa02e11f14940ba1290db3ce76f02c7395", null ],
       [ "PTP_ETHERNET_PHY_INTERFACE_RMII", "group___p_t_p___a_p_i.html#ggaec209fe84b18e38b2475e3c4f7c18e2fadedcec638a9b34a9f47a7a7beaff2b7c", null ]
-    ] ],
-    [ "e_ptp_ctrl_field", "group___p_t_p___a_p_i.html#ga39443dc04d711c6e382705cd56dedc3b", null ]
+    ] ]
 ];

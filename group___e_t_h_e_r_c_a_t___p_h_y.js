@@ -7,8 +7,8 @@ var group___e_t_h_e_r_c_a_t___p_h_y =
       [ "interface_status", "group___e_t_h_e_r_c_a_t___p_h_y.html#ab33e27b5d44523227caf3b0165da0cee", null ]
     ] ],
     [ "ethercat_phy_extended_cfg_t", "group___e_t_h_e_r_c_a_t___p_h_y.html#structethercat__phy__extended__cfg__t", [
-      [ "p_target_init", "group___e_t_h_e_r_c_a_t___p_h_y.html#abce344ae7cba2cb5b04d84c74c5ed77f", null ],
-      [ "p_target_link_partner_ability_get", "group___e_t_h_e_r_c_a_t___p_h_y.html#a4ead4527c34c4fb942347d9978e8f625", null ]
+      [ "p_target_init", "group___e_t_h_e_r_c_a_t___p_h_y.html#a2f47fab9fd5f81fcf2896ccdaa842cc0", null ],
+      [ "p_target_link_partner_ability_get", "group___e_t_h_e_r_c_a_t___p_h_y.html#af111d9fd42cb167bf8856b719a6782df", null ]
     ] ],
     [ "ethercat_phy_interface_status_t", "group___e_t_h_e_r_c_a_t___p_h_y.html#ga652382098859294a22e87e530c2cf21d", [
       [ "ETHERCAT_PHY_INTERFACE_STATUS_UNINITIALIZED", "group___e_t_h_e_r_c_a_t___p_h_y.html#gga652382098859294a22e87e530c2cf21da3156305763da8fc64cc9bf4d8bedd927", null ],

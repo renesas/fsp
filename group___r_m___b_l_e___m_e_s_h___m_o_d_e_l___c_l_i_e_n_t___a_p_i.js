@@ -7,20 +7,19 @@ var group___r_m___b_l_e___m_e_s_h___m_o_d_e_l___c_l_i_e_n_t___a_p_i =
     ] ],
     [ "rm_ble_mesh_model_client_cfg_t", "group___r_m___b_l_e___m_e_s_h___m_o_d_e_l___c_l_i_e_n_t___a_p_i.html#structrm__ble__mesh__model__client__cfg__t", [
       [ "p_access_instance", "group___r_m___b_l_e___m_e_s_h___m_o_d_e_l___c_l_i_e_n_t___a_p_i.html#aebef5d4fbe4ba71522e39e121552794b", null ],
-      [ "p_callback", "group___r_m___b_l_e___m_e_s_h___m_o_d_e_l___c_l_i_e_n_t___a_p_i.html#a68599b0f2f9c050f0760bda6658b1a72", null ],
+      [ "p_callback", "group___r_m___b_l_e___m_e_s_h___m_o_d_e_l___c_l_i_e_n_t___a_p_i.html#a73fb616c1c27bc0d5dec1bc07b86a18d", null ],
       [ "p_context", "group___r_m___b_l_e___m_e_s_h___m_o_d_e_l___c_l_i_e_n_t___a_p_i.html#a64e27f625a9c53023f6744869a569731", null ],
       [ "p_extend", "group___r_m___b_l_e___m_e_s_h___m_o_d_e_l___c_l_i_e_n_t___a_p_i.html#ab6490ca6330d039fcb4ecb4814fba329", null ]
     ] ],
     [ "rm_ble_mesh_model_client_api_t", "group___r_m___b_l_e___m_e_s_h___m_o_d_e_l___c_l_i_e_n_t___a_p_i.html#structrm__ble__mesh__model__client__api__t", [
-      [ "open", "group___r_m___b_l_e___m_e_s_h___m_o_d_e_l___c_l_i_e_n_t___a_p_i.html#a91a1c9d4bc4b1ff4d2bfbe16ab1c29d0", null ],
-      [ "close", "group___r_m___b_l_e___m_e_s_h___m_o_d_e_l___c_l_i_e_n_t___a_p_i.html#af3dfa31cd026481ddb36f982efa44880", null ],
-      [ "getModelHandle", "group___r_m___b_l_e___m_e_s_h___m_o_d_e_l___c_l_i_e_n_t___a_p_i.html#aefdd178892bc2093f6c4c0f0a72db7e9", null ],
-      [ "sendReliablePdu", "group___r_m___b_l_e___m_e_s_h___m_o_d_e_l___c_l_i_e_n_t___a_p_i.html#a2102d3db1562e88c56bc8c9373522891", null ]
+      [ "open", "group___r_m___b_l_e___m_e_s_h___m_o_d_e_l___c_l_i_e_n_t___a_p_i.html#ab00de4e813401d3d8ece5447abf82ec9", null ],
+      [ "close", "group___r_m___b_l_e___m_e_s_h___m_o_d_e_l___c_l_i_e_n_t___a_p_i.html#aa9652012af79fdb0a1b1cfe6ce5ed8a6", null ],
+      [ "getModelHandle", "group___r_m___b_l_e___m_e_s_h___m_o_d_e_l___c_l_i_e_n_t___a_p_i.html#ada414b9b9f8f19c206312632a3a18688", null ],
+      [ "sendReliablePdu", "group___r_m___b_l_e___m_e_s_h___m_o_d_e_l___c_l_i_e_n_t___a_p_i.html#a52fa9ea6e7850d7b7f27590ef2dc2aa1", null ]
     ] ],
     [ "rm_ble_mesh_model_client_instance_t", "group___r_m___b_l_e___m_e_s_h___m_o_d_e_l___c_l_i_e_n_t___a_p_i.html#structrm__ble__mesh__model__client__instance__t", [
       [ "p_ctrl", "group___r_m___b_l_e___m_e_s_h___m_o_d_e_l___c_l_i_e_n_t___a_p_i.html#a24d8a9e53130769abcd13eb1ae23a0a5", null ],
       [ "p_cfg", "group___r_m___b_l_e___m_e_s_h___m_o_d_e_l___c_l_i_e_n_t___a_p_i.html#a15940da5ae6aa59361845c17812a9d96", null ],
       [ "p_api", "group___r_m___b_l_e___m_e_s_h___m_o_d_e_l___c_l_i_e_n_t___a_p_i.html#abb659a40d9552cb77eb77d3aa0ffbe1c", null ]
-    ] ],
-    [ "rm_ble_mesh_model_client_ctrl_t", "group___r_m___b_l_e___m_e_s_h___m_o_d_e_l___c_l_i_e_n_t___a_p_i.html#ga7aa5013351139f4a2eaf87dc9a47a4d4", null ]
+    ] ]
 ];

@@ -1,0 +1,1314 @@
+<!-- HTML header for doxygen 1.14.0-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>RA FSP Documentation: Motor Sensor AFO middleware (rm_motor_sensor_afo)</title>
+<link rel="icon" href="favicon.ico" type="image/x-icon" />
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="fsp_customdoxygen.css" rel="stylesheet" type="text/css"/>
+<link href="fsp_sidebar_resize.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript">
+	DoxygenAwesomeDarkModeToggle.init()
+</script>
+<script type="text/javascript" src="fsp_doxygen_overrides.js"></script>
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("tr.tree_lvl_1").nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+		$("tr.tree_lvl_1").data("expanded","0");
+		$("tr.tree_lvl_2").data("expanded","0");
+		$("tr.tree_lvl_3").data("expanded","0");
+		$("tr.tree_lvl_4").data("expanded","0");
+		$("tr.tree_lvl_5").data("expanded","0");
+        $("tr.tree_lvl_1").click(function() {
+		    var lvl_1_is_open = $(this).data("expanded");
+		    if (lvl_1_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2, tr.tree_lvl_1_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_2,tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_2").click(function() {
+		    var lvl_2_is_open = $(this).data("expanded");
+		    if (lvl_2_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3, tr.tree_lvl_2_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_3,tr.tree_lvl_4,tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_3").click(function() {
+		    var lvl_3_is_open = $(this).data("expanded");
+		    if (lvl_3_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_3_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_4, tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_4").click(function() {
+		    var lvl_4_is_open = $(this).data("expanded");
+		    if (lvl_4_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5, tr.tree_lvl_4_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+                $(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).nextUntil("tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5").data("expanded","0");
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+		$("tr.tree_lvl_5").click(function() {
+		    var lvl_5_is_open = $(this).data("expanded");
+		    if (lvl_5_is_open == "0") {
+                $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4,tr.tree_lvl_3,tr.tree_lvl_2,tr.tree_lvl_1,tr.tree_none", "tr.tree_lvl_5_item").show();
+                $(this).find("span").removeClass("chevron-collapsed").addClass("chevron-expanded");
+				$(this).data("expanded","1");
+			} else {
+			    $(this).nextUntil("tr.tree_lvl_5,tr.tree_lvl_4_item,tr.tree_lvl_4,tr.tree_lvl_3_item,tr.tree_lvl_3,tr.tree_lvl_2_item,tr.tree_lvl_2,tr.tree_lvl_1_item,tr.tree_lvl_1,tr.tree_none").hide();
+				$(this).find("span").removeClass("chevron-expanded").addClass("chevron-collapsed");
+				$(this).data("expanded","0");
+			    }
+        });
+     });
+</script>
+<script type="text/javascript" src="search/lunr.js"></script>
+    <script src="search/lunr_index.js"></script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+	<td id="projectlogo">
+	 <img class="fsp-logo-light" alt="Logo" src="renesas_logomark_blue.webp"/>
+	 <img class="fsp-logo-dark" alt="Logo" src="renesas_logomark_white.webp"/>
+	</td>
+  <td id="projectalign">
+	<div id="projectname">RA FSP Documentation<span id="projectnumber">Release v6.7.0</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Search',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('group___m_o_t_o_r___s_e_n_s_o_r___a_f_o.html','',''); });
+</script>
+<div id="container">
+<script src="search/mark.min.js"></script>
+<script type="text/javascript">
+  const highlightSearchTerms = () => {
+    const context = document.querySelector("div.contents");
+    const query = new URLSearchParams(window.location.search).get("highlight");
+    if (!context || !query || context.dataset.searchHighlightState) {
+      // There is no content area or search query, or if highlighting was already done
+      return;
+    }
+    if (typeof Mark === "undefined") {
+      console.warn("Mark.js failed to load");
+      return;
+    }
+    const terms = [...new Set((query.match(/[a-z0-9_]+/gi) || [])
+      .map((term) => term.toLowerCase())
+      .filter((term) => term.length <= 100))].slice(0, 20); // Extract search terms
+    if (!terms.length) {
+      return;
+    }
+    context.dataset.searchHighlightState = "running";
+    const text = context.textContent;
+    const ranges = [];
+    // Limit highlighting to 8 matches to prevent highlighting huge area of page for common terms
+    const expression = new RegExp(terms.sort((a, b) => b.length - a.length)
+      .join("|"), "gi");
+    let match;
+    while (ranges.length < 8 && (match = expression.exec(text)) !== null) {
+      // Record the positions of the match in the text
+      ranges.push({ start: match.index, length: match[0].length });
+      if (match[0].length === 0) expression.lastIndex++;
+    }
+    if (!ranges.length) {
+      delete context.dataset.searchHighlightState;
+      return;
+    }
+    new Mark(context).markRanges(ranges, {
+      className: "search-highlight",
+      done: () => {
+        context.dataset.searchHighlightState = "done";
+        setTimeout(() => {
+          // In case match was in collasible table, expand the relevant rows to make the match/highlight visible
+          const headersToOpen = new Set();
+          for (const mark of context.querySelectorAll("mark.search-highlight")) {
+            const row = mark.closest("tr"); // Closest table row containing the mark
+            // Check if the row has a class indicating its tree level and item number
+            const itemMatch = row && [...row.classList].map((className) =>
+              className.match(/^tree_lvl_([0-9]+)_item$/)
+            ).find((match) => match);
+            if (!itemMatch) {
+              continue;
+            }
+            const headers = [];
+            // Walk backwards through the table to find all parent headers to expand
+            for (let level = Number(itemMatch[1]); level > 0; level--) {
+              let header = row.previousElementSibling;
+              while (header && !header.classList.contains(`tree_lvl_${level}`)) {
+                header = header.previousElementSibling;
+              }
+              if (header) {
+                headers.unshift(header);
+              }
+            }
+            headers.forEach((header) => headersToOpen.add(header));
+          }
+          // Expand all parent headers to make the highlighted matches visible
+          headersToOpen.forEach((header) => {
+            const chevron = header.querySelector(".chevron-collapsed, .chevron-expanded");
+            const isCollapsed = chevron && chevron.classList.contains("chevron-collapsed");
+            if (isCollapsed) {
+              header.click();
+            }
+          });
+          for (const mark of context.querySelectorAll("mark.search-highlight")) {
+            const row = mark.closest("tr");
+            if (row) {
+              row.style.display = ""; // A handler can re-hide the item while opening its parent.
+            }
+          }
+          const firstMark = [...context.querySelectorAll("mark.search-highlight")] // Find the first mark element that is actually visible
+            .find((mark) => mark.getClientRects().length > 0);
+          if (firstMark) {
+            firstMark.scrollIntoView({block: "center"}); // Scroll to the first visible match
+          }
+        }, 0);
+      }
+    });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", highlightSearchTerms);
+  } else {
+    highlightSearchTerms();
+  }
+  window.addEventListener("load", highlightSearchTerms, {once: true});
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Motor Sensor AFO middleware (rm_motor_sensor_afo) <div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___m_o_t_o_r___m_o_d_u_l_e_s.html">Motor</a> &raquo; <a class="el" href="group___r_a_p_i_d_l_y___a_d_a_p_t_a_b_l_e___m_o_t_o_r___m_o_d_u_l_e_s.html">RAMP (Rapidly Adaptable Motor Control Platform)</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:gafeb7b6b71246c8953ebdb8043890c4f7" id="r_gafeb7b6b71246c8953ebdb8043890c4f7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gafeb7b6b71246c8953ebdb8043890c4f7">RM_MOTOR_SENSOR_AFO_Open</a> (<a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#structmotor__sensor__cfg__t">motor_sensor_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="memdesc:gafeb7b6b71246c8953ebdb8043890c4f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens and configures the Angle Estimation module. Implements <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ae8540108cb23ec660268ce2c2ca6b043">motor_sensor_api_t::open</a>.  <br /></td></tr>
+<tr class="memitem:gaf8d0438facbe6bfdf57841ffb98ab857" id="r_gaf8d0438facbe6bfdf57841ffb98ab857"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaf8d0438facbe6bfdf57841ffb98ab857">RM_MOTOR_SENSOR_AFO_Close</a> (<a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:gaf8d0438facbe6bfdf57841ffb98ab857"><td class="mdescLeft">&#160;</td><td class="mdescRight">Disables specified Angle Estimation module. Implements <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#aa5c4c6898d757255d2262aeb914cbe50">motor_sensor_api_t::close</a>.  <br /></td></tr>
+<tr class="memitem:gaafb12ce36bfbb45c2ced5e1c647322ba" id="r_gaafb12ce36bfbb45c2ced5e1c647322ba"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaafb12ce36bfbb45c2ced5e1c647322ba">RM_MOTOR_SENSOR_AFO_Reset</a> (<a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const p_ctrl)</td></tr>
+<tr class="memdesc:gaafb12ce36bfbb45c2ced5e1c647322ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset variables of Angle Estimation module. Implements <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#a5c7272435706dcfdd9a6864be3e0736d">motor_sensor_api_t::reset</a>.  <br /></td></tr>
+<tr class="memitem:ga80e6e014882e00af64c50acd5ee5bf33" id="r_ga80e6e014882e00af64c50acd5ee5bf33"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga80e6e014882e00af64c50acd5ee5bf33">RM_MOTOR_SENSOR_AFO_ParameterUpdate</a> (<a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#structmotor__sensor__cfg__t">motor_sensor_cfg_t</a> const *const p_cfg)</td></tr>
+<tr class="memdesc:ga80e6e014882e00af64c50acd5ee5bf33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update the parameters of Angle&amp;Speed Estimation. Implements <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#a3660fdeb7ee6f2ace34f62b8cfe00c3c">motor_sensor_api_t::parameterUpdate</a>.  <br /></td></tr>
+<tr class="memitem:ga6649cb5a55753e77cdf9c76d281a0cdb" id="r_ga6649cb5a55753e77cdf9c76d281a0cdb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga6649cb5a55753e77cdf9c76d281a0cdb">RM_MOTOR_SENSOR_AFO_AngleSpeedInit</a> (<a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const p_ctrl, float **pp_speed, float **pp_angle, <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#gac4b190661cfe803ea577ebdac1302352">motor_sensor_data_exchange_t</a> *const p_out_extra_data)</td></tr>
+<tr class="memdesc:ga6649cb5a55753e77cdf9c76d281a0cdb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets pointers to angle and speed variables, and configures extra data structures for the AFO observer.  <br /></td></tr>
+<tr class="memitem:ga5c6c499daef47c5bbf4d1f4fc853f405" id="r_ga5c6c499daef47c5bbf4d1f4fc853f405"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga5c6c499daef47c5bbf4d1f4fc853f405">RM_MOTOR_SENSOR_AFO_AngleSpeedCalc</a> (<a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const p_ctrl, <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga2919fb22cfa69a2be2526ed10ec90b70">motor_sensor_input_inner_t</a> *const p_input_inner, <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga5679d1080cde3e19529ebe1c073c4986">motor_sensor_input_outer_t</a> *const p_input_outer)</td></tr>
+<tr class="memdesc:ga5c6c499daef47c5bbf4d1f4fc853f405"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates angle and speed using AFO observer and open-loop estimator.  <br /></td></tr>
+<tr class="memitem:ga41db5eb68e7b91405a20a94d4ab220db" id="r_ga41db5eb68e7b91405a20a94d4ab220db"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga41db5eb68e7b91405a20a94d4ab220db">RM_MOTOR_SENSOR_AFO_PositionSpeedGet</a> (<a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const p_ctrl, float *const p_pos, float *const p_speed)</td></tr>
+<tr class="memdesc:ga41db5eb68e7b91405a20a94d4ab220db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves the rotor position and speed in mechanical [rad] and [rad/s].  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<p>Motor Sensor AFO on RA MCUs. This module implements the <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html">Motor sensor Interface</a>. </p>
+<h1 class="doxsection"><a class="anchor" id="rm_motor_sensor_afo-overview"></a>
+Overview</h1>
+<p>The Motor Sensor AFO module provides sensorless rotor angle and speed estimation using an Adaptive Flux Observer (AFO). At low speed, High Frequency Injection (HFI) or open-loop drive is used. Initial rotor position can be determined using Initial Position Detection (IPD) via pulse injection. This module is designed for brushless DC (BLDC) and permanent magnet synchronous motor (PMSM) control applications.</p>
+<h2 class="doxsection"><a class="anchor" id="rm_motor_sensor_afo-features"></a>
+Features</h2>
+<p>The Motor Sensor AFO module has the following key features:</p><ul>
+<li>Sensorless rotor angle and speed estimation using Adaptive Flux Observer (AFO)</li>
+<li>Low-speed estimation using High Frequency Injection (HFI)</li>
+<li>Initial rotor position detection using IPD (pulse injection method)</li>
+<li>Open-loop startup option as an alternative to HFI</li>
+<li>Optional open-loop damping for improved stability</li>
+<li>Configurable AFO observer gain parameters</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="rm_motor_sensor_afo-configuration"></a>
+Configuration</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1251"></a>
+AFO Observer Parameters</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Parameter  </th><th class="markdownTableHeadNone">Description  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">afo_res_coeff  </td><td class="markdownTableBodyNone">Coefficient for observer gain related with resistance [-]  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">afo_speed_coeff  </td><td class="markdownTableBodyNone">Coefficient for observer gain related with speed [-]  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">afo_mech_speed_limit_for_gain  </td><td class="markdownTableBodyNone">Speed limit for speed coefficient [rad/s]  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">afo_mech_speed_limit_for_model  </td><td class="markdownTableBodyNone">Speed limit for speed in model [rad/s]  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">afo_adaptive_omega  </td><td class="markdownTableBodyNone">Cut-off frequency for adaptive speed [rad/s]  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">afo_speed_coeff_lpf_omega  </td><td class="markdownTableBodyNone">Cut-off frequency for speed coefficient LPF [rad/s]  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">afo_fc_div_fs  </td><td class="markdownTableBodyNone">Current control frequency divided by speed control frequency [-]  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1252"></a>
+HFI Parameters</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Parameter  </th><th class="markdownTableHeadNone">Description  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">hfi_pll_est_omega  </td><td class="markdownTableBodyNone">Natural frequency of PLL speed estimate loop for HFI [Hz]  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">hfi_pll_est_zeta  </td><td class="markdownTableBodyNone">Damping ratio of PLL speed estimate loop for HFI  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">hfi_posest_time  </td><td class="markdownTableBodyNone">Minimum initial position detection time [cycle]  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">hfi_pf_threshold  </td><td class="markdownTableBodyNone">Threshold of PF for initial position detection  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">hfi_pulsefreq_boot  </td><td class="markdownTableBodyNone">HFI frequency ratio at boot  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">hfi_pulsefreq_drive  </td><td class="markdownTableBodyNone">HFI frequency ratio at drive  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">hfi_pulsevolt_boot  </td><td class="markdownTableBodyNone">Injected voltage at boot [V]  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">hfi_pulsevolt_drive  </td><td class="markdownTableBodyNone">Injected voltage at drive [V]  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">hfi_mech_speed_slow_to_high  </td><td class="markdownTableBodyNone">Speed threshold from slow to high [rad/s]  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">hfi_mech_speed_high_to_slow  </td><td class="markdownTableBodyNone">Speed threshold from high to slow [rad/s]  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1253"></a>
+IPD Parameters</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Parameter  </th><th class="markdownTableHeadNone">Description  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ipd_cfg.u1_input_count  </td><td class="markdownTableBodyNone">Duration of pulse injection [cycle]  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ipd_cfg.u1_wait_count  </td><td class="markdownTableBodyNone">Wait time for current falling [cycle]  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ipd_cfg.f4_inj_voltage  </td><td class="markdownTableBodyNone">Injection voltage amplitude [V]  </td></tr>
+</table>
+<h2 class="doxsection" id="build-time-configurations-for-rm_motor_sensor_afo">Build Time Configurations for rm_motor_sensor_afo</h2>
+<p>The following build time configurations are defined in fsp_cfg/rm_motor_sensor_afo_cfg.h:</p>
+<p><br  />
+</p><table class="doxtable fsp-collapsible-table">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description</th></tr>
+<tr class="tree_none">
+<td>Parameter Checking</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default (BSP)</li>
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Default (BSP) </td><td>If selected code for parameter checking is included in the build.</td></tr>
+</table>
+<h2 class="doxsection" id="configurations-for-module_middleware_motor_sensor_on_motor_sensor_afo">Configurations for Motor &gt; RAMP (Rapidly Adaptable Motor Control Platform) &gt; Motor Angle and Speed Calculation with AFO (rm_motor_sensor_afo)</h2>
+<p>This module can be added to the Stacks tab via New Stack &gt; Motor &gt; RAMP (Rapidly Adaptable Motor Control Platform) &gt; Motor Angle and Speed Calculation with AFO (rm_motor_sensor_afo).</p>
+<p><br  />
+</p><table class="doxtable fsp-collapsible-table">
+<tr>
+<th>Configuration</th><th>Options</th><th>Default</th><th>Description</th></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> General </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Name</td><td>Name must be a valid C symbol</td><td>g_motor0_sensor_afo </td><td>Module name.</td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Control Mode </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Slow Mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Open Loop</li>
+<li>
+HFI</li>
+</ul>
+</td><td>Open Loop </td><td>Switches slow mode control.</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Standstill</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Default</li>
+<li>
+IPD</li>
+</ul>
+</td><td>Default </td><td>Enables standstill control.</td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> Open Loop </td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> Open Loop &gt; Current Reference </td></tr>
+<tr>
+<td>Open Loop &gt; Current Reference &gt; Id Reference[A] </td><td>Must be a valid non-negative value.</td><td>0.5 </td><td>The d-axis current reference [A] in open-loop drive</td></tr>
+<tr>
+<td>Open Loop &gt; Current Reference &gt; Id Up Step [step]</td><td>Must be a valid non-negative value.</td><td>256 </td><td>Number of steps required to reach the Id reference, with one step applied each inner-loop period.</td></tr>
+<tr>
+<td>Open Loop &gt; Current Reference &gt; Id Down Step [step]</td><td>Must be a valid non-negative value.</td><td>500 </td><td>Number of steps required to ramp-down from the Id reference, with one step applied each inner-loop period.</td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Iq Down Proportion</td><td>Must be a valid non-negative value.</td><td>1.0 </td><td>The Iq reference ramping down proportion to Iqref before open-loop</td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> Open Loop &gt; Transition </td></tr>
+<tr>
+<td>Open Loop &gt; Transition &gt; Speed Threshold to FOC [rpm]</td><td>Must be a valid non-negative value.</td><td>600.0 </td><td>The control method switches from Open-loop to FOC when speed exceeds this value</td></tr>
+<tr>
+<td>Open Loop &gt; Transition &gt; Speed Threshold to Open-loop [rpm]</td><td>Must be a valid non-negative value.</td><td>400.0 </td><td>The control method switches from FOC to Open-loop when speed falls below this value</td></tr>
+<tr>
+<td>Open Loop &gt; Transition &gt; Transition Time to FOC [s]</td><td>Must be a valid non-negative value.</td><td>0.025 </td><td>Transition time from Open-loop to FOC</td></tr>
+<tr class="tree_lvl_2">
+<td class="tree_lvl_2" colspan="4"><span class="chevron-collapsed"></span> Open Loop &gt; Design Parameter </td></tr>
+<tr class="tree_lvl_2_item">
+<td class="tree_lvl_2_cell">Open-loop Damping Zeta</td><td>Must be a valid non-negative value.</td><td>1.0 </td><td>Damping ratio for open-loop damping gain design</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Open Loop Damping</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Disable</li>
+<li>
+Enable</li>
+</ul>
+</td><td>Enable </td><td>Enables damping control in open-loop.</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Limit of Speed Feedback Rate</td><td>Must be a valid non-negative value.</td><td>0.2 </td><td>The limit of speed feedback rate</td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> AFO Observer </td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Resistance Coefficient</td><td>Must be a valid non-negative value.</td><td>1.1 </td><td>Resistance Coefficient of AFO</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Speed Coefficient</td><td>Must be a valid non-negative value.</td><td>1.1 </td><td>Speed Coefficient of AFO</td></tr>
+<tr>
+<td>AFO Observer &gt; Mechanical Speed Limit for Gain [rpm]</td><td>Must be a valid non-negative value.</td><td>700.0 </td><td>Mechanical speed limit for AFO gain scheduling.</td></tr>
+<tr>
+<td>AFO Observer &gt; Mechanical Speed Limit for Model [rpm]</td><td>Must be a valid non-negative value.</td><td>700.0 </td><td>Mechanical speed limit for AFO model.</td></tr>
+<tr>
+<td>AFO Observer &gt; Adaptive Omega [Hz]</td><td>Must be a valid non-negative value.</td><td>25.0 </td><td>Adaptive omega for AFO.</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Speed Coefficient LPF Cut-off [Hz]</td><td>Must be a valid non-negative value.</td><td>3.18 </td><td>Speed coefficient LPF cut-off frequency for AFO.</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Current Cycle Divider</td><td>Must be a valid non-negative integer.</td><td>10 </td><td>Current cycle divider for AFO.</td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> HFI </td></tr>
+<tr>
+<td>HFI &gt; PLL Natural Frequency [Hz]</td><td>Must be a valid non-negative value.</td><td>50.0 </td><td>PLL natural frequency for HFI.</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">PLL Damping Ratio</td><td>Must be a valid non-negative value.</td><td>1.0 </td><td>PLL damping ratio for HFI.</td></tr>
+<tr>
+<td>HFI &gt; Initial Position Detection Time [cycle]</td><td>Must be a valid non-negative integer.</td><td>4000 </td><td>Initial position detection time for HFI.</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">PF Threshold</td><td>Must be a valid non-negative value.</td><td>10.0 </td><td>PF threshold for HFI.</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pulse Frequency at Boot</td><td>Must be a valid non-negative integer.</td><td>3 </td><td>Pulse frequency at boot for HFI.</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Pulse Frequency at Drive</td><td>Must be a valid non-negative integer.</td><td>2 </td><td>Pulse frequency at drive for HFI.</td></tr>
+<tr class="tree_lvl_1_item">
+<td class="tree_lvl_1_cell">Timeout count</td><td>Must be a valid non-negative integer.</td><td>6000 </td><td>Timeout count for HFI estimation.</td></tr>
+<tr>
+<td>HFI &gt; Pulse Voltage at Boot [V]</td><td>Must be a valid non-negative value.</td><td>8.0 </td><td>Pulse voltage at boot for HFI.</td></tr>
+<tr>
+<td>HFI &gt; Pulse Voltage at Drive [V]</td><td>Must be a valid non-negative value.</td><td>8.0 </td><td>Pulse voltage at drive for HFI.</td></tr>
+<tr>
+<td>HFI &gt; Mechanical Speed Slow to High [rpm]</td><td>Must be a valid non-negative value.</td><td>275.0 </td><td>Mechanical speed from slow to high for HFI.</td></tr>
+<tr>
+<td>HFI &gt; Mechanical Speed High to Slow [rpm]</td><td>Must be a valid non-negative value.</td><td>205.0 </td><td>Mechanical speed from high to slow for HFI.</td></tr>
+<tr class="tree_lvl_1">
+<td class="tree_lvl_1" colspan="4"><span class="chevron-collapsed"></span> IPD </td></tr>
+<tr>
+<td>IPD &gt; Input Count [steps]</td><td>Must be a valid non-negative integer.</td><td>6 </td><td>Duration of pulse injection in IPD [steps]</td></tr>
+<tr>
+<td>IPD &gt; Wait Count [steps]</td><td>Must be a valid non-negative integer.</td><td>100 </td><td>Wait time for current falling in IPD [steps]</td></tr>
+<tr>
+<td>IPD &gt; Injection Voltage [V]</td><td>Must be a valid non-negative value.</td><td>3.0 </td><td>Injection voltage amplitude for IPD [V]</td></tr>
+<tr>
+<td>IPD &gt; Constant Iq Reference [A]</td><td>Must be a valid non-negative value.</td><td>1.0 </td><td>Constant Iq reference for IPD [A]</td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="rm_motor_sensor_afo-pin-configuration"></a>
+Pin Configuration</h2>
+<p>This module does not use I/O pins directly. Current and voltage measurements are provided by the inner loop (FOC) module.</p>
+<h1 class="doxsection"><a class="anchor" id="rm_motor_sensor_afo-usage_notes"></a>
+Usage Notes</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1254"></a>
+Startup Sequence (HFI mode)</h2>
+<ol type="1">
+<li>IPD estimates the initial rotor position by injecting short voltage pulses</li>
+<li>HFI injects high-frequency voltage and estimates angle from differential current response</li>
+<li>When speed exceeds the threshold (<span class="tt">hfi_mech_speed_slow_to_high</span>), the module transitions to AFO mode</li>
+<li>The AFO provides continuous angle and speed estimation at high speed</li>
+</ol>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1255"></a>
+Startup Sequence (Open-loop mode)</h2>
+<ol type="1">
+<li>The module injects d-axis current (Id) to establish rotor flux</li>
+<li>Speed reference is ramped up in open-loop mode</li>
+<li>When speed exceeds the threshold (<span class="tt">f4_id_down_speed_mech_rad</span>), the module transitions to AFO mode</li>
+</ol>
+<h2 class="doxsection"><a class="anchor" id="rm_motor_sensor_afo-limitations"></a>
+Limitations</h2>
+<p>Developers should be aware of the following limitations:</p>
+<ul>
+<li>HFI requires sufficient saliency ratio of the motor for accurate angle estimation</li>
+<li>AFO estimation accuracy depends on accurate motor parameter values (resistance, inductance, flux linkage)</li>
+<li>Only the functions/types/macros exposed via rm_motor_sensor_afo.h and rm_motor_sensor_api.h should be accessed by user code</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="rm_motor_sensor_afo-examples"></a>
+Examples</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1256"></a>
+Basic Example</h2>
+<div class="fragment"><div class="line"> </div>
+<div class="line"><span class="comment">/* Configure AFO extended parameters */</span></div>
+<div class="line"><span class="keyword">static</span> <span class="keyword">const</span> <a class="code hl_struct" href="#structmotor__sensor__afo__extended__cfg__t">motor_sensor_afo_extended_cfg_t</a> g_motor_sensor_afo_ext_cfg =</div>
+<div class="line">{</div>
+<div class="line">    .afo_res_coeff                  = 1.1F,  <span class="comment">/* Resistance coefficient for observer gain */</span></div>
+<div class="line">    .afo_speed_coeff                = 25.0F, <span class="comment">/* Speed coefficient for observer gain */</span></div>
+<div class="line">    .afo_mech_speed_limit_for_gain  = 700.0F * MOTOR_FUNDLIB_RPM2RAD,</div>
+<div class="line">    .afo_mech_speed_limit_for_model = 700.0F * MOTOR_FUNDLIB_RPM2RAD,</div>
+<div class="line">    .afo_adaptive_omega             = 25.0F * MOTOR_FUNDLIB_TWOPI,</div>
+<div class="line">    .afo_speed_coeff_lpf_omega      = 3.18F * MOTOR_FUNDLIB_TWOPI,</div>
+<div class="line">    .afo_fc_div_fs                  = 10U,</div>
+<div class="line"> </div>
+<div class="line">    .afo_slow_mode       = <a class="code hl_enumvalue" href="#gga14f9428d59cbb4f2034ef751153faa53a8afe74fcede6f45fa8b76e66a0e0becf">MOTOR_MCSENSOR_AFO_WITH_HFI</a>,</div>
+<div class="line">    .afo_standstill_mode = <a class="code hl_enumvalue" href="#gga222cc0de48f2bf28dd56d37c134cbd0ca947e6166804687f2e6632e30046a0a0e">MOTOR_MCSENSOR_AFO_FROM_DEFAULT</a>,</div>
+<div class="line">    .openloop_damping    = MOTOR_MCSENSOR_OPENLOOP_DAMPING_ENABLE,</div>
+<div class="line"> </div>
+<div class="line">    .ol_param                       =</div>
+<div class="line">    {</div>
+<div class="line">        .f4_ol_id_ref              = 0.5F,</div>
+<div class="line">        .f4_ol_id_up_step          = 0.5F / 256.0F,</div>
+<div class="line">        .f4_ol_id_down_step        = 0.5F / 500.0F,</div>
+<div class="line">        .f4_ol_iq_down_step_ratio  = 1.0F,</div>
+<div class="line">        .f4_id_up_speed_mech_rad   = 400.0F * MOTOR_FUNDLIB_TWOPI_60,</div>
+<div class="line">        .f4_id_down_speed_mech_rad = 600.0F * MOTOR_FUNDLIB_TWOPI_60,</div>
+<div class="line">        .f4_opl2less_sw_time       = 0.025F,</div>
+<div class="line">        .f4_switch_phase_err_rad   = 10.0F * MOTOR_FUNDLIB_RAD_TRANS,</div>
+<div class="line">    },</div>
+<div class="line"> </div>
+<div class="line">    .ol_sub_param                   =</div>
+<div class="line">    {</div>
+<div class="line">        .f_fb_speed_limit_rate      = 0.2F,</div>
+<div class="line">    },</div>
+<div class="line"> </div>
+<div class="line">    .d_param                        =</div>
+<div class="line">    {</div>
+<div class="line">        .ed_hpf_omega    = 2.5F,</div>
+<div class="line">        .ol_damping_zeta = 1.0F,</div>
+<div class="line">    },</div>
+<div class="line"> </div>
+<div class="line">    .hfi_pll_est_omega           = 50.0F,</div>
+<div class="line">    .hfi_pll_est_zeta            = 1.0F,</div>
+<div class="line">    .hfi_posest_time             = 4000U,</div>
+<div class="line">    .hfi_pf_threshold            = 10.0F,</div>
+<div class="line">    .hfi_pulsefreq_boot          = 3U,</div>
+<div class="line">    .hfi_pulsefreq_drive         = 2U,</div>
+<div class="line">    .u2_est_timeout_cnt          = 1000U,</div>
+<div class="line">    .hfi_pulsevolt_boot          = 8.0F,</div>
+<div class="line">    .hfi_pulsevolt_drive         = 8.0F,</div>
+<div class="line">    .hfi_mech_speed_slow_to_high = 275.0F * MOTOR_FUNDLIB_RPM2RAD,</div>
+<div class="line">    .hfi_mech_speed_high_to_slow = 205.0F * MOTOR_FUNDLIB_RPM2RAD,</div>
+<div class="line"> </div>
+<div class="line">    .ipd_cfg                        =</div>
+<div class="line">    {</div>
+<div class="line">        .u1_input_count = 2U,</div>
+<div class="line">        .u1_wait_count  = 250U,</div>
+<div class="line">        .f4_inj_voltage = 12.0F,</div>
+<div class="line">    },</div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">/* Configure AFO sensor module */</span></div>
+<div class="line"><span class="keyword">static</span> <span class="keyword">const</span> <a class="code hl_struct" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#structmotor__sensor__cfg__t">motor_sensor_cfg_t</a> g_motor_sensor_afo_cfg =</div>
+<div class="line">{</div>
+<div class="line">    .p_context = NULL,</div>
+<div class="line">    .p_extend  = &amp;g_motor_sensor_afo_ext_cfg,</div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">/* Control structure */</span></div>
+<div class="line"><span class="keyword">static</span> <a class="code hl_struct" href="#structmotor__sensor__afo__instance__ctrl__t">motor_sensor_afo_instance_ctrl_t</a> g_motor_sensor_afo_ctrl;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> rm_motor_sensor_afo_basic_example (<span class="keywordtype">void</span>)</div>
+<div class="line">{</div>
+<div class="line">    <a class="code hl_enumeration" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> err = FSP_SUCCESS;</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    err = <a class="code hl_function" href="#gafeb7b6b71246c8953ebdb8043890c4f7">RM_MOTOR_SENSOR_AFO_Open</a>(&amp;g_motor_sensor_afo_ctrl, &amp;g_motor_sensor_afo_cfg);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    handle_error(err);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    err = <a class="code hl_function" href="#gaafb12ce36bfbb45c2ced5e1c647322ba">RM_MOTOR_SENSOR_AFO_Reset</a>(&amp;g_motor_sensor_afo_ctrl);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    handle_error(err);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    err = <a class="code hl_function" href="#gaf8d0438facbe6bfdf57841ffb98ab857">RM_MOTOR_SENSOR_AFO_Close</a>(&amp;g_motor_sensor_afo_ctrl);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    handle_error(err);</div>
+<div class="line">}</div>
+<div class="line"> </div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md1257"></a>
+Advanced Example</h2>
+<div class="fragment"><div class="line"> </div>
+<div class="line"><span class="keyword">static</span> <span class="keywordtype">float</span> * gp_speed_el;</div>
+<div class="line"><span class="keyword">static</span> <span class="keywordtype">float</span> * gp_angle_el;</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">static</span> motor_shared_inner_to_outer_foc_t      g_inner_data;</div>
+<div class="line"><span class="keyword">static</span> motor_shared_outer_to_position_speed_t g_outer_data;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> rm_motor_sensor_afo_advanced_example (<span class="keywordtype">void</span>)</div>
+<div class="line">{</div>
+<div class="line">    <a class="code hl_enumeration" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> err = FSP_SUCCESS;</div>
+<div class="line"> </div>
+<div class="line">    err = <a class="code hl_function" href="#gafeb7b6b71246c8953ebdb8043890c4f7">RM_MOTOR_SENSOR_AFO_Open</a>(&amp;g_motor_sensor_afo_ctrl, &amp;g_motor_sensor_afo_cfg);</div>
+<div class="line">    handle_error(err);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    motor_shared_sensor_data_exchange_t sensor_data_exchange = {0};</div>
+<div class="line">    err =</div>
+<div class="line">        <a class="code hl_function" href="#ga6649cb5a55753e77cdf9c76d281a0cdb">RM_MOTOR_SENSOR_AFO_AngleSpeedInit</a>(&amp;g_motor_sensor_afo_ctrl, &amp;gp_speed_el, &amp;gp_angle_el,</div>
+<div class="line">                                           (<a class="code hl_typedef" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#gac4b190661cfe803ea577ebdac1302352">motor_sensor_data_exchange_t</a> *) &amp;sensor_data_exchange);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    handle_error(err);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    err = <a class="code hl_function" href="#ga80e6e014882e00af64c50acd5ee5bf33">RM_MOTOR_SENSOR_AFO_ParameterUpdate</a>(&amp;g_motor_sensor_afo_ctrl, &amp;g_motor_sensor_afo_cfg);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">    handle_error(err);</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">while</span> (<span class="keyword">true</span>)</div>
+<div class="line">    {</div>
+<div class="line"> </div>
+<div class="line">        err = <a class="code hl_function" href="#ga5c6c499daef47c5bbf4d1f4fc853f405">RM_MOTOR_SENSOR_AFO_AngleSpeedCalc</a>(&amp;g_motor_sensor_afo_ctrl,</div>
+<div class="line">                                                 (<a class="code hl_typedef" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga2919fb22cfa69a2be2526ed10ec90b70">motor_sensor_input_inner_t</a> *) &amp;g_inner_data,</div>
+<div class="line">                                                 (<a class="code hl_typedef" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga5679d1080cde3e19529ebe1c073c4986">motor_sensor_input_outer_t</a> *) &amp;g_outer_data);</div>
+<div class="line">        handle_error(err);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">        <span class="keywordtype">float</span> current_angle_el = *gp_angle_el;</div>
+<div class="line">        <span class="keywordtype">float</span> current_speed_el = *gp_speed_el;</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">        <span class="keywordtype">float</span> pos_mech   = 0.0F;</div>
+<div class="line">        <span class="keywordtype">float</span> speed_mech = 0.0F;</div>
+<div class="line">        err = <a class="code hl_function" href="#ga41db5eb68e7b91405a20a94d4ab220db">RM_MOTOR_SENSOR_AFO_PositionSpeedGet</a>(&amp;g_motor_sensor_afo_ctrl, &amp;pos_mech, &amp;speed_mech);</div>
+<div class="line">        handle_error(err);</div>
+<div class="line"></div>
+<div class="line"> </div>
+<div class="line">        <a class="code hl_define" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gaf0afcbc9a110ac9366a811d96ee06029">FSP_PARAMETER_NOT_USED</a>(current_angle_el);</div>
+<div class="line">        <a class="code hl_define" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gaf0afcbc9a110ac9366a811d96ee06029">FSP_PARAMETER_NOT_USED</a>(current_speed_el);</div>
+<div class="line">        <a class="code hl_define" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gaf0afcbc9a110ac9366a811d96ee06029">FSP_PARAMETER_NOT_USED</a>(pos_mech);</div>
+<div class="line">        <a class="code hl_define" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gaf0afcbc9a110ac9366a811d96ee06029">FSP_PARAMETER_NOT_USED</a>(speed_mech);</div>
+<div class="line">    }</div>
+<div class="line">}</div>
+<div class="line"> </div>
+</div><!-- fragment --><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:motor_5Fmcsensor_5Fdesign_5Fparams_5Fafo_5Ft_5Fstructmotor_5F_5Fmcsensor_5F_5Fdesign_5F_5Fparams_5F_5Fafo_5F_5Ft" id="r_motor_5Fmcsensor_5Fdesign_5Fparams_5Fafo_5Ft_5Fstructmotor_5F_5Fmcsensor_5F_5Fdesign_5F_5Fparams_5F_5Fafo_5F_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#structmotor__mcsensor__design__params__afo__t">motor_mcsensor_design_params_afo_t</a></td></tr>
+<tr class="memitem:motor_5Fsensor_5Fafo_5Fextended_5Fcfg_5Ft_5Fstructmotor_5F_5Fsensor_5F_5Fafo_5F_5Fextended_5F_5Fcfg_5F_5Ft" id="r_motor_5Fsensor_5Fafo_5Fextended_5Fcfg_5Ft_5Fstructmotor_5F_5Fsensor_5F_5Fafo_5F_5Fextended_5F_5Fcfg_5F_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#structmotor__sensor__afo__extended__cfg__t">motor_sensor_afo_extended_cfg_t</a></td></tr>
+<tr class="memitem:motor_5Fsensor_5Fafo_5Finstance_5Fsignals_5Fctrl_5Ft_5Fstructmotor_5F_5Fsensor_5F_5Fafo_5F_5Finstance_5F_5Fsignals_5F_5Fctrl_5F_5Ft" id="r_motor_5Fsensor_5Fafo_5Finstance_5Fsignals_5Fctrl_5Ft_5Fstructmotor_5F_5Fsensor_5F_5Fafo_5F_5Finstance_5F_5Fsignals_5F_5Fctrl_5F_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#structmotor__sensor__afo__instance__signals__ctrl__t">motor_sensor_afo_instance_signals_ctrl_t</a></td></tr>
+<tr class="memitem:motor_5Fsensor_5Fafo_5Finstance_5Fctrl_5Ft_5Fstructmotor_5F_5Fsensor_5F_5Fafo_5F_5Finstance_5F_5Fctrl_5F_5Ft" id="r_motor_5Fsensor_5Fafo_5Finstance_5Fctrl_5Ft_5Fstructmotor_5F_5Fsensor_5F_5Fafo_5F_5Finstance_5F_5Fctrl_5F_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#structmotor__sensor__afo__instance__ctrl__t">motor_sensor_afo_instance_ctrl_t</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga14f9428d59cbb4f2034ef751153faa53" id="r_ga14f9428d59cbb4f2034ef751153faa53"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga14f9428d59cbb4f2034ef751153faa53">motor_sensor_afo_slow_mode_t</a> </td></tr>
+<tr class="memitem:ga222cc0de48f2bf28dd56d37c134cbd0c" id="r_ga222cc0de48f2bf28dd56d37c134cbd0c"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga222cc0de48f2bf28dd56d37c134cbd0c">motor_sensor_afo_standstill_mode_t</a> </td></tr>
+</table>
+<hr/><h2 id="header-inline_5Fclasses" class="groupheader">Data Structure Documentation</h2>
+<a name="structmotor__mcsensor__design__params__afo__t" id="structmotor__mcsensor__design__params__afo__t"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmotor__mcsensor__design__params__afo__t">&#9670;&#160;</a></span>motor_mcsensor_design_params_afo_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct motor_mcsensor_design_params_afo_t</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Design parameter for open-loop damping </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:ac552048ec94772ab6d5a0426a305170e" id="r_ac552048ec94772ab6d5a0426a305170e"><td class="memItemLeft" align="right" valign="top"><a id="ac552048ec94772ab6d5a0426a305170e" name="ac552048ec94772ab6d5a0426a305170e"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>ed_hpf_omega</b></td></tr>
+<tr class="memdesc:ac552048ec94772ab6d5a0426a305170e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Natural frequency[Hz] for HPF in open-loop damping gain design. <br /></td></tr>
+<tr class="memitem:a1c9b11ff5a4a5214c12eb0320d969e82" id="r_a1c9b11ff5a4a5214c12eb0320d969e82"><td class="memItemLeft" align="right" valign="top"><a id="a1c9b11ff5a4a5214c12eb0320d969e82" name="a1c9b11ff5a4a5214c12eb0320d969e82"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>ol_damping_zeta</b></td></tr>
+<tr class="memdesc:a1c9b11ff5a4a5214c12eb0320d969e82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Damping ratio for open-loop damping gain design. <br /></td></tr>
+</table>
+
+</div>
+</div>
+<a name="structmotor__sensor__afo__extended__cfg__t" id="structmotor__sensor__afo__extended__cfg__t"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmotor__sensor__afo__extended__cfg__t">&#9670;&#160;</a></span>motor_sensor_afo_extended_cfg_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct motor_sensor_afo_extended_cfg_t</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Extended configuration for sensor af module </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a389153c22dee1abba22f75dc856e9dc0" id="r_a389153c22dee1abba22f75dc856e9dc0"><td class="memItemLeft" align="right" valign="top"><a id="a389153c22dee1abba22f75dc856e9dc0" name="a389153c22dee1abba22f75dc856e9dc0"></a>
+motor_oldamp_t&#160;</td><td class="memItemRight" valign="bottom"><b>ol_param</b></td></tr>
+<tr class="memdesc:a389153c22dee1abba22f75dc856e9dc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parameter for open-loop damping. <br /></td></tr>
+<tr class="memitem:a53abb0dbc3372507b330efd3027a4c4c" id="r_a53abb0dbc3372507b330efd3027a4c4c"><td class="memItemLeft" align="right" valign="top"><a id="a53abb0dbc3372507b330efd3027a4c4c" name="a53abb0dbc3372507b330efd3027a4c4c"></a>
+motor_oldamp_sub_t&#160;</td><td class="memItemRight" valign="bottom"><b>ol_sub_param</b></td></tr>
+<tr class="memdesc:a53abb0dbc3372507b330efd3027a4c4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sub parameter for open-loop damping. <br /></td></tr>
+<tr class="memitem:a69dd0528ae9a32b0b6bbea4bc096bae3" id="r_a69dd0528ae9a32b0b6bbea4bc096bae3"><td class="memItemLeft" align="right" valign="top"><a id="a69dd0528ae9a32b0b6bbea4bc096bae3" name="a69dd0528ae9a32b0b6bbea4bc096bae3"></a>
+<a class="el" href="#structmotor__mcsensor__design__params__afo__t">motor_mcsensor_design_params_afo_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>d_param</b></td></tr>
+<tr class="memdesc:a69dd0528ae9a32b0b6bbea4bc096bae3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Design parameter for speed control. <br /></td></tr>
+<tr class="memitem:a8cabe4e35776deb81a7273b67025b225" id="r_a8cabe4e35776deb81a7273b67025b225"><td class="memItemLeft" align="right" valign="top"><a id="a8cabe4e35776deb81a7273b67025b225" name="a8cabe4e35776deb81a7273b67025b225"></a>
+motor_openloop_damping_t&#160;</td><td class="memItemRight" valign="bottom"><b>openloop_damping</b></td></tr>
+<tr class="memdesc:a8cabe4e35776deb81a7273b67025b225"><td class="mdescLeft">&#160;</td><td class="mdescRight">*Openloop damping active flag <br /></td></tr>
+<tr class="memitem:ad7583e1eaf3c49b18f04e9bcc246e776" id="r_ad7583e1eaf3c49b18f04e9bcc246e776"><td class="memItemLeft" align="right" valign="top"><a id="ad7583e1eaf3c49b18f04e9bcc246e776" name="ad7583e1eaf3c49b18f04e9bcc246e776"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>afo_res_coeff</b></td></tr>
+<tr class="memdesc:ad7583e1eaf3c49b18f04e9bcc246e776"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coefficient for observer Gain related with resistance [-]. <br /></td></tr>
+<tr class="memitem:a1cb42c20f68a09663911f6d9f509206b" id="r_a1cb42c20f68a09663911f6d9f509206b"><td class="memItemLeft" align="right" valign="top"><a id="a1cb42c20f68a09663911f6d9f509206b" name="a1cb42c20f68a09663911f6d9f509206b"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>afo_speed_coeff</b></td></tr>
+<tr class="memdesc:a1cb42c20f68a09663911f6d9f509206b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coefficient for observer Gain related with speed [-]. <br /></td></tr>
+<tr class="memitem:ae9b5b63b98fb3c0e8254c36d2a5a4070" id="r_ae9b5b63b98fb3c0e8254c36d2a5a4070"><td class="memItemLeft" align="right" valign="top"><a id="ae9b5b63b98fb3c0e8254c36d2a5a4070" name="ae9b5b63b98fb3c0e8254c36d2a5a4070"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>afo_mech_speed_limit_for_gain</b></td></tr>
+<tr class="memdesc:ae9b5b63b98fb3c0e8254c36d2a5a4070"><td class="mdescLeft">&#160;</td><td class="mdescRight">Speed limit for speed coeff [rad/s]. <br /></td></tr>
+<tr class="memitem:a2060a7904583df9640cef2234ab20b29" id="r_a2060a7904583df9640cef2234ab20b29"><td class="memItemLeft" align="right" valign="top"><a id="a2060a7904583df9640cef2234ab20b29" name="a2060a7904583df9640cef2234ab20b29"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>afo_mech_speed_limit_for_model</b></td></tr>
+<tr class="memdesc:a2060a7904583df9640cef2234ab20b29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Speed limit for speed in model [rad/s]. <br /></td></tr>
+<tr class="memitem:a5867230955030e1bb31254f38ce77387" id="r_a5867230955030e1bb31254f38ce77387"><td class="memItemLeft" align="right" valign="top"><a id="a5867230955030e1bb31254f38ce77387" name="a5867230955030e1bb31254f38ce77387"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>afo_adaptive_omega</b></td></tr>
+<tr class="memdesc:a5867230955030e1bb31254f38ce77387"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cut-off frequency for adaptive speed [rad/s]. <br /></td></tr>
+<tr class="memitem:a484f872785013075a863c813bfe5c58f" id="r_a484f872785013075a863c813bfe5c58f"><td class="memItemLeft" align="right" valign="top"><a id="a484f872785013075a863c813bfe5c58f" name="a484f872785013075a863c813bfe5c58f"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>afo_speed_coeff_lpf_omega</b></td></tr>
+<tr class="memdesc:a484f872785013075a863c813bfe5c58f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cut-off frequency for speed coeff [rad/s]. <br /></td></tr>
+<tr class="memitem:a2ccdb8e673255949f78ad8dcafbe14a0" id="r_a2ccdb8e673255949f78ad8dcafbe14a0"><td class="memItemLeft" align="right" valign="top"><a id="a2ccdb8e673255949f78ad8dcafbe14a0" name="a2ccdb8e673255949f78ad8dcafbe14a0"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>afo_fc_div_fs</b></td></tr>
+<tr class="memdesc:a2ccdb8e673255949f78ad8dcafbe14a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current cyclic freq divided by Speed cycle freq [-]. <br /></td></tr>
+<tr class="memitem:a61445645510fccfc14dd7cd2a871e88a" id="r_a61445645510fccfc14dd7cd2a871e88a"><td class="memItemLeft" align="right" valign="top"><a id="a61445645510fccfc14dd7cd2a871e88a" name="a61445645510fccfc14dd7cd2a871e88a"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>hfi_pll_est_omega</b></td></tr>
+<tr class="memdesc:a61445645510fccfc14dd7cd2a871e88a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Natural frequency of PLL speed estimate loop for HFI [Hz]. <br /></td></tr>
+<tr class="memitem:a8433886490a062d36d0a7ef5bf8e2569" id="r_a8433886490a062d36d0a7ef5bf8e2569"><td class="memItemLeft" align="right" valign="top"><a id="a8433886490a062d36d0a7ef5bf8e2569" name="a8433886490a062d36d0a7ef5bf8e2569"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>hfi_pll_est_zeta</b></td></tr>
+<tr class="memdesc:a8433886490a062d36d0a7ef5bf8e2569"><td class="mdescLeft">&#160;</td><td class="mdescRight">Damping ratio of PLL speed estimate loop for HFI. <br /></td></tr>
+<tr class="memitem:a7d3f00e338626c145d388bf81f502ff2" id="r_a7d3f00e338626c145d388bf81f502ff2"><td class="memItemLeft" align="right" valign="top"><a id="a7d3f00e338626c145d388bf81f502ff2" name="a7d3f00e338626c145d388bf81f502ff2"></a>
+uint16_t&#160;</td><td class="memItemRight" valign="bottom"><b>hfi_posest_time</b></td></tr>
+<tr class="memdesc:a7d3f00e338626c145d388bf81f502ff2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minimum initial position detection time [cycle]. <br /></td></tr>
+<tr class="memitem:a57bcd8bd17ef6faf8608d43140e28048" id="r_a57bcd8bd17ef6faf8608d43140e28048"><td class="memItemLeft" align="right" valign="top"><a id="a57bcd8bd17ef6faf8608d43140e28048" name="a57bcd8bd17ef6faf8608d43140e28048"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>hfi_pf_threshold</b></td></tr>
+<tr class="memdesc:a57bcd8bd17ef6faf8608d43140e28048"><td class="mdescLeft">&#160;</td><td class="mdescRight">Threshold of PF whether finishing initial position detection. <br /></td></tr>
+<tr class="memitem:a78053392d537def1fba57510455db91a" id="r_a78053392d537def1fba57510455db91a"><td class="memItemLeft" align="right" valign="top"><a id="a78053392d537def1fba57510455db91a" name="a78053392d537def1fba57510455db91a"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>hfi_pulsefreq_boot</b></td></tr>
+<tr class="memdesc:a78053392d537def1fba57510455db91a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The ratio of the HFI frequency at boot to the current control frequency. <br /></td></tr>
+<tr class="memitem:ac21d267ec92f681911b3ea3e60aac5dd" id="r_ac21d267ec92f681911b3ea3e60aac5dd"><td class="memItemLeft" align="right" valign="top"><a id="ac21d267ec92f681911b3ea3e60aac5dd" name="ac21d267ec92f681911b3ea3e60aac5dd"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>hfi_pulsefreq_drive</b></td></tr>
+<tr class="memdesc:ac21d267ec92f681911b3ea3e60aac5dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The ratio of the HFI frequency at drive to the current control frequency. <br /></td></tr>
+<tr class="memitem:a428b8497e0ba244bff7a97c371adea35" id="r_a428b8497e0ba244bff7a97c371adea35"><td class="memItemLeft" align="right" valign="top"><a id="a428b8497e0ba244bff7a97c371adea35" name="a428b8497e0ba244bff7a97c371adea35"></a>
+uint16_t&#160;</td><td class="memItemRight" valign="bottom"><b>u2_est_timeout_cnt</b></td></tr>
+<tr class="memdesc:a428b8497e0ba244bff7a97c371adea35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timeout count for HFI estimation. <br /></td></tr>
+<tr class="memitem:a61cbd2e6b4a6cec3ec7ffe48ddb3f633" id="r_a61cbd2e6b4a6cec3ec7ffe48ddb3f633"><td class="memItemLeft" align="right" valign="top"><a id="a61cbd2e6b4a6cec3ec7ffe48ddb3f633" name="a61cbd2e6b4a6cec3ec7ffe48ddb3f633"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>hfi_pulsevolt_boot</b></td></tr>
+<tr class="memdesc:a61cbd2e6b4a6cec3ec7ffe48ddb3f633"><td class="mdescLeft">&#160;</td><td class="mdescRight">The magnitude of injected voltage during Boot (initial position detection) <br /></td></tr>
+<tr class="memitem:abff7ec9d72a42fb40b370e9f8e453ac5" id="r_abff7ec9d72a42fb40b370e9f8e453ac5"><td class="memItemLeft" align="right" valign="top"><a id="abff7ec9d72a42fb40b370e9f8e453ac5" name="abff7ec9d72a42fb40b370e9f8e453ac5"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>hfi_pulsevolt_drive</b></td></tr>
+<tr class="memdesc:abff7ec9d72a42fb40b370e9f8e453ac5"><td class="mdescLeft">&#160;</td><td class="mdescRight">The magnitude of injected voltage during Drive. <br /></td></tr>
+<tr class="memitem:aceab785534c4f1b0a37f3104bb95c0db" id="r_aceab785534c4f1b0a37f3104bb95c0db"><td class="memItemLeft" align="right" valign="top"><a id="aceab785534c4f1b0a37f3104bb95c0db" name="aceab785534c4f1b0a37f3104bb95c0db"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>hfi_mech_speed_slow_to_high</b></td></tr>
+<tr class="memdesc:aceab785534c4f1b0a37f3104bb95c0db"><td class="mdescLeft">&#160;</td><td class="mdescRight">The threshold mechanical speed from slow to high when using HFI [rad/s]. <br /></td></tr>
+<tr class="memitem:a191045eec364fa2489e8c75bb7e2a51e" id="r_a191045eec364fa2489e8c75bb7e2a51e"><td class="memItemLeft" align="right" valign="top"><a id="a191045eec364fa2489e8c75bb7e2a51e" name="a191045eec364fa2489e8c75bb7e2a51e"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>hfi_mech_speed_high_to_slow</b></td></tr>
+<tr class="memdesc:a191045eec364fa2489e8c75bb7e2a51e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The threshold mechanical speed from high to slow when using HFI [rad/s]. <br /></td></tr>
+<tr class="memitem:a43c8137cd464fcceeff1584564a080a5" id="r_a43c8137cd464fcceeff1584564a080a5"><td class="memItemLeft" align="right" valign="top"><a id="a43c8137cd464fcceeff1584564a080a5" name="a43c8137cd464fcceeff1584564a080a5"></a>
+<a class="el" href="#ga14f9428d59cbb4f2034ef751153faa53">motor_sensor_afo_slow_mode_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>afo_slow_mode</b></td></tr>
+<tr class="memdesc:a43c8137cd464fcceeff1584564a080a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">AFO slow mode selection. <br /></td></tr>
+<tr class="memitem:af837b1c2be2deebbbb91d5db2948aeea" id="r_af837b1c2be2deebbbb91d5db2948aeea"><td class="memItemLeft" align="right" valign="top"><a id="af837b1c2be2deebbbb91d5db2948aeea" name="af837b1c2be2deebbbb91d5db2948aeea"></a>
+<a class="el" href="#ga222cc0de48f2bf28dd56d37c134cbd0c">motor_sensor_afo_standstill_mode_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>afo_standstill_mode</b></td></tr>
+<tr class="memdesc:af837b1c2be2deebbbb91d5db2948aeea"><td class="mdescLeft">&#160;</td><td class="mdescRight">AFO slow mode selection. <br /></td></tr>
+<tr class="memitem:ac0bf4d84db1d4af17a213e3c4bf48dc6" id="r_ac0bf4d84db1d4af17a213e3c4bf48dc6"><td class="memItemLeft" align="right" valign="top"><a id="ac0bf4d84db1d4af17a213e3c4bf48dc6" name="ac0bf4d84db1d4af17a213e3c4bf48dc6"></a>
+motor_ipd_cfg_t&#160;</td><td class="memItemRight" valign="bottom"><b>ipd_cfg</b></td></tr>
+<tr class="memdesc:ac0bf4d84db1d4af17a213e3c4bf48dc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">IPD configuration parameters. <br /></td></tr>
+</table>
+
+</div>
+</div>
+<a name="structmotor__sensor__afo__instance__signals__ctrl__t" id="structmotor__sensor__afo__instance__signals__ctrl__t"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmotor__sensor__afo__instance__signals__ctrl__t">&#9670;&#160;</a></span>motor_sensor_afo_instance_signals_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct motor_sensor_afo_instance_signals_ctrl_t</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Signals for AFO sensorless control </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a308ba27f4a99cb29bc141b289fafe9be" id="r_a308ba27f4a99cb29bc141b289fafe9be"><td class="memItemLeft" align="right" valign="top"><a id="a308ba27f4a99cb29bc141b289fafe9be" name="a308ba27f4a99cb29bc141b289fafe9be"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>speed_el</b></td></tr>
+<tr class="memdesc:a308ba27f4a99cb29bc141b289fafe9be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estimated electrical speed [rad/s]. <br /></td></tr>
+<tr class="memitem:ac16f11225942ed2f6b1374d7fe0d290a" id="r_ac16f11225942ed2f6b1374d7fe0d290a"><td class="memItemLeft" align="right" valign="top"><a id="ac16f11225942ed2f6b1374d7fe0d290a" name="ac16f11225942ed2f6b1374d7fe0d290a"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>angle_el</b></td></tr>
+<tr class="memdesc:ac16f11225942ed2f6b1374d7fe0d290a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estimated electrical angle [rad]. <br /></td></tr>
+<tr class="memitem:a8ad8972fdebf345d971c1d0bca9ce4ec" id="r_a8ad8972fdebf345d971c1d0bca9ce4ec"><td class="memItemLeft" align="right" valign="top"><a id="a8ad8972fdebf345d971c1d0bca9ce4ec" name="a8ad8972fdebf345d971c1d0bca9ce4ec"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>inner_control_period</b></td></tr>
+<tr class="memdesc:a8ad8972fdebf345d971c1d0bca9ce4ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inner control cycle period [sec]. <br /></td></tr>
+<tr class="memitem:a6ad647b5e87a922b937ccbbbad5ac05c" id="r_a6ad647b5e87a922b937ccbbbad5ac05c"><td class="memItemLeft" align="right" valign="top"><a id="a6ad647b5e87a922b937ccbbbad5ac05c" name="a6ad647b5e87a922b937ccbbbad5ac05c"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>outer_control_period</b></td></tr>
+<tr class="memdesc:a6ad647b5e87a922b937ccbbbad5ac05c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Outer control cycle period [sec]. <br /></td></tr>
+<tr class="memitem:a09d6fa62a05ac316e8a9d5d698a11a0c" id="r_a09d6fa62a05ac316e8a9d5d698a11a0c"><td class="memItemLeft" align="right" valign="top"><a id="a09d6fa62a05ac316e8a9d5d698a11a0c" name="a09d6fa62a05ac316e8a9d5d698a11a0c"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>angle_err_el</b></td></tr>
+<tr class="memdesc:a09d6fa62a05ac316e8a9d5d698a11a0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estimated electrical angle error [rad]. <br /></td></tr>
+<tr class="memitem:ac3516775b1b0dbbaa9642c2c64425b06" id="r_ac3516775b1b0dbbaa9642c2c64425b06"><td class="memItemLeft" align="right" valign="top"><a id="ac3516775b1b0dbbaa9642c2c64425b06" name="ac3516775b1b0dbbaa9642c2c64425b06"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>speed_pi_status_flag</b></td></tr>
+<tr class="memdesc:ac3516775b1b0dbbaa9642c2c64425b06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flag for speed pi ctrl. <br /></td></tr>
+<tr class="memitem:a2a5a8e9feee156564c710de5c2ef1d5d" id="r_a2a5a8e9feee156564c710de5c2ef1d5d"><td class="memItemLeft" align="right" valign="top"><a id="a2a5a8e9feee156564c710de5c2ef1d5d" name="a2a5a8e9feee156564c710de5c2ef1d5d"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>flag_id_up_executed</b></td></tr>
+<tr class="memdesc:a2a5a8e9feee156564c710de5c2ef1d5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initial rotor pole position detection executed flag. <br /></td></tr>
+<tr class="memitem:a22dc980ef2f671362ef047d0686c04bf" id="r_a22dc980ef2f671362ef047d0686c04bf"><td class="memItemLeft" align="right" valign="top"><a id="a22dc980ef2f671362ef047d0686c04bf" name="a22dc980ef2f671362ef047d0686c04bf"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>flag_down_to_ol</b></td></tr>
+<tr class="memdesc:a22dc980ef2f671362ef047d0686c04bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Open-loop drive transition flag. <br /></td></tr>
+<tr class="memitem:ac3abb759547ee0f35a4fe64a596d9cc0" id="r_ac3abb759547ee0f35a4fe64a596d9cc0"><td class="memItemLeft" align="right" valign="top"><a id="ac3abb759547ee0f35a4fe64a596d9cc0" name="ac3abb759547ee0f35a4fe64a596d9cc0"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>ol_iq_down_step</b></td></tr>
+<tr class="memdesc:ac3abb759547ee0f35a4fe64a596d9cc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Q-axis current reference ramping down rate [A/control period]. <br /></td></tr>
+<tr class="memitem:acfe779db7f730ff0c2741632b4b3bd50" id="r_acfe779db7f730ff0c2741632b4b3bd50"><td class="memItemLeft" align="right" valign="top"><a id="acfe779db7f730ff0c2741632b4b3bd50" name="acfe779db7f730ff0c2741632b4b3bd50"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>speed_el_damp_comp</b></td></tr>
+<tr class="memdesc:acfe779db7f730ff0c2741632b4b3bd50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Speed compensation for open-loop damping [rad/s]. <br /></td></tr>
+<tr class="memitem:a9567d8aee22e4f446a9a04074ef0ebb2" id="r_a9567d8aee22e4f446a9a04074ef0ebb2"><td class="memItemLeft" align="right" valign="top"><a id="a9567d8aee22e4f446a9a04074ef0ebb2" name="a9567d8aee22e4f446a9a04074ef0ebb2"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>speed_el_lpf</b></td></tr>
+<tr class="memdesc:a9567d8aee22e4f446a9a04074ef0ebb2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Low-pass filtered electrical speed [rad/s]. <br /></td></tr>
+<tr class="memitem:a88b88c21faa4005dd0b462305eb517a5" id="r_a88b88c21faa4005dd0b462305eb517a5"><td class="memItemLeft" align="right" valign="top"><a id="a88b88c21faa4005dd0b462305eb517a5" name="a88b88c21faa4005dd0b462305eb517a5"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>state_id_ref</b></td></tr>
+<tr class="memdesc:a88b88c21faa4005dd0b462305eb517a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">D-axis current command state. <br /></td></tr>
+<tr class="memitem:a6e84d7fdd1eba1140061276e57bbf2f3" id="r_a6e84d7fdd1eba1140061276e57bbf2f3"><td class="memItemLeft" align="right" valign="top"><a id="a6e84d7fdd1eba1140061276e57bbf2f3" name="a6e84d7fdd1eba1140061276e57bbf2f3"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>state_iq_ref</b></td></tr>
+<tr class="memdesc:a6e84d7fdd1eba1140061276e57bbf2f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Q-axis current command state. <br /></td></tr>
+<tr class="memitem:a41c047611821969becad2f0d5ee9e9ce" id="r_a41c047611821969becad2f0d5ee9e9ce"><td class="memItemLeft" align="right" valign="top"><a id="a41c047611821969becad2f0d5ee9e9ce" name="a41c047611821969becad2f0d5ee9e9ce"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>state_estmode</b></td></tr>
+<tr class="memdesc:a41c047611821969becad2f0d5ee9e9ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estimation mode when using HFI. <br /></td></tr>
+<tr class="memitem:af12fe6f8a24ad9e15bb40aee2d87f3f2" id="r_af12fe6f8a24ad9e15bb40aee2d87f3f2"><td class="memItemLeft" align="right" valign="top"><a id="af12fe6f8a24ad9e15bb40aee2d87f3f2" name="af12fe6f8a24ad9e15bb40aee2d87f3f2"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>speed_ref_el_ctrl</b></td></tr>
+<tr class="memdesc:af12fe6f8a24ad9e15bb40aee2d87f3f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Command electrical speed value [rad/s]. <br /></td></tr>
+<tr class="memitem:a662bec8079b47d643780686fe72b7369" id="r_a662bec8079b47d643780686fe72b7369"><td class="memItemLeft" align="right" valign="top"><a id="a662bec8079b47d643780686fe72b7369" name="a662bec8079b47d643780686fe72b7369"></a>
+motor_shared_pos_speed_to_inner_t&#160;</td><td class="memItemRight" valign="bottom"><b>to_inner</b></td></tr>
+<tr class="memdesc:a662bec8079b47d643780686fe72b7369"><td class="mdescLeft">&#160;</td><td class="mdescRight">Structure of data to be sent to inner loop. <br /></td></tr>
+<tr class="memitem:a7f544f9513d8e5d05a0dde4366fe6355" id="r_a7f544f9513d8e5d05a0dde4366fe6355"><td class="memItemLeft" align="right" valign="top"><a id="a7f544f9513d8e5d05a0dde4366fe6355" name="a7f544f9513d8e5d05a0dde4366fe6355"></a>
+motor_oldamp_sub_t&#160;</td><td class="memItemRight" valign="bottom"><b>openloop_ctrl</b></td></tr>
+<tr class="memdesc:a7f544f9513d8e5d05a0dde4366fe6355"><td class="mdescLeft">&#160;</td><td class="mdescRight">Open-loop damping control structure. <br /></td></tr>
+<tr class="memitem:a8d70e3edddf229ce06e24def57f07b2d" id="r_a8d70e3edddf229ce06e24def57f07b2d"><td class="memItemLeft" align="right" valign="top"><a id="a8d70e3edddf229ce06e24def57f07b2d" name="a8d70e3edddf229ce06e24def57f07b2d"></a>
+motor_af_observer_t&#160;</td><td class="memItemRight" valign="bottom"><b>af_obs_ctrl</b></td></tr>
+<tr class="memdesc:a8d70e3edddf229ce06e24def57f07b2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">AFO control structure. <br /></td></tr>
+<tr class="memitem:a1d330620f8097f65eecdab7b750d68da" id="r_a1d330620f8097f65eecdab7b750d68da"><td class="memItemLeft" align="right" valign="top"><a id="a1d330620f8097f65eecdab7b750d68da" name="a1d330620f8097f65eecdab7b750d68da"></a>
+motor_hfi_pll_est_t&#160;</td><td class="memItemRight" valign="bottom"><b>hfi_pll_est_ctrl</b></td></tr>
+<tr class="memdesc:a1d330620f8097f65eecdab7b750d68da"><td class="mdescLeft">&#160;</td><td class="mdescRight">PLL in HFI estimator control structure. <br /></td></tr>
+<tr class="memitem:a492e8172975efbc9a365137a80874116" id="r_a492e8172975efbc9a365137a80874116"><td class="memItemLeft" align="right" valign="top"><a id="a492e8172975efbc9a365137a80874116" name="a492e8172975efbc9a365137a80874116"></a>
+motor_hfi_est_t&#160;</td><td class="memItemRight" valign="bottom"><b>hfi_ctrl</b></td></tr>
+<tr class="memdesc:a492e8172975efbc9a365137a80874116"><td class="mdescLeft">&#160;</td><td class="mdescRight">HFI control structure. <br /></td></tr>
+<tr class="memitem:aa8f2e93daee5d750ca4a77f88a38fd95" id="r_aa8f2e93daee5d750ca4a77f88a38fd95"><td class="memItemLeft" align="right" valign="top"><a id="aa8f2e93daee5d750ca4a77f88a38fd95" name="aa8f2e93daee5d750ca4a77f88a38fd95"></a>
+motor_ipd_ctrl_t&#160;</td><td class="memItemRight" valign="bottom"><b>ipd_ctrl</b></td></tr>
+<tr class="memdesc:aa8f2e93daee5d750ca4a77f88a38fd95"><td class="mdescLeft">&#160;</td><td class="mdescRight">IPD control structure. <br /></td></tr>
+</table>
+
+</div>
+</div>
+<a name="structmotor__sensor__afo__instance__ctrl__t" id="structmotor__sensor__afo__instance__ctrl__t"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structmotor__sensor__afo__instance__ctrl__t">&#9670;&#160;</a></span>motor_sensor_afo_instance_ctrl_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct motor_sensor_afo_instance_ctrl_t</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>AFO sensor instance control block </p>
+</div><table class="memberdecls">
+<tr><td colspan="2"><h3>Data Fields</h3></td></tr>
+<tr class="memitem:a283fcd071a398d69d006d0723fc70983" id="r_a283fcd071a398d69d006d0723fc70983"><td class="memItemLeft" align="right" valign="top"><a id="a283fcd071a398d69d006d0723fc70983" name="a283fcd071a398d69d006d0723fc70983"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>open</b></td></tr>
+<tr class="memdesc:a283fcd071a398d69d006d0723fc70983"><td class="mdescLeft">&#160;</td><td class="mdescRight">module open flag <br /></td></tr>
+<tr class="memitem:ac99c1611fe8d8ad722686464e817eba8" id="r_ac99c1611fe8d8ad722686464e817eba8"><td class="memItemLeft" align="right" valign="top"><a id="ac99c1611fe8d8ad722686464e817eba8" name="ac99c1611fe8d8ad722686464e817eba8"></a>
+<a class="el" href="#structmotor__sensor__afo__instance__signals__ctrl__t">motor_sensor_afo_instance_signals_ctrl_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>signals</b></td></tr>
+<tr class="memdesc:ac99c1611fe8d8ad722686464e817eba8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Signals and controls structure. <br /></td></tr>
+<tr class="memitem:a52e3f820b1b8d0cab4f61a98f9919fb5" id="r_a52e3f820b1b8d0cab4f61a98f9919fb5"><td class="memItemLeft" align="right" valign="top"><a id="a52e3f820b1b8d0cab4f61a98f9919fb5" name="a52e3f820b1b8d0cab4f61a98f9919fb5"></a>
+const motor_shared_inner_to_position_speed_t *&#160;</td><td class="memItemRight" valign="bottom"><b>p_from_inner</b></td></tr>
+<tr class="memdesc:a52e3f820b1b8d0cab4f61a98f9919fb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">pointer to data from inner loop <br /></td></tr>
+<tr class="memitem:a6183692b6d1958b8a6631447d08d5eb1" id="r_a6183692b6d1958b8a6631447d08d5eb1"><td class="memItemLeft" align="right" valign="top"><a id="a6183692b6d1958b8a6631447d08d5eb1" name="a6183692b6d1958b8a6631447d08d5eb1"></a>
+<a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#structmotor__sensor__cfg__t">motor_sensor_cfg_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><b>p_cfg</b></td></tr>
+<tr class="memdesc:a6183692b6d1958b8a6631447d08d5eb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Angle related configuration structure. <br /></td></tr>
+</table>
+
+</div>
+</div>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga14f9428d59cbb4f2034ef751153faa53" name="ga14f9428d59cbb4f2034ef751153faa53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga14f9428d59cbb4f2034ef751153faa53">&#9670;&#160;</a></span>motor_sensor_afo_slow_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#ga14f9428d59cbb4f2034ef751153faa53">motor_sensor_afo_slow_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga14f9428d59cbb4f2034ef751153faa53aaf80abe7ff926786bcba25540e2751d0" name="gga14f9428d59cbb4f2034ef751153faa53aaf80abe7ff926786bcba25540e2751d0"></a>MOTOR_MCSENSOR_AFO_WITH_OPENLOOP&#160;</td><td class="fielddoc"><p>AFO with open-loop. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga14f9428d59cbb4f2034ef751153faa53a8afe74fcede6f45fa8b76e66a0e0becf" name="gga14f9428d59cbb4f2034ef751153faa53a8afe74fcede6f45fa8b76e66a0e0becf"></a>MOTOR_MCSENSOR_AFO_WITH_HFI&#160;</td><td class="fielddoc"><p>AFO with HFI. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga222cc0de48f2bf28dd56d37c134cbd0c" name="ga222cc0de48f2bf28dd56d37c134cbd0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga222cc0de48f2bf28dd56d37c134cbd0c">&#9670;&#160;</a></span>motor_sensor_afo_standstill_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#ga222cc0de48f2bf28dd56d37c134cbd0c">motor_sensor_afo_standstill_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga222cc0de48f2bf28dd56d37c134cbd0ca947e6166804687f2e6632e30046a0a0e" name="gga222cc0de48f2bf28dd56d37c134cbd0ca947e6166804687f2e6632e30046a0a0e"></a>MOTOR_MCSENSOR_AFO_FROM_DEFAULT&#160;</td><td class="fielddoc"><p>Default based on slow mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga222cc0de48f2bf28dd56d37c134cbd0ca0d08ec2b0f9be33e3fd439e839c83137" name="gga222cc0de48f2bf28dd56d37c134cbd0ca0d08ec2b0f9be33e3fd439e839c83137"></a>MOTOR_MCSENSOR_AFO_FROM_IPD&#160;</td><td class="fielddoc"><p>IPD. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="gafeb7b6b71246c8953ebdb8043890c4f7" name="gafeb7b6b71246c8953ebdb8043890c4f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafeb7b6b71246c8953ebdb8043890c4f7">&#9670;&#160;</a></span>RM_MOTOR_SENSOR_AFO_Open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_SENSOR_AFO_Open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#structmotor__sensor__cfg__t">motor_sensor_cfg_t</a> const *const</td>          <td class="paramname"><span class="paramname"><em>p_cfg</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Opens and configures the Angle Estimation module. Implements <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ae8540108cb23ec660268ce2c2ca6b043">motor_sensor_api_t::open</a>. </p>
+<p>Example: </p><div class="fragment"><div class="line"> </div>
+<div class="line">    err = <a class="code hl_function" href="#gafeb7b6b71246c8953ebdb8043890c4f7">RM_MOTOR_SENSOR_AFO_Open</a>(&amp;g_motor_sensor_afo_ctrl, &amp;g_motor_sensor_afo_cfg);</div>
+<div class="line"> </div>
+</div><!-- fragment --><dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>RM_MOTOR_SENSOR_AFO successfully configured. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer, or one or more configuration options is invalid. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>Module is already open. This module can only be opened once. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaf8d0438facbe6bfdf57841ffb98ab857" name="gaf8d0438facbe6bfdf57841ffb98ab857"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf8d0438facbe6bfdf57841ffb98ab857">&#9670;&#160;</a></span>RM_MOTOR_SENSOR_AFO_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_SENSOR_AFO_Close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Disables specified Angle Estimation module. Implements <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#aa5c4c6898d757255d2262aeb914cbe50">motor_sensor_api_t::close</a>. </p>
+<p>Example: </p><div class="fragment"><div class="line"> </div>
+<div class="line">    err = <a class="code hl_function" href="#gaf8d0438facbe6bfdf57841ffb98ab857">RM_MOTOR_SENSOR_AFO_Close</a>(&amp;g_motor_sensor_afo_ctrl);</div>
+<div class="line"> </div>
+</div><!-- fragment --><dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully closed. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaafb12ce36bfbb45c2ced5e1c647322ba" name="gaafb12ce36bfbb45c2ced5e1c647322ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaafb12ce36bfbb45c2ced5e1c647322ba">&#9670;&#160;</a></span>RM_MOTOR_SENSOR_AFO_Reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_SENSOR_AFO_Reset </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reset variables of Angle Estimation module. Implements <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#a5c7272435706dcfdd9a6864be3e0736d">motor_sensor_api_t::reset</a>. </p>
+<p>Example: </p><div class="fragment"><div class="line"> </div>
+<div class="line">    err = <a class="code hl_function" href="#gaafb12ce36bfbb45c2ced5e1c647322ba">RM_MOTOR_SENSOR_AFO_Reset</a>(&amp;g_motor_sensor_afo_ctrl);</div>
+<div class="line"> </div>
+</div><!-- fragment --><dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully reset. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga80e6e014882e00af64c50acd5ee5bf33" name="ga80e6e014882e00af64c50acd5ee5bf33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga80e6e014882e00af64c50acd5ee5bf33">&#9670;&#160;</a></span>RM_MOTOR_SENSOR_AFO_ParameterUpdate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_SENSOR_AFO_ParameterUpdate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#structmotor__sensor__cfg__t">motor_sensor_cfg_t</a> const *const</td>          <td class="paramname"><span class="paramname"><em>p_cfg</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Update the parameters of Angle&amp;Speed Estimation. Implements <a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#a3660fdeb7ee6f2ace34f62b8cfe00c3c">motor_sensor_api_t::parameterUpdate</a>. </p>
+<p>Example: </p><div class="fragment"><div class="line"> </div>
+<div class="line">    err = <a class="code hl_function" href="#ga80e6e014882e00af64c50acd5ee5bf33">RM_MOTOR_SENSOR_AFO_ParameterUpdate</a>(&amp;g_motor_sensor_afo_ctrl, &amp;g_motor_sensor_afo_cfg);</div>
+<div class="line"> </div>
+</div><!-- fragment --><dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully data is update. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga6649cb5a55753e77cdf9c76d281a0cdb" name="ga6649cb5a55753e77cdf9c76d281a0cdb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6649cb5a55753e77cdf9c76d281a0cdb">&#9670;&#160;</a></span>RM_MOTOR_SENSOR_AFO_AngleSpeedInit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_SENSOR_AFO_AngleSpeedInit </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float **</td>          <td class="paramname"><span class="paramname"><em>pp_speed</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float **</td>          <td class="paramname"><span class="paramname"><em>pp_angle</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#gac4b190661cfe803ea577ebdac1302352">motor_sensor_data_exchange_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_out_extra_data</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets pointers to angle and speed variables, and configures extra data structures for the AFO observer. </p>
+<p>Example: </p><div class="fragment"><div class="line"> </div>
+<div class="line">    motor_shared_sensor_data_exchange_t sensor_data_exchange = {0};</div>
+<div class="line">    err =</div>
+<div class="line">        <a class="code hl_function" href="#ga6649cb5a55753e77cdf9c76d281a0cdb">RM_MOTOR_SENSOR_AFO_AngleSpeedInit</a>(&amp;g_motor_sensor_afo_ctrl, &amp;gp_speed_el, &amp;gp_angle_el,</div>
+<div class="line">                                           (<a class="code hl_typedef" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#gac4b190661cfe803ea577ebdac1302352">motor_sensor_data_exchange_t</a> *) &amp;sensor_data_exchange);</div>
+<div class="line"> </div>
+</div><!-- fragment --><p>This function initializes pointer outputs for speed and angle, sets up shared data pointers for communication between control layers, and updates motor parameters from the inner loop input. It also triggers parameter recalculation for the observer.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to motor angle control structure. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">pp_speed</td><td>Pointer to output variable for speed pointer. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">pp_angle</td><td>Pointer to output variable for angle pointer. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_out_extra_data</td><td>Pointer to extra output data structure pointer.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Successfully set pointers. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga5c6c499daef47c5bbf4d1f4fc853f405" name="ga5c6c499daef47c5bbf4d1f4fc853f405"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5c6c499daef47c5bbf4d1f4fc853f405">&#9670;&#160;</a></span>RM_MOTOR_SENSOR_AFO_AngleSpeedCalc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_SENSOR_AFO_AngleSpeedCalc </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga2919fb22cfa69a2be2526ed10ec90b70">motor_sensor_input_inner_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_input_inner</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga5679d1080cde3e19529ebe1c073c4986">motor_sensor_input_outer_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_input_outer</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calculates angle and speed using AFO observer and open-loop estimator. </p>
+<p>Example: </p><div class="fragment"><div class="line"> </div>
+<div class="line">        err = <a class="code hl_function" href="#ga5c6c499daef47c5bbf4d1f4fc853f405">RM_MOTOR_SENSOR_AFO_AngleSpeedCalc</a>(&amp;g_motor_sensor_afo_ctrl,</div>
+<div class="line">                                                 (<a class="code hl_typedef" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga2919fb22cfa69a2be2526ed10ec90b70">motor_sensor_input_inner_t</a> *) &amp;g_inner_data,</div>
+<div class="line">                                                 (<a class="code hl_typedef" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga5679d1080cde3e19529ebe1c073c4986">motor_sensor_input_outer_t</a> *) &amp;g_outer_data);</div>
+<div class="line">        handle_error(err);</div>
+<div class="line"> </div>
+</div><!-- fragment --><p>This function estimates the rotor angle and speed based on motor feedback and control mode. It updates internal references and manages HFI, open-loop/PI and transitions.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to motor angle control structure. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_input_inner</td><td>Pointer to inner loop input data. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_input_outer</td><td>Pointer to outer loop input data.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Calculation successful. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga41db5eb68e7b91405a20a94d4ab220db" name="ga41db5eb68e7b91405a20a94d4ab220db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga41db5eb68e7b91405a20a94d4ab220db">&#9670;&#160;</a></span>RM_MOTOR_SENSOR_AFO_PositionSpeedGet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_MOTOR_SENSOR_AFO_PositionSpeedGet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___m_o_t_o_r___s_e_n_s_o_r___a_p_i.html#ga91d1c4ead29af8f6a11b50b45d17f123">motor_sensor_ctrl_t</a> *const</td>          <td class="paramname"><span class="paramname"><em>p_ctrl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *const</td>          <td class="paramname"><span class="paramname"><em>p_pos</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *const</td>          <td class="paramname"><span class="paramname"><em>p_speed</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retrieves the rotor position and speed in mechanical [rad] and [rad/s]. </p>
+<p>Example: </p><div class="fragment"><div class="line"> </div>
+<div class="line">        <span class="keywordtype">float</span> pos_mech   = 0.0F;</div>
+<div class="line">        <span class="keywordtype">float</span> speed_mech = 0.0F;</div>
+<div class="line">        err = <a class="code hl_function" href="#ga41db5eb68e7b91405a20a94d4ab220db">RM_MOTOR_SENSOR_AFO_PositionSpeedGet</a>(&amp;g_motor_sensor_afo_ctrl, &amp;pos_mech, &amp;speed_mech);</div>
+<div class="line">        handle_error(err);</div>
+<div class="line"> </div>
+</div><!-- fragment --><p>This function calculates the mechanical speed from the internal electrical speed state, converting it using the motor's pole pair count. The position output is currently not implemented.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the motor sensor control instance. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_pos</td><td>Pointer to store the calculated mechanical position [rad]. (Currently not implemented.) </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_speed</td><td>Pointer to store the calculated mechanical speed [rad/s].</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Calculation successful. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>Null pointer. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>Module is not open. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents"><ul class="page-outline" data-fsp-custom-page-outline>
+<li id="nav-header-func-members"><div class="item"><span class="arrow" style="padding-left: 0px"></span><a href="#header-func-members">Functions</a></div></li>
+<li id="nav-header-details"><div class="item"><span class="arrow" style="padding-left: 0px"></span><a href="#header-details">Detailed Description</a></div></li>
+<li id="nav-rm_motor_sensor_afo-overview"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#rm_motor_sensor_afo-overview">Overview</a></div></li>
+<li id="nav-rm_motor_sensor_afo-features"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#rm_motor_sensor_afo-features">Features</a></div></li>
+<li id="nav-rm_motor_sensor_afo-configuration"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#rm_motor_sensor_afo-configuration">Configuration</a></div></li>
+<li id="nav-autotoc_md1251"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#autotoc_md1251">AFO Observer Parameters</a></div></li>
+<li id="nav-autotoc_md1252"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#autotoc_md1252">HFI Parameters</a></div></li>
+<li id="nav-autotoc_md1253"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#autotoc_md1253">IPD Parameters</a></div></li>
+<li id="nav-build-time-configurations-for-rm_motor_sensor_afo"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#build-time-configurations-for-rm_motor_sensor_afo">Build Time Configurations for rm_motor_sensor_afo</a></div></li>
+<li id="nav-configurations-for-module_middleware_motor_sensor_on_motor_sensor_afo"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#configurations-for-module_middleware_motor_sensor_on_motor_sensor_afo">Configurations for Motor &gt; RAMP (Rapidly Adaptable Motor Control Platform) &gt; Motor Angle and Speed Calculation with AFO (rm_motor_sensor_afo)</a></div></li>
+<li id="nav-rm_motor_sensor_afo-pin-configuration"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#rm_motor_sensor_afo-pin-configuration">Pin Configuration</a></div></li>
+<li id="nav-rm_motor_sensor_afo-usage_notes"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#rm_motor_sensor_afo-usage_notes">Usage Notes</a></div></li>
+<li id="nav-autotoc_md1254"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#autotoc_md1254">Startup Sequence (HFI mode)</a></div></li>
+<li id="nav-autotoc_md1255"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#autotoc_md1255">Startup Sequence (Open-loop mode)</a></div></li>
+<li id="nav-rm_motor_sensor_afo-limitations"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#rm_motor_sensor_afo-limitations">Limitations</a></div></li>
+<li id="nav-rm_motor_sensor_afo-examples"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#rm_motor_sensor_afo-examples">Examples</a></div></li>
+<li id="nav-autotoc_md1256"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#autotoc_md1256">Basic Example</a></div></li>
+<li id="nav-autotoc_md1257"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#autotoc_md1257">Advanced Example</a></div></li>
+<li id="nav-header-nested-classes"><div class="item"><span class="arrow" style="padding-left: 0px"></span><a href="#header-nested-classes">Data Structures</a></div></li>
+<li id="nav-header-enum-members"><div class="item"><span class="arrow" style="padding-left: 0px"></span><a href="#header-enum-members">Enumerations</a></div></li>
+<li id="nav-header-inline_5Fclasses"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#header-inline_5Fclasses">Data Structure Documentation</a></div></li>
+<li id="nav-structmotor__mcsensor__design__params__afo__t"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#structmotor__mcsensor__design__params__afo__t">motor_mcsensor_design_params_afo_t</a></div></li>
+<li id="nav-structmotor__sensor__afo__extended__cfg__t"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#structmotor__sensor__afo__extended__cfg__t">motor_sensor_afo_extended_cfg_t</a></div></li>
+<li id="nav-structmotor__sensor__afo__instance__signals__ctrl__t"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#structmotor__sensor__afo__instance__signals__ctrl__t">motor_sensor_afo_instance_signals_ctrl_t</a></div></li>
+<li id="nav-structmotor__sensor__afo__instance__ctrl__t"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#structmotor__sensor__afo__instance__ctrl__t">motor_sensor_afo_instance_ctrl_t</a></div></li>
+<li id="nav-header-doc-enum-members"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#header-doc-enum-members">Enumeration Type Documentation</a></div></li>
+<li id="nav-ga14f9428d59cbb4f2034ef751153faa53"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga14f9428d59cbb4f2034ef751153faa53">motor_sensor_afo_slow_mode_t</a></div></li>
+<li id="nav-ga222cc0de48f2bf28dd56d37c134cbd0c"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga222cc0de48f2bf28dd56d37c134cbd0c">motor_sensor_afo_standstill_mode_t</a></div></li>
+<li id="nav-header-doc-func-members"><div class="item"><span class="arrow" style="padding-left: 0px"><span class="arrowhead opened"></span></span><a href="#header-doc-func-members">Function Documentation</a></div></li>
+<li id="nav-gafeb7b6b71246c8953ebdb8043890c4f7"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#gafeb7b6b71246c8953ebdb8043890c4f7">RM_MOTOR_SENSOR_AFO_Open()</a></div></li>
+<li id="nav-gaf8d0438facbe6bfdf57841ffb98ab857"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#gaf8d0438facbe6bfdf57841ffb98ab857">RM_MOTOR_SENSOR_AFO_Close()</a></div></li>
+<li id="nav-gaafb12ce36bfbb45c2ced5e1c647322ba"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#gaafb12ce36bfbb45c2ced5e1c647322ba">RM_MOTOR_SENSOR_AFO_Reset()</a></div></li>
+<li id="nav-ga80e6e014882e00af64c50acd5ee5bf33"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga80e6e014882e00af64c50acd5ee5bf33">RM_MOTOR_SENSOR_AFO_ParameterUpdate()</a></div></li>
+<li id="nav-ga6649cb5a55753e77cdf9c76d281a0cdb"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga6649cb5a55753e77cdf9c76d281a0cdb">RM_MOTOR_SENSOR_AFO_AngleSpeedInit()</a></div></li>
+<li id="nav-ga5c6c499daef47c5bbf4d1f4fc853f405"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga5c6c499daef47c5bbf4d1f4fc853f405">RM_MOTOR_SENSOR_AFO_AngleSpeedCalc()</a></div></li>
+<li id="nav-ga41db5eb68e7b91405a20a94d4ab220db"><div class="item"><span class="arrow" style="padding-left: 16px"></span><a href="#ga41db5eb68e7b91405a20a94d4ab220db">RM_MOTOR_SENSOR_AFO_PositionSpeedGet()</a></div></li>
+</ul></div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.14.0-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+      <li class="footer">FSP Release v6.7.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+  </ul>
+</div>
+<script src="search/lunrclient.js"></script>
+</body>
+</html>

@@ -9,8 +9,8 @@ var group___r_m___b_l_e___m_e_s_h___a_p_i =
       [ "transition_state", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#a4f2aa617f500bf5f2780b3833c07de88", null ],
       [ "delay", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#ae0a45c3428a8657f1f043f96a06986ba", null ],
       [ "transition_time", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#ad537c0bfe25b1bb325af9a9390f5c027", null ],
-      [ "transition_start_callback", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#af8859d7eb371fb00c5a80e7cdb4b5783", null ],
-      [ "transition_complete_callback", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#ac3a88ff6d8964fce38a8ac0dd974e4d0", null ],
+      [ "transition_start_callback", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#a0491e90218a3e3853c673a042657d608", null ],
+      [ "transition_complete_callback", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#ac4ea974cfc805cc4c10242c648faf8cd", null ],
       [ "p_context", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#a75c5031e1b3647b033170a832d4db1e8", null ]
     ] ],
     [ "rm_ble_mesh_cfg_t", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#structrm__ble__mesh__cfg__t", [
@@ -64,34 +64,20 @@ var group___r_m___b_l_e___m_e_s_h___a_p_i =
       [ "p_extend", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#a2bd53a7a29ea4cc98b69dfbc9ef2e61e", null ]
     ] ],
     [ "rm_ble_mesh_api_t", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#structrm__ble__mesh__api__t", [
-      [ "open", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#a58ce22deabfedf6a40cd8320e9eb857a", null ],
-      [ "close", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#a758de35c8b2194376f3e518bc2184902", null ],
-      [ "startTransitionTimer", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#a47fd2c675973f20b2dbbc122dbd51e2a", null ],
-      [ "stopTransitionTimer", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#ad090f92e1e2ab7d4f5266a30714b942d", null ],
-      [ "getRemainingTransitionTime", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#ac86232992ce5d11fd1daa0eb6e3f1f24", null ],
-      [ "getRemainingTransitionTimeWithOffset", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#a4b966ea4ee694ba9673257eb00a0dec4", null ],
-      [ "convertTransitionTimeFromMs", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#aebe5bf7f7e4caaddb4972a1e09ea0401", null ],
-      [ "convertTransitionTimeToMs", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#a7394a0750f7e7a19ff209613d7b09c85", null ]
+      [ "open", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#a25c065a6ad87d4cd44e0ca140a41a3f9", null ],
+      [ "close", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#ad97d6d365259b31b4260c98352d5d9e5", null ],
+      [ "startTransitionTimer", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#a52a778840cef37692db0dfc918112df9", null ],
+      [ "stopTransitionTimer", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#a924674b38ee33f8b6b049c1a305b7b2d", null ],
+      [ "getRemainingTransitionTime", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#a9a879935e80ee20bf42298333d92fec3", null ],
+      [ "getRemainingTransitionTimeWithOffset", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#a3ebaa174e542a631014f95c4c299f6c5", null ],
+      [ "convertTransitionTimeFromMs", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#a3bf50dde41d3920019fc87938a9a4919", null ],
+      [ "convertTransitionTimeToMs", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#a219f2624912fca73a264f8dd2c3af9d7", null ]
     ] ],
     [ "rm_ble_mesh_instance_t", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#structrm__ble__mesh__instance__t", [
       [ "p_ctrl", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#a3800deeb76534075194783deaed6b37f", null ],
       [ "p_cfg", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#af7476a42d17dfe04af1281439bc62c1a", null ],
       [ "p_api", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#aa344358c0118b10aed58dd5cdcadef25", null ]
     ] ],
-    [ "RM_BLE_MESH_DEVICE_UUID_SIZE", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#gadc3763ce8ee7a4de8c3e6dee6b4b25e6", null ],
-    [ "RM_BLE_MESH_ERROR_GROUP_MASK", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#ga130b3b4f82d61507aac7f61868735604", null ],
-    [ "RM_BLE_MESH_ERROR_GROUP_MASK_COMMON", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#ga8273b451988c18cd9640cfae59777ca8", null ],
-    [ "RM_BLE_MESH_ERROR_GROUP_MASK_BEARER", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#gabc4ecee4207f7b7b071d135e045b1a64", null ],
-    [ "RM_BLE_MESH_ERROR_GROUP_MASK_NETWORK", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#ga5742dea2eab4d28c956d8e30dbdbbe43", null ],
-    [ "RM_BLE_MESH_ERROR_GROUP_MASK_LOWER_TRANS", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#ga14588976b0ecceace73d87722f45a100", null ],
-    [ "RM_BLE_MESH_ERROR_GROUP_MASK_UPPER_TRANS", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#ga2aeb658583b6d91073537a89a64401b1", null ],
-    [ "RM_BLE_MESH_ERROR_GROUP_MASK_ACCESS", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#ga513e420a2c9e30753b061f7bbde16401", null ],
-    [ "RM_BLE_MESH_ERROR_GROUP_MASK_PROVISION", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#ga9ca9096719ad3bc62dadbe69417c84cd", null ],
-    [ "RM_BLE_MESH_ERROR_GROUP_MASK_GENERIC_MODEL", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#ga1e13dcbee18952b2fa0f1acd59410989", null ],
-    [ "RM_BLE_MESH_ERROR_GROUP_MASK_CONFIG_MODEL", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#ga451b3e19b07aae774e8c15a5da11eeeb", null ],
-    [ "RM_BLE_MESH_ERROR_GROUP_MASK_HEALTH_MODEL", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#gad54c00296937ac25dc211c11cbb0c3b4", null ],
-    [ "rm_ble_mesh_timer_handle_t", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#ga0514b5e2a3e239bed5bca6edf4ff7026", null ],
-    [ "rm_ble_mesh_ctrl_t", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#ga79ac508ad5d0552892d21f9e597f0a8e", null ],
     [ "rm_ble_mesh_error_code_t", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#gada936fe1f7fc81238176b75e5bc556d2", [
       [ "RM_BLE_MESH_ERROR_CODE_SUCCESS", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#ggada936fe1f7fc81238176b75e5bc556d2a5a0bfaffcdba2084be8c751b7ff384dd", null ],
       [ "RM_BLE_MESH_ERROR_CODE_INVALID_ADDRESS", "group___r_m___b_l_e___m_e_s_h___a_p_i.html#ggada936fe1f7fc81238176b75e5bc556d2a05726ca62f29fffc98929a063703306a", null ],

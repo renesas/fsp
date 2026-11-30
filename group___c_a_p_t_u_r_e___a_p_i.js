@@ -18,24 +18,22 @@ var group___c_a_p_t_u_r_e___a_p_i =
       [ "y_capture_start_pixel", "group___c_a_p_t_u_r_e___a_p_i.html#a689f4aad6ca56f753146afad9e2f6382", null ],
       [ "y_capture_pixels", "group___c_a_p_t_u_r_e___a_p_i.html#a67a18472f1dc816be88ab1e4b35a3864", null ],
       [ "bytes_per_pixel", "group___c_a_p_t_u_r_e___a_p_i.html#ac1de73c3720c90585ce65b2a236e209a", null ],
-      [ "p_callback", "group___c_a_p_t_u_r_e___a_p_i.html#aa0d1d6be97b6e457572f74736dcdeb51", null ],
+      [ "p_callback", "group___c_a_p_t_u_r_e___a_p_i.html#a31e168c90091bb65c5f22581227b45e0", null ],
       [ "p_context", "group___c_a_p_t_u_r_e___a_p_i.html#a65a8b9b8131a7edf327e40b53343e9f0", null ],
       [ "p_extend", "group___c_a_p_t_u_r_e___a_p_i.html#a39fad13fcc68879ba15ab75a223aa7d4", null ]
     ] ],
     [ "capture_api_t", "group___c_a_p_t_u_r_e___a_p_i.html#structcapture__api__t", [
-      [ "open", "group___c_a_p_t_u_r_e___a_p_i.html#ad9446bd1d2cdd092c2467fead2d436d4", null ],
-      [ "close", "group___c_a_p_t_u_r_e___a_p_i.html#a9a67c2ec8ab248f375326a14bd476b37", null ],
-      [ "captureStart", "group___c_a_p_t_u_r_e___a_p_i.html#ac4bb5bd99af525a14f75fb1422d92ae9", null ],
-      [ "callbackSet", "group___c_a_p_t_u_r_e___a_p_i.html#ad7733eb50e6cd25714a266ff5961e1e3", null ],
-      [ "statusGet", "group___c_a_p_t_u_r_e___a_p_i.html#a66812a782c5871df038b2e34a7c4d13e", null ]
+      [ "open", "group___c_a_p_t_u_r_e___a_p_i.html#a0ba57cbe9f5751ec204257ed06736982", null ],
+      [ "close", "group___c_a_p_t_u_r_e___a_p_i.html#a874fdec6891bfbc5d2afcb69fd74110a", null ],
+      [ "captureStart", "group___c_a_p_t_u_r_e___a_p_i.html#a6f45d2929ebc1dc28a969a9b05abfe54", null ],
+      [ "callbackSet", "group___c_a_p_t_u_r_e___a_p_i.html#a5ace5ecde07e2a579ce25413ebf0f17e", null ],
+      [ "statusGet", "group___c_a_p_t_u_r_e___a_p_i.html#a11766d75b9e4d0859de7c4c068966328", null ]
     ] ],
     [ "capture_instance_t", "group___c_a_p_t_u_r_e___a_p_i.html#structcapture__instance__t", [
       [ "p_ctrl", "group___c_a_p_t_u_r_e___a_p_i.html#a6ec23b479dba123e9ce9eca61ae6ac32", null ],
       [ "p_cfg", "group___c_a_p_t_u_r_e___a_p_i.html#a8e4a9d3f4b69e8506b885f1ca91380d9", null ],
       [ "p_api", "group___c_a_p_t_u_r_e___a_p_i.html#a1f48a7609557ef3eb635282ae09beb7f", null ]
     ] ],
-    [ "capture_event_t", "group___c_a_p_t_u_r_e___a_p_i.html#ga2536cb848b975ad6e7aa5f4e74e14cb9", null ],
-    [ "capture_ctrl_t", "group___c_a_p_t_u_r_e___a_p_i.html#ga88f5da2d588dd739a6e0017384812211", null ],
     [ "capture_state_t", "group___c_a_p_t_u_r_e___a_p_i.html#ga78c056ce06c80a7d9381d8ca184ee6ab", [
       [ "CAPTURE_STATE_IDLE", "group___c_a_p_t_u_r_e___a_p_i.html#gga78c056ce06c80a7d9381d8ca184ee6aba5760d8fab50145ba5c949306d46151f5", null ],
       [ "CAPTURE_STATE_IN_PROGRESS", "group___c_a_p_t_u_r_e___a_p_i.html#gga78c056ce06c80a7d9381d8ca184ee6abac4b6289d24072949526ad79a4cb30a4d", null ],

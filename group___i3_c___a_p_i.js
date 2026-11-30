@@ -6,6 +6,14 @@ var group___i3_c___a_p_i =
     ] ],
     [ "i3c_slave_info_t", "group___i3_c___a_p_i.html#structi3c__slave__info__t", [
       [ "pid", "group___i3_c___a_p_i.html#ab4281472412829fccfae413a1c079838", null ],
+      [ "bcr", "group___i3_c___a_p_i.html#ad9efd37d10de192de2a3f658f0312508", null ],
+      [ "max_data_speed_limitation", "group___i3_c___a_p_i.html#a16c470a173a27af4b5bb6141dbb90b89", null ],
+      [ "ibi_request_capable", "group___i3_c___a_p_i.html#aa4fb191af52d405e9ab2c00eb77fa35f", null ],
+      [ "ibi_payload", "group___i3_c___a_p_i.html#a6d93ca083a68486dee42ca39a5273b2d", null ],
+      [ "offline_capable", "group___i3_c___a_p_i.html#af72a31335b13d233df81e682b1579f2e", null ],
+      [ "bridge_identifier", "group___i3_c___a_p_i.html#ad86c32b87f3c3d68a7d19937e826bd78", null ],
+      [ "hdr_capable", "group___i3_c___a_p_i.html#a3dd0c6e2b775bf14a2e77e64fa9b7bc7", null ],
+      [ "device_role", "group___i3_c___a_p_i.html#a8348eade3c1923bd1b011ce004fa9f24", null ],
       [ "dcr", "group___i3_c___a_p_i.html#af7ddfcf173feb4b04c3cd90189cd9941", null ]
     ] ],
     [ "i3c_device_table_cfg_t", "group___i3_c___a_p_i.html#structi3c__device__table__cfg__t", [
@@ -44,31 +52,30 @@ var group___i3_c___a_p_i =
       [ "device_type", "group___i3_c___a_p_i.html#a177e6729548170be6b6ddbe444fc6716", null ],
       [ "p_transfer_tx", "group___i3_c___a_p_i.html#aa28340495f808dc6c0ccdadb8c718f9c", null ],
       [ "p_transfer_rx", "group___i3_c___a_p_i.html#acb77d3aecf0fadc4b69dfa21f369ae43", null ],
-      [ "p_callback", "group___i3_c___a_p_i.html#a476eb1c4e5a0defaa54d3b4a11ce099a", null ],
+      [ "p_callback", "group___i3_c___a_p_i.html#ad4ebbbc09badb054b4f477c912131943", null ],
       [ "p_context", "group___i3_c___a_p_i.html#ab0047d2081874c5e087c7a55b9ecff20", null ],
       [ "p_extend", "group___i3_c___a_p_i.html#a446d4dde4f518d873b98362d3ab68303", null ]
     ] ],
     [ "i3c_api_t", "group___i3_c___a_p_i.html#structi3c__api__t", [
-      [ "open", "group___i3_c___a_p_i.html#a963e13cc6b3cf1903a01ed87901eb6a9", null ],
-      [ "enable", "group___i3_c___a_p_i.html#adbfee07190ec081f9dc3820bba928cef", null ],
-      [ "deviceCfgSet", "group___i3_c___a_p_i.html#ad1a5e82be324c969d8397e687eb66c08", null ],
-      [ "masterDeviceTableSet", "group___i3_c___a_p_i.html#ac790719d9f6a87b3458bfab85ffda558", null ],
-      [ "deviceSelect", "group___i3_c___a_p_i.html#a1e24e768130b9ea12f10743ff3143fa7", null ],
-      [ "dynamicAddressAssignmentStart", "group___i3_c___a_p_i.html#ae57d3fa9fa4a966a5c8cac38b0ea0660", null ],
-      [ "slaveStatusSet", "group___i3_c___a_p_i.html#a39518a413d0c9056e41d4da97ce3884e", null ],
-      [ "commandSend", "group___i3_c___a_p_i.html#a060147dc36cd71a01b58c30fddc11bf3", null ],
-      [ "write", "group___i3_c___a_p_i.html#a0b27ccf4720531545b0c2e118032539b", null ],
-      [ "read", "group___i3_c___a_p_i.html#ad013ffb59c95539c84fe217b90d897ad", null ],
-      [ "ibiWrite", "group___i3_c___a_p_i.html#a78bf93c241804116b1a4efc18e6c1028", null ],
-      [ "ibiRead", "group___i3_c___a_p_i.html#a3b2a78b5f633df2cfb07133ad5ae9c91", null ],
-      [ "close", "group___i3_c___a_p_i.html#aee21d22f092a6c93976b94635642e33f", null ]
+      [ "open", "group___i3_c___a_p_i.html#adc4b5a156ffda13fde8448ea8ba88fdb", null ],
+      [ "enable", "group___i3_c___a_p_i.html#addc709fea5b4d205f52d8b2b6a4409c5", null ],
+      [ "deviceCfgSet", "group___i3_c___a_p_i.html#a8f1869e89b8fe16a0f9d856065efc89d", null ],
+      [ "masterDeviceTableSet", "group___i3_c___a_p_i.html#aadaba0baddb2e47d8ba9691cedeed50c", null ],
+      [ "deviceSelect", "group___i3_c___a_p_i.html#a2e8c4bb734b0cce81f125189668ddaf9", null ],
+      [ "dynamicAddressAssignmentStart", "group___i3_c___a_p_i.html#ac757a5df5e1877999f9d732706d78887", null ],
+      [ "slaveStatusSet", "group___i3_c___a_p_i.html#a3ee40fdc818b7feb983ceeb31733850f", null ],
+      [ "commandSend", "group___i3_c___a_p_i.html#aa6b862e77c1032194a337f91a98c862e", null ],
+      [ "write", "group___i3_c___a_p_i.html#ab369d35476ea54bf35f15f1979ceba2e", null ],
+      [ "read", "group___i3_c___a_p_i.html#a1bc5565942123456a9979d3f6b92d848", null ],
+      [ "ibiWrite", "group___i3_c___a_p_i.html#a1139fe867259f8f8f48c4b7f884c0451", null ],
+      [ "ibiRead", "group___i3_c___a_p_i.html#ac43399d81fa556b62a2c08dff17a85b1", null ],
+      [ "close", "group___i3_c___a_p_i.html#aaa2296dd740f9743e7baf6ae7b6660f0", null ]
     ] ],
     [ "i3c_instance_t", "group___i3_c___a_p_i.html#structi3c__instance__t", [
       [ "p_ctrl", "group___i3_c___a_p_i.html#a2ad3482a64914b52deb037ed89a5b023", null ],
       [ "p_cfg", "group___i3_c___a_p_i.html#a9076df3ea1eaa0842da95560f98309af", null ],
       [ "p_api", "group___i3_c___a_p_i.html#aac576dcfc7c8ada6d77bba14314a8859", null ]
     ] ],
-    [ "i3c_ctrl_t", "group___i3_c___a_p_i.html#ga63111d6c1096458d5059f5f6fac3f579", null ],
     [ "i3c_common_command_code_t", "group___i3_c___a_p_i.html#gae0fcac252ef200a5a24cdadfa123dc52", [
       [ "I3C_CCC_BROADCAST_ENEC", "group___i3_c___a_p_i.html#ggae0fcac252ef200a5a24cdadfa123dc52acc5d7a5de1e6f3169a5b89f675feca40", null ],
       [ "I3C_CCC_BROADCAST_DISEC", "group___i3_c___a_p_i.html#ggae0fcac252ef200a5a24cdadfa123dc52a1f75c76bf09458b99003305112107dc7", null ],
