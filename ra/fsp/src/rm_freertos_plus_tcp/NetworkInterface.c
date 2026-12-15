@@ -534,7 +534,7 @@ static BaseType_t prvNetworkInterfaceInput (NetworkInterface_t * pxInterface) {
         }
 
         /* When driver received any data. */
-        if ((FSP_SUCCESS == err) || (FSP_ERR_ETHER_ERROR_NO_DATA == err))
+        if ((FSP_SUCCESS == err))
         {
             xReadResult = pdPASS;
         }
